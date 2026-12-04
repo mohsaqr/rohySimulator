@@ -11,6 +11,16 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.8] — 2026-12-04
+
+### Fixed
+- **`npm ci` failed on every Linux x64 machine** (GitHub CI, the Docker image build, the prod server's deploy):
+  `onnxruntime-node` 1.21.0 (kokoro-js → @huggingface/transformers) downloads a CUDA build at install time, and that
+  GitHub release asset now answers 404. Rohy runs onnxruntime on the CPU only, so the CUDA download is skipped: a
+  root `.npmrc` (`onnxruntime-node-install-cuda=skip`) for plain `npm ci`, and `ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip`
+  in `deploy/docker/Dockerfile`'s builder stage. npm 12 will refuse the unknown `.npmrc` key; the variable is the
+  durable form.
+
 ## [3.1.7] — 2026-12-04
 
 ### Fixed

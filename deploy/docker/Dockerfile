@@ -122,6 +122,10 @@ COPY scripts ./scripts
 # idempotent (skips if already present) and the postinstall is `|| true`
 # tolerant, so we re-run it explicitly here to FAIL THE BUILD if the download
 # didn't succeed (vs. shipping a runtime image without face/emotion assets).
+# onnxruntime-node's install script fetches a CUDA build on linux/x64; that
+# release asset 404s since 2026-12-04 and Rohy runs onnxruntime on the CPU,
+# so skip it (the script reads this variable directly, whatever npm's version).
+ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 RUN npm ci --prefer-offline --no-audit --no-fund \
  && bash OyonR/scripts/download-models.sh
 
