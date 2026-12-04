@@ -75,6 +75,7 @@ import {
     shapeReply,
     upstreamReplyText,
 } from '../lib/llmReply.js';
+import { createReplyLeakGuard, guardReplyLeak, leakGuardFor } from '../lib/replyLeakGuard.js';
 import { TTS_TIMEOUT_MS, ttsGate, ttsRateLimiter } from '../lib/ttsLimits.js';
 import { GateFullError } from '../lib/concurrencyGate.js';
 import {
@@ -1308,6 +1309,11 @@ router.post('/proxy/llm', authenticateToken, llmRateLimiter, llmInFlightGuard, a
             // Think blocks are removed BEFORE the guard sees the text (F-22).
             const streamGuard = guardHasTerms(specialistGuard) ? createStreamReplyGuard(specialistGuard) : null;
             const thinkStripper = createThinkStripper();
+            // An in-character agent's reply ends with its first message
+            // (PRV-91, lib/replyLeakGuard.js): runs after the think stripper
+            // and before the specialist guard.
+            const leakOptions = leakGuardFor(agentType);
+            const leakGuard = leakOptions ? createReplyLeakGuard({ ...leakOptions, language: promptLanguage }) : null;
             const streamPayload = { ...requestPayload, stream: true };
             // Ask for the usage block on the last chunk, so a streamed reply is
             // metered (L3-02: it was recorded as 0 tokens).
@@ -1372,7 +1378,8 @@ router.post('/proxy/llm', authenticateToken, llmRateLimiter, llmInFlightGuard, a
             };
             const writeDelta = (text) => {
                 upstreamChars += text.length;
-                const visible = thinkStripper.push(text);
+                const stripped = thinkStripper.push(text);
+                const visible = leakGuard ? leakGuard.push(stripped) : stripped;
                 if (!visible) return;
                 emit(streamGuard ? streamGuard.push(visible) : visible);
             };
@@ -1458,7 +1465,8 @@ router.post('/proxy/llm', authenticateToken, llmRateLimiter, llmInFlightGuard, a
             } finally {
                 clearTimeout(overallTimer);
             }
-            const strippedTail = thinkStripper.end();
+            const thinkTail = thinkStripper.end();
+            const strippedTail = leakGuard ? leakGuard.push(thinkTail) + leakGuard.end() : thinkTail;
             if (!res.writableEnded) {
                 if (strippedTail) emit(streamGuard ? streamGuard.push(strippedTail) : strippedTail);
                 if (streamGuard) {
@@ -1466,6 +1474,11 @@ router.post('/proxy/llm', authenticateToken, llmRateLimiter, llmInFlightGuard, a
                     // was dropped, the fallback question in the case language.
                     emit(streamGuard.end());
                 }
+            }
+            if (leakGuard && (leakGuard.cut > 0 || leakGuard.narrated > 0)) {
+                (req.log || routesLlmLog).warn('agent reply leak guarded', {
+                    session_id, agent_type: agentType, model: model || null, cut_sentences: leakGuard.cut, narrated_sentences: leakGuard.narrated, streamed: true
+                });
             }
             if (streamGuard?.removed > 0) {
                 (req.log || routesLlmLog).warn('specialist reply guarded', {
@@ -1574,6 +1587,20 @@ router.post('/proxy/llm', authenticateToken, llmRateLimiter, llmInFlightGuard, a
         accountedTokens = metered.totalTokens;
 
         (req.log || routesLlmLog).info('llm usage recorded', { user_id: userId, total_tokens: metered.totalTokens, estimated: metered.estimated, estimated_cost: Number(estimatedCost.toFixed(4)), response_time_ms: responseTime });
+
+        // 15a. An in-character agent's reply ends with its first message, and
+        // a patient's carries no narration about the conversation (PRV-91,
+        // lib/replyLeakGuard.js). Before the specialist guard, as on a stream.
+        const leakOptions = leakGuardFor(agentType);
+        if (leakOptions) {
+            const leak = guardReplyLeak(data.choices[0].message.content, { ...leakOptions, language: promptLanguage });
+            data.choices[0].message.content = leak.text;
+            if (leak.cut > 0 || leak.narrated > 0) {
+                (req.log || routesLlmLog).warn('agent reply leak guarded', {
+                    session_id, agent_type: agentType, model: model || null, cut_sentences: leak.cut, narrated_sentences: leak.narrated
+                });
+            }
+        }
 
         // 15. Guard a specialist's reply: drop any sentence naming the answer
         // (services/specialistBrief.js guardSpecialistReply), on the FINAL

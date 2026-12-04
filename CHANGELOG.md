@@ -11,6 +11,25 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.6] — 2026-12-04
+
+### Fixed
+- **PRV-91: the patient no longer speaks the model's planning or an imagined learner turn.** gpt-oss-120b at
+  reasoning_effort 'low', behind an OpenAI-compatible gateway, sometimes sent several messages in one reply, joined
+  with no space ("…I'm also a smoker.We have ready to find out…"); the later ones carried its planning ("The patient
+  is asked for consent… As per role, answer briefly.") or a question it imagined the learner asked. On vprohy: 7 of
+  312 patient replies since 2026-11-04, all from that model. New `server/lib/replyLeakGuard.js`, run by
+  `POST /proxy/llm` on streamed and non-streamed replies of every in-character agent:
+  - the reply ends at the first message boundary (sentence end followed directly by a capital, after a lower-case
+    letter, so "3.5 cm", "Dr. Smith" and "U.S.A." are untouched);
+  - for the patient and a relative, sentences narrating the conversation from outside are dropped up to the next
+    line break; if nothing survives, the patient asks to hear the question again, in the case language;
+  - the debrief discussant and non-agent utility calls are left alone; a team agent's stored turn
+    (`agent_conversations`) is the guarded text;
+  - a guarded reply is logged as `agent reply leak guarded`.
+- Text from an in-character agent now streams a sentence at a time, as a specialist's already did.
+- A clean reply comes back byte for byte, whatever the upstream's chunking.
+
 ## [3.1.5] — 2026-11-14
 
 ### Changed
