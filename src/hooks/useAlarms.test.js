@@ -4,6 +4,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 const notificationState = {
   notify: vi.fn(),
   resolve: vi.fn(),
+  update: vi.fn(),
   ack: vi.fn(),
   ackAll: vi.fn(),
   snooze: vi.fn(),
@@ -24,7 +25,7 @@ vi.mock('../config/api', () => ({
 }));
 
 import { useAlarms } from './useAlarms';
-import { SEVERITY } from '../notifications/types';
+import { AUDIO_PATTERNS, SEVERITY } from '../notifications/types';
 
 function okConfig(config = []) {
   return Promise.resolve(new Response(JSON.stringify({ config }), {
@@ -39,6 +40,7 @@ beforeEach(() => {
   Object.assign(notificationState, {
     notify: vi.fn(),
     resolve: vi.fn(),
+    update: vi.fn(),
     ack: vi.fn(),
     ackAll: vi.fn(),
     snooze: vi.fn(),
@@ -96,9 +98,9 @@ describe('useAlarms', () => {
     ]));
   });
 
-  it('does not resolve a recovered alarm until it has been acknowledged', async () => {
+  it('does not resolve a recovered critical alarm until it has been acknowledged', async () => {
     const { rerender } = renderHook(({ vitals }) => useAlarms(vitals, 'session-1'), {
-      initialProps: { vitals: { hr: 130 } },
+      initialProps: { vitals: { hr: 155 } },
     });
 
     await waitFor(() => expect(notificationState.notify).toHaveBeenCalledTimes(1));
@@ -114,6 +116,63 @@ describe('useAlarms', () => {
     });
 
     await waitFor(() => expect(notificationState.resolve).toHaveBeenCalledWith('alarm:hr_high'));
+  });
+
+  // Regression lock: a warning latched until acknowledged, so the banner went on reading "SPO2 low, spo2 = 91 (limit ≥ 92)" beside a monitor showing 100 % and learners took it for a false alarm (PRV-91, 2026-12-04)
+  it('clears a warning by itself once its vital is back in range', async () => {
+    const { rerender } = renderHook(({ vitals }) => useAlarms(vitals, 'session-1'), {
+      initialProps: { vitals: { spo2: 89 } },
+    });
+    await waitFor(() => expect(notificationState.notify).toHaveBeenCalledTimes(1));
+    expect(notificationState.notify.mock.calls[0][0].severity).toBe(SEVERITY.WARNING);
+
+    await act(async () => { rerender({ vitals: { spo2: 100 } }); });
+    expect(notificationState.resolve).toHaveBeenCalledWith('alarm:spo2_low');
+    expect(notificationState.update).not.toHaveBeenCalled();
+  });
+
+  it('marks a latched critical alarm as recovered, once, and silences it', async () => {
+    const { rerender } = renderHook(({ vitals }) => useAlarms(vitals, 'session-1'), {
+      initialProps: { vitals: { spo2: 82 } },
+    });
+    await waitFor(() => expect(notificationState.notify).toHaveBeenCalledTimes(1));
+
+    await act(async () => { rerender({ vitals: { spo2: 100 } }); });
+    await act(async () => { rerender({ vitals: { spo2: 99 } }); });
+    expect(notificationState.update).toHaveBeenCalledTimes(1);
+    expect(notificationState.update).toHaveBeenCalledWith('alarm:spo2_low', {
+      message: 'spo2 recovered: now 100 (was 82)',
+      audioPattern: AUDIO_PATTERNS.NONE,
+      data: expect.objectContaining({ vital: 'spo2', actualValue: 82, recovered: true, recoveredValue: 100 }),
+    });
+    expect(notificationState.resolve).not.toHaveBeenCalled();
+  });
+
+  it('fires again when a recovered critical alarm breaches again', async () => {
+    const { rerender } = renderHook(({ vitals }) => useAlarms(vitals, 'session-1'), {
+      initialProps: { vitals: { spo2: 82 } },
+    });
+    await waitFor(() => expect(notificationState.notify).toHaveBeenCalledTimes(1));
+    await act(async () => { rerender({ vitals: { spo2: 100 } }); });
+    await act(async () => { rerender({ vitals: { spo2: 80 } }); });
+    expect(notificationState.notify).toHaveBeenCalledTimes(2);
+    expect(notificationState.notify.mock.calls[1][0]).toMatchObject({ key: 'alarm:spo2_low', data: { actualValue: 80 } });
+  });
+
+  it('fires again when a warning worsens to critical, so it then latches', async () => {
+    const { rerender } = renderHook(({ vitals }) => useAlarms(vitals, 'session-1'), {
+      initialProps: { vitals: { spo2: 89 } },
+    });
+    await waitFor(() => expect(notificationState.notify).toHaveBeenCalledTimes(1));
+    await act(async () => { rerender({ vitals: { spo2: 88 } }); });
+    expect(notificationState.notify).toHaveBeenCalledTimes(1);
+    await act(async () => { rerender({ vitals: { spo2: 80 } }); });
+    expect(notificationState.notify).toHaveBeenCalledTimes(2);
+    expect(notificationState.notify.mock.calls[1][0].severity).toBe(SEVERITY.CRITICAL);
+
+    await act(async () => { rerender({ vitals: { spo2: 97 } }); });
+    expect(notificationState.resolve).not.toHaveBeenCalled();
+    expect(notificationState.update).toHaveBeenCalledTimes(1);
   });
 
   it('derives active, snoozed, and silenced alarm lists from notification state', async () => {
@@ -240,14 +299,30 @@ describe('useAlarms', () => {
       });
     });
 
-    it('puts a latched alarm back with the reading it latched at, though the vital has recovered', async () => {
-      parkFireState();
+    it('puts a latched critical alarm back with the reading it latched at, marked recovered', async () => {
+      window.sessionStorage.setItem('rohy_alarm_fire_state:s-reload', JSON.stringify({
+        keys: ['alarm:spo2_low'],
+        fires: [['alarm:spo2_low', Date.now() - 30_000]],
+        inputs: [['alarm:spo2_low', { ...storedInput, severity: SEVERITY.CRITICAL, data: { ...storedInput.data, actualValue: 82 } }]],
+      }));
       renderHook(() => useAlarms({ spo2: 97 }, 's-reload'));
       await waitFor(() => expect(notificationState.notify).toHaveBeenCalledTimes(1));
       expect(notificationState.notify.mock.calls[0][0]).toMatchObject({
         key: 'alarm:spo2_low',
-        data: { actualValue: 88 },
+        data: { actualValue: 82 },
       });
+      await waitFor(() => expect(notificationState.update).toHaveBeenCalledWith('alarm:spo2_low', expect.objectContaining({
+        audioPattern: AUDIO_PATTERNS.NONE,
+      })));
+    });
+
+    it('lets a warning that recovered while the page was gone clear, instead of putting it back', async () => {
+      parkFireState();
+      renderHook(() => useAlarms({ spo2: 97 }, 's-reload'));
+      await waitFor(() => expect(notificationState.resolve).toHaveBeenCalledWith('alarm:spo2_low'));
+      expect(notificationState.notify).not.toHaveBeenCalled();
+      const saved = JSON.parse(window.sessionStorage.getItem('rohy_alarm_fire_state:s-reload'));
+      expect(saved.keys).toEqual([]);
     });
 
     it('stays quiet on a room switch, where the center still shows the alarm', async () => {

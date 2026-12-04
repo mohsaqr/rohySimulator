@@ -11,6 +11,23 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.7] — 2026-12-04
+
+### Fixed
+- **PRV-91: a vital alarm no longer stays on screen after the vital recovered.** Every alarm latched until
+  Acknowledge, so an SpO₂ that dipped and came back kept its banner and its sound.
+  - A warning clears itself once the vital is back in range (it stays in the alarm history).
+  - A critical stays latched until acknowledged, but once the vital recovers its banner reads
+    "spo2 recovered: now 100 (was 82)" and its sound stops.
+  - A recovered alarm that breaches again, and a warning that worsens to critical, fire again.
+  - After a reload, a recovered critical comes back latched and marked recovered; a recovered warning is not
+    re-asserted.
+
+### Added
+- Notification center `update(key, patch)`: changes an active notification's title, message, data or audio
+  pattern in place, with no history row and no subscriber event. A repeat fire of a key now carries its new audio
+  pattern and data.
+
 ## [3.1.6] — 2026-12-04
 
 ### Fixed

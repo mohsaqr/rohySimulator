@@ -125,7 +125,7 @@ describe('NotificationProvider — defaults', () => {
         const ctx = ref.current;
         // Producer + lifecycle methods.
         for (const method of [
-            'notify', 'resolve', 'ack', 'ackAll', 'snooze', 'snoozeAll',
+            'notify', 'resolve', 'update', 'ack', 'ackAll', 'snooze', 'snoozeAll',
             'dismiss', 'clearTransient', 'pause', 'resume',
             'setPrefs', 'subscribe',
         ]) {
@@ -307,6 +307,49 @@ describe('NotificationProvider — ack semantics', () => {
         expect(ref.current.acked).toEqual(
             expect.arrayContaining(['alarm:hr_high', 'alarm:spo2_low']),
         );
+    });
+});
+
+// A latched alarm whose vital recovered stays up for the learner to ack, but
+// says so and stops sounding (PRV-91, 2026-12-04).
+describe('NotificationProvider — update()', () => {
+    const alarm = {
+        source: SOURCES.CLINICAL, severity: SEVERITY.CRITICAL, key: 'alarm:spo2_low',
+        title: 'SPO2 low', message: 'spo2 = 82 (limit ≥ 90)', requiresAck: true, ttlMs: 0,
+        audioPattern: 'urgent', data: { vital: 'spo2', actualValue: 82 },
+    };
+
+    it('revises a live entry without a history row or a subscriber event', () => {
+        const ref = mountCenter();
+        const events = [];
+        act(() => { ref.current.subscribe((e) => events.push(e.type)); });
+        act(() => { ref.current.notify(alarm); });
+        const id = ref.current.active[0].id;
+        act(() => {
+            ref.current.update('alarm:spo2_low', {
+                message: 'spo2 recovered: now 100 (was 82)', audioPattern: 'none', data: { recovered: true }, severity: 'info',
+            });
+        });
+        expect(ref.current.active).toHaveLength(1);
+        expect(ref.current.active[0]).toMatchObject({
+            id, severity: SEVERITY.CRITICAL, message: 'spo2 recovered: now 100 (was 82)', audioPattern: 'none', data: { recovered: true },
+        });
+        expect(ref.current.history).toHaveLength(1);
+        expect(events).toEqual(['notify']);
+    });
+
+    it('leaves a key that is not active alone', () => {
+        const ref = mountCenter();
+        act(() => { ref.current.update('alarm:hr_high', { message: 'x' }); });
+        expect(ref.current.active).toEqual([]);
+    });
+
+    it('a fresh fire within the dedupe window sounds again over a quietened entry', () => {
+        const ref = mountCenter();
+        act(() => { ref.current.notify(alarm); });
+        act(() => { ref.current.update('alarm:spo2_low', { audioPattern: 'none' }); });
+        act(() => { ref.current.notify({ ...alarm, message: 'spo2 = 80 (limit ≥ 90)', data: { vital: 'spo2', actualValue: 80 } }); });
+        expect(ref.current.active[0]).toMatchObject({ audioPattern: 'urgent', data: { actualValue: 80 } });
     });
 });
 

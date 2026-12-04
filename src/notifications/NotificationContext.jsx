@@ -128,6 +128,11 @@ export function NotificationProvider({ children }) {
                     ...existing,
                     count: existing.count + 1,
                     message: notification.message || existing.message,
+                    // A fresh fire sounds and reads as itself, even over an
+                    // entry update() had quietened (a recovered alarm that
+                    // breached again within the window).
+                    audioPattern: notification.audioPattern,
+                    data: notification.data ?? existing.data,
                     lastSeenAt: now,
                     routedSurfaces: finalSurfaces,
                 };
@@ -185,6 +190,26 @@ export function NotificationProvider({ children }) {
             try { fn({ type: 'resolve', key }); } catch (e) {
                 console.warn('[NotificationCenter] subscriber error:', e);
             }
+        });
+    }, []);
+
+    // update(key, patch): producer revises a notification that is still live —
+    // its title, message, data or audio — without firing it again: no history
+    // row, no subscriber event, no new id. A key that is not active is left
+    // alone. Used for a latched alarm whose vital has recovered: it stays up
+    // for the learner to acknowledge, but says so and goes quiet (PRV-91).
+    const update = useCallback((key, patch) => {
+        if (!key || !patch) return;
+        const allowed = {};
+        ['title', 'message', 'data', 'audioPattern'].forEach((field) => {
+            if (field in patch) allowed[field] = patch[field];
+        });
+        setActive(prev => {
+            const existing = prev.get(key);
+            if (!existing) return prev;
+            const next = new Map(prev);
+            next.set(key, { ...existing, ...allowed });
+            return next;
         });
     }, []);
 
@@ -417,6 +442,7 @@ export function NotificationProvider({ children }) {
         // Producer API
         notify,
         resolve,
+        update,
         // Lifecycle (user actions)
         ack,
         ackAll,
@@ -437,7 +463,7 @@ export function NotificationProvider({ children }) {
         setPrefs,
         // Subscribe for transient surfaces (audio/backend/console)
         subscribe,
-    }), [notify, resolve, ack, ackAll, snooze, snoozeAll, dismiss, clearTransient, pause, resume, activeList, history, snoozedList, ackedList, prefs, setPrefs, subscribe]);
+    }), [notify, resolve, update, ack, ackAll, snooze, snoozeAll, dismiss, clearTransient, pause, resume, activeList, history, snoozedList, ackedList, prefs, setPrefs, subscribe]);
 
     return (
         <NotificationContextObject.Provider value={value}>

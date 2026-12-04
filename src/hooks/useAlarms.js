@@ -38,14 +38,29 @@ function pickSeverity(vital, value) {
 // breach sampled after that point is not a clinical event (QA 2026-10-04,
 // PRV-28 — a remount after the end raised a live CRITICAL alarm beside a
 // frozen monitor showing normal values).
+// A warning outranks nothing; a critical outranks a warning. An alarm that
+// worsens while it is up fires again at its new severity.
+const severityRank = (severity) => (severity === SEVERITY.CRITICAL ? 2 : severity === SEVERITY.WARNING ? 1 : 0);
+
+// What a latched critical alarm says once its vital is back in range: still
+// up until acknowledged, but no longer a live reading (PRV-91 — the banner
+// went on saying "spo2 = 91" beside a monitor reading 100).
+function recoveredMessage(input, value) {
+    const was = input?.data?.actualValue;
+    return `${input?.data?.vital ?? ''} recovered: now ${value} (was ${was})`;
+}
+
 export const useAlarms = (vitals, sessionId, { enabled = true } = {}) => {
-    const { notify, resolve, ack, ackAll, snooze, snoozeAll, active, snoozed, acked, prefs, setPrefs } = useNotifications();
+    const { notify, resolve, update, ack, ackAll, snooze, snoozeAll, active, snoozed, acked, prefs, setPrefs } = useNotifications();
 
     const [thresholds, setThresholds] = useState(DEFAULT_THRESHOLDS);
     const [thresholdsLoaded, setThresholdsLoaded] = useState(false);
     const lastFireRef = useRef(new Map()); // alarmKey → ts of last *transition* fire
     const activeKeysRef = useRef(new Set()); // alarmKeys currently alive (for resolve detection)
     const lastInputRef = useRef(new Map()); // alarmKey → the notify() input of its last fire
+    // Latched critical alarms whose vital has recovered: shown as recovered
+    // and silent until acknowledged. A new breach of the same key fires again.
+    const recoveredRef = useRef(new Set());
     // Keys restored from storage at mount that have not yet been checked
     // against the center (see the re-assert pass in check()). Only restored
     // keys qualify, each at most once: a key fired during THIS mount was
@@ -88,6 +103,7 @@ export const useAlarms = (vitals, sessionId, { enabled = true } = {}) => {
             lastFireRef.current = new Map();
             lastInputRef.current = new Map();
         }
+        recoveredRef.current = new Set();
         pendingReassertRef.current = new Set(activeKeysRef.current);
     }, [fireStateKey]);
     const persistFireState = useCallback(() => {
@@ -169,7 +185,10 @@ export const useAlarms = (vitals, sessionId, { enabled = true } = {}) => {
             // banner (5 minutes — matches typical clinical alarm refresh).
             const last = lastFireRef.current.get(key) || 0;
             const ageMs = now - last;
-            const isFirstFire = !activeKeysRef.current.has(key);
+            // A latched alarm that had recovered and breaches again is a new
+            // event, as is one that has worsened since it fired.
+            const isFirstFire = !activeKeysRef.current.has(key) || recoveredRef.current.has(key);
+            const isEscalation = severityRank(severity) > severityRank(lastInputRef.current.get(key)?.severity);
             const isPeriodicRefresh = ageMs > 5 * 60 * 1000;
             const input = {
                 source: SOURCES.CLINICAL,
@@ -189,9 +208,10 @@ export const useAlarms = (vitals, sessionId, { enabled = true } = {}) => {
                 },
             };
             breachInputs.set(key, input);
-            if (isFirstFire || isPeriodicRefresh) {
+            if (isFirstFire || isEscalation || isPeriodicRefresh) {
                 notify(input);
                 lastInputRef.current.set(key, input);
+                recoveredRef.current.delete(key);
                 firedNow.add(key);
                 // The FIRING is a learning event too — with the room and the
                 // vitals snapshot EventLogger stamps — not only an alarm_events
@@ -206,17 +226,17 @@ export const useAlarms = (vitals, sessionId, { enabled = true } = {}) => {
             }
         });
 
-        // Latching behavior: a fired alarm stays in the center's `active`
-        // list until the clinician acks, even after the vital recovers.
-        // This matches real bedside-monitor convention — a brief transient
-        // (HR=121 for one sample then back to 100) is information the user
-        // needs to see, not noise to hide. Without this, the alarm flashed
-        // up and vanished within 2 seconds, leaving the clinician unsure
-        // whether they imagined it.
+        // Latching, by severity (PRV-91). A WARNING clears itself when the
+        // vital is back in range, as a bedside monitor's non-latching yellow
+        // alarm does; it stays in the history. Latching every warning showed
+        // "SpO2 low, spo2 = 91" beside a monitor reading 100 until someone
+        // pressed Acknowledge, and learners read it as a false alarm.
         //
-        // We only call resolve() once the user has acked AND the vital has
-        // recovered — that combination clears the acked state in the center
-        // so the next breach can re-arm the alarm cleanly.
+        // A CRITICAL alarm latches until the clinician acks, even after the
+        // vital recovers: a brief critical transient is information the user
+        // needs to see, not noise to hide. Once recovered it says so and goes
+        // quiet (update(), below), and resolve() follows the ack — which also
+        // clears the acked state so the next breach can re-arm cleanly.
         const ackedSet = new Set(acked);
 
         // Re-assert what the center lost (QA 2026-10-04, PRV-28). The fire-
@@ -236,7 +256,11 @@ export const useAlarms = (vitals, sessionId, { enabled = true } = {}) => {
             pendingReassertRef.current.delete(key);
             if (firedNow.has(key) || !activeKeysRef.current.has(key)) continue;
             if (centerKeysRef.current.has(key) || ackedSet.has(key) || snoozedKeysRef.current.has(key)) continue;
-            const input = breachInputs.get(key) ?? lastInputRef.current.get(key);
+            const latched = lastInputRef.current.get(key);
+            // A warning that recovered while the page was gone clears itself
+            // (the loop below); only a critical one is put back latched.
+            if (!breachInputs.has(key) && latched?.severity !== SEVERITY.CRITICAL) continue;
+            const input = breachInputs.get(key) ?? latched;
             if (!input) {
                 // Fire-state written before inputs were kept, for a vital
                 // that has since recovered: nothing faithful to show. Forget
@@ -251,15 +275,29 @@ export const useAlarms = (vitals, sessionId, { enabled = true } = {}) => {
 
         for (const key of Array.from(activeKeysRef.current)) {
             if (seen.has(key)) continue;
-            if (!ackedSet.has(key)) continue; // latched, waiting for ack
+            const latched = lastInputRef.current.get(key);
+            if (!ackedSet.has(key) && latched?.severity === SEVERITY.CRITICAL) {
+                // Latched, waiting for ack: say it has recovered, stop the sound.
+                if (!recoveredRef.current.has(key)) {
+                    const value = parseFloat(vitals[latched.data?.vital]);
+                    update(key, {
+                        message: recoveredMessage(latched, Number.isNaN(value) ? '—' : value),
+                        audioPattern: AUDIO_PATTERNS.NONE,
+                        data: { ...latched.data, recovered: true, recoveredValue: Number.isNaN(value) ? null : value },
+                    });
+                    recoveredRef.current.add(key);
+                }
+                continue;
+            }
             resolve(key);
             activeKeysRef.current.delete(key);
             lastFireRef.current.delete(key);
             lastInputRef.current.delete(key);
+            recoveredRef.current.delete(key);
             fireStateDirty = true;
         }
         if (fireStateDirty) persistFireState();
-    }, [enabled, vitals, thresholds, thresholdsLoaded, notify, resolve, sessionId, acked, persistFireState]);
+    }, [enabled, vitals, thresholds, thresholdsLoaded, notify, resolve, update, sessionId, acked, persistFireState]);
 
     // Mirrors for check()'s re-assert pass. Declared BEFORE the loop effect
     // so, on mount, the center's state is in the refs when check() first runs.
