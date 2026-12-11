@@ -108,7 +108,9 @@ export function buildPatientSystemPrompt({ patientCase = {}, template = null, vi
     if (aiAccess.medications && clinicalRecords.medications?.length > 0) {
         recordsHeader();
         const medList = clinicalRecords.medications.map((m) =>
-            `- ${m.name} ${m.dose} ${m.route} ${m.frequency}${m.indication ? ` (for ${m.indication})` : ''}`).join('\n');
+            // Only the fields the case filled in: a medicine authored without a
+            // frequency used to reach the model as "Apixaban 5 mg Orale undefined".
+            `- ${[m.name, m.dose, m.route, m.frequency].filter(Boolean).join(' ')}${m.indication ? ` (for ${m.indication})` : ''}`).join('\n');
         prompt += `\n### Current Medications\n${medList}\n`;
     }
     if (aiAccess.radiology && clinicalRecords.radiology?.length > 0) {

@@ -49,7 +49,12 @@ export const HISTORY_GROUPS = Object.freeze([
 //
 // Returns an empty string when no field has content — caller decides
 // whether to skip the surrounding "## CLINICAL RECORDS" wrapper.
+//
+// A history stored as plain text (the seeded German, Spanish and Italian cases,
+// and any case authored before the structured form) is returned as it stands:
+// it used to be dropped here, so those patients never received their history.
 export function formatHistoryAsMarkdown(history) {
+    if (typeof history === 'string') return history.trim();
     if (!history || typeof history !== 'object') return '';
     const sections = [];
     for (const group of HISTORY_GROUPS) {

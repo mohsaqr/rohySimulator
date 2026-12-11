@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.11] — 2026-12-11
+
+### Fixed
+- **Medication lines in the patient's instructions no longer end in "undefined"** when a medicine has no frequency
+  ("Apixaban 5 mg Orale undefined" in the Spanish and Italian cases).
+- **A history written as plain text now reaches the patient and the team agents.** Only the structured form was
+  printed, so the German, Spanish and Italian patients never received their history.
+
 ## [3.1.10] — 2026-12-11
 
 ### Fixed

@@ -91,10 +91,11 @@ describe('formatHistoryAsMarkdown — AI prompt shape', () => {
         expect(md).not.toContain('Past Medical History');
     });
 
-    it('returns empty string for null/undefined/non-object input', () => {
+    it('returns empty string for null/undefined/blank/non-text input', () => {
         expect(formatHistoryAsMarkdown(null)).toBe('');
         expect(formatHistoryAsMarkdown(undefined)).toBe('');
-        expect(formatHistoryAsMarkdown('not an object')).toBe('');
+        expect(formatHistoryAsMarkdown(42)).toBe('');
+        expect(formatHistoryAsMarkdown('   ')).toBe('');
         expect(formatHistoryAsMarkdown({})).toBe('');
     });
 
