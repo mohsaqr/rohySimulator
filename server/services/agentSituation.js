@@ -12,7 +12,7 @@ import dbAdapter from '../dbAdapter.js';
 import { normalizeKnowledge, scopeAtLeast } from '../shared/agentKnowledge.js';
 import { buildDiscussionCaseContext } from '../shared/casePromptContext.js';
 import { buildDiscussantSystemPrompt } from '../shared/discussantPrompt.js';
-import { latestVitals } from './situationBrief.js';
+import { currentVitals } from './situationBrief.js';
 
 const parseJson = (value, fallback = null) => {
     if (value == null) return fallback;
@@ -118,16 +118,8 @@ export async function buildTeamAgentSituation({ sessionId, tenant, agentType, kn
     if (caseContext) lines.push(caseContext.trim());
 
     if (scopeAtLeast(knowledge.scope, 'chart')) {
-        const doc = await dbAdapter.get(
-            `SELECT current_state FROM patient_record_documents WHERE session_id = ? AND tenant_id = ?`,
-            [sessionId, tenant]
-        );
-        const v = parseJson(doc?.current_state, null)?.vitals;
-        let vitals = v ? { hr: v.hr, spo2: v.spo2, rr: v.rr, bpSys: v.bp_sys ?? v.bpSys, bpDia: v.bp_dia ?? v.bpDia, temp: v.temp, etco2: v.etco2 } : null;
-        if (!vitals) {
-            const row = await latestVitals({ sessionId, tenant });
-            if (row) vitals = { hr: row.hr, spo2: row.spo2, rr: row.rr, bpSys: row.bp_sys, bpDia: row.bp_dia, temp: row.temp, etco2: row.etco2 };
-        }
+        const v = await currentVitals({ sessionId, tenant });
+        const vitals = v ? { hr: v.hr, spo2: v.spo2, rr: v.rr, bpSys: v.bp_sys, bpDia: v.bp_dia, temp: v.temp, etco2: v.etco2 } : null;
         const vitalLines = vitals
             ? VITAL_LINES.filter(([k]) => vitals[k] != null).map(([k, label, unit]) => `${label}: ${vitals[k]}${unit}`)
             : [];

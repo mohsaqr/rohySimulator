@@ -151,6 +151,47 @@ export async function latestVitals({ sessionId, tenant }) {
     );
 }
 
+const CURRENT_VITAL_KEYS = Object.freeze(['hr', 'rr', 'spo2', 'temp', 'bp_sys', 'bp_dia', 'etco2', 'pain']);
+
+function parseState(text) {
+    if (!text) return null;
+    try { return JSON.parse(text); } catch { return null; }
+}
+
+/**
+ * The session's vitals right now, keyed as session_vitals keys them.
+ *
+ * Two places hold a reading and neither is complete alone. `session_vitals`
+ * is the monitor's own stream: every cause of a change (the instructor, the
+ * scenario, a treatment) writes to it, at once. The patient record's
+ * `current_state.vitals` is synced once a minute and carries what the monitor
+ * has no channel for (pain). So the newest monitor row wins slot by slot and
+ * the record fills what it lacks.
+ *
+ * The record used to be read first and the monitor row only "when the record
+ * had no vitals" — but a record always has a vitals object, every slot null
+ * until something fills it, so the monitor row was never reached and the
+ * patient was told nothing about its own state.
+ *
+ * @returns {Promise<object|null>} the finite readings, or null when there are none
+ */
+export async function currentVitals({ sessionId, tenant }) {
+    const [row, doc] = await Promise.all([
+        latestVitals({ sessionId, tenant }),
+        dbAdapter.get(
+            `SELECT current_state FROM patient_record_documents WHERE session_id = ? AND tenant_id = ?`,
+            [sessionId, tenant]
+        ),
+    ]);
+    const recorded = parseState(doc?.current_state)?.vitals || {};
+    const vitals = Object.fromEntries(
+        CURRENT_VITAL_KEYS
+            .map((key) => [key, [row?.[key], recorded[key]].find((value) => Number.isFinite(value))])
+            .filter(([, value]) => value !== undefined)
+    );
+    return Object.keys(vitals).length > 0 ? vitals : null;
+}
+
 /**
  * One line of observations, or '' when nothing is recorded.
  *

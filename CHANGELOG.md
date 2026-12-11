@@ -11,6 +11,18 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.9] — 2026-12-11
+
+### Fixed
+- **A vital changed on the monitor now reaches the patient.** The patient is told its current vitals so it can say
+  how it feels, and it was told nothing: the patient record's vitals stayed empty for the whole session, and the
+  server never fell back to the monitor's own readings because an empty record still counted as a record.
+  - The server reads the monitor's newest reading first and the record for what the monitor has no channel for
+    (pain) — one reader, `currentVitals()`, for the patient and for the team agents.
+  - A manual change is written once the slider settles, at any size. It used to need a jump of 10 bpm, 5 % SpO₂
+    or 10 mmHg before anything was stored, so a deliberate small change was lost.
+  - The monitor also updates the record's current vitals when a vital is changed by hand.
+
 ## [3.1.8] — 2026-12-04
 
 ### Fixed

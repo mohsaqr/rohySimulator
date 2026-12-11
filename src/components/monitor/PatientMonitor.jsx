@@ -16,6 +16,7 @@ import VersionBadge from '../VersionBadge';
 import EventLogger, { COMPONENTS, OBJECT_TYPES } from '../../services/eventLogger';
 import { apiFetch, apiPost } from '../../services/apiClient';
 import { usePatientRecord } from '../../services/PatientRecord';
+import { recordVitals } from './recordVitals';
 import AoiRegion from '../oyon/AoiRegion';
 import { requestAvatarGlance } from '../oyon/studentPresence';
 import { formatDate, formatTime, formatDateTime, formatNumber } from '../../utils/formatters';
@@ -240,7 +241,7 @@ export default function PatientMonitor({ _caseParams, caseData, sessionId, isAdm
    const toast = useToast();
    const { isAdmin: isAdminAuth } = useAuth();
    const isAdmin = isAdminProp || isAdminAuth();
-   const { noted, changed } = usePatientRecord();
+   const { noted, changed, updateVitals } = usePatientRecord();
    // --- Refs for Canvas & Buffers ---
    const ecgCanvasRef = useRef(null);
    const plethCanvasRef = useRef(null);
@@ -555,7 +556,16 @@ export default function PatientMonitor({ _caseParams, caseData, sessionId, isAdm
    // vitals having actually been applied — a state flag (declared up with
    // the params-sync effect), deliberately not a ref, so flipping it
    // re-runs this effect and the first REAL baseline row is still written.
+   //
+   // A manual change is persisted once its gesture settles, whatever its size
+   // (`settledManualChange`, bumped by logVitalAdjusted): the deadband exists
+   // to keep scenario drift from writing a row a second, and it also swallowed
+   // an instructor's deliberate SpO2 96 -> 93. The server builds the patient's
+   // "how I feel now" from the newest row, so a swallowed change never reached
+   // the patient.
    const lastPersistedVitalsRef = useRef(null);
+   const persistedManualChangeRef = useRef(0);
+   const [settledManualChange, setSettledManualChange] = useState(0);
    useEffect(() => {
       if (!sessionId) return;
       if (!vitalsBaselineReady || !vitalsRestoreSettled) return;
@@ -567,13 +577,17 @@ export default function PatientMonitor({ _caseParams, caseData, sessionId, isAdm
       const prev = lastPersistedVitalsRef.current ?? displayVitals;
       const current = displayVitals;
       const DEADBAND = { hr: 10, spo2: 5, bpSys: 10, bpDia: 10, rr: 3, temp: 0.5 };
+      const manual = persistedManualChangeRef.current !== settledManualChange;
+      persistedManualChangeRef.current = settledManualChange;
       let crossed = lastPersistedVitalsRef.current === null;
       if (!crossed) {
          for (const vital of Object.keys(current)) {
             const oldV = parseFloat(prev[vital]);
             const newV = parseFloat(current[vital]);
             if (!Number.isFinite(oldV) || !Number.isFinite(newV)) continue;
-            const threshold = DEADBAND[vital] ?? 5;
+            // A settled manual change counts at any size; anything else has
+            // to cross the deadband.
+            const threshold = manual ? Number.EPSILON : (DEADBAND[vital] ?? 5);
             if (Math.abs(newV - oldV) >= threshold) { crossed = true; break; }
          }
       }
@@ -591,7 +605,7 @@ export default function PatientMonitor({ _caseParams, caseData, sessionId, isAdm
          etco2: current.etco2,
          source: activeScenario ? 'scenario' : 'monitor',
       }).catch(err => console.warn('[Vitals] persist failed:', err.message));
-   }, [displayVitals, sessionId, rhythm, activeScenario, vitalsBaselineReady, vitalsRestoreSettled, sessionStartLoadedAt, computeElapsedSec]);
+   }, [displayVitals, sessionId, rhythm, activeScenario, vitalsBaselineReady, vitalsRestoreSettled, sessionStartLoadedAt, computeElapsedSec, settledManualChange]);
 
    // On session restore, fetch the most recent persisted vitals snapshot
    // and seed `params` with it so the monitor resumes from where the
@@ -893,6 +907,7 @@ export default function PatientMonitor({ _caseParams, caseData, sessionId, isAdm
          timer: setTimeout(() => {
             delete vitalAdjustRef.current[vitalKey];
             EventLogger.vitalAdjusted(vitalKey, from, value, COMPONENTS.PATIENT_MONITOR, { samples });
+            setSettledManualChange((n) => n + 1);
          }, 500),
       };
    };
@@ -909,6 +924,11 @@ export default function PatientMonitor({ _caseParams, caseData, sessionId, isAdm
          const units = { hr: 'bpm', spo2: '%', rr: '/min', bpSys: 'mmHg', bpDia: 'mmHg', temp: '°C', etco2: 'mmHg' };
          const labels = { hr: 'Heart Rate', spo2: 'SpO2', rr: 'Respiratory Rate', bpSys: 'Systolic BP', bpDia: 'Diastolic BP', temp: 'Temperature', etco2: 'ETCO2' };
          changed('vitals', labels[vitalKey] || vitalKey, prevValue, value, 'manual', units[vitalKey] || '');
+         // The event above is the human-readable log line ("Heart Rate 80 ->
+         // 112"); the record's CURRENT vitals are keyed differently (hr,
+         // bp_sys) and were never updated by it, so they stayed null for the
+         // whole session.
+         updateVitals(recordVitals({ [vitalKey]: value }));
       }
    };
 

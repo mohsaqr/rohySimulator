@@ -19,7 +19,7 @@
 
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach, afterAll, beforeEach, vi } from 'vitest';
-import { waitFor } from '@testing-library/react';
+import { fireEvent, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 
@@ -420,3 +420,25 @@ describe('PatientMonitor — no vitals row before the session clock is anchored'
     });
 });
 
+describe('PatientMonitor — a manual vital change is persisted at any size', () => {
+    // Regression lock: the persist deadband (HR 10, SpO2 5) swallowed an instructor's deliberate small change, so the server's newest reading — what the patient is told it feels — never moved
+    it('writes a row for a manual HR change smaller than the deadband, once the gesture settles', async () => {
+        mount({ sessionId: 3139 });
+        await waitForReal(() => expect(state.posted.length).toBe(1));
+        expect(state.posted[0].hr).toBe(118);
+
+        fireEvent.click(document.querySelector('[title="Monitor Settings"]'));
+        fireEvent.click(await waitForReal(() => {
+            const tab = [...document.querySelectorAll('[role="tab"]')].find((el) => /^vitals$/i.test(el.textContent.trim()));
+            expect(tab).toBeTruthy();
+            return tab;
+        }));
+        const hrSlider = document.querySelector('input[type="range"][max="250"]');
+        expect(hrSlider).toBeTruthy();
+        fireEvent.change(hrSlider, { target: { value: '121' } });
+
+        await waitForReal(() => expect(state.posted.some((row) => row.hr === 121)).toBe(true));
+        // One row for the settled gesture, not one per tick.
+        expect(state.posted.length).toBe(2);
+    });
+});

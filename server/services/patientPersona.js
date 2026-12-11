@@ -11,7 +11,7 @@
 
 import dbAdapter from '../dbAdapter.js';
 import { logger } from '../logger.js';
-import { latestVitals } from './situationBrief.js';
+import { currentVitals } from './situationBrief.js';
 import { buildPatientSystemPrompt } from '../shared/patientPrompt.js';
 
 const log = logger('patient-persona');
@@ -113,21 +113,13 @@ export async function resolveSessionPatientTemplate({ caseId, tenant, caseConfig
 }
 
 /**
- * What the patient knows of the session right now: the current vitals (the
- * synced record's current state, else the latest persisted reading) and the
+ * What the patient knows of the session right now: the current vitals
+ * (currentVitals: the monitor's newest reading, the record for the rest) and the
  * record's events. Narrowing the events to what a patient may know happens in
  * the builder (PATIENT_ACTIVITY_VERBS).
  */
 export async function loadPatientLiveState({ sessionId, tenant }) {
-    const doc = await dbAdapter.get(
-        `SELECT current_state FROM patient_record_documents WHERE session_id = ? AND tenant_id = ?`,
-        [sessionId, tenant]
-    );
-    let vitals = parseJson(doc?.current_state, null)?.vitals || null;
-    if (!vitals) {
-        const row = await latestVitals({ sessionId, tenant });
-        if (row) vitals = { hr: row.hr, rr: row.rr, spo2: row.spo2, temp: row.temp, bp_sys: row.bp_sys, bp_dia: row.bp_dia };
-    }
+    const vitals = await currentVitals({ sessionId, tenant });
     const rows = await dbAdapter.all(
         `SELECT verb, time_elapsed, category, region, source, item, content, finding, value, unit, abnormal, details
            FROM patient_record_events WHERE session_id = ? AND tenant_id = ? ORDER BY id`,
