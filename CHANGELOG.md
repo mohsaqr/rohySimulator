@@ -11,6 +11,19 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.10] — 2026-12-11
+
+### Fixed
+- **Eight of the nine built-in cases told the patient its own diagnosis.** Their instructions opened with it
+  ("… with diabetic ketoacidosis (DKA)", "… experiencing a heart attack", and the same in the German, Spanish and
+  Italian cases), so a model asked "what do you think is going on?" could simply answer. Each now says who the
+  patient is, why they came, and that they do not know the cause, as the STEMI v2 case already did. Nothing else
+  in the prompts changed.
+- **Three greetings opened with a stage direction** ("\*clutching chest, sweating heavily\*") that the voice read
+  aloud: Maria Mercedes, the German anaphylaxis case and the Italian stroke case. They are spoken words only now.
+- Migration `0077` makes both corrections on existing installs. It matches the whole shipped text, so a prompt or
+  greeting an educator edited is left as it is. Sessions already started keep the prompt they started with.
+
 ## [3.1.9] — 2026-12-11
 
 ### Fixed
