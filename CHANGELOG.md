@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.12] — 2026-12-12
+
+### Fixed
+- **The original STEMI case no longer tells the patient its diagnosis.** 3.1.10 corrected eight seeded cases and
+  missed this one: on an install where the original was edited, it is kept beside v2 as the default case, and its
+  instructions still opened "experiencing an acute myocardial infarction (STEMI)". Migration 0078 replaces that
+  sentence; an edited prompt is left alone.
+
 ## [3.1.11] — 2026-12-11
 
 ### Fixed

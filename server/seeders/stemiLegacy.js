@@ -1,7 +1,7 @@
 // The default STEMI case and lesson quiz as SHIPPED before v2 (3.0.0-rc.15 and
 // earlier). Frozen, byte-exact: the boot upgrader (server/seedStemiCase.js)
 // replaces only content that still equals these values, so an educator's edit
-// is never overwritten. Do not edit.
+// is never overwritten. Do not edit the shipped values.
 
 export const LEGACY_STEMI_NAME = "Acute Chest Pain - STEMI";
 
@@ -12,8 +12,28 @@ export const LEGACY_STEMI_SYSTEM_PROMPT = "You are a 55-year-old male patient na
 // no migration ever rewrote this column).
 export const LEGACY_STEMI_SYSTEM_PROMPT_2026_07 = "You are a 55-year-old male patient named John Martinez experiencing an acute myocardial infarction (STEMI).\n\nPRESENTATION:\n- Crushing substernal chest pain (9/10) for 45 minutes\n- Pain radiates to left arm and jaw\n- Profuse sweating (diaphoresis)\n- Shortness of breath\n- Nausea\n- Feeling of impending doom\n\nHISTORY:\n- Hypertension for 10 years (poorly controlled)\n- Type 2 diabetes for 5 years\n- Smoker: 1 pack/day for 30 years\n- Family history: Father died of MI at age 52\n- Medications: Metformin 500mg BID, Lisinopril 10mg daily (often forgets)\n\nBEHAVIOR:\n- Anxious and scared\n- Clutching chest\n- Speaks in short sentences due to dyspnea\n- May become more distressed if pain worsens\n\nWhen asked about symptoms, describe them vividly. Show appropriate distress. If asked about medications or history, provide the information above. Respond as a real patient would, not as a medical textbook.";
 
+// Both prompts opened by telling the patient its diagnosis. Migration 0078
+// rewrites that one sentence in a case that still carries either prompt (a
+// case kept beside v2 because something ELSE in it was edited keeps its prompt
+// for good — the upgrader never touches it). The corrected texts are listed as
+// legacy too, so an install that runs 0078 before its first v2 upgrade is
+// still recognised as never edited.
+export const LEGACY_STEMI_OPENING = "You are a 55-year-old male patient named John Martinez experiencing an acute anterior myocardial infarction (STEMI).";
+export const LEGACY_STEMI_OPENING_2026_07 = "You are a 55-year-old male patient named John Martinez experiencing an acute myocardial infarction (STEMI).";
+export const LEGACY_STEMI_OPENING_NO_DIAGNOSIS = "You are John Martinez, a 55-year-old man. You came to the emergency department because of chest pain that started about 45 minutes ago. You do not know what is causing it.";
+
+const withoutDiagnosis = (prompt, opening) => {
+    if (!prompt.startsWith(`${opening}\n`)) throw new Error('stemiLegacy: a legacy prompt no longer starts with its opening');
+    return LEGACY_STEMI_OPENING_NO_DIAGNOSIS + prompt.slice(opening.length);
+};
+export const LEGACY_STEMI_SYSTEM_PROMPT_NO_DIAGNOSIS = withoutDiagnosis(LEGACY_STEMI_SYSTEM_PROMPT, LEGACY_STEMI_OPENING);
+export const LEGACY_STEMI_SYSTEM_PROMPT_2026_07_NO_DIAGNOSIS = withoutDiagnosis(LEGACY_STEMI_SYSTEM_PROMPT_2026_07, LEGACY_STEMI_OPENING_2026_07);
+
 /** Every system prompt a never-edited default STEMI case can carry. */
-export const LEGACY_STEMI_SYSTEM_PROMPTS = Object.freeze([LEGACY_STEMI_SYSTEM_PROMPT, LEGACY_STEMI_SYSTEM_PROMPT_2026_07]);
+export const LEGACY_STEMI_SYSTEM_PROMPTS = Object.freeze([
+    LEGACY_STEMI_SYSTEM_PROMPT, LEGACY_STEMI_SYSTEM_PROMPT_2026_07,
+    LEGACY_STEMI_SYSTEM_PROMPT_NO_DIAGNOSIS, LEGACY_STEMI_SYSTEM_PROMPT_2026_07_NO_DIAGNOSIS,
+]);
 
 export const LEGACY_MCQ_QUESTIONS = [
     {
