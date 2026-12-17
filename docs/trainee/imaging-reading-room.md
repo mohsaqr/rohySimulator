@@ -10,8 +10,9 @@ boundary a clinician does.
 
 ## When the room appears
 
-The room sits in the same bottom navigation bar as every other room, one
-place after **Radiology**, labelled **PACS** with the subtitle
+The room sits in the same bottom navigation bar as every other room, after
+**Radiology** (and after **12-lead ECG** and **Pathology** when the case has
+them) and before **Consultant**, labelled **PACS** with the subtitle
 **workstation**. It appears when the case has something for you to open: an
 educator wired imaging into the case, or you have ordered an imaging study in
 this session.

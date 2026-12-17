@@ -127,5 +127,5 @@ Detail and the operator-gate rules are in
 ## Related
 
 - [Deploy & harden](/operator/deploy#deploy-verification-live-monitoring): the deploy verifier and health endpoint
-- [Retention & purges](/operator/retention): how the audit/log tables age out
+- [Retention & purges](/operator/retention): how the log tables age out (the audit log never does)
 - [Incident playbooks](/operator/incidents): using request-id and slow-query during a latency incident

@@ -7,14 +7,22 @@ Open **Settings → Cases**, then create a new case or edit an existing one to
 enter the wizard. You can jump between steps freely using the step strip; the
 draft auto-saves and shows a last-saved time.
 
+In the app, the **New Case** and **Edit** buttons are shown to admins. An
+educator's tab reads **Select Case** and lists the cases to run.
+
 ## The steps
 
-The wizard has up to thirteen steps. They are, in order:
+The wizard has fourteen steps. The **Plugins** step is hidden when no
+installed plugin has an editor. They are, in order:
 
-1. **Demographics**: patient name, age, gender, weight, height/BMI and the
-   identity fields the simulated patient uses.
-2. **Avatar**: the patient's 3D head and its framing. See
-   [Agent personas](/educator/agents) for how avatar precedence works.
+1. **Demographics**: patient name, age, gender, weight, height/BMI, the
+   identity fields the simulated patient uses, and the **Case language**. The
+   case language is the language the patient and agents speak and the
+   language speech recognition listens in, whatever language the learner's
+   interface uses. You choose it when you create the case, and it cannot be
+   changed afterwards.
+2. **Avatar & Voice**: the patient's 3D head, its framing and its voice. See
+   [Agent personas](/educator/agents) for how voice precedence works.
 3. **Story**: the case description and the patient's system prompt: who they
    are, their symptoms, history and personality. This is the narrative the
    patient agent speaks from.
@@ -24,7 +32,7 @@ The wizard has up to thirteen steps. They are, in order:
    EtCO₂). When a scenario is set, its first keyframe defines these; the
    wizard flags when manual vitals differ from the scenario's first frame.
 6. **Labs**: the lab results the case exposes when a trainee orders them.
-7. **Radiology**: imaging studies and their findings.
+7. **Radiology & diagnostics**: imaging studies and their findings.
 8. **Exam**: physical examination findings by system.
 9. **Records**: the clinical record: chief complaint, present illness, risk
    factors, differential, management plan and structured history. History

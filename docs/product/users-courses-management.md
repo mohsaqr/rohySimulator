@@ -30,7 +30,7 @@ Join codes lower operational friction. A code allows students to attach themselv
 
 Case assignment links a case to a class. It does not copy the case and it does not freeze the case. A session snapshot is created only when a learner starts a run. Assignment defines curricular intent: these are the cases this class should work on.
 
-The current student access model follows that intent. Students see the default case in the default course and the live cases assigned through their active class memberships. Unassigned live cases are not exposed as ordinary student-startable cases, and direct unassigned access is blocked at the runtime and API boundary. This protects course design. Students should not browse the entire case library when a teacher has assigned a specific learning sequence.
+The current student access model follows that intent. With course access on, which is the default, students see the live cases assigned through their active class memberships, plus the default case if they registered themselves or one of their classes allows it. Unassigned live cases are not exposed as ordinary student-startable cases, and direct unassigned access is blocked at the runtime and API boundary. An administrator can switch course access off, and every student then sees every published case. This protects course design. Students should not browse the entire case library when a teacher has assigned a specific learning sequence.
 
 Assignment remains separate from scoring. Reports reflect the sessions students ran. Unassigning a case removes the live class link and leaves the case and its historical sessions in place. This separation allows teachers to change course structure while the record of what already happened stays intact.
 

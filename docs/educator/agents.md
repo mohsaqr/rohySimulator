@@ -4,7 +4,7 @@ An **agent** is an LLM-driven character with its own identity, system prompt,
 voice, avatar and behaviour. The simulated patient, the debrief discussant, a
 consultant and a nurse are all agents. You edit them in the full-page **Agent
 persona editor**, reachable from the **Agents** step of the
-[case wizard](/educator/case-wizard) or from **Settings → Agent Personas**.
+[case wizard](/educator/case-wizard) or from **Settings → Agents**.
 
 ## Agent types
 
@@ -19,7 +19,15 @@ The editor supports these types:
 | **Family member** | Patient family members |
 | **Pharmacist** | Pharmacy consultation |
 | **Technician** | Lab / radiology technicians |
+| **Pathologist** | On-call specialist who discusses the case's pathology |
+| **Cardiologist** | On-call specialist who discusses the case's ECGs |
+| **Radiologist** | On-call specialist who discusses the case's imaging |
+| **Laboratory specialist** | On-call specialist who discusses the case's laboratory results |
 | **Other** | Custom agent type |
+
+The four on-call specialists are reached through the on-call phone. Each one
+is briefed with the findings of its own room only, never the patient's story
+or the diagnosis.
 
 ## What you configure
 
@@ -34,26 +42,47 @@ The editor groups every concern on one page:
 - `Dos` / `Don'ts` **and behaviour**: communication style
   (**Professional**, **Educational**, **Emotional**, **Concise**) and
   conversational constraints.
-- **LLM**: leave on **Use Platform Default**, or override the provider
-  (**OpenAI**, **Anthropic**, **OpenRouter**, **Custom Endpoint**) and its
-  endpoint/key for this persona.
-- **Memory access**: which categories of what the trainee did the agent is
-  allowed to "know": History (OBTAINED), Physical Exam (EXAMINED), Tests
-  (ELICITED), Observations (NOTED), Orders (ORDERED), Administered, Changes
-  (CHANGED), Communication (EXPRESSED). This setting separates what the AI
-  knows from what the trainee must discover. Restrict it so an agent keeps
-  back findings the learner has yet to uncover.
-- **Context filter**: how much patient data the agent sees: **Full
-  Context**, **History Only**, **Vitals Only**, or **Minimal**.
-- **Unlock trigger**: when the agent becomes available: **After case ends
-  (debrief)** or **Always available**. The discussant is the debrief carve-out.
+- **LLM override**: leave on **Use Platform Default**, or override the
+  provider (**OpenAI**, **Anthropic**, **OpenRouter**, **Custom Endpoint**),
+  model, key, temperature and maximum tokens for this persona. The server
+  resolves the model in the order agent → session → platform.
+- **Patient record access**: checkboxes for History (OBTAINED), Physical
+  Exam (EXAMINED), Tests Elicited (ELICITED), Observations (NOTED), Orders
+  (ORDERED), Administered, Changes (CHANGED) and Communication (EXPRESSED).
+  The choice is saved with the persona, but it does not currently change
+  what the agent is told. Use the case's knowledge setting below for that.
+- **Context filter**: **Full Context**, **History Only**, **Vitals Only** or
+  **Minimal**. This is a legacy setting. It applies only to an agent that has
+  no stored knowledge setting. The shipped nurse, consultant, family member,
+  discussant and specialist personas all have one.
+- **Unlock trigger** (discussant only): **After case ends (debrief)** or
+  **Always available**.
+
+## What an agent knows about the case
+
+Set this per case. In the wizard's **Agents** step, edit an agent and use
+**What this agent knows about the case**. The server builds the agent's
+prompt from it before the conversation starts:
+
+- **Knows**: **Nothing** (the learner must present the case), **A shift
+  handover**, **A brief summary**, **The history**, or **The whole chart**.
+  The server builds the first two itself, so the learner's browser cannot
+  widen them.
+- **Also give it the expected diagnosis**: adds the authored diagnosis,
+  treatment plan and learning objectives. It is off for every persona by
+  default and needs the whole chart.
+- **Tell it what the learner has done**: the record of orders, examinations
+  and treatments in this session, read from the server.
 
 ## Voice precedence
 
-An agent's configured voice is one tier of a five-tier resolution:
-**platform → case → agent → session → user**. Keeping a per-case patient
-voice out of the discussant is a locked invariant. If a voice sounds wrong,
-check which tier is winning as well as the agent's own voice field.
+An agent's voice is resolved in this order: the voice set for it on the
+case, then the voice on the persona, then the platform's default voice for
+the case language. A configured voice is played exactly as configured. If
+its engine is unavailable, the agent reports an error and Rohy does not
+substitute another voice. A per-case patient voice never reaches the
+discussant. If a voice sounds wrong, check the case's voice before the
+persona's.
 
 ## Defaults
 

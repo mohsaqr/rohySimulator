@@ -1,12 +1,18 @@
+---
+title: "Using the simulator"
+description: "How to work a Rohy virtual patient case as a learner: take a history from an AI patient, examine, order labs and imaging, treat, watch the live monitor and debrief your clinical reasoning."
+---
+
 # Using the Simulator
 
 For the **trainee**: the learner who runs a virtual-patient case.
 
 You move through a set of peer rooms: talk to the patient, examine them, order
-investigations, treat them, then reflect in a voice debrief, while their vitals
-respond in real time. The Patient, Examination, Laboratory, Radiology and
-Consultant rooms are present in every install. Bedside, 12-lead ECG,
-Pathology and PACS rooms appear when the case includes that material.
+investigations, treat them, then reflect in a debrief with the consultant, while their vitals
+respond in real time. The Patient room is always there. Examination,
+Laboratory, Radiology and Consultant appear unless the case switches them
+off. A case uses either Examination or the 3D Bedside, never both. 12-lead
+ECG, Pathology and PACS appear when the case includes that material.
 
 ## Start here
 
@@ -35,7 +41,9 @@ Pathology and PACS rooms appear when the case includes that material.
 | [FAQ & troubleshooting](/trainee/faq) | Common questions and fixes |
 
 ::: tip Some rooms are case-dependent
-Bedside, 12-lead ECG, Pathology and PACS rooms appear in the bottom
-navigator when the case includes that material. A case that carries no slides
-shows no Pathology tab. See [The rooms](/trainee/rooms).
+The bottom navigator shows only the rooms your case uses. The educator can
+switch rooms off, Bedside replaces Examination when the case chooses it, and
+12-lead ECG, Pathology and PACS appear when the case includes that material.
+A case that carries no slides shows no Pathology tab. See
+[The rooms](/trainee/rooms).
 :::

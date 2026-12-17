@@ -16,12 +16,19 @@ The exam is two steps: pick **where**, then pick **how**.
 1. **Click a body region** on the map (for example the chest or the
    abdomen). The map shows a front (anterior) and a back (posterior) view.
    Switch views to reach the region you need.
-2. **Choose an examination type** for that region. The available types are:
+2. **Choose an examination type** for that region. Each region offers the
+   types that fit it, from:
    - **Inspection**
    - **Palpation**
    - **Percussion**
    - **Auscultation**
    - **Special Tests**
+
+   Two buttons under the map open regions that are not on the body:
+   **General** (general appearance, by inspection) and **Neuro** (the
+   neurological examination, with **Mental Status**, **Cranial Nerves**,
+   **Motor Examination**, **Sensory Examination**, **Reflexes**,
+   **Coordination**, **Gait** and **Special Tests**).
 3. The **finding** for that region and exam type appears in the findings
    panel. For auscultation, listenable audio plays where the case provides
    it.

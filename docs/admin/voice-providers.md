@@ -1,37 +1,40 @@
 # Voice / TTS providers
 
-Use this page to choose the text-to-speech provider, supply its key, and
-keep voices valid after a provider switch. The controls are in
-**Settings → Platform → Voice** and require the **admin** role.
+Use this page to enable text-to-speech engines, supply their keys, and set
+the per-language default voices. The controls are in **Settings → Voice** and require the **admin** role.
 
-## The four providers
+There is no platform engine to switch. **Each voice owns its engine**: the
+engine is derived from the voice id by exact catalogue membership, so a
+Kokoro voice always plays on Kokoro and a Google voice always plays on
+Google. Per-character voices are picked in the case editor (the patient
+voice) and in **Settings → Agents** (each agent persona).
 
-| Provider | Type | Use when | What it needs |
+## The four engines
+
+| Engine | Type | Use when | What it needs |
 |---|---|---|---|
-| **Kokoro** | Local, in-process | Offline / classroom. The shipped default. Fast, English-only. | Bundled. ~2s first-call warmup. |
-| **Piper** | Local subprocess | Multilingual, lower quality. | Install Piper on the server and drop voices into `server/data/piper/voices/`. |
+| **Kokoro** | Local, in-process | Offline / classroom. Expressive. Voice packs cover English, Spanish, French, Italian, Hindi, Japanese, Portuguese and Chinese. | Bundled. ~3 s model load on the first synthesis after a restart. |
+| **Piper** | Local subprocess | Fast, more robotic. The free way to cover German, Finnish and Swedish. | Install Piper with `server/scripts/install-piper.sh` and put `.onnx` voices in `server/data/piper/`. |
 | **Google** | Cloud | Most natural prosody. | Google Cloud TTS API key. |
-| **OpenAI** | Cloud | Six fixed voices (`alloy`, `echo`, `fable`, `nova`, `onyx`, `shimmer`). | Reuses the OpenAI key by default. |
+| **OpenAI** | Cloud | Six fixed voices (`alloy`, `echo`, `fable`, `nova`, `onyx`, `shimmer`). | An OpenAI key; reuses the platform LLM key when the LLM provider is OpenAI. |
 
-A fresh install ships with **Kokoro** active and a valid voice already on
-every shipped persona, so audio works immediately after the LLM is
-configured.
+A fresh install ships with every engine enabled. Kokoro works with no
+configuration; the shipped personas carry Kokoro voices, so audio works
+immediately after the LLM is configured.
 
-## Switch provider
+## Enable or disable an engine
 
-1. Open **Settings → Platform → Voice**.
-2. Change the **TTS provider**.
-3. **Save**.
+1. Open **Settings → Voice**.
+2. Under **Configured voice providers**, each engine has a status card and
+   an **enabled** checkbox. The card shows "✓ ready" or the reason it
+   cannot play (for example "piper binary not installed" or "no API key").
+3. Click **Save voice settings**.
 
-If the provider is **Piper** and it is not installed on the server, the
-tab shows a "Piper is not installed" warning until you install it.
-
-::: danger Re-pick voices after a provider switch
-Voice ids are provider-specific. The shipped Kokoro ids (for example
-`am_michael`, `af_bella`) are **not valid** for Google / OpenAI / Piper.
-After switching, open each agent persona under **Settings → Agent
-Personas** and pick a voice from the new provider's catalogue. Any persona
-left with a stale id is silent.
+::: danger A configured voice is never substituted
+If a case or persona names a voice whose engine is disabled, missing its
+key, or unavailable, that character goes silent with an error. Rohy does not
+swap in another voice. To fix it, re-enable the engine or re-pick the voice
+in the case editor or under **Settings → Agents**.
 :::
 
 ## Provider keys
@@ -42,31 +45,29 @@ and related signing material) are listed in the
 [Config &amp; environment reference](/reference/config/). Keep a key out of
 commits, logs and support bundles.
 
-OpenAI TTS reuses the OpenAI LLM key by default. If your LLM key belongs to a
-different provider, set the OpenAI key explicitly before selecting OpenAI TTS.
+OpenAI TTS reuses the platform LLM key when the LLM provider is OpenAI. If
+your LLM key belongs to a different provider, enter an **OpenAI TTS API key**
+before using OpenAI voices.
 
-## Default voice and the boot audit
+## Default voices and the boot audit
 
-Voice resolution is one-tier: whatever voice is set on the agent persona
-(or overridden on the case) is what plays. There is no demographic
-fallback. Set the default by picking a voice on each shipped persona.
+**Default voices (platform-wide)** holds one voice per app language. A
+default speaks only for a character that has **no** voice configured. It
+never replaces a configured voice. A language with no default stays silent
+with an error rather than using a wrong-language voice.
 
-On every server start the voice-catalogue audit checks stored voices
-against the active provider and logs exactly one line on success:
-
-```text
-voice catalogue audit clean
-```
+On every server start the voice-catalogue audit checks each stored persona
+and case voice against the engine that owns it, and logs:
 
 | Log line | Meaning | Fix |
 |---|---|---|
-| `voice catalogue audit clean` | Stored voices match the active provider. This is the healthy state. | None. |
-| `tts_provider unset; skipping voice catalogue audit` | The provider was explicitly cleared. | Pick a provider in **Settings → Platform → Voice**. |
-| `stale case_voice values detected` | A case or persona has a voice id invalid for the active provider. Those rows are silent. | Open each named row and pick a valid voice, or switch back to the provider that had it. |
+| `voice catalogue audit clean` | Every stored voice has a usable engine. This is the healthy state. | None. |
+| `stale case_voice values detected` | A case or persona stores a voice that is in no catalogue, or whose engine is not usable here. Those characters fail loudly until fixed. | Re-pick the voice in **Settings → Agents** (persona) or the case editor (case), or restore its engine. |
+| `default voice unplayable` | A per-language default voice needs an engine that is not usable, or does not speak that language. | Pick another default for that language. |
 
 ## Rate and pitch
 
-Platform-wide speed (typically `0.8`–`1.2`) and pitch (semitones; `0` is
-neutral) defaults are set on this tab. Personas and cases can override
-them. Endpoints for the TTS surface are in the
+Platform-wide **Speech rate** (0.5×–1.5×) and **Pitch** (semitones; `0` is
+neutral; applied by Google only) defaults are set on this tab. Personas and
+cases can override them. Endpoints for the TTS surface are in the
 [proxy API reference](/reference/api/proxy).

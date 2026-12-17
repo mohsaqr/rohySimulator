@@ -69,6 +69,9 @@ export const HELP_ARTICLES = Object.freeze([
   { id: 'first-week', titleKey: 'article_first_week', groupKey: 'group_administration', minRank: 4, path: 'admin/first-week' },
   { id: 'users-roles', titleKey: 'article_users_roles', groupKey: 'group_administration', minRank: 4, path: 'admin/users-roles' },
   { id: 'platform-settings', titleKey: 'article_platform_settings', groupKey: 'group_administration', minRank: 4, path: 'admin/platform-settings' },
+  // What the licence allows (hosting, sharing cases, core changes, commercial
+  // use) is a decision the person running the install makes.
+  { id: 'licence', titleKey: 'article_licence', groupKey: 'group_administration', minRank: 4, path: 'licence' },
 ]);
 
 /**

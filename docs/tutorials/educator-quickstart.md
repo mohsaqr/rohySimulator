@@ -15,19 +15,22 @@ classes you own.
 
 ## 1. Create a class
 
-1. Open **Settings → Classes**.
-2. Type a name in **New class name** and click **Create**.
+1. Open **Settings → Courses**.
+2. Type a name in **New course name** and click **Create course**.
 
 That is the whole minimum — a named class with no members or join code yet.
-To add a description, dates, cases and co-teachers in one step, expand
-**Add details, cases, co-teachers & students** before creating. Full
+To add a description, dates, cases, co-teachers, students and a join code in
+one step, expand **Add details, cases, co-teachers, students & registration
+code** before creating. Full
 detail: [Classes & join codes → Create a class](/educator/cohorts).
 
 ## 2. Generate and share the join code
 
 1. Open the class and go to the **Manage** tab.
-2. Under **Join code**, click **Generate join code**.
-3. Click **Copy** and share the code with your students.
+2. Under **Registration code** (the class's join code), click **Generate
+   registration code**.
+3. Click the copy icon beside the code, or **Copy registration link**, and
+   share it with your students.
 
 Students enter it under **My Profile → Join a class**. Rotate or disable
 the code if it leaks. Full detail:
@@ -41,7 +44,8 @@ Anyone with the code can join the class. Rotate or disable it if it leaks.
 
 1. In the open class, go to the **Settings** tab.
 2. Under **Assigned cases**, click **Add cases**.
-3. Pick one or more cases from the library picker and click **Assign**.
+3. Pick one or more cases from the library picker and click **Assign**
+   (the button counts your selection, for example **Assign 2**).
 
 Assignment records which scenarios belong to the class; it does not restrict
 what students can run or change scoring. Full detail and what assignment

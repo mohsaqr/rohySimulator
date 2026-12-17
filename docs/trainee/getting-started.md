@@ -1,3 +1,7 @@
+---
+description: "Start your first Rohy virtual patient case in about ten minutes: sign in, join a class, open a case, talk to the AI patient and finish with a debrief."
+---
+
 # Getting started
 
 Run your first virtual-patient case in about ten minutes. This page takes you

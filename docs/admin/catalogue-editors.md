@@ -8,11 +8,12 @@ of the catalogue migration. Pick the right one for the task.
 
 | Surface | Where | Who | Scope behavior |
 |---|---|---|---|
-| `/api/master/*` | Legacy settings editors | educator and above | Scope-blind: writes are global to the tenant data set. |
+| `/api/master/*` | Legacy settings editors | writes need a platform admin (an admin in the platform tenant) | Scope-blind: writes are global. |
 | `/api/catalogue/*` | Scope-aware catalogue | authenticated users | Scope-aware: students may add to their own scope; search proxies live here. |
 
-Both are reachable from **Settings → Lab Tests** and
-**Settings → Medications**. Endpoints:
+The editors are **Settings → Lab Database** and **Settings → Medications**.
+The Lab Database editor writes through `/api/labs/*`, which also requires a
+platform admin. Endpoints:
 [catalogue API reference](/reference/api/catalogue) and the
 `master/*` endpoints in the [admin API reference](/reference/api/admin).
 
@@ -51,12 +52,12 @@ greyed/absent edit button on a Curated row is expected for non-admins.
 
 ## Add or edit a lab test
 
-1. Open **Settings → Lab Tests**.
+1. Open **Settings → Lab Database**.
 2. Use **Add Test** to create one, or pick a row to edit.
-3. Set the clinical fields: test code, name, group, specimen type,
-   reference range, critical thresholds, unit, and
-   **turnaround minutes** (defaults to the platform default if left
-   blank; see [Platform settings](/admin/platform-settings)).
+3. Set the fields: test name, group, category (male, female or both),
+   normal minimum and maximum, unit, and optional normal sample values.
+   Turnaround is not set here; educators set it per case (see
+   [Platform settings](/admin/platform-settings)).
 4. Save. You can also **Import Lab Tests from CSV** for bulk loads.
 
 ## Add or edit a medication

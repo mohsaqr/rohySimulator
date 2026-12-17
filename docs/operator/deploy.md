@@ -30,19 +30,16 @@ artifact* before the tag is finalised, so "tag exists" already means
 to deploy time and re-walks every install-path failure mode that the
 nightly install-from-scratch workflow already catches.
 
-The compose file ships with `build:` directive uncommented for the
-source path. Switch to image-pull:
+`deploy/docker/compose.yml` builds from source. For the pulled image use
+`deploy/docker/compose.image.yml`, which is the same service definition with
+`image: ghcr.io/mohsaqr/rohy:${ROHY_IMAGE_TAG:-latest}` in place of `build:`:
 
-```yaml
-# deploy/docker/compose.yml
-services:
-  rohy:
-    # build: { context: ../.., dockerfile: deploy/docker/Dockerfile }
-    image: ghcr.io/mohsaqr/rohy:v2.8.0
-    # ... rest of service config unchanged
+```bash
+# in deploy/docker/.env: ROHY_IMAGE_TAG=vX.Y.Z
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml up -d
 ```
 
-Pin to an exact tag (not `:latest`) for reproducible deploys. Operators
+Pin `ROHY_IMAGE_TAG` to an exact tag (not `latest`) for reproducible deploys. Operators
 who deploy `:latest` get a moving target with every push to `main` once
 more tags are published.
 
@@ -55,14 +52,14 @@ Walk this before any user touches the box:
 - [ ] **Strong, unique `JWT_SECRET`** in `/etc/rohy/env` (`openssl rand -hex 32`). Server refuses to start without one.
 - [ ] **HTTPS in front** of Express. Port 4000 stays off the public network: nginx, Caddy, or Cloudflare Tunnel sit in front of it.
 - [ ] **`FRONTEND_URL`** set to your public origin so CORS allows only that origin.
-- [ ] **Default seeded users disabled** (default in `NODE_ENV=production`: confirm `ALLOW_DEFAULT_USERS` is *not* set).
+- [ ] **Default seeded users disabled.** `NODE_ENV=production` never seeds them, and `ALLOW_DEFAULT_USERS=1` is a fatal boot error there. Provision the first admin with `ROHY_ADMIN_USERNAME` / `ROHY_ADMIN_PASSWORD` (or `--admin-bootstrap`).
 - [ ] **First admin password rotated** if you used `--admin-bootstrap`. Default credentials are intentionally short-lived.
-- [ ] **Rate limits reviewed** in **Platform Settings → Rate limits**.
+- [ ] **Rate limits reviewed** in **Settings → Platform → AI / LLM → Rate Limits &amp; Quotas**.
 - [ ] **LLM API keys scoped** to this app: at minimum, separate from your personal keys. Anthropic / OpenAI / Google all support per-project keys.
-- [ ] **Retention sweep cron installed** (see the [Retention & purges runbook](/operator/retention)).
+- [ ] **Retention set**: the activity-log sweep cron installed, and any `ROHY_RETENTION_*_DAYS` horizons chosen (see the [Retention & purges runbook](/operator/retention)).
 - [ ] **Off-site backup configured** (see [Updating § Off-site backups](/operator/updating#off-site-backups)).
 - [ ] **Observability log shipper wired** to NDJSON stdout, or set `ROHY_LOG_LEVEL=warn` if you do not ship logs (see [Observability runbook](/operator/observability)).
-- [ ] **Migration to Postgres considered** if you expect >50 concurrent users (Stage E8 adapter is ready; see [§ Postgres](#postgres-readiness)).
+- [ ] **Concurrency planned** if you expect >50 concurrent users: Rohy runs on SQLite only (see [§ Postgres](#postgres-readiness)).
 - [ ] **Deploy verifier wired** into your CI/cron (see [§ Deploy verification](#deploy-verification-live-monitoring)).
 - [ ] **Contract probe armed** if you care about Oyon validator drift (see [§ Contract probe](#oyon-contract-probe-armed-deploy-verification)).
 
@@ -72,7 +69,7 @@ Walk this before any user touches the box:
 
 ### nginx (default)
 
-`bootstrap.sh --proxy=nginx` writes a tested vhost. The key parts (if
+`bootstrap.sh` (default `--reverse-proxy=nginx`) writes a tested vhost. The key parts (if
 you are rolling your own):
 
 ```nginx
@@ -197,10 +194,11 @@ production-critical subset is below.
 | `NODE_ENV` | `development` | Set to `production` in real deploys. Disables seeded default users. |
 | `PORT` | `3000` (dev) / `4000` (bootstrap) | Express upstream port. Falls through to next free in dev only. |
 | `FRONTEND_URL` | none | Allowed CORS origin in production. Required if your reverse proxy is on a different host. |
-| `JWT_EXPIRY` | `4h` | Token TTL. Roles/status refresh from `users` on every request anyway. |
+| `JWT_EXPIRY` | `7d` | Token TTL. Roles/status refresh from `users` on every request anyway. |
 | `ROHY_DB` | platform-default | Override the SQLite file location. Use this for non-default install paths. |
-| `OYON_ENABLED` | `1` | Disable Oyon routes (`0`): Settings tab shows a friendly panel, binary bundles still ship. |
-| `ALLOW_DEFAULT_USERS` | unset | Set to `1` to keep seeded `admin/admin123` and similar accounts in production (do not use unless you are seeding and immediately rotating). |
+| `OYON_ENABLED` | `1` in `deploy/env.example` and compose; off when unset | Oyon routes mount only when this is `1`. Any other value: Settings tab shows a friendly panel, binary bundles still ship. |
+| `ROHY_ADMIN_USERNAME`, `ROHY_ADMIN_PASSWORD` | unset | Provision the first admin on first boot, while the users table is empty. |
+| `ALLOW_DEFAULT_USERS` | unset | Seeds the demo accounts (`admin/admin123`) in development. **Fatal at boot** when `NODE_ENV=production`. |
 
 ### Observability
 
@@ -209,14 +207,17 @@ production-critical subset is below.
 | `ROHY_LOG_LEVEL` | `info` | `debug` / `info` / `warn` / `error`. Change to `warn` in production if you are not shipping logs. |
 | `ROHY_LOG_SKIP_PATHS` | `/api/proxy/llm,/health` | Comma-separated paths to exclude from access logging. LLM proxy is excluded by default because the body contains the full prompt. |
 | `ROHY_SLOW_QUERY_MS` | `100` | Log a warning when a SQL query exceeds this. |
-| `ROHY_RETENTION_DAYS` | `90` | Default retention for time-bounded logs (overrideable in Platform Settings). |
+| `ROHY_RETENTION_LOGIN_LOGS_DAYS` and the other `ROHY_RETENTION_*_DAYS` | unset (off) | Horizons for the in-process retention scheduler; see [Retention &amp; purges](/operator/retention). |
 
-### LLM (set per-provider in Platform Settings, but env overrides work)
+### LLM
+
+The platform LLM provider, model, base URL and key are set in
+**Settings → Platform → AI / LLM**, not in the environment. Two env keys are
+read:
 
 | Variable | Effect |
 |---|---|
-| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` | Override Platform Settings. Per-platform precedence: platform-setting → env → none. |
-| `OLLAMA_BASE_URL`, `LM_STUDIO_BASE_URL` | Local LLM endpoints. Default to `http://localhost:11434` and `http://localhost:1234`. |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | Used when the voice-mode model override routes to that vendor (a `claude-*` or `gpt-*` model). `OPENAI_API_KEY` also serves OpenAI TTS. |
 
 ---
 
@@ -324,23 +325,23 @@ view-enabled flag set on the tenant.
 
 ## Retention
 
-Time-bounded tables (logs, audit, login_logs, llm_request_log,
-tts_usage, learning_events, oyon_emotion_records when retention is
-configured per-tenant) are swept by:
+`system_audit_log` is never swept: its rows form a hash chain.
 
-```bash
-node scripts/retention-sweep.js
-```
-
-Cron pattern (runs daily at 03:00):
+- **In-process scheduler**, daily, no setup: deletes Oyon measurements past
+  each tenant's **Retention (days)** (**Settings → Oyon**), and
+  identifier logs (`login_logs`, ended login sessions, superseded terms
+  acceptances, decided registration requests) past the `ROHY_RETENTION_*_DAYS`
+  horizons you set. Each horizon is off until set.
+- **Activity-log sweep**, needs cron: `event_log`, `learning_events`,
+  `interactions`, `alarm_events`, `llm_request_log`, `client_logs` and
+  `learning_events_rejected`. It is a dry run unless `--apply` is passed;
+  the default horizon is 365 days.
 
 ```text
-0 3 * * * cd /opt/repos/rohy && /usr/bin/node scripts/retention-sweep.js >> /var/log/rohy/retention-sweep.log 2>&1
+23 4 * * 0 cd /opt/repos/rohy && /usr/bin/node scripts/sweep-retention.js --days 90 --apply --json | logger -t rohy-retention
 ```
 
-Default retention is 90 days, overrideable in **Platform Settings →
-Retention**. Per-tenant Oyon retention is set in **Settings → Oyon**
-(uses `oyon_settings.retention_days`). Full detail is in the
+Full detail is in the
 [Retention & purges runbook](/operator/retention).
 
 ---
@@ -380,21 +381,13 @@ Replace `<snapshot-name>` with a name from `list-backups`.
 
 Stage E8 (Connection pooling + portability) added a Promise-based
 `dbAdapter.js` shim with SQL fragment helpers (`now()`, `upsert()`).
-The codebase is Postgres-ready in the sense that:
+There is no Postgres driver yet: SQLite is the only database Rohy runs on.
+The adapter is groundwork, some route handlers still use SQLite-specific
+SQL such as `datetime('now', …)`, and no Postgres connection variable is
+read today.
 
-- All SQL goes through the adapter
-- No SQLite-specific syntax in route handlers
-- `uuid_generate_v4()` style functions are abstracted
-
-What is needed to flip:
-
-1. Provision Postgres (managed: RDS / Cloud SQL / Neon / Supabase, or self-hosted)
-2. Set `ROHY_DB_DRIVER=postgres` and `ROHY_DB_URL=postgresql://...` in env
-3. Run migrations against the new DB (the runner accepts both drivers)
-4. Re-stamp baseline + dump from SQLite to Postgres if you have data to migrate
-
-Worth doing if you expect >50 concurrent users or want to scale the
-read path with read replicas. SQLite is fine for everything below that
+A Postgres path would matter above ~50 concurrent users or for read
+replicas. SQLite is fine for everything below that
 on modern hardware: a Raspberry Pi 4 with WAL mode reaches ~100
 sustained req/s, measured in `bench/`.
 
@@ -405,10 +398,10 @@ sustained req/s, measured in `bench/`.
 ### What is protected by default
 
 - **Secrets redacted** before any response leaves the server (`server/redaction.js` policy at Stage E5). API keys, tokens, password hashes scrubbed.
-- **CSRF**: the SPA authenticates with bearer tokens. Classic CSRF does not apply to bearer-token auth. The `rohy_session` cookie exists only for the *standalone* Oyon page.
+- **CSRF**: the SPA authenticates with the HttpOnly `rohy_auth` cookie, and every cookie-authenticated state-changing request must carry an `X-CSRF-Token` header matching the `rohy_csrf` cookie (double-submit). Bearer-header clients are exempt. See [API authentication](/integrator/api-auth).
 - **CORS** scoped to `FRONTEND_URL`.
-- **Rate limits**: 10 logins / 15min / IP, 5 registrations / hour / IP, 600 req/min/IP general (configurable in Platform Settings).
-- **bcrypt** password hashing, JWT tokens with 4h default TTL.
+- **Rate limits**: 10 logins / 15 min / IP, 5 registrations / hour / IP, and a general limit of 600 req/min per signed-in user or 1200 req/min per anonymous IP (`ROHY_GENERAL_USER_RATE_PER_MIN`, `ROHY_GENERAL_ANON_RATE_PER_MIN`).
+- **bcrypt** password hashing, JWT tokens with a 7-day default TTL, revocable server-side.
 - **Audit logging** on sensitive mutations (Stage E4): `oldValue`, `newValue`, metadata, hash chain.
 - **Soft-delete + retention sweep** (Stage E7).
 - **Multi-tenant scoping** (`tenant_id` on 40+ tables, `requireSameTenant()` middleware).
@@ -453,9 +446,9 @@ tables, scoped queries everywhere, `requireSameTenant()` middleware
 prevents cross-tenant reads. Single-tenant deploys still create a
 default tenant (id=1) so the schema is consistent.
 
-To enable a second tenant: create the row in `tenants`, then assign
-users via `users.tenant_id`. The admin UI exposes this under
-**Settings → Users → Tenant assignment**.
+To enable a second tenant: create it with `POST /api/tenants`, then move
+users with `POST /api/users/:id/tenant`. Both require an admin of the
+default tenant. See [Multi-tenant operations](/admin/multi-tenant).
 
 ### Cohorts
 
@@ -471,10 +464,10 @@ Used by analytics roll-ups to filter by class / group / cohort. See the
 |---|---|
 | **Oyon (emotion capture)** | `OYON_ENABLED=0` in `/etc/rohy/env`, restart. Settings tab shows friendly disabled panel; binary bundles still ship. |
 | **Local TTS (Piper)** | Do not run `install-piper.sh`; **Settings → Voice** will hide Piper voices. |
-| **Local TTS (Kokoro)** | Set **Voice → Provider** to anything else; Kokoro download skips. |
+| **Local TTS (Kokoro)** | Untick **enabled** on the Kokoro card in **Settings → Voice**. Characters whose voice is a Kokoro voice then fail with an error until re-picked; no voice is substituted. |
 | **Cloud LLMs** | Do not set the provider's API key in Platform Settings. UI disables that provider. |
-| **Self-registration** | Set `ALLOW_REGISTRATION=0` in env. Users must be created by an admin. |
-| **Default seeded users** | Default in `NODE_ENV=production`. Re-enable for dev with `ALLOW_DEFAULT_USERS=1`. |
+| **Self-registration** | **Settings → Platform → Users** → registration policy **Closed** (the default on a fresh install). Users must be created by an admin. |
+| **Default seeded users** | Never seeded in `NODE_ENV=production`; `ALLOW_DEFAULT_USERS=1` is fatal there. Seeded in development. |
 
 ---
 

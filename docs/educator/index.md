@@ -1,3 +1,8 @@
+---
+title: "Teaching with Rohy"
+description: "For medical educators: build classes, author virtual patient cases and scenarios, assign them, and read learning analytics and debriefs of students' clinical reasoning in Rohy."
+---
+
 # Teaching with Rohy
 
 For the **educator** (shown in the UI as **Teacher**). You build classes,
@@ -25,5 +30,3 @@ author cases, design scenarios, and read how your students performed.
 | [Oyon emotion analytics](/educator/oyon-analytics) | Reading aggregated emotion data |
 | [Classroom policy](/educator/classroom-policy) | Passing score, retakes, debrief, and what is enforced today |
 | [FAQ & troubleshooting](/educator/faq) | Common questions and fixes |
-
-> Authored in **Stage 3 (G2)**, milestone **M1**.

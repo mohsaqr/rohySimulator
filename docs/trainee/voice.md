@@ -36,7 +36,8 @@ If a requirement is missing the simulator names what to fix.
 On the patient tab in voice mode, the message box is replaced by a single
 button:
 
-1. Click **Click to talk**. The button changes to **Listening… click to
+1. Click the **Click to talk to …** button, which carries the patient's
+   name, or press **Space**. The button changes to **Listening… click to
    stop**.
 2. Speak your question. A pause does not cut you off.
 3. Click again to stop. What you said is transcribed and sent, and the
@@ -44,6 +45,18 @@ button:
 
 While the patient is talking the button shows **Patient speaking…**; wait
 for them to finish before your next turn.
+
+The patient listens for, and answers in, the language of the case. The case
+author sets that language when the case is created; your own interface
+language does not change it.
+
+## Hands-free
+
+In voice mode on the patient tab, a **Hands-free** button sits beside
+**Voice on**. With hands-free on you click the microphone once to start, and
+after that you just talk: your turn ends when you pause, the microphone
+reopens after the patient answers, and you can talk over the patient to
+interrupt. Click **Hands-free** again to go back to click-to-talk.
 
 ## The transcript
 

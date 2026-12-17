@@ -1,122 +1,112 @@
 # Retention & purges
 
-How time-bounded log data ages out of Rohy: the sweep script, the
-environment windows it honours, and the separate per-tenant Oyon
-retention path.
+How data ages out of Rohy. There are two paths:
+
+- the **in-process scheduler**, which runs inside the server once a day and
+  applies per-tenant Oyon retention and the optional identifier-log
+  horizons;
+- the **log sweep script**, `scripts/sweep-retention.js`, which deletes
+  time-bounded activity logs and runs only when you schedule it.
+
+The audit log (`system_audit_log`) is never swept by either. Its rows form a
+[hash chain](/security/audit-chain), and deleting any of them would make
+verification report tampering.
 
 ::: tip Reference
-`retention-sweep.js` invocation and the `ROHY_RETENTION_*` env vars are
-single-sourced in [CLI & ops](/reference/cli/) and
-[Config & env](/reference/config/). Terms are locked in the
-[Glossary](/reference/glossary).
+Script invocation and the `ROHY_RETENTION_*` env vars are single-sourced in
+[CLI & ops](/reference/cli/) and [Config & env](/reference/config/). Terms
+are locked in the [Glossary](/reference/glossary).
 :::
 
 ---
 
-## What gets swept
+## The in-process scheduler
 
-`scripts/retention-sweep.js` deletes rows older than the retention
-window from these time-bounded tables:
+`server/lib/retention.js` starts with the server. The first run comes 5–20
+minutes after boot, then once a day (±1 hour of jitter). Each run:
+
+- deletes Oyon measurements older than each tenant's **Retention (days)**
+  (`oyon_settings.retention_days`), from `oyon_emotion_records`,
+  `oyon_signal_windows`, `oyon_signal_events` and `oyon_raw_streams`;
+- deletes identifier logs past a horizon, but only for the ones you set
+  (each is off when unset):
+
+| Variable | What it removes |
+|---|---|
+| `ROHY_RETENTION_LOGIN_LOGS_DAYS` | `login_logs` rows older than N days |
+| `ROHY_RETENTION_ACTIVE_SESSIONS_DAYS` | ended or expired login sessions whose last activity is older than N days |
+| `ROHY_RETENTION_TERMS_ACCEPTANCES_DAYS` | superseded terms acceptances older than N days; each user's latest acceptance is always kept |
+| `ROHY_RETENTION_REGISTRATION_DAYS` | decided registration requests older than N days (pending ones are kept), and the IP of invite uses older than N days |
+
+Deletes run in batches of 1,000 rows so no statement holds the write lock
+for long. Every run logs one `retention sweep finished` line. A run that
+removed anything also appends one `retention_sweep` row to the audit log,
+with the counts in its metadata.
+
+Set `ROHY_RETENTION_SCHEDULER=0` to turn the scheduler off and leave
+retention to an external job.
+
+### Per-tenant Oyon retention
+
+Set it under **Settings → Oyon** for the tenant. A tenant with no
+retention configured keeps its Oyon records until one is set.
+
+---
+
+## The log sweep script
+
+`scripts/sweep-retention.js` deletes rows older than a horizon from these
+time-bounded tables:
 
 | Table | Timestamp column |
 |---|---|
 | `event_log` | `timestamp` |
 | `learning_events` | `timestamp` |
+| `learning_events_rejected` | `received_at` |
 | `interactions` | `timestamp` |
-| `system_audit_log` | `timestamp` |
 | `alarm_events` | `triggered_at` |
 | `llm_request_log` | `request_timestamp` |
+| `client_logs` | `received_at` |
 
-All deletes plus the Oyon sweep (below) run inside **one transaction**,
-and the script writes a single `system_audit_log` row recording the
-per-table counts, the per-tenant Oyon counts, and the resolved window.
-If anything fails the whole transaction rolls back, so a partial sweep
-cannot happen.
-
-It prints a JSON summary on success:
+It is a **dry run** unless you pass `--apply`. The horizon is `--days N`
+(default **365 days**). `--json` prints one machine-readable summary.
 
 ```bash
-node scripts/retention-sweep.js
+node scripts/sweep-retention.js                    # dry run: what would be deleted
+node scripts/sweep-retention.js --days 90 --apply  # delete rows older than 90 days
 ```
 
-```json
-{
-  "retention_seconds": 7776000,
-  "retention_days": 90,
-  "deleted": { "event_log": 0, "learning_events": 0 }
-}
-```
-
----
-
-## Run it on a schedule
-
-The sweep is not automatic; it requires a cron job. Daily at 03:00:
+The sweep is not automatic. Schedule it with cron, for example weekly:
 
 ```text
-0 3 * * * cd /opt/repos/rohy && /usr/bin/node scripts/retention-sweep.js >> /var/log/rohy/retention-sweep.log 2>&1
+23 4 * * 0 cd /opt/repos/rohy && /usr/bin/node scripts/sweep-retention.js --days 90 --apply --json | logger -t rohy-retention
 ```
 
-Confirm `/var/log/rohy/` exists and is writable by the cron user. This
-line is part of the production checklist in
-[Deploy & harden](/operator/deploy#retention).
+::: warning `retention-sweep.js` is deprecated
+`scripts/retention-sweep.js` now only delegates to `sweep-retention.js`. It
+maps `ROHY_RETENTION_DAYS` / `RETENTION_DAYS` onto `--days`, ignores the
+`*_SECONDS` variables, and is also a dry run unless `--apply` is passed. A
+cron line written for the old script deletes nothing until you add
+`--apply`. Move existing cron lines to `sweep-retention.js`.
+:::
 
 ---
 
-## How the window is resolved
+## Verifying retention
 
-The script picks the retention window from the first source that is set,
-in this order:
+- The scheduler's runs appear in the server log as
+  `retention sweep finished`, and in the audit log as `retention_sweep`
+  rows when anything was removed.
+- The sweep script prints its per-table counts; with `--json` the summary
+  carries `horizon_days`, `totalDeleted` and `results`.
 
-1. `ROHY_RETENTION_SECONDS`
-2. `RETENTION_SECONDS`
-3. `ROHY_RETENTION_DAYS` (× 86400)
-4. `RETENTION_DAYS` (× 86400)
-5. **Platform Settings**: the `retention_days` (then `log_retention_days`)
-   row in `platform_settings`
-6. **Default: 90 days** if none of the above resolve
-
-The normal operator control is **Platform Settings → Retention** in
-the admin UI; the env vars are an override for pinning the same
-window in `/etc/rohy/env` regardless of DB state. A value of `0`
-is honoured (everything past "now" is swept), so set it as an
-explicit choice.
-
----
-
-## Per-tenant Oyon retention
-
-Oyon emotion records (`oyon_emotion_records`) use a separate window
-from the global one above. Their retention is per tenant, read from
-`oyon_settings.retention_days` for each tenant, and applied by the
-shared `sweepOyonRetention()` helper. The sweep script invokes that
-helper inside the same transaction so the audit row covers both the
-global deletes and the Oyon per-tenant deletes.
-
-Set it in the UI under **Settings → Oyon** for the tenant. A tenant with
-no `retention_days` configured keeps its Oyon records until one is set;
-Oyon data is not caught by the 90-day global default.
-
----
-
-## Verifying a sweep
-
-After a scheduled run, the result is queryable from the audit log
-(newest first):
-
-- The `system_audit_log` row has `action = 'retention_sweep'`,
-  `username = 'retention-sweep'`, the per-table `deleted` counts and the
-  `oyon_per_tenant` breakdown in `new_value`, and the resolved
-  `retention_seconds` / `retention_days` in `metadata`.
-- Tail the cron log: `tail -n 20 /var/log/rohy/retention-sweep.log`.
-
-A run that deletes 0 rows is normal and healthy: it means nothing has
-aged past the window yet.
+A run that deletes 0 rows is normal and healthy: nothing has aged past the
+window yet.
 
 ---
 
 ## Related
 
-- [Deploy & harden](/operator/deploy#retention): where the cron line sits in the prod checklist
-- [Observability](/operator/observability): the audit-log and NDJSON surfaces the sweep writes to
+- [Deploy & harden](/operator/deploy#retention): where retention sits in the prod checklist
+- [Observability](/operator/observability): the audit-log and NDJSON surfaces
 - [Backup & restore](/operator/backup-restore): snapshots are pruned by a separate, backup-specific policy

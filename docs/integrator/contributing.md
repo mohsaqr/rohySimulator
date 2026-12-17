@@ -1,13 +1,13 @@
 # Contributing & tests
 
 What you must satisfy before a change lands. This is the developer-facing
-companion to the [docs style guide](/reference/glossary) for prose; the
+companion to the [docs style guide](/contributing) for prose; the
 rules below are about code.
 
 ## ESM only
 
 The repo is `"type": "module"`. Use `import` / `export` everywhere. The few
-`.cjs` files (e.g. `scripts/seed-acute-cases.cjs`) are intentional
+`.cjs` files (e.g. `server/scripts/seed-acute-cases.cjs`) are intentional
 CommonJS for scripts that need it — don't add new ones without a reason.
 
 ## Vitest is split into two projects
@@ -17,7 +17,7 @@ CommonJS for scripts that need it — don't add new ones without a reason.
 | Project | Environment | Picks up |
 |---|---|---|
 | `client` | `jsdom` (can mount React) | `src/**/*.test.{js,jsx}`, `tests/client/**/*.test.{js,jsx}` |
-| `server` | `node` (sqlite file / spawns Express) | `tests/server/**/*.test.{js,jsx}` |
+| `server` | `node` (sqlite file / spawns Express) | `tests/server/**/*.test.{js,jsx}`, `server/plugins/**/*.test.{js,jsx}` |
 
 Running a single test **requires `--project`** so the right environment
 loads:
@@ -39,8 +39,9 @@ npm run bench         # vitest bench mode (bench/**, runs in the node project)
 ```
 
 A server test that boots a real Express via `startTestServer()` in
-`beforeAll` gets a 30s `hookTimeout` (parallel sqlite-migration boots are
-slow on CI) — don't lower it to mask a genuinely stuck hook.
+`beforeAll` gets a 90s `hookTimeout`, and server tests a 30s `testTimeout`
+(parallel sqlite-migration boots are slow on CI) — don't lower them to mask
+a genuinely stuck hook.
 
 ## The coverage ratchet is real — raise, never lower
 

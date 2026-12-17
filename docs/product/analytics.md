@@ -10,7 +10,7 @@ Rohy records navigation, conversation, physical examination, order placement, re
 
 This structure matters because a count alone is weak evidence. A laboratory order can be counted, but counting does not explain whether the order was targeted, premature, delayed, redundant or clinically necessary. Its meaning depends on what the learner knew, what they had examined, whether the monitor was deteriorating, whether previous results were ready, whether the report was viewed and what action followed. Rohy analytics are therefore relational: the action is interpreted through its links to time, room, case, course, physiology and subsequent behaviour.
 
-Room context is central to this design. Movement among Patient, Examination, Laboratory, Radiology and Consultant rooms is part of the reasoning process. Consulting before any examination, consulting after reviewing imaging, and consulting during debrief are different behaviours. A learner who remains in the Patient room while results become ready behaves differently from one who cycles repeatedly between monitor and investigations. Room-aware traces make those differences visible.
+Room context is central to this design. Movement among the Patient, Examination, Laboratory, Radiology and Consultant rooms, and the plugin rooms a case enables, is part of the reasoning process. Consulting before any examination, consulting after reviewing imaging, and consulting during debrief are different behaviours. A learner who remains in the Patient room while results become ready behaves differently from one who cycles repeatedly between monitor and investigations. Room-aware traces make those differences visible.
 
 ## Sequence analytics
 

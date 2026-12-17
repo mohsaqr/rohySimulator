@@ -42,7 +42,7 @@ Treatment effects should be clinically coherent with the scenario. Oxygen should
 
 ## Agents and distributed knowledge
 
-Rohy cases can include multiple agents: patient, nurse, consultant, family member, pharmacist, technician, discussant or custom roles. Each agent has identity, prompt, voice, avatar, communication style, LLM settings and memory access. Authors use these to model the social structure of clinical work.
+Rohy cases can include multiple agents: patient, nurse, consultant, family member, pharmacist, technician, discussant, on-call specialists (pathologist, cardiologist, radiologist and laboratory specialist) or custom roles. Each agent has identity, prompt, voice, avatar, communication style, LLM settings and a per-case knowledge setting that decides what the server tells it about the case: nothing, a shift handover, a brief summary, the history or the whole chart, with the expected diagnosis and the record of the learner's actions as separate choices. Authors use these to model the social structure of clinical work.
 
 Agent knowledge boundaries are essential. A family member may know what happened at home while laboratory values stay outside their knowledge. A nurse may know recent vitals and medication administration. A consultant may know the differential while the learner's private notes stay private. The discussant operates after the case ends, in its own role. These boundaries make conversation realistic and keep agents from revealing information the learner has yet to earn.
 

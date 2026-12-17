@@ -42,8 +42,9 @@ button appears at the top-right of the chat panel.
 
 - Click **Voice** to switch to talking out loud. The button then reads
   **Voice on**, and the patient speaks their replies.
-- In voice mode the patient tab shows a **Click to talk** button. Click it,
-  speak, then click again to stop and send.
+- In voice mode the patient tab shows a **Click to talk to …** button with
+  the patient's name. Click it (or press **Space**), speak, then click again
+  to stop and send.
 - Click **Voice on** again to go back to typing.
 
 Full detail, requirements and fallbacks are in [Voice mode](/trainee/voice).

@@ -6,7 +6,11 @@ you can speak to them out loud, examine them by clicking their body, and
 open their chart from the bedside table.
 
 The bottom-bar button is labelled **Bedside · immersive patient view**, and it sits
-second in the navigation bar, between **Patient** and **Examination**.
+second in the navigation bar, right after **Patient**.
+
+Bedside appears only when the case chooses it as its examination room. A
+case has either the Examination room or Bedside, never both, so a case with
+Bedside has no **Examination** button.
 
 ## The room is drawn over the Patient room
 

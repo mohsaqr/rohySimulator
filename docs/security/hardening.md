@@ -49,8 +49,10 @@ restart. There is no automatic secret rotation.
 
 ## Identity &amp; access
 
-- [ ] **Default seeded users are disabled.** This is the default under
-  `NODE_ENV=production`; confirm `ALLOW_DEFAULT_USERS` is **not** set.
+- [ ] **Default seeded users are disabled.** Under `NODE_ENV=production`
+  the demo accounts are never seeded, and `ALLOW_DEFAULT_USERS=1` is a
+  fatal boot error. Provision the first admin with `ROHY_ADMIN_USERNAME`
+  and `ROHY_ADMIN_PASSWORD`.
 - [ ] **First admin password rotated** if a bootstrap credential was used.
 - [ ] **Role/tenant model understood** — access is rank comparison and the
   live `users` row is re-read every request, so demotion/suspension is
@@ -61,13 +63,15 @@ restart. There is no automatic secret rotation.
 
 ## Data lifecycle
 
-- [ ] **Retention sweep cron installed** and the window set deliberately
-  (default 90 days). The sweep is a physical `DELETE` — see
-  [Data retention](/security/retention).
+- [ ] **Retention set deliberately.** The in-process scheduler applies Oyon
+  and identifier-log retention daily; the activity-log sweep
+  (`scripts/sweep-retention.js --apply`) needs a cron job. Both are a
+  physical `DELETE` — see [Data retention](/security/retention).
 - [ ] **Per-tenant Oyon retention reviewed** if Oyon is enabled
   (Settings → Oyon).
 - [ ] **Off-site, ideally encrypted, backups configured** before enabling
-  the retention cron, since the sweep also truncates `system_audit_log`.
+  the retention cron. The sweep never touches `system_audit_log`, but the
+  rows it deletes are gone.
 - [ ] **Audit-chain verification has an owner.** Decide who runs
   `verifyAuditChain` / `bash scripts/audit-auditlog.sh` and how a
   non-`ok` result is escalated (it is a tamper indicator, not a
@@ -76,7 +80,7 @@ restart. There is no automatic secret rotation.
 ## Optional features
 
 - [ ] **Oyon governance sign-off obtained** if `OYON_ENABLED=1`, including
-  EU AI Act Art. 5 review. Disable with `OYON_ENABLED=0`
+  EU AI Act Art. 5 review. Oyon is off unless `OYON_ENABLED=1`
   ([config reference](/reference/config/)). See
   [Oyon &amp; EU AI Act](/security/oyon-ai-act).
 - [ ] **Medical-training scope communicated** — only synthetic data, no
@@ -94,7 +98,7 @@ Wire the relevant ones into CI / cron:
 | `bash scripts/audit-auth.sh` | Token extraction, malformed-header handling |
 | `bash scripts/audit-redaction.sh` | Response data-classification contract |
 | `bash scripts/audit-auditlog.sh` | Audit-log surface + chain |
-| `bash scripts/audit-retention.sh` | Retention window + sweep behavior |
+| `bash scripts/audit-retention.sh` | Retention and user purge |
 | `bash scripts/audit-tenant.sh` | Cross-tenant access denial |
 | `scripts/tech-test.sh https://your-host` | 27-check live-deploy verifier (liveness, bundle, Oyon mount, auth gating, security headers, timing); **arm the Oyon contract probe** with credentials so every deploy POSTs a malformed emotion batch and asserts a 400 — see [Oyon &amp; EU AI Act](/security/oyon-ai-act) |
 

@@ -45,12 +45,12 @@ Full detail, open-question technique and other characters in the room:
 ## 4. Order one lab
 
 1. Click **Laboratory** in the bottom navigation bar.
-2. In the catalogue (left), select one test relevant to your working
-   diagnosis — or use a quick **panel** button (CBC, BMP, …).
-3. Place the order. It appears in the worklist on the right.
+2. In the catalogue (left), tick one test relevant to your working
+   diagnosis.
+3. Click **Order 1 test**. The order appears in the worklist on the right.
 4. When the worklist row turns **Ready**, click it to read the report.
 
-Turnaround, panels, the results badge and the report viewer:
+Turnaround, instant orders, the results badge and the report viewer:
 [Ordering labs & imaging](/trainee/investigations).
 
 ## 5. Give one treatment
@@ -59,11 +59,11 @@ Turnaround, panels, the results badge and the report viewer:
    strip above the bottom bar.
 2. Select a treatment, set **Dose**, **Route** and **Frequency**, and
    submit.
-3. Read any contraindication or high-alert warning, then click
-   **Administer** to start its effect.
+3. Read any contraindication or high-alert warning, then click **Give**
+   on the order to start its effect.
 4. Watch the [monitor](/trainee/vitals) respond over the next few ticks.
 
-Dosing, warnings and administer/discontinue:
+Dosing, warnings, and giving and stopping a treatment:
 [Treatments & medications](/trainee/treatments).
 
 ## 6. End and debrief

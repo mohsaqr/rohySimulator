@@ -4,17 +4,18 @@ A **class** is your own group of students. It is the unit every report and the
 Analytics dashboard is scoped against. In the API and generated reference a
 class is called a *cohort*; they are the same thing.
 
-You reach all of this from **Settings → Classes**.
+You reach all of this from **Settings → Courses**.
 
 ## Create a class
 
-1. Open **Settings → Classes**.
-2. Type a name in **New class name** and click **Create**. That is the whole
-   minimum: a named class with no members and no join code yet.
-3. To set up more in one step, expand **Add details, cases, co-teachers &
-   students** before creating. There you can add a **Description**, a
-   **Start date** / **End date**, tick **Generate a join code now**, pick
-   cases from the library, and pick co-teachers and initial students.
+1. Open **Settings → Courses**.
+2. Type a name in **New course name** and click **Create course**. That is
+   the whole minimum: a named class with no members and no join code yet.
+3. To set up more in one step, expand **Add details, cases, co-teachers,
+   students & registration code** before creating. There you can add a
+   **Description**, a **Start date** / **End date**, tick **Generate a join
+   code now (registration code)**, pick cases from the library, and pick
+   co-teachers and initial students.
 
 You only ever see and manage classes you own. An admin sees every class in
 the tenant; you do not.
@@ -46,14 +47,15 @@ Promotion is one-way and safe:
 
 In a class, open the **Manage** tab.
 
-- **One at a time:** type a **username or email** in *Add member by username
-  or email* and click **Add**. The person must already have an account in
-  your tenant.
+- **One at a time:** type a **username or email** in *Add student by
+  username or email* and click **Add student**. The person must already have
+  an account in your tenant.
 - **In bulk:** expand **Add students in bulk**, pick people, and submit. The
   add runs as one throttled batch and reports a single summary
   (`Added N, M already a member, K failed.`). People already enrolled are
   counted as skipped.
-- **Co-teachers:** add them from the **Settings** tab under **Co-teachers**.
+- **Co-teachers:** add them from the **Settings** tab with **Add
+  co-teachers**.
 
 Remove a member with the **×** next to their row. Removal is a soft delete, so
 re-adding the same person revives the original membership.
@@ -66,10 +68,13 @@ endpoint, so codes are always drawn from the same collision-retried,
 ambiguous-glyph-free alphabet (no `0/O`, `1/I/L`) and stay unique among live
 classes.
 
-In the **Manage** tab, under **Join code**:
+The UI calls the join code a **registration code**. In the **Manage** tab,
+under **Registration code**:
 
-- **Generate join code** creates one if the class has none.
-- **Copy** puts it on the clipboard to share.
+- **Generate registration code** creates one if the class has none.
+- The copy icon puts the code on the clipboard. **Copy registration link**
+  copies a link that a new student opens to create an account and join in one
+  step.
 - **Rotate** replaces it with a fresh code. The old one stops working
   immediately.
 - **Disable** clears it entirely; no one can self-enrol until you generate a

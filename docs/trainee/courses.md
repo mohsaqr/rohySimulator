@@ -104,13 +104,13 @@ sessions and sign-ins.
 Open a survey card and its questions appear numbered in order, in three
 shapes: single choice, multiple choice, and free text. A question the author
 marked as required must be answered before the form will submit; leaving one
-blank shows **This question is required** against it, and the server applies
+blank shows **Answer this question.** against it, and the server applies
 the same rule.
 
-Click **Submit Survey** to send your answers. The form is replaced by
-**Survey Completed** with a thank-you message, and reopening the survey later
+Click **Submit survey** to send your answers. The form is replaced by
+**Survey completed** with a thank-you message, and reopening the survey later
 shows that same card. You get one response per survey per course; a second
-submission is refused with **You have already responded**.
+submission is refused with **You have already answered this survey.**
 
 ::: warning Anonymous surveys behave differently
 When a survey is marked anonymous, your answers are stored without your user

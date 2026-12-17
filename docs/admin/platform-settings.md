@@ -1,9 +1,10 @@
 # Platform settings
 
 Platform settings are the deployment-wide knobs an admin controls in
-**Settings → Platform**. They are stored in the `platform_settings` table
-and every change is audited. This page covers what is configurable there;
-LLM and voice keys have their own pages.
+**Settings → Platform**, which has four sections: **General**,
+**AI / LLM**, **Users** and **Monitor**. They are stored in the
+`platform_settings` table and every change is audited. This page covers what
+is configurable there; LLM and voice keys have their own pages.
 
 All platform-settings writes require the **admin** role. Endpoints are in
 the [admin API reference](/reference/api/admin).
@@ -22,21 +23,23 @@ Turnaround is resolved per order with a fixed priority (highest first):
    below).
 2. The case is pinned to instant results by the educator.
 3. An explicit per-order value.
-4. A per-test value (the lab/radiology catalogue row).
+4. A per-test value (the case's lab row, or the radiology catalogue row).
 5. The case-level default turnaround.
 6. The platform default (3 minutes).
 
-You set per-test defaults in the lab and medication editors
-([Lab &amp; medication editors](/admin/catalogue-editors)); educators set
-case-level and instant behavior in the case editor. Beyond the catalogue
+Educators set per-test lab turnaround, the case-level default and instant
+behavior in the case editor. The [Lab &amp; medication
+editors](/admin/catalogue-editors) do not carry a turnaround field. Beyond the catalogue
 defaults the platform value acts as the final fallback, with no global
 override above it.
 
 ## Notification routing
 
-Open **Settings → Platform → Notifications &amp; Alarms**. This is the
-single control for every notification surface; toasts and banners are
-surfaces of it. What you can set:
+Open **Settings → Notifications** (the page is titled
+**Notifications &amp; Alarms**). This is the single control for every
+notification surface; toasts and banners are surfaces of it. It is not
+admin-only and not platform-wide: every user sets their own preferences,
+stored per user. What you can set:
 
 - **Do Not Disturb**: silences every notification except clinical
   critical alarms.
@@ -54,7 +57,8 @@ keeping snoozed and acknowledged state.
 
 ## User field configuration
 
-Open the **user field configuration** under **Settings → Platform**. This
+Open the **user field configuration** under **Settings → Platform →
+Users**. This
 controls which profile fields are presented and required when accounts are
 created. It is stored as the `user_field_config` platform setting and is
 read by the user-creation screens.

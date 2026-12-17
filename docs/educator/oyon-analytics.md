@@ -2,15 +2,17 @@
 
 **Oyon** is the optional, browser-only emotion-capture add-on. When it is
 enabled and a student has consented, Rohy records *aggregated* emotion
-signals during a run and surfaces them to you as analytics. You read these
-in **Settings -> Oyon Learning Analytics** (educator+).
+signals during a run and surfaces them to you as analytics. Educators and
+admins open the analysis views from the top-bar **Analytics & admin** menu:
+**Emotion Analytics** and **Oyon Dashboard**. Admins also read the stored
+windows in **Settings → Logs → Oyon data**, described below.
 
 ## On-device and aggregated
 
 ::: warning
-Emotion inference runs **in the student's browser**. Aggregated ten-second
-windows are the only thing that leaves the device; raw camera frames and
-facial landmarks stay in the browser, and the server hard-rejects raw frames.
+Emotion inference runs **in the student's browser**. Aggregated windows
+(ten seconds by default) are the only thing that leaves the device; raw
+camera frames and facial landmarks stay in the browser, and the server hard-rejects raw frames.
 Treat the data as a coarse-grained engagement signal a learner agreed to
 share.
 :::
@@ -19,22 +21,23 @@ Oyon data appears once the add-on is enabled for the tenant and the student
 has opted in. A disabled add-on shows a clear disabled message in place of
 analytics.
 
-## The views
+## The Oyon data views
 
-Four views, switched with the pills at the top:
+**Settings → Logs → Oyon data** has four views, switched with the pills at
+the top:
 
-- **Windows**: the raw stream of aggregated ten-second emotion windows.
+- **Windows**: the stream of aggregated emotion windows.
+- **Gaze**: the gaze record of the same windows.
 - **Students**: per-student rollups.
 - **Cases**: rollups by case.
-- **Sessions**: per-session breakdown; open a session for its detail.
 
 ## Filtering
 
-You can narrow by date range (**from**/**to**), dominant emotion
-(multi-select), role, case, user and session, and tighten quality with
-**minimum confidence** and **maximum missing-face ratio**. Apply the filters
-to re-query; results are paged. Each window carries a quality verdict, so you
-can discard low-confidence and face-not-detected windows.
+The filter bar narrows by user, case, session and date range, and re-queries
+the server. It loads at most the 1,000 most recent matching windows. The
+**Windows** view adds a dominant-emotion multi-select and the quality
+filters **minimum confidence** and **maximum missing-face ratio**, so you can
+discard low-confidence and face-not-detected windows.
 
 ## Reading it responsibly
 

@@ -14,7 +14,7 @@ Plan your assessment around it.
 
 ## Where to set it
 
-1. Open the class from **Settings -> Classes**.
+1. Open the class from **Settings → Courses**.
 2. Go to the **Settings** tab.
 3. Set the fields under **Class identity** (course code, term),
    **Learning objectives**, and **Classroom policy**.

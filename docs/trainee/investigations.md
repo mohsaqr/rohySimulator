@@ -19,26 +19,25 @@ room has three columns:
 ## Place an order
 
 1. In the catalogue (left), search or browse for what you need.
-2. Tick each test or study you want. In the Laboratory you can also use the
-   quick **panel** buttons (CBC, BMP, CMP, LFTs, Coags, Cardiac, Lipids,
-   TFTs) to select a whole panel at once.
-3. Click the order button to submit. A confirmation appears and the orders
-   show up in the worklist.
+2. Tick each test or study you want. The catalogue groups tests by panel
+   (for example the basic metabolic panel), and the group filter narrows the
+   list to one group.
+3. Click the order button (for example **Order 3 tests**) to submit. A
+   confirmation appears and the orders show up in the worklist.
 
-Already-ordered items are greyed out and marked **Ordered** so you do not
+Already-ordered items are greyed out and marked **ordered** so you do not
 order the same test twice.
 
-::: tip Order from the patient room too
-There is also a floating **Treatments / Records / Memory** strip on the
-patient screen, and an order drawer behind it for labs and radiology. The
-full-screen Laboratory and Radiology rooms are the primary place to order
-and read results.
+::: tip Labs and imaging are ordered in their rooms
+The floating **Treatments** and **Records** strip on the patient screen does
+not order labs or imaging. The Laboratory and Radiology rooms are the place
+to order and read results.
 :::
 
 ## Turnaround
 
 Results are not instant unless the case is set up that way. Each test has a
-turnaround time, shown next to it in the catalogue (for example `15min`).
+turnaround time, shown next to it in the catalogue (for example `15m`).
 The worklist shows each order as:
 
 - **Pending**: a countdown to when the result will be ready.
@@ -50,9 +49,9 @@ the **Laboratory** / **Radiology** button in the bottom bar when a result is
 ready and unseen, so you can keep working in another room and come back when
 it lands. A manual refresh is unnecessary.
 
-Some cases or instructor settings allow an **instant** order, which skips
-the wait. If that option is offered it is shown in the room; otherwise the
-configured turnaround applies.
+Once you have ticked something, an **Order instantly** button sits under
+the order button. It skips the wait and puts the results in the worklist at
+once. A case can also be set up so that every result arrives instantly.
 
 ## View a result
 

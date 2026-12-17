@@ -102,34 +102,38 @@ browser. Then file a bug with `/var/log/rohy-update.log` attached.
 **Symptom:** patient voice silent, or 5xx from `/api/tts`; trainees
 report no audio.
 
-Rohy has four TTS providers (Google, OpenAI, Kokoro, Piper). An outage
-is usually confined to one provider.
+Rohy has four TTS engines (Google, OpenAI, Kokoro, Piper). Each voice
+belongs to one engine, and a configured voice is never substituted: if its
+engine is down, unkeyed or disabled, that character is silent and
+`/api/tts` answers 400 `invalid_voice` (or 5xx if the engine fails
+mid-request). An outage is usually confined to one engine.
 
-1. **Identify which.** Check the journal for the failing provider:
+1. **Identify which.** Check the journal for the failing engine, and open
+   **Settings → Voice**: each engine's card shows "✓ ready" or the reason it
+   cannot play.
 
    ```bash
    sudo journalctl -u rohy -n 100 --no-pager | grep -i tts
    ```
 
-2. **Fail over to a local provider.** In **Settings → Voice → Provider**
-   switch from the cloud provider (Google/OpenAI) to **Kokoro** (in-process
-   ONNX, no network) or **Piper** if installed. This takes effect for new
-   utterances immediately, with no restart.
+2. **Move affected characters to a local voice.** There is no platform
+   engine to switch. Re-pick the voice on the affected personas
+   (**Settings → Agents**) or cases (case editor) to a **Kokoro** voice
+   (in-process ONNX, no network) or a **Piper** voice if installed. The
+   change applies to new utterances with no restart. Per-language
+   **Default voices** set to a local voice keep characters with no
+   configured voice speaking through an outage.
 
 3. **If it is a cloud key/quota problem**, the provider's own dashboard
-   shows it (rate limit or billing). The simulator keeps running on the
-   local provider in the meantime.
+   shows it (rate limit or billing). Fix the key or quota, then move the
+   characters back if you want the cloud voice.
 
 4. **Kokoro not warmed** (cold-start stutter on first request after a
    restart) is expected and self-heals: it warms at boot, and settles
    within a few seconds.
 
-Changing the platform voice provider does not retroactively
-change a running session bound to a per-case voice. That is the voice
-precedence resolver behaving as intended.
-
 **Recovered when:** a fresh session produces patient audio with the
-selected provider and `journalctl` shows no new TTS errors.
+configured voice and `journalctl` shows no new TTS errors.
 
 ---
 
@@ -159,8 +163,9 @@ selected provider and `journalctl` shows no new TTS errors.
    - Disk near full (`df -h`): SQLite degrades hard when the filesystem
      is full, and the pre-flight needs 3× DB size free for the next upgrade.
    - Retention did not run: unbounded log tables make scans slow. Confirm
-     the cron from [Retention & purges](/operator/retention) is installed
-     and check its log.
+     the `sweep-retention.js --apply` cron from
+     [Retention & purges](/operator/retention) is installed and check its
+     log.
    - Edge: no WAF or rate-limiter. Express's limiter is per-process; a
      burst can saturate one box. Add an edge limiter.
 

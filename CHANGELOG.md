@@ -11,6 +11,21 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.15] — 2026-12-18
+
+### Changed
+- **The help documentation is current again.** About sixty pages were checked against the code and corrected:
+  eight interface languages (was six), the patient answers in the case's language, only the Patient room is fixed,
+  logins last seven days, retention runs daily in-process, model resolution is agent → session → platform, and
+  settings paths, wizard steps and button names match the app. Environment variables the code never reads were
+  removed.
+- **A plain-words licence page** (`/licence`), also in the in-app Help drawer for administrators. The docs footer said
+  "MIT licensed".
+- **The docs site can be found by search engines.** It carried `robots: noindex`; it now has a sitemap, canonical
+  addresses, descriptions and link previews. The "Edit this page" and GitHub links pointed at a repository that
+  does not exist.
+- `docs/operator/install.md` follows the new installation guide.
+
 ## [3.1.14] — 2026-12-18
 
 ### Fixed

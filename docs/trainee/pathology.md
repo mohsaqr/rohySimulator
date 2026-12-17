@@ -7,7 +7,8 @@ find, and write a report on it.
 ## When the room appears
 
 **Pathology** sits in the bottom navigation bar with the subtitle **slides**,
-after the other rooms. It appears when the case carries material you can
+after **Radiology** and **12-lead ECG** and before **PACS** and
+**Consultant**. It appears when the case carries material you can
 open, meaning a slide with a loadable source and scanner optics, or a gross
 specimen photograph. For a case with neither, the room stays out of the bar.
 

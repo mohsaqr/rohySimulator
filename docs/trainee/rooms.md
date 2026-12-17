@@ -4,22 +4,23 @@ The simulator is organised into **rooms**. They are peers, so none is
 "deeper" than another, and moving between them keeps your work.
 
 The Patient, Examination, Laboratory, Radiology and Consultant rooms are part
-of every install. The others are plugin rooms, and they appear when the case
-includes the material they present.
+of every install. The others are plugin rooms. Each case decides which rooms
+it offers: the Patient room is always there, and your instructor can switch
+any other room off for a case.
 
 ## The rooms
 
 | Room | Bottom-bar label | What it is for | Type | When it appears |
 |---|---|---|---|---|
 | Patient | **Patient** · chat | Talk to the patient and take the history | Core | Always |
-| Bedside | **Bedside** · immersive patient view | Stand at the bed with the same patient in 3D, speak to them out loud, examine them | Plugin | When the case enables it |
-| Examination | **Examination** · physical exam | Perform a physical examination on a body map | Core | Always |
-| Laboratory | **Laboratory** · investigations | Order blood and other lab tests, read results | Core | Always |
-| Radiology | **Radiology** · imaging & tests | Order imaging studies, read reports | Core | Always |
-| 12-lead ECG | **12-lead ECG** · interpretation | Read and interpret a 12-lead ECG | Plugin | When the case enables it |
-| Pathology | **Pathology** · slides | Read histology slides | Plugin | When the case enables it |
-| PACS | **PACS** · workstation | Read imaging studies on a viewer | Plugin | When the case enables it |
-| Consultant | **Consultant** · debrief | Reflect and review after the case ends | Core | Always |
+| Bedside | **Bedside** · immersive patient view | Stand at the bed with the same patient in 3D, speak to them out loud, examine them | Plugin | When the case chooses it in place of Examination |
+| Examination | **Examination** · physical exam | Perform a physical examination on a body map | Core | Unless the case uses Bedside or switches it off |
+| Laboratory | **Laboratory** · investigations | Order blood and other lab tests, read results | Core | Unless the case switches it off |
+| Radiology | **Radiology** · imaging & tests | Order imaging studies, read reports | Core | Unless the case switches it off |
+| 12-lead ECG | **12-lead ECG** · interpretation | Read and interpret a 12-lead ECG | Plugin | When the case carries a recording |
+| Pathology | **Pathology** · slides | Read histology slides | Plugin | When the case carries slides or specimen photographs |
+| PACS | **PACS** · workstation | Read imaging studies on a viewer | Plugin | When the case carries imaging, or you have ordered a study |
+| Consultant | **Consultant** · debrief | Reflect and review after the case ends | Core | Unless the case switches it off |
 
 The bottom bar lists them in this order.
 
@@ -35,17 +36,22 @@ the bedside, and a question you speak at the bedside appears in the chat
 transcript. Clicking a body region opens an examination wheel, and the
 findings count exactly like Examination-room findings.
 
+A case has one examination room: either **Examination** or **Bedside**,
+never both. When a case uses Bedside, the Examination button is absent.
+
 See [Bedside](/trainee/room-3d) for the full walkthrough.
 
 ## Plugin rooms
 
-Bedside, 12-lead ECG, Pathology and PACS are plugin rooms. A plugin room
-appears in the bottom bar only when the case you are running includes that
-material. A case built around an ECG shows the **12-lead ECG** room; a case
-with no slides leaves **Pathology** out of the bar.
+Bedside, 12-lead ECG, Pathology and PACS are plugin rooms. The 12-lead ECG,
+Pathology and PACS rooms appear in the bottom bar only when the case you are
+running includes that material. A case built around an ECG shows the
+**12-lead ECG** room; a case with no slides leaves **Pathology** out of the
+bar. Bedside appears only when the case chooses it as its examination room.
 
 So a missing **PACS**, **Pathology** or **12-lead ECG** button means the
-current case has nothing for that room to show.
+current case has nothing for that room to show. A missing core room, such as
+**Laboratory**, means the case has that room switched off.
 
 ::: tip A missing room is a case detail
 A room you saw in one case and miss in the next is a property of the case,

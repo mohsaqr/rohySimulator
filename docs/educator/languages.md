@@ -1,32 +1,51 @@
+---
+description: "Rohy runs in eight languages. Each virtual patient case has its own dialogue language, so the AI patient, speech recognition and default voice follow the case, while every learner chooses their own interface language."
+---
+
 # Languages & multilingual cases
 
-rohySimulator ships with English, German (Deutsch), Spanish (Español),
-Italian (Italiano), Finnish (Suomi) and Swedish (Svenska). A student picks
-their language in **My Profile → Language**; it is stored per user.
+Rohy ships with eight languages: English, German (Deutsch), Spanish
+(Español), French (Français), Italian (Italiano), Finnish (Suomi), Swedish
+(Svenska) and Kazakh (Қазақша, in Cyrillic script). Two separate settings
+decide which language a learner sees and hears:
 
-## What the language setting controls
+- **The interface language** belongs to the learner. Each user picks it in
+  **My Profile → Language**, and it is stored per user.
+- **The case language** belongs to the case. The author picks it in the case
+  editor (**Case language**) when the case is created. It is locked after
+  that, and the case code shows it (for example `IT-0042`).
 
-| Surface | Behaviour |
-|---|---|
-| Patient dialogue | The AI patient **always replies in the student's language**, regardless of what language the case was authored in. A server-side directive is appended to every LLM request, so an untranslated case still gives a Finnish-speaking patient. |
-| Interface | Student-facing screens (chat, monitor, examination, investigations, orders, treatments, debrief, login) are translated. Admin and analytics panels stay English. |
-| Speech-to-text | The microphone recognizes the student's language automatically in non-English sessions. |
-| Text-to-speech | The configured case voice is used as-is. If it speaks only a language other than the session's, educators and admins see a **loud mismatch warning** in the diagnostic bar, and the configured voice stands. OpenAI and browser voices follow the text language automatically. |
-| Dates & numbers | Formatted per language (Finnish students see `8.7.2026` and decimal commas). |
+## What each setting controls
+
+| Surface | Follows | Behaviour |
+|---|---|---|
+| Patient and agent dialogue | Case language | The AI patient and the other agents always reply in the case language, whatever language the learner types in. The server reads the language from the stored case and adds the directive to every LLM request. |
+| Speech-to-text | Case language | The microphone listens in the case language. An English case uses the platform's speech-recognition setting. |
+| Text-to-speech | Case language | The configured voice plays as configured; it is never swapped for another. If it cannot speak the case language, the session shows a one-time warning, and admins also see it in the diagnostic bar. OpenAI voices are multilingual and follow the text. A character with no configured voice uses the case language's default voice. |
+| Interface | Interface language | Learner screens, the case editor and most settings panels are translated. The analytics dashboards are still English. |
+| Dates & numbers | Interface language | Formatted per language (a Finnish interface shows `8.7.2026` and decimal commas). |
+
+Every case has a case language. A case left at the default is English, and
+cases created before the setting existed were set to English. Changing the
+interface language never changes how a case behaves.
 
 ## Authoring cases for multilingual courses
 
-- **You can author in any language.** The output-language directive dominates:
-  an English-authored case works for an Italian student. Authoring in the
-  target language can still improve nuance (names, cultural details).
+- **Pick the case language for the learners who will run the case.** An
+  English case speaks English to an Italian student, even when the student
+  uses the Italian interface. For a course taught in two languages, create
+  one case per language.
+- **Write the case text in the case language.** The patient replies in the
+  case language whatever the text is written in, but names, history and
+  cultural details read more naturally when they match.
 - **Case content stays as authored.** Chief complaints, exam findings, lab
   values, scenario text, and drug/lab names render exactly as you wrote them,
   with no machine translation. Lab and drug nomenclature (LOINC/RxNorm) is
   international practice and stays standard by design.
-- **Voices:** if your course runs in Italian/Finnish/Swedish, pick a
-  matching per-character voice in the case editor (Piper voice packs per
-  language can be installed server-side), or use a multilingual provider
-  (OpenAI / browser) which speaks whatever the patient writes.
+- **Voices:** for a case that is not in English, pick a per-character voice
+  that speaks the case language in the case editor (Piper voice packs per
+  language can be installed server-side), or use an OpenAI voice, which
+  speaks whatever the patient writes.
 
 ## For translators / maintainers
 

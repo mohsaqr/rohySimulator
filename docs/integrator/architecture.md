@@ -17,29 +17,39 @@ A request to `/api/...` flows through three layers, in this order:
 2. **`server/routes.js`** — route-group composition. It mounts the health
    router, the rate limiter, the per-route timeout, then every area router,
    and conditionally mounts Oyon.
-3. **`server/routes/<area>-routes.js`** — the ~20 area routers that hold the
-   200+ actual handlers (largest: `admin-routes.js`, `analytics-routes.js`,
+3. **`server/routes/<area>-routes.js`** — the ~30 area routers that hold the
+   400+ actual handlers (largest: `admin-routes.js`, `analytics-routes.js`,
    `orders-routes.js`).
 
 Never inline a new endpoint in `server.js`. Pick the matching area router
-(or `routes.js` for the legacy `/api/master/*` surface) and add it there.
+(the legacy `/api/master/*` surface lives in `admin-routes.js`) and add it
+there.
 
 ## Mount order in `routes.js` (order is load-bearing)
 
 ```text
-healthRoutes            // public, BEFORE the limiter so probes can't be throttled
-generalLimiter          // 600 req/min/IP; skips /tts and /proxy/llm
+probeLimiter            // 30/min per IP on /ready and /health/plugins only
+healthRoutes            // public, BEFORE the general limiter
+generalLimiter          // 600/min per user, 1200/min per anonymous IP;
+                        //   skips /tts, /proxy/llm and /plugins/ (own limiters)
+/plugins, /report, /reports → their own per-user limiters
 routeTimeout()          // 504 after ROHY_ROUTE_TIMEOUT_MS (default 30s); skips streams
 /catalogue → catalogueRouter
-authRoutes, usersRoutes, tenantsRoutes, uploadsRoutes,
+authRoutes, usersRoutes, registrationRoutes, tenantsRoutes, uploadsRoutes,
 casesRoutes, sessionsRoutes, analyticsRoutes, notificationRoutes,
-ordersRoutes, proxyRoutes, adminRoutes, patientRecordRoutes,
-agentsRoutes, notesRoutes, cohortsRoutes
+ordersRoutes, treatmentsLibraryRoutes, proxyRoutes, adminRoutes,
+patientRecordRoutes, agentsRoutes, notesRoutes, cohortsRoutes,
+lessonsRoutes, surveysRoutes, helpRoutes, reportRoutes, termsRoutes,
+casePackagesRoutes, caseCourseRoutes, pluginSessionStateRoutes,
+pathologyReadRoutes, pluginsRoutes
+plugin slot router, then the plugin content proxy (catch-all)
 /addons/oyon → live router OR a structured 503 stub
 ```
 
-Health and readiness are mounted **before** `generalLimiter` on purpose: a
-request storm must not be able to rate-limit the monitoring probes. The
+Health is mounted **before** `generalLimiter` on purpose: a request storm
+must not be able to rate-limit the liveness probe. `/ready` and
+`/health/plugins` do real work, so they carry their own 30-per-minute
+limiter; `/health` stays unlimited. The
 per-route timeout is mounted **after** the limiter (so probes are already
 answered and exempt) and **before** the handlers (so they're all covered).
 It internally skips `/tts` and `/proxy/llm` because those are legitimate
@@ -52,7 +62,8 @@ The emotion-capture add-on (`OyonR/`) mounts at `/api/addons/oyon/*`:
 - `OYON_ENABLED=1` and the module imports → the live router.
 - `OYON_ENABLED=1` but the import throws → a JSON 503 stub with
   `code: 'OYON_IMPORT_FAILED'`.
-- `OYON_ENABLED` unset → a JSON 503 stub with `code: 'OYON_DISABLED'`.
+- `OYON_ENABLED` unset or any value other than `1` → a JSON 503 stub with
+  `code: 'OYON_DISABLED'`.
 
 The stub matters: an unrouted path would produce a bare Express 404 with no
 JSON body, and the frontend would show a generic "Request failed (404)" with

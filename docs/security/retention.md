@@ -23,69 +23,45 @@ than dangling. Authentication treats a soft-deleted user as inactive: a
 non-`NULL` `deleted_at` causes **403** on every request (see
 [RBAC &amp; auth model](/security/rbac)).
 
-## Retention windows
+## What deletes data, and when
 
-The retention window is resolved by `scripts/retention-sweep.js` with this
-precedence (first match wins):
+Two paths physically delete rows. The [Retention &amp; purges](/operator/retention)
+operator page has the commands and variables.
 
-1. `ROHY_RETENTION_SECONDS`
-2. `RETENTION_SECONDS`
-3. `ROHY_RETENTION_DAYS` (× 86400)
-4. `RETENTION_DAYS` (× 86400)
-5. Platform Settings — `retention_days`, falling back to
-   `log_retention_days`
-6. **Default: 90 days**
+- **The in-process scheduler** (`server/lib/retention.js`) runs inside the
+  server once a day. It deletes Oyon measurements past each tenant's
+  retention window, and identifier logs (`login_logs`, ended login
+  sessions, superseded terms acceptances, decided registration requests)
+  past a horizon the operator sets with `ROHY_RETENTION_*_DAYS`. Each
+  identifier-log horizon is off until it is set. A run that removed anything
+  appends one `retention_sweep` row to the [audit chain](/security/audit-chain).
+  `ROHY_RETENTION_SCHEDULER=0` turns it off.
+- **The log sweep script** (`node scripts/sweep-retention.js`) deletes
+  time-bounded activity logs (`event_log`, `learning_events`,
+  `learning_events_rejected`, `interactions`, `alarm_events`,
+  `llm_request_log`, `client_logs`) older than `--days N` (default 365). It
+  is a dry run unless `--apply` is passed, and it runs only when the operator
+  schedules it.
 
-A negative or non-finite resolved value is rejected; `0` is allowed (purge
-everything past "now"). These environment variables are documented in the
-[config reference](/reference/config/) (`RETENTION_DAYS`,
-`RETENTION_SECONDS`, `ROHY_RETENTION_DAYS`, `ROHY_RETENTION_SECONDS`).
-
-## The purge sweep
-
-`node scripts/retention-sweep.js` runs one transaction that
-physically deletes rows older than the cutoff from the time-bounded tables:
-
-| Table | Time column |
-|---|---|
-| `event_log` | `timestamp` |
-| `learning_events` | `timestamp` |
-| `interactions` | `timestamp` |
-| `system_audit_log` | `timestamp` |
-| `alarm_events` | `triggered_at` |
-| `llm_request_log` | `request_timestamp` |
-
-Inside the **same transaction**, it runs the per-tenant Oyon sweep (below),
-then writes a `retention_sweep` row into `system_audit_log` recording the
-per-table deleted counts and the resolved retention window. Because that
-audit row is written before `COMMIT`, the audit entry covers both the
-global and Oyon deletes atomically, and it feeds the
-[hash chain](/security/audit-chain) like any other entry.
-
-Run it on a cron — the documented pattern is daily at 03:00:
-
-```cron
-0 3 * * * cd /opt/repos/rohy && /usr/bin/node scripts/retention-sweep.js >> /var/log/rohy/retention-sweep.log 2>&1
-```
+`system_audit_log` is **never** swept. Its rows form a hash chain, and a gap
+would make verification report tampering. Audit-log retention would need a
+checkpoint-and-snapshot design first.
 
 ::: danger
-The sweep is a **physical `DELETE`**. Deleted log and audit rows are gone —
-there is no soft-delete tombstone for the time-bounded tables, only the
-single summary audit row. Set the retention window deliberately and keep
-off-site backups (see the [Hardening checklist](/security/hardening))
-before installing the cron. A short `RETENTION_DAYS` will also truncate the
-`system_audit_log` itself.
+Both paths are a **physical `DELETE`**. Deleted rows are gone; there is no
+soft-delete tombstone for the time-bounded tables. Set each window
+deliberately and keep off-site backups (see the
+[Hardening checklist](/security/hardening)) before scheduling the sweep.
 :::
 
 ## Per-tenant Oyon retention
 
-Oyon emotion records have their **own** retention window per tenant, not
-the global one. `sweepOyonRetention()` reads `oyon_settings.retention_days`
-for every tenant with a positive value and deletes
-`oyon_emotion_records WHERE tenant_id = ? AND window_start <
-datetime('now', '-<days> days')` for each. The deleted counts per tenant
-are folded into the same audit row described above. Per-tenant Oyon
-retention is configured in Settings → Oyon; see
+Oyon measurements have their **own** retention window per tenant, not a
+global one. The scheduler reads `oyon_settings.retention_days` for every
+tenant with a positive value and deletes rows older than that from
+`oyon_emotion_records`, `oyon_signal_windows`, `oyon_signal_events` and
+`oyon_raw_streams`. Per-tenant Oyon retention is configured in
+**Settings → Oyon** (**Retention (days)**); see
 [Oyon &amp; EU AI Act](/security/oyon-ai-act) for the privacy posture of that
 data.
 

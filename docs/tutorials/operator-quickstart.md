@@ -23,9 +23,17 @@ Full prerequisite matrix and OS notes:
 
 ## 1. Clone and install
 
+Rohy depends on two sibling checkouts, `dynajs` (`file:../dynajs`) and the
+Bedside package `rohy-3d-patient-room` (`file:../3D`). Put both beside the
+rohy checkout before `npm install`; a missing `dynajs` does not fail the
+install, it resolves to an empty stub and the build breaks later.
+
 ```bash
 git clone https://github.com/mohsaqr/rohySimulator.git
+git clone https://github.com/mohsaqr/dynajs.git dynajs   # sibling, not nested
+(cd dynajs && npm install)
 cd rohySimulator
+bash scripts/clone-room3d.sh ../3D                      # sibling, not nested
 npm install
 ```
 
@@ -56,9 +64,11 @@ together.
 
 - **Frontend**: `http://localhost:5173`
 - **Backend API**: `http://localhost:3000`
-- **Default seeded users**: `admin` / `admin123`, `student` / `student123`
-  — refused in production unless `ALLOW_DEFAULT_USERS=1`. Change them before
-  any real user touches the box.
+- **Default seeded users**: `admin` / `admin123`, `student` / `student123`.
+  Production never seeds them: there `ALLOW_DEFAULT_USERS=1` stops the server
+  at boot, and the first admin comes from `ROHY_ADMIN_USERNAME` and
+  `ROHY_ADMIN_PASSWORD`. Change the defaults before any real user touches the
+  box.
 
 The server runs migrations and seeders automatically on boot, so the
 database is created, schema-applied and populated the first time it starts.

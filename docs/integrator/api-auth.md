@@ -22,7 +22,10 @@ client bug: it returns **400** with a `code` (`no-scheme-separator`,
 `unsupported-scheme`, `empty-token`, `whitespace-in-token`) rather than
 silently falling through to 401.
 
-`/api/auth/login` returns the JWT in the JSON body **and** sets two cookies:
+`/api/auth/login` sets two cookies, and returns the JWT in the JSON body
+only to a caller that needs it: a request with no `Sec-Fetch-Site` header
+(curl, Node, server-to-server clients) or a browser login that opts in with
+`X-Rohy-Auth: bearer`. A browser SPA gets the cookies alone. The cookies:
 
 - `rohy_auth` — HttpOnly, the JWT. Browser JS cannot read it.
 - `rohy_csrf` — **not** HttpOnly, a CSRF token. Browser JS reads it.
@@ -54,11 +57,12 @@ and expiry, `authenticateToken` looks up the token's SHA-256 hash in
   force-logout, or password change), even though the JWT is still
   cryptographically valid.
 - Row exists and `expires_at` is past → **401 Session expired**.
-- No row at all → accepted (legacy token issued before this check landed;
-  bounded by the 4h JWT TTL).
+- No row at all → **401 Session not found** (`code: session_unknown`). Every
+  login, register and refresh records a row before the token leaves the
+  server, so a token with no row was not issued by this server.
 
-The default JWT TTL is 4h (`JWT_EXPIRY` env var overrides it, e.g. `7d` for
-a kiosk). Logout revokes the exact session via the stashed token hash;
+The default JWT TTL is 7 days (`JWT_EXPIRY` overrides it, e.g. `4h` for a
+tighter window). Logout revokes the exact session via the stashed token hash;
 admins revoke others via the active-sessions admin endpoints.
 
 ## Roles
@@ -112,7 +116,7 @@ curl -s -b cookies.txt -X POST http://localhost:3000/api/settings/log \
   -d '{"event":"docs-smoke-test"}'
 
 # 4. Log out — this flips is_active=0 on the active_sessions row, so the
-#    token is dead even before its 4h TTL.
+#    token is dead even before its TTL runs out.
 curl -s -b cookies.txt -X POST http://localhost:3000/api/auth/logout \
   -H "X-CSRF-Token: $CSRF"
 ```

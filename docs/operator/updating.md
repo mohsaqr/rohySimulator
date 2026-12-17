@@ -131,13 +131,13 @@ publishes `ghcr.io/mohsaqr/rohy:vX.Y.Z` and `:latest`. Upgrade:
 
 ```bash
 # Snapshot the DB first (Docker doesn't do this for you)
-docker compose -f deploy/docker/compose.yml exec rohy \
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml exec rohy \
     sqlite3 /var/lib/rohy/database.sqlite \
     ".backup /var/lib/rohy/backup-$(date -u +%Y%m%dT%H%M%SZ).sqlite"
 
-# Pull and recreate
-docker compose -f deploy/docker/compose.yml pull rohy
-docker compose -f deploy/docker/compose.yml up -d --no-deps rohy
+# Pull and recreate (set ROHY_IMAGE_TAG in deploy/docker/.env to the new tag)
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml pull rohy
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml up -d --no-deps rohy
 
 # Verify
 ROHY_INSECURE=0 scripts/tech-test.sh https://your-host
@@ -148,8 +148,8 @@ The release workflow's `verify-published-image` job already proved the
 image boots cleanly before publishing the tag, so this upgrade is
 low-risk by construction.
 
-Rollback for Docker = pin to the previous tag in `compose.yml` and
-`up -d` again. Image layers for the previous tag are still cached
+Rollback for Docker = set `ROHY_IMAGE_TAG` in `deploy/docker/.env` back to
+the previous tag and `up -d` again. Image layers for the previous tag are still cached
 locally until you `docker image prune`.
 
 Upgrading a Docker install from before 3.0.0-rc.39 takes two checks:

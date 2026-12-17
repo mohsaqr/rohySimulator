@@ -9,7 +9,7 @@ Work top to bottom. Each step says where it lives in the app and what
 
 ## 1. Set the LLM provider and key (required)
 
-Open **Settings → Platform → LLM Settings**.
+Open **Settings → Platform → AI / LLM** (the **LLM Configuration** panel).
 
 1. Pick a **Provider**. The catalogue in `server/shared/llmCatalogue.js`
    offers `lmstudio`, `ollama`, `openai`, `anthropic`, `openrouter`, `groq`,
@@ -21,7 +21,7 @@ Open **Settings → Platform → LLM Settings**.
    in audit logs.
 5. Leave **System Prompt Template** empty unless you have a specific
    reason: any text here is appended to every case persona.
-6. Click **Save**, then **Test connection**. The row turns green when the
+6. Click **Save**, then **Test Connection**. The row turns green when the
    provider responds.
 
 Nothing useful happens until this is done. The exact key names are in the
@@ -29,10 +29,10 @@ Nothing useful happens until this is done. The exact key names are in the
 
 ## 2. Confirm the voice runtime
 
-A fresh install ships with **Kokoro TTS** as the platform default and a
-working voice already picked on every shipped persona, so audio works the
-moment step 1 finishes. To change providers, see
-[Voice / TTS providers](/admin/voice-providers).
+A fresh install ships with every TTS engine enabled and a Kokoro voice
+already picked on every shipped persona, so audio works the moment step 1
+finishes. Each voice plays on its own engine; to enable engines or add
+keys, see [Voice / TTS providers](/admin/voice-providers).
 
 Tail the boot log once. A clean boot prints exactly one line:
 
@@ -60,16 +60,17 @@ Full instructions, the rank model, and batch import are in
 
 Open **Settings → Platform** and review:
 
-- **LLM Settings** rate limits.
-- **Notifications &amp; Alarms** routing defaults (see
-  [Platform settings](/admin/platform-settings)).
-- **User field configuration**: which profile fields are required at
-  sign-up.
+- **Rate Limits &amp; Quotas** under **AI / LLM**.
+- **User field configuration** under **Users**: which profile fields are
+  required at sign-up.
+
+Notification routing is per user, under **Settings → Notifications** (see
+[Platform settings](/admin/platform-settings)).
 
 ## 5. Review the clinical catalogue
 
 The platform ships with a seeded lab and medication catalogue. Review and
-extend it in **Settings → Lab Tests** and **Settings → Medications**. The
+extend it in **Settings → Lab Database** and **Settings → Medications**. The
 two surfaces (`/api/master` vs `/api/catalogue`) and the scope model are
 explained in [Lab &amp; medication editors](/admin/catalogue-editors).
 
@@ -78,7 +79,7 @@ explained in [Lab &amp; medication editors](/admin/catalogue-editors).
 Sign in as a student, start a shipped case, enter voice mode, and ask the
 patient three questions. If the patient answers in character and the voice
 plays, the platform is configured. Use the diagnostic bar
-(**Diag** pill, bottom-right; admins and educators only) to inspect the
+(**Diag** pill, bottom-right; admins only) to inspect the
 assembled prompt if anything is off.
 
 ## 7. Hand off to teachers
@@ -90,6 +91,6 @@ before onboarding a second organization.
 
 ## Re-run this when
 
-- You switch TTS or LLM providers.
+- You change TTS engines or the LLM provider.
 - You restore from a backup.
 - You stand up a new tenant.

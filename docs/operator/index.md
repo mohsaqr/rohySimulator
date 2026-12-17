@@ -1,3 +1,8 @@
+---
+title: "Running Rohy in production"
+description: "Install, deploy, update, back up and monitor a self-hosted Rohy virtual patient platform, with runbooks for migrations, retention and incidents."
+---
+
 # Running Rohy in Production
 
 For the **operator / DevOps**: install, deploy, update and recover Rohy.
@@ -19,5 +24,3 @@ The operator manuals, reconciled into VitePress-safe pages:
 | [Retention & purges](/operator/retention) | `retention-sweep.js`, per-tenant windows |
 | [Observability](/operator/observability) | NDJSON logs, slow queries, request IDs |
 | [Incident playbooks](/operator/incidents) | Wedged DB, failed update, TTS outage |
-
-> Manuals re-homed and runbooks authored in **Stage 3 (G4)**, milestone **M2**.

@@ -28069,6 +28069,16 @@
     "reviewer": null,
     "risk": "low"
   },
+  "help.article_licence": {
+    "src": "f3ec8e880a46",
+    "tgt": "0e7af3b91951",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "low"
+  },
   "help.article_pacs": {
     "src": "4d9ef340b60d",
     "tgt": "406757c6c8bd",

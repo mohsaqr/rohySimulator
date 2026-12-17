@@ -7,10 +7,12 @@ do *next*. It answers "how did this class work through the case".
 You see TNA in two places, both using the same library and the same maths:
 
 - The **Analytics** view inside a class's **Reports** tab, holding the
-  **Behaviour network**, **Centrality** and **State frequency** cards. This is
-  scoped to your class and your chosen drill (whole class, a student, or a
-  session).
-- The admin TNA dashboard (admins only), a fuller workbench with extra tabs.
+  **Behaviour network (TNA)**, **Centrality** and **State frequency** cards.
+  This is scoped to your class and your chosen drill (whole class, a student,
+  or a session).
+- **Settings → Analytics** (educators and admins), a fuller workbench with
+  extra tabs. Admins can also open it full-page as **Case Analytics** from the
+  top-bar **Analytics & admin** menu.
 
 ## How the network is built
 

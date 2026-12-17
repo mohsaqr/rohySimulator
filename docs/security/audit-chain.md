@@ -19,7 +19,8 @@ Audit entries are written to `system_audit_log`. Each row carries:
 - `prev_hash`, `entry_hash` — the chain columns
 
 Sensitive mutations across the platform append through `appendAuditEntry()`.
-The retention sweep also writes its own audit row each run (see
+The in-process retention scheduler writes a `retention_sweep` row on each
+run that removed anything; nothing sweeps `system_audit_log` itself (see
 [Data retention](/security/retention)). The Oyon integration plan routes
 its compliance-weight events — consent granted/revoked, research export,
 per-tenant enablement, purge completion — into this same chain so that

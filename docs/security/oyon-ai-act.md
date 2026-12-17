@@ -53,8 +53,8 @@ Capture is **opt-in per session and revocable at any time**:
   [audit chain](/security/audit-chain) (`oyon.consent_granted`,
   `oyon.consent_revoked`) so the existence — and withdrawal — of consent
   is provable and tamper-evident.
-- Emotion data is retained per tenant and physically purged by the
-  retention sweep (see [Data retention](/security/retention)).
+- Emotion data is retained per tenant and physically purged by the daily
+  in-process retention scheduler (see [Data retention](/security/retention)).
 
 ## EU AI Act Article 5 posture
 
@@ -85,7 +85,8 @@ compliance, and Rohy makes no certification claim. Do not use Oyon outputs
 for grading or any automated decision about a learner.
 :::
 
-To disable Oyon entirely, set `OYON_ENABLED=0`
-([config reference](/reference/config/)); the Oyon routes return a
-structured 503 stub instead of a live router, and the Settings tab shows a
+Oyon's routes mount only when `OYON_ENABLED=1`
+([config reference](/reference/config/)). With the variable unset or set to
+any other value, the Oyon routes return a structured 503 stub
+(`OYON_DISABLED`) instead of a live router, and the Settings tab shows a
 disabled panel.

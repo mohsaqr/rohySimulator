@@ -3,7 +3,7 @@
 Every report is scoped to **your own class**. You see the live members of a
 class you own, or, as an admin, of any class. All reporting is read-only.
 
-Open a class from **Settings → Classes** and go to the **Reports** tab, or
+Open a class from **Settings → Courses** and go to the **Reports** tab, or
 use the one-click report shortcuts on each class card. There are five
 reporting views.
 

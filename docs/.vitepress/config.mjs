@@ -9,19 +9,46 @@
 //    site builds and searches fully offline for air-gapped self-hosters.
 //  - base is overridable via DOCS_BASE so the same build serves at
 //    /rohy/docs/ behind the deploy hub or at / in local preview.
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'vitepress';
 
 const base = process.env.DOCS_BASE || '/rohy/docs/';
 
+// The public address of the docs, used for the sitemap, canonical links and
+// Open Graph tags. The build's `base` (/rohy/docs/) is what the app's Help
+// drawer links to; the deploy hub strips /rohy/ and the server also answers
+// /docs, so search engines see one canonical address, not two copies.
+const SITE_URL = 'https://rohy.lacarm.com/docs/';
+const SITE_TITLE = 'Rohy: AI Virtual Patient Simulation for Medical Education';
+const SITE_DESCRIPTION =
+  'Documentation for Rohy, an AI virtual patient platform for clinical ' +
+  'simulation and medical education: history taking, examination, labs, ' +
+  'imaging, a live patient monitor, debrief and learning analytics of ' +
+  'clinical reasoning.';
+// A stable social-preview image. docs/images/ is not a public dir (VitePress
+// hashes images that pages reference), so buildEnd copies this one file to a
+// fixed path in the output.
+const OG_IMAGE_SRC = 'images/screens/patient-room.jpg';
+const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_SRC}`;
+const REPO_URL = 'https://github.com/mohsaqr/rohySimulator';
+
 export default defineConfig({
   base,
   lang: 'en-US',
-  title: 'Rohy',
-  description:
-    'Rohy — Virtual Patient Simulation Platform. Enterprise documentation: ' +
-    'trainee, educator, administrator, operator, integrator and security guides.',
+  title: 'Rohy Docs',
+  titleTemplate: ':title | Rohy virtual patient simulation',
+  description: SITE_DESCRIPTION,
   cleanUrls: true,
   lastUpdated: true,
+  sitemap: {
+    hostname: SITE_URL,
+    // Internal engineering records (design notes, the upper-case integration
+    // notes at the docs root) are built so GitHub links resolve, but they are
+    // not help pages and stay out of the sitemap.
+    transformItems: (items) =>
+      items.filter((item) => !/^(design\/|[A-Z][A-Z_-]+$)/.test(item.url)),
+  },
   // The legacy operator manuals contain shell-style <placeholder> tokens
   // that the Vue SFC compiler reads as unclosed components. They remain the
   // authoritative source in-repo and on GitHub; Stage 3 (G4) reconciles them
@@ -53,9 +80,42 @@ export default defineConfig({
   // fails the build (and the docs CI / `npm run docs:check`).
   ignoreDeadLinks: false,
   head: [
-    ['meta', { name: 'robots', content: 'noindex' }],
     ['meta', { name: 'color-scheme', content: 'light dark' }],
+    ['meta', { name: 'keywords', content: 'virtual patient, clinical simulation, medical education, AI patient, simulated patient, clinical reasoning, debrief, learning analytics, OSCE practice, nursing education' }],
+    ['meta', { property: 'og:site_name', content: 'Rohy' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:locale', content: 'en_US' }],
+    ['meta', { property: 'og:image', content: OG_IMAGE_URL }],
+    ['meta', { property: 'og:image:alt', content: 'The Rohy patient room: an AI virtual patient beside a live vital-signs monitor' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: OG_IMAGE_URL }],
   ],
+  // Per-page canonical URL and Open Graph title/description/url, built from
+  // each page's own title and frontmatter `description`.
+  transformHead({ pageData }) {
+    const rel = pageData.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '');
+    const url = `${SITE_URL}${rel}`;
+    const isHome = pageData.frontmatter.layout === 'home';
+    const title = isHome || !pageData.title
+      ? SITE_TITLE
+      : `${pageData.title} | Rohy virtual patient simulation`;
+    const description = pageData.frontmatter.description || pageData.description || SITE_DESCRIPTION;
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+    ];
+  },
+  buildEnd({ outDir, srcDir }) {
+    const target = path.join(outDir, OG_IMAGE_SRC);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(path.join(srcDir, OG_IMAGE_SRC), target);
+  },
   themeConfig: {
     siteTitle: 'Rohy Docs',
     outline: { level: [2, 3], label: 'On this page' },
@@ -82,6 +142,7 @@ export default defineConfig({
       { text: 'Tutorials', link: '/tutorials/' },
       { text: 'Security', link: '/security/' },
       { text: 'Release notes', link: '/release-notes/' },
+      { text: 'Licence', link: '/licence' },
     ],
     sidebar: {
       '/product/': [
@@ -155,6 +216,17 @@ export default defineConfig({
             { text: 'Case packages', link: '/admin/case-packages' },
             { text: 'Multi-tenant operations', link: '/admin/multi-tenant' },
             { text: 'System logs', link: '/admin/system-logs' },
+            { text: 'Licence & permitted use', link: '/licence' },
+          ],
+        },
+      ],
+      '/licence': [
+        {
+          text: 'About Rohy',
+          items: [
+            { text: 'Licence & permitted use', link: '/licence' },
+            { text: 'Product overview', link: '/product/' },
+            { text: 'Medical-training disclaimer', link: '/security/disclaimer' },
           ],
         },
       ],
@@ -233,18 +305,21 @@ export default defineConfig({
       ],
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/mohsaqr' },
+      { icon: 'github', link: REPO_URL },
     ],
     footer: {
       message:
         'Rohy is a medical-education simulation tool. It does not provide ' +
         'medical advice and must not be used for real patient care.',
-      copyright: 'MIT licensed · © Mohammed Saqr',
+      copyright:
+        'Free for non-commercial use under the Carm Research License v1.5 ' +
+        'with the Rohy Additional Permission (<a href="' + base + 'licence">what this means</a>) · ' +
+        '© Mohammed Saqr',
     },
     docFooter: { prev: true, next: true },
     editLink: {
       pattern:
-        'https://github.com/mohsaqr/rohy/edit/main/docs/:path',
+        `${REPO_URL}/edit/main/docs/:path`,
       text: 'Edit this page',
     },
   },

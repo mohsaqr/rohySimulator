@@ -31,6 +31,10 @@ End the case when you are finished with it.
 2. Read the confirmation, then confirm.
 3. You are taken into the **Consultant** room with the case marked ended.
 
+When the case has the Consultant room switched off, ending the case opens
+the case summary instead. A **Case summary** button at the top of the
+patient screen reopens it after you close it.
+
 ## In the Consultant room
 
 - Click **Start debrief** to begin the reflective conversation with the

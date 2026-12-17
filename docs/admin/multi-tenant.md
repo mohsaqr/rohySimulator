@@ -5,7 +5,10 @@ A **tenant** is the isolation boundary: users, sessions, cohorts,
 catalogue rows, and logs all carry a `tenant_id`, and admins are
 tenant-local by design.
 
-All tenant operations require the **admin** role. Endpoints are in the
+Creating a tenant and moving a user between tenants are install-level
+operations: they require a **platform admin**, an admin of the default
+tenant. An admin of any other tenant gets a 403
+(`platform_admin_required`). Endpoints are in the
 [tenants API reference](/reference/api/tenants).
 
 ## What a tenant isolates
@@ -66,13 +69,15 @@ There is no separate per-tenant settings screen. What is per-tenant today:
   it.
 - **Catalogue** rows created at **tenant** scope.
 
-Platform settings (LLM, voice, notifications, turnaround default) are
-deployment-wide. If two organizations need different LLM keys or voice
-providers, run separate deployments.
+Platform settings (LLM, voice, turnaround default) are deployment-wide.
+Notification preferences are per user. If two organizations need different
+LLM keys or voice engines, run separate deployments.
 
 ## Operational notes
 
 - Admins are tenant-local. There is no cross-tenant super-admin view:
   to administer another tenant you need an admin account in that tenant.
+  The one exception is the install-level work above (creating tenants,
+  moving users), which only an admin of the default tenant can do.
 - Cross-tenant bulk user migration is explicitly out of scope; do not
   script around the single-user assignment hook for large moves.

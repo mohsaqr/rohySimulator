@@ -1,3 +1,8 @@
+---
+title: "Product overview"
+description: "What Rohy is: an AI virtual patient platform for clinical simulation in medical education, with a dynamic patient monitor, multimodal AI characters, debrief and learning analytics of clinical reasoning."
+---
+
 # Rohy product feature architecture
 
 Rohy is an AI-powered high-fidelity clinical simulation platform for emergency-focused virtual patient training. It is designed for situations where clinical reasoning unfolds under time pressure: the patient is unstable or at risk of deterioration, information is incomplete, investigations take time, vital signs change while the learner is still thinking, and decisions have visible consequences. The same infrastructure also supports traditional cold cases and non-urgent scenarios, where the educator can slow, pause or flatten deterioration and use Rohy as a controlled virtual-patient environment without emergency pressure. The platform combines a dynamic patient monitor, evolving scenarios, structured examination, laboratory and radiology workflows, treatment actions, multimodal AI characters, emotion and gaze capture, and process-oriented learning analytics.

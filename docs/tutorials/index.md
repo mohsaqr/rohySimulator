@@ -1,3 +1,8 @@
+---
+title: "Tutorials"
+description: "Quickstarts for Rohy: run your first AI virtual patient case, set up a class as an educator, or bring up a local install, plus a teaching walkthrough of the bundled cases."
+---
+
 # Tutorials & media
 
 Fast paths to a first success, plus a teaching walkthrough and the media
@@ -35,8 +40,8 @@ Pick the path that matches your role:
 ## Go deeper
 
 - [Walkthrough: acute cases](/tutorials/walkthrough-acute-cases) — a
-  teaching tour of the six acute emergency scenarios the seeder ships, with
-  suggested learner objectives for each.
+  teaching tour of six acute emergency scenarios from the optional
+  acute-cases seeder, with suggested learner objectives for each.
 - [Media kit](/tutorials/media-kit) — screenshot and diagram standards, a
   scripted capture list, and short video outlines. Media is produced and
   reviewed by a human; the documentation pipeline never self-certifies a

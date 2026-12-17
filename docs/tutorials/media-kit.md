@@ -53,10 +53,10 @@ redact and review before committing.
 
 ### Educator
 
-- [ ] `educator-classes` — Settings → Classes list.
+- [ ] `educator-classes` — Settings → Courses list.
 - [ ] `educator-create-class` — the create form with details expanded.
-- [ ] `educator-join-code` — the Manage tab Join code controls (code
-      **redacted**).
+- [ ] `educator-join-code` — the Manage tab Registration code controls
+      (code **redacted**).
 - [ ] `educator-assign-cases` — the Add cases library picker.
 - [ ] `educator-roster` — the Reports tab Roster (student names
       **redacted**).
@@ -99,9 +99,10 @@ real because nothing real should appear.
 
 1. **Title (0:00–0:05)** — "Rohy: set up a class." On-screen:
    *Training only.*
-2. **Create a class (0:05–0:25)** — Settings → Classes, name it, Create.
-3. **Join code (0:25–0:40)** — generate the code, show Copy; note that it
-   is redacted in the published cut.
+2. **Create a class (0:05–0:25)** — Settings → Courses, name it, Create
+   course.
+3. **Join code (0:25–0:40)** — generate the registration code, show the
+   copy controls; note that it is redacted in the published cut.
 4. **Assign a case (0:40–1:00)** — Settings tab → Add cases → Assign.
 5. **Read the roster (1:00–1:20)** — Reports tab → Roster, drill into a
    student (names redacted).

@@ -92,8 +92,9 @@ always live.
 JWTs are stateless, so Rohy adds a server-side revocation table. On login,
 `recordActiveSession()` inserts a row into `active_sessions` keyed by the
 **SHA-256 hash of the token** (`token_hash`, `UNIQUE`), with `is_active = 1`
-and an `expires_at` (default `+4 hours`). The raw token is never stored —
-only its hash.
+and an `expires_at` set from `JWT_EXPIRY` (default 7 days; the JWT, the
+auth cookie and the CSRF cookie share the same lifetime). The raw token is
+never stored — only its hash.
 
 On every authenticated request, `authenticateToken` looks up the token hash:
 
@@ -103,9 +104,10 @@ On every authenticated request, `authenticateToken` looks up the token hash:
   "Session expired".
 - **Row exists and active** → `last_activity_at` is touched (best-effort,
   non-fatal) and the request proceeds.
-- **No row** → legacy token issued before this table existed; accepted for
-  backward compatibility. The 4 h JWT TTL bounds the worst-case window for
-  these, since they have no row to revoke.
+- **No row** → **401** "Session not found" (`code: session_unknown`). Every
+  issuer (login, register, refresh) records a row before the token leaves
+  the server, so a token with no row was not issued by this server, or was
+  minted before a secret rotation. It is refused.
 
 Revocation is a single `UPDATE active_sessions SET is_active = 0 WHERE
 token_hash = ?` (`revokeActiveSessionByToken` / `revokeActiveSessionByHash`).

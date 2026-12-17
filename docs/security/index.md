@@ -1,3 +1,8 @@
+---
+title: "Security & compliance"
+description: "Security and compliance for Rohy deployments: role-based access, a tamper-evident audit chain, PII redaction, data retention, Oyon and the EU AI Act, and a hardening checklist."
+---
+
 # Security & Compliance
 
 For security reviewers and compliance owners attesting a Rohy deployment.
@@ -11,5 +16,3 @@ For security reviewers and compliance owners attesting a Rohy deployment.
 | [Oyon & EU AI Act](/security/oyon-ai-act) | On-device emotion capture, Art. 5 posture |
 | [Medical-training disclaimer](/security/disclaimer) | Scope and non-clinical-use statement |
 | [Hardening checklist](/security/hardening) | Production hardening beyond DEPLOY |
-
-> Authored in **Stage 3 (G6)** — milestone **M3**.
