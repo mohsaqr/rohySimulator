@@ -92,6 +92,7 @@ describe('.dockerignore does not strip what the runtime image needs (gate one of
         'CHANGELOG.md',
         'NOTICE.md',
         'LICENSE',
+        'LICENSE-ROHY',
         'licenses/README.md',
         'server/.env.example',
         'server/data/lab_database.json',

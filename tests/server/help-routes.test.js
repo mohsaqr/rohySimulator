@@ -149,6 +149,8 @@ describe('Help & Support API', () => {
     expect(body.license.title).toMatch(/^Carm Research License/);
     expect(body.license.text.length).toBeGreaterThan(100);
     expect(body.license.text).toContain(body.license.title);
+    // The Rohy supplement overrides parts of LICENSE, so it must be shown with it.
+    expect(body.license.text).toContain('# Rohy Additional Permission');
     expect(body.notice.text).toMatch(/^# Third-party notices/);
   });
 });

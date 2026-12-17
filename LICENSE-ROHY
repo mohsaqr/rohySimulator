@@ -1,0 +1,15 @@
+# Rohy Additional Permission
+
+This supplement forms part of the Carm Research License v1.5 solely for Rohy ("Software") and prevails over all conflicting provisions. Conduct permitted under this supplement constitutes neither a breach nor grounds for termination. All other provisions remain in force. Finnish law governs.
+
+**(a) Hosting and content.** For Non-commercial use, the User may, free of charge and without notice or approval, host Rohy for anyone, including as SaaS, and create, add and share cases, scenarios and other content.
+
+**(b) Modules.** For Non-commercial use, the User may, free of charge and without notice or approval, create, add, host and share modules. A module is a separate component that works through Rohy's plugin interfaces and neither changes nor copies Rohy's core code, except for the minimum code needed to register or connect the module. The author of a module retains ownership of the module. Content and modules do not constitute modification.
+
+**(c) Core modification.** For Non-commercial use, the User may modify Rohy's core code and copy, run and host the modified version free of charge, provided that the User emails saqr@saqr.me the User's or institution's name and a summary of changes before making the modified version available to others. No approval is required.
+
+**(d) Commercial use.** Any commercial use, including charging fees or use by or for a for-profit entity, requires a prior written paid license from the Licensor.
+
+**(e) Integration.** Using Rohy or reusing Rohy code in another product, platform or service, free or paid, requires a prior written license from the Licensor. Mere connection to institutional learning management, single sign-on or record systems is exempt.
+
+**(f) Distribution and branding.** Distributing modified copies requires prior written permission from the Licensor. Hosting alone is not distribution. The User must retain the Rohy name, logo and copyright and license notices intact and visible. Rebranding requires prior written permission from the Licensor.

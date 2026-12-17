@@ -11,6 +11,17 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.13] — 2026-12-17
+
+### Changed
+- **Rohy moves to the Carm Research License v1.5** (from v1.4), with a new **Rohy Additional Permission**
+  ([`LICENSE-ROHY`](LICENSE-ROHY)) that applies to Rohy only and prevails where the two conflict. For non-commercial
+  use, hosting Rohy and adding cases, content or modules is free and needs no notice; changing the core code needs an
+  email to saqr@saqr.me before others use the modified version. Commercial use, use inside another product, rebranding
+  and distributing modified copies need written permission. Copies obtained earlier keep the terms they came with.
+- The About dialog's License tab shows both texts, and the Docker image carries both. The vendored Oyon copy still
+  ships its own v1.4 text.
+
 ## [3.1.12] — 2026-12-12
 
 ### Fixed

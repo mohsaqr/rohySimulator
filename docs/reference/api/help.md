@@ -9,6 +9,6 @@ model.
 
 | Method | Path | Auth | Source |
 |--------|------|------|--------|
-| `GET` | `/api/help/diagnostics` | `authenticateToken, requireAuth` | `server/routes/help-routes.js:153` |
-| `GET` | `/api/help/license` | `authenticateToken, requireAuth` | `server/routes/help-routes.js:136` |
-| `GET` | `/api/help/release-notes` | `authenticateToken, requireAuth` | `server/routes/help-routes.js:91` |
+| `GET` | `/api/help/diagnostics` | `authenticateToken, requireAuth` | `server/routes/help-routes.js:157` |
+| `GET` | `/api/help/license` | `authenticateToken, requireAuth` | `server/routes/help-routes.js:137` |
+| `GET` | `/api/help/release-notes` | `authenticateToken, requireAuth` | `server/routes/help-routes.js:92` |

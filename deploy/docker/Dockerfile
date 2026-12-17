@@ -227,8 +227,9 @@ COPY --from=builder --chown=node:node /workspace/rohy/CHANGELOG.md ./CHANGELOG.m
 # CHANGELOG.md above: NOTICE.md also needs the `!NOTICE.md` re-include in
 # .dockerignore to survive the blanket `*.md` exclusion. LICENSE has no
 # extension and is never excluded; `licenses/` is a directory, likewise.
-# tests/server/license-contract.test.js pins all three.
+# tests/server/license-contract.test.js pins them all.
 COPY --from=builder --chown=node:node /workspace/rohy/LICENSE ./LICENSE
+COPY --from=builder --chown=node:node /workspace/rohy/LICENSE-ROHY ./LICENSE-ROHY
 COPY --from=builder --chown=node:node /workspace/rohy/NOTICE.md ./NOTICE.md
 COPY --from=builder --chown=node:node /workspace/rohy/licenses ./licenses
 COPY --from=builder --chown=node:node /workspace/dynajs /opt/dynajs

@@ -17,8 +17,9 @@
 //                                  format) so the in-app "what's new" surface
 //                                  has one source of truth.
 //
-//   GET /api/help/license        — the repo-root LICENSE and NOTICE.md as
-//                                  text, for the About dialog in Settings.
+//   GET /api/help/license        — the repo-root LICENSE (followed by the
+//                                  LICENSE-ROHY supplement) and NOTICE.md
+//                                  as text, for the About dialog in Settings.
 import express from 'express';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -107,7 +108,7 @@ router.get('/help/release-notes', authenticateToken, requireAuth, async (req, re
   }
 });
 
-// LICENSE and NOTICE.md only change on deploy — read them once. Both are
+// LICENSE, LICENSE-ROHY and NOTICE.md only change on deploy — read them once. All are
 // tracked files (present in a systemd checkout) and COPYed into the Docker
 // runtime image (deploy/docker/Dockerfile; NOTICE.md re-included in
 // .dockerignore).
@@ -136,9 +137,12 @@ async function readRepoFile(name) {
 router.get('/help/license', authenticateToken, requireAuth, async (req, res) => {
   try {
     if (!licenseCache) {
-      const [license, notice] = await Promise.all([readRepoFile('LICENSE'), readRepoFile('NOTICE.md')]);
+      const [license, supplement, notice] = await Promise.all([
+        readRepoFile('LICENSE'), readRepoFile('LICENSE-ROHY'), readRepoFile('NOTICE.md'),
+      ]);
       licenseCache = {
-        license: { title: licenseTitle(license), text: license },
+        // The supplement overrides parts of LICENSE, so the two are never shown apart.
+        license: { title: licenseTitle(license), text: `${license.trimEnd()}\n\n---\n\n${supplement}` },
         notice: { text: notice },
       };
     }

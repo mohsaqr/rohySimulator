@@ -198,6 +198,6 @@ The [documentation home](docs/index.md) organizes the full guides by role. The a
 
 Created by [Mohammed Saqr](https://www.saqr.me).
 
-Rohy is distributed under the [Carm Research License v1.4](LICENSE). Consult the licence for research, teaching and commercial-use terms. Third-party components are listed in [NOTICE.md](NOTICE.md), with their licence texts under [`licenses/`](licenses/) and [`OyonR/licenses/`](OyonR/licenses/).
+Rohy is distributed under the [Carm Research License v1.5](LICENSE) together with the [Rohy Additional Permission](LICENSE-ROHY). For non-commercial use, hosting Rohy and adding cases, content or modules is free and needs no notice. Changing the core code is also free, but email [saqr@saqr.me](mailto:saqr@saqr.me) before others use the modified version. Commercial use, use inside another product, rebranding and distributing modified copies need written permission. Third-party components are listed in [NOTICE.md](NOTICE.md), with their licence texts under [`licenses/`](licenses/) and [`OyonR/licenses/`](OyonR/licenses/).
 
 For licensing and institutional enquiries: [saqr@saqr.me](mailto:saqr@saqr.me).

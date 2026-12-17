@@ -1,91 +1,113 @@
-# Carm Research License v1.4
+# Carm Research License v1.5
 
-Copyright (c) 2025–2026 Professor Mohammed Saqr, PhD. All rights reserved.
+Copyright (c) 2025–2026 Professor Mohammed Saqr, PhD ("Licensor"). All rights reserved.
 https://saqr.me | saqr@saqr.me
 
-This License applies to Carm and all associated products, libraries, tools, and components in the Carm ecosystem (collectively, the "Software").
+This License applies to Carm, CarmNote, and all associated products, libraries, runtimes, source or object code, user interfaces, documentation, tools, and components in the Carm ecosystem, including any updates or patches thereto (collectively, the "Software").
+
+BY DOWNLOADING, INSTALLING, ACCESSING, COPYING, OR OTHERWISE USING THE SOFTWARE, YOU ("USER" OR "LICENSEE") AGREE TO BE BOUND BY THE TERMS OF THIS LICENSE. IF YOU ARE ACCEPTING THESE TERMS ON BEHALF OF AN INSTITUTION OR LEGAL ENTITY, YOU REPRESENT THAT YOU HAVE THE AUTHORITY TO BIND THAT ENTITY. IF YOU DO NOT AGREE TO THESE TERMS, DO NOT ACCESS OR USE THE SOFTWARE.
 
 ## DEFINITIONS
 
-"Non-commercial use" means use that is not intended for or directed toward commercial advantage or monetary compensation. It includes academic research, teaching and classroom use, personal learning, student coursework, and use by non-profit organizations and NGOs.
+"Non-commercial use" means use that is solely for academic, educational, charitable, or personal learning purposes and is not intended for, incidental to, or directed toward commercial advantage, internal business operations of a for-profit entity, or monetary compensation. It includes academic research, teaching and classroom use, personal learning, student coursework, and mission-related use by accredited non-profit organizations, public research institutes, and NGOs.
 
-Research and teaching carried out at an academic or non-profit institution is non-commercial regardless of how it is funded. Public grants, charitable funding, institutional funding, industry-sponsored or collaboratively funded projects, and industry-sponsored doctoral work all remain within this grant, and nothing here depends on whether or when the results are published.
+Research and teaching carried out directly by faculty, staff, or students at an accredited academic or non-profit institution is non-commercial regardless of how it is funded. Public grants, charitable funding, institutional funding, industry-sponsored or collaboratively funded projects, and industry-sponsored doctoral work conducted by academic personnel all remain within this grant, and nothing here depends on whether or when the results are published. However, this grant does not extend to any for-profit sponsor, corporate partner, or commercial collaborator participating in such a project; any direct installation, access, or execution of the Software by personnel of a for-profit entity requires a separate paid commercial license.
 
-Use is commercial, and requires a paid license, where the Software is used by or on behalf of a for-profit entity for its own business purposes, is incorporated into a product or service offered for a fee, or is used to deliver paid consulting or contract work. Where the character of a particular use is unclear, contact the copyright holder.
+Use is commercial, and requires a paid license, where the Software is: (a) used by or on behalf of a for-profit entity for its own internal research, analytics, R&D, or business purposes; (b) incorporated into, bundled with, or used to power a product, platform, or service offered for a fee or commercial inducement; or (c) used to deliver paid consulting, training, contract research, or contract work. Where the character of a particular use is unclear, the User must obtain written confirmation from the Licensor prior to such use.
 
 ## GRANT FOR RESEARCH AND EDUCATION
 
-Permission is hereby granted, free of charge, to use, copy, and distribute the Software for non-commercial purposes.
+Subject to strict and continuous compliance with this License, permission is hereby granted, free of charge, on a limited, non-exclusive, non-transferable, non-sublicensable, and revocable basis, to use, copy, and distribute unmodified copies of the Software solely for Non-commercial use.
 
-This grant is subject to the following conditions: (1) this License, the copyright notice, and the third-party notices required under THIRD-PARTY COMPONENTS shall be included in all copies of the Software; (2) attribution must be provided as set out in ATTRIBUTION AND CITATION below; and (3) the Software may not be sublicensed, resold, or offered as a service without written permission from the copyright holder.
+This grant is subject to the following conditions: (1) this License, the copyright notice, and the third-party notices required under THIRD-PARTY COMPONENTS shall be retained intact and included in all copies of the Software; (2) attribution must be provided as set out in ATTRIBUTION AND CITATION below; and (3) the Software may not be sublicensed, leased, resold, hosted for third parties, or offered as a managed, cloud, API, or software-as-a-service (SaaS) service, whether free or paid, without prior written permission from the Licensor.
 
-All outputs produced by the Software, including notebooks, reports, tables, charts, exports, and statistical results, are the user's own and may be freely shared, published, distributed, or otherwise used without restriction. The user assumes sole responsibility for the accuracy, interpretation, use, and distribution of such outputs.
+All substantive analytical outputs produced by the Software from the User's own input data, including notebooks, reports, tables, charts, exports, and statistical results ("Outputs"), are the User's own and may be freely shared, published, distributed, or otherwise used, subject to the attribution requirements herein and the restrictions under MACHINE LEARNING AND AUTOMATED PROCESSING. Where an exported Output artifact (such as a standalone CarmNote HTML file) embeds runtime code or components of the Software solely to render or reproduce that Output, redistribution of that unaltered artifact for scholarly verification or non-commercial sharing is permitted, provided all embedded copyright and license notices remain intact and the embedded code is not extracted for standalone use. The User assumes sole responsibility for the accuracy, interpretation, lawful processing of input data, use, and distribution of such Outputs.
 
-The copyright holder makes no representation regarding the correctness, completeness, reproducibility, or suitability of any analyses performed using the Software. Users are solely responsible for validating all results before publication, regulatory submission, clinical use, or other consequential decisions.
+The Licensor makes no representation regarding the correctness, completeness, reproducibility, statistical validity, or suitability of any analyses performed using the Software. Users are solely responsible for independently validating all results before publication, regulatory submission, policy formulation, clinical or medical use, or other consequential decisions.
 
 ## PAID LICENSE REQUIRED
 
-A separate paid license is required for any commercial use, including use in commercial products or services, consulting or contract work that generates revenue, and use by for-profit organizations for their own business purposes.
+A separate, prior written paid license is required for any commercial use, including use in commercial products or services, consulting or contract work that generates revenue (directly or indirectly), and any internal or external use by for-profit organizations.
 
-For the avoidance of doubt, research and teaching at an academic or non-profit institution does not require a paid license by reason of its funding source. Industry-sponsored, collaboratively funded, and jointly funded academic projects fall within the free grant.
+For the avoidance of doubt, research and teaching executed by personnel of an academic or non-profit institution does not require a paid license by reason of its funding source. Industry-sponsored, collaboratively funded, and jointly funded academic projects fall within the free grant solely with respect to the academic or non-profit institution's own personnel and students.
 
-Embedding, repurposing, or integrating the Software or its components into other software, platforms, or products requires explicit written approval from the copyright holder, whether or not the resulting work is distributed commercially.
+Embedding, wrapping, repurposing, or integrating the Software or any of its components into other software, web applications, pipelines, platforms, or products requires explicit prior written approval from the Licensor, whether or not the resulting work is distributed commercially or open-sourced.
 
 ## INTELLECTUAL PROPERTY
 
-The Software, including its source code, algorithms, architecture, design, and documentation, is and shall remain the sole property of Professor Mohammed Saqr, subject only to the rights of third parties in the components identified under THIRD-PARTY COMPONENTS. No rights, title, or interest are transferred except the limited license granted herein.
+The Software, including its source and object code, algorithms, analytical workflows, architecture, user interface, design, trademarks ("Carm" and "CarmNote"), and documentation, is and shall remain the sole and exclusive property of Professor Mohammed Saqr, subject only to the rights of third parties in the components identified under THIRD-PARTY COMPONENTS. No rights, title, or interest are transferred or implied except the limited license expressly granted herein. All rights not expressly granted are reserved by the Licensor.
 
-Reverse engineering, decompilation, disassembly, translation, modification, circumvention of technical protection measures, or any other attempt to derive, reconstruct, or extract the source code, algorithms, architecture, or underlying implementation of the Software is prohibited, except to the extent such restriction is prohibited by applicable law.
+Reverse engineering, decompilation, disassembly, unminifying, obfuscation removal, translation, modification, circumvention of technical protection or license-enforcement measures, or any other attempt to derive, reconstruct, or extract the source code, algorithms, architecture, or underlying implementation of the Software is strictly prohibited, except solely to the minimum extent that such activity is expressly permitted by mandatory applicable law (such as Article 6 of EU Directive 2009/24/EC for interoperability) notwithstanding contractual prohibition, and provided the User first requests the necessary interoperability information from the Licensor in writing.
 
-Creating derivative works based on the Software, and extracting or reusing any portion of the Software — including individual functions, algorithms, numerical constants, coefficients, or parameter values — in any other software, library, or service, is prohibited without written permission, except to the extent such restriction is prohibited by applicable law.
+Creating derivative works based on the Software, building competing software that replicates the distinctive architecture or implementation of the Software, and extracting or reusing any portion of the Software — including individual functions, algorithms, stylesheets, UI layouts, numerical constants, coefficients, or parameter values — in any other software, library, or service, is prohibited without prior written permission, except to the extent such restriction is prohibited by mandatory applicable law.
 
 ## MACHINE LEARNING AND AUTOMATED PROCESSING
 
-The Software and its source code may not be used to train, fine-tune, or evaluate machine-learning models, nor incorporated into any dataset assembled for that purpose, without written permission from the copyright holder.
+Neither the Software, its source or object code, its documentation, nor any synthetic datasets or systematic input-output pairs generated through automated or programmatic querying of the Software, may be used to train, fine-tune, distill, benchmark, align, or evaluate machine-learning or artificial intelligence models (including large language models and code-generation models), nor scraped or incorporated into any dataset or retrieval system (RAG) assembled for that purpose, without explicit prior written permission from the Licensor.
 
-This restriction applies to the Software itself. It does not apply to outputs the user generates by running the Software on the user's own data, which remain governed by the GRANT FOR RESEARCH AND EDUCATION above.
+This restriction applies to the Software and to systematic extraction of its functional behavior. It does not prohibit a User from applying standard statistical or machine-learning analyses to genuine research Outputs generated by running the Software on the User's own substantive research data, which remain governed by the GRANT FOR RESEARCH AND EDUCATION above.
 
 ## THIRD-PARTY COMPONENTS
 
-The Software incorporates third-party open-source components that remain the property of their respective authors and are licensed under their own terms. Those terms are reproduced in the distributed artifacts, and nothing in this License limits the rights granted, or the obligations imposed, by them.
+The Software incorporates third-party open-source components that remain the property of their respective authors and are licensed under their own terms. Those terms are reproduced in the distributed artifacts, and nothing in this License limits the rights granted, or the obligations imposed, by them with respect to those standalone third-party components.
 
 As of this version, the distributed CarmNote artifacts incorporate D3.js (https://d3js.org), licensed under the ISC License, Copyright 2010–2026 Mike Bostock and Copyright 2018–2021 Observable, Inc.
 
 ## ATTRIBUTION AND CITATION
 
-Any publication or report presenting results generated by the Software must acknowledge it as: "Analysis performed using Carm (https://saqr.me)".
+Any publication, preprint, thesis, presentation, or report presenting results generated in whole or in part by the Software must visibly acknowledge it as: "Analysis performed using Carm (https://saqr.me)".
 
-Where the work makes substantive use of CarmNote, the following citation should also be included:
+Where the work makes substantive use of CarmNote, the following academic citation must also be included:
 
 Saqr, M., & Lopez-Pernas, S. (2026). CarmNote: A Portable, Reproducible, Single-File Computational Software Purely in JavaScript. The 26th International Symposium on Computers in Education (SIIE 2026).
 
+The User may not use the name of the Licensor or the Software to imply endorsement, verification, or sponsorship of the User's findings without prior written consent.
+
 ## TERMINATION
 
-This License terminates automatically upon violation of its terms. Upon termination, the user must cease all use and destroy all copies.
+This License terminates immediately and automatically without notice upon any breach of the PAID LICENSE REQUIRED, INTELLECTUAL PROPERTY, or MACHINE LEARNING AND AUTOMATED PROCESSING sections. For unintentional, minor breaches of attribution or notice requirements under GRANT FOR RESEARCH AND EDUCATION or ATTRIBUTION AND CITATION, this License shall terminate automatically if the User fails to cure such breach within fourteen (14) days of becoming aware of it or receiving notice from the Licensor.
 
-The DEFINITIONS, INTELLECTUAL PROPERTY, MACHINE LEARNING AND AUTOMATED PROCESSING, THIRD-PARTY COMPONENTS, DISCLAIMER, SEVERABILITY, and GOVERNING LAW sections survive termination of this License.
+Upon termination, the User must immediately cease all use of the Software and destroy all copies in their possession or control (excluding already-published scholarly Outputs, provided required attributions are retroactively corrected where feasible).
+
+The DEFINITIONS, INTELLECTUAL PROPERTY, MACHINE LEARNING AND AUTOMATED PROCESSING, THIRD-PARTY COMPONENTS, TERMINATION, DISCLAIMER AND LIMITATION OF LIABILITY, INDEMNIFICATION, SEVERABILITY, GOVERNING LAW, and GENERAL PROVISIONS sections survive termination of this License.
 
 ## AMENDMENTS
 
-The copyright holder reserves the right to amend the terms of this License. Any such amendments shall apply prospectively to copies of the Software obtained or updated after the effective date of the amendment. Prior versions shall remain governed by the License terms in effect at the time of acquisition.
+The Licensor reserves the right to amend the terms of this License at any time for future releases or distributions. Any such amendments shall apply prospectively to copies of the Software obtained, downloaded, or updated after the effective date of the amendment. Prior versions already lawfully obtained by the User shall remain governed by the License terms in effect at the time of acquisition, unless the User upgrades to or uses a newer version.
 
-## DISCLAIMER
+## DISCLAIMER AND LIMITATION OF LIABILITY
 
-THE SOFTWARE IS PROVIDED "AS IS," WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES, OR FOR ANY LOSS OF DATA, PROFITS, OR BUSINESS INTERRUPTION, ARISING FROM OR RELATED TO THE USE OF THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. THE COPYRIGHT HOLDER HAS NO OBLIGATION TO PROVIDE SUPPORT, MAINTENANCE, OR UPDATES.
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, RELIABILITY, AND NON-INFRINGEMENT.
 
-The Software is under active development and continuous improvement. Features, functionality, interfaces, algorithms, and documentation may be added, modified, improved, or discontinued without notice, and some functionality may be experimental or subject to change. Users are responsible for validating the suitability and accuracy of the Software and any results produced for their intended use.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES, OR FOR ANY LOSS OF DATA, REVENUE, PROFITS, REPUTATION, RESEARCH INTEGRITY, OR BUSINESS INTERRUPTION, ARISING FROM OR RELATED TO THE USE OF OR INABILITY TO USE THE SOFTWARE, UNDER ANY THEORY OF LIABILITY (WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, OR OTHERWISE), EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE EXTENT ANY LIABILITY CANNOT BE FULLY EXCLUDED UNDER MANDATORY APPLICABLE LAW (SUCH AS LIABILITY FOR WILLFUL MISCONDUCT OR GROSS NEGLIGENCE UNDER FINNISH LAW), THE LICENSOR'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATED TO THIS LICENSE SHALL NOT EXCEED ZERO EUROS (EUR 0.00) OR, WHERE A PAID LICENSE APPLIES, THE FEES ACTUALLY PAID BY THE USER TO THE LICENSOR IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM.
+
+THE LICENSOR HAS NO OBLIGATION TO PROVIDE SUPPORT, MAINTENANCE, BUG FIXES, OR UPDATES.
+
+The Software is under active development and continuous improvement. Features, functionality, interfaces, algorithms, and documentation may be added, modified, improved, or discontinued without notice, and some functionality may be experimental or subject to change. Users are solely responsible for validating the suitability and accuracy of the Software and any results produced for their intended use.
+
+## INDEMNIFICATION
+
+To the maximum extent permitted by applicable law, the User agrees to indemnify, defend, and hold harmless the Licensor from and against any third-party claims, liabilities, damages, losses, and expenses (including reasonable legal fees) arising out of or connected with: (a) the User's breach of this License; (b) the User's Outputs, publications, clinical, regulatory, or business decisions based on the Software; or (c) any violation of applicable data-protection, privacy, or intellectual property laws in connection with data processed by the User using the Software.
 
 ## SEVERABILITY
 
-If any provision of this License is held invalid or unenforceable in any jurisdiction, that provision shall be modified to the minimum extent necessary to make it enforceable, or severed if modification is not possible. The remaining provisions shall continue in full force and effect, and the invalidity of a provision in one jurisdiction shall not affect its validity in any other.
+If any provision of this License is held invalid or unenforceable in any jurisdiction, that provision shall be modified (or interpreted) to the minimum extent necessary to make it enforceable while preserving its original economic and legal intent, or severed if modification is not possible. The remaining provisions shall continue in full force and effect, and the invalidity of a provision in one jurisdiction shall not affect its validity in any other.
 
-## GOVERNING LAW
+## GOVERNING LAW AND DISPUTE RESOLUTION
 
-This License is governed by the laws of Finland, excluding its conflict-of-laws rules and the United Nations Convention on Contracts for the International Sale of Goods. The courts of Finland shall have exclusive jurisdiction over any dispute arising under it, without prejudice to any mandatory consumer or statutory protections available to the user under the law of their place of residence.
+This License is governed by and construed in accordance with the laws of Finland, excluding its conflict-of-laws rules and the United Nations Convention on Contracts for the International Sale of Goods (CISG). The District Court of North Karelia (Pohjois-Karjalan käräjäoikeus), Finland, shall have exclusive jurisdiction as the court of first instance over any dispute arising under or in connection with this License, without prejudice to any mandatory consumer or statutory protections available to an individual non-commercial User under the law of their habitual residence. Notwithstanding the foregoing, the Licensor shall have the right to seek injunctive, equitable, or provisional relief in any court of competent jurisdiction worldwide to prevent or halt unauthorized use or infringement of Intellectual Property.
+
+## GENERAL PROVISIONS
+
+No Waiver: Failure or delay by the Licensor to enforce any provision of this License shall not constitute a waiver of future enforcement of that or any other provision. Any waiver must be in writing and signed by the Licensor.
+
+Assignment: The User may not assign or transfer this License or any rights hereunder without the Licensor's prior written consent. The Licensor may freely assign this License.
+
+Entire Agreement: This License constitutes the entire agreement between the Licensor and the User regarding the non-commercial use of the Software and supersedes all prior understandings or representations, unless superseded by a separate, signed written commercial or institutional license agreement with the Licensor.
 
 ## CONTACT
 
-For paid licensing, institutional agreements, or inquiries:
+For paid commercial licensing, institutional agreements, permissions, or inquiries:
 
 Professor Mohammed Saqr, PhD
 https://saqr.me

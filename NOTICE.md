@@ -1,8 +1,11 @@
 # Third-party notices
 
-rohy's source code is released under the **Carm Research License v1.4** — the
+rohy's source code is released under the **Carm Research License v1.5** — the
 full text is embedded at [`LICENSE`](LICENSE), synced from the canonical
-[mohsaqr/carm-license](https://github.com/mohsaqr/carm-license) repository.
+[mohsaqr/carm-license](https://github.com/mohsaqr/carm-license) repository —
+together with the **Rohy Additional Permission** at
+[`LICENSE-ROHY`](LICENSE-ROHY), which applies to rohy only and prevails where
+the two conflict. Both texts must travel with every copy.
 
 That license requires third-party notices to travel with every copy of the
 Software, and the canonical repository states plainly that *"redistributed
@@ -30,14 +33,15 @@ or its link here, so a new dependency cannot ship without a notice.
 
 | Component | License | Embedded text (this artifact) | Latest upstream |
 |---|---|---|---|
-| rohy | Carm Research License v1.4 | [`LICENSE`](LICENSE) | [always current](https://raw.githubusercontent.com/mohsaqr/carm-license/main/LICENSE.txt) · [repo](https://github.com/mohsaqr/carm-license) |
+| rohy | Carm Research License v1.5 + Rohy Additional Permission | [`LICENSE`](LICENSE) + [`LICENSE-ROHY`](LICENSE-ROHY) | [always current](https://raw.githubusercontent.com/mohsaqr/carm-license/main/LICENSE.txt) · [repo](https://github.com/mohsaqr/carm-license) |
 | Carm ecosystem notices | (various) | [`licenses/carm-ecosystem-third-party-notices.txt`](licenses/carm-ecosystem-third-party-notices.txt) | [always current](https://raw.githubusercontent.com/mohsaqr/carm-license/main/THIRD-PARTY-NOTICES.txt) |
 
-Free for research, teaching, personal learning and non-profit use — including
-industry-funded and collaboratively funded academic work, which v1.4 places
-explicitly inside the free grant regardless of funding source. A paid license
-is required for commercial use. Outputs you generate by running rohy on your
-own data are entirely yours.
+Free for research, teaching, personal learning and non-profit use, including
+industry-funded academic work carried out by the institution's own staff and
+students. Hosting rohy and adding cases, content or modules needs no notice;
+changing the core code needs an email to saqr@saqr.me before others use the
+modified version. Commercial use and use inside another product need a written
+license. The two texts above are authoritative; this paragraph is a summary.
 
 The Carm ecosystem notices are carried **here at the root**, not referenced
 inside `OyonR/`, because they are rohy's own obligation as a Carm ecosystem
@@ -71,7 +75,7 @@ with the first, which is how a license file goes stale.
 
 | Component | License | Embedded text (carried in place) |
 |---|---|---|
-| Oyon itself | Carm Research License v1.4 | [`OyonR/LICENSE`](OyonR/LICENSE) · [`OyonR/NOTICE.md`](OyonR/NOTICE.md) |
+| Oyon itself | Carm Research License, version 1.4 in the vendored copy | [`OyonR/LICENSE`](OyonR/LICENSE) · [`OyonR/NOTICE.md`](OyonR/NOTICE.md) |
 | ONNX Runtime Web | MIT | [`OyonR/licenses/onnxruntime-web.LICENSE.txt`](OyonR/licenses/onnxruntime-web.LICENSE.txt) |
 | `@mediapipe/tasks-vision` | Apache-2.0 | [`OyonR/licenses/mediapipe.LICENSE.txt`](OyonR/licenses/mediapipe.LICENSE.txt) |
 | Silero VAD | MIT | [`OyonR/licenses/silero-vad.LICENSE.txt`](OyonR/licenses/silero-vad.LICENSE.txt) |

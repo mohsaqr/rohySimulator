@@ -47,7 +47,7 @@
  */
 
 /** The Carm Research License version rohy ships. Bump deliberately. */
-export const CARM_LICENSE_VERSION = '1.4';
+export const CARM_LICENSE_VERSION = '1.5';
 
 const CARM_REPO = 'https://raw.githubusercontent.com/mohsaqr/carm-license';
 

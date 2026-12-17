@@ -129,7 +129,7 @@ export default function AuthLayout({ children, onOpenTerms = null }) {
                         <a href="mailto:saqr@saqr.me" className="hover:text-neutral-400 transition-colors">saqr@saqr.me</a>
                     </p>
                     <p>
-                        Carm Research License v1.4 · © 2025–2026
+                        Carm Research License v1.5 · © 2025–2026
                         {onOpenTerms && (
                             <>
                                 {' · '}

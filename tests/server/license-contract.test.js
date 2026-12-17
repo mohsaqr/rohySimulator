@@ -112,6 +112,34 @@ describe('license contract', () => {
         });
     });
 
+    describe('the Rohy Additional Permission', () => {
+        // Kept apart from LICENSE because license:sync rewrites LICENSE from the
+        // canonical tag on every build and would erase an appended supplement.
+        const supplement = read('LICENSE-ROHY');
+
+        it('supplements the license version the manifest pins', () => {
+            // A LICENSE bump without reviewing the supplement would leave it
+            // overriding clauses of a version rohy no longer ships.
+            expect(supplement).toContain(`Carm Research License v${CARM_LICENSE_VERSION}`);
+        });
+
+        it('keeps every clause', () => {
+            const clauses = supplement.match(/^\*\*\([a-z]\) [^*]+\*\*/gm);
+            expect(clauses).toEqual([
+                '**(a) Hosting and content.**',
+                '**(b) Modules.**',
+                '**(c) Core modification.**',
+                '**(d) Commercial use.**',
+                '**(e) Integration.**',
+                '**(f) Distribution and branding.**',
+            ]);
+        });
+
+        it.each(['README.md', 'NOTICE.md'])('is linked from %s', (file) => {
+            expect(read(file)).toContain('(LICENSE-ROHY)');
+        });
+    });
+
     describe('first-party Carm ecosystem code', () => {
         it.each(FIRST_PARTY_VENDORED.map((entry) => [entry.id, entry]))(
             '%s is declared and covered by LICENSE',
@@ -238,7 +266,7 @@ describe('license contract', () => {
         const dockerfile = read('deploy/docker/Dockerfile');
         const dockerignore = read('.dockerignore');
 
-        it.each(['LICENSE', 'NOTICE.md', 'licenses'])('COPYs %s into the runtime stage', (file) => {
+        it.each(['LICENSE', 'LICENSE-ROHY', 'NOTICE.md', 'licenses'])('COPYs %s into the runtime stage', (file) => {
             expect(
                 dockerfile.includes(`/workspace/rohy/${file} ./${file}`),
                 `deploy/docker/Dockerfile must COPY ${file} into the runtime stage`,

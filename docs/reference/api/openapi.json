@@ -7534,7 +7534,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/help-routes.js:153",
+        "x-rohy-source": "server/routes/help-routes.js:157",
         "x-rohy-auth": [
           "authenticateToken",
           "requireAuth"
@@ -7569,7 +7569,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/help-routes.js:136",
+        "x-rohy-source": "server/routes/help-routes.js:137",
         "x-rohy-auth": [
           "authenticateToken",
           "requireAuth"
@@ -7604,7 +7604,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/help-routes.js:91",
+        "x-rohy-source": "server/routes/help-routes.js:92",
         "x-rohy-auth": [
           "authenticateToken",
           "requireAuth"
