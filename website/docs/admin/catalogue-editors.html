@@ -6,12 +6,22 @@
     <title>Lab &amp; medication editors · Rohy docs</title>
     <meta name="description" content="Use the catalogue editors to add and curate the lab tests and medications trainees can order. Two surfaces sit over the same data for the duration of the catalogue migration. Pi…">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/admin/catalogue-editors.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Lab &amp; medication editors · Rohy docs">
     <meta property="og:description" content="Use the catalogue editors to add and curate the lab tests and medications trainees can order. Two surfaces sit over the same data for the duration of the catalogue migration. Pi…">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/admin/catalogue-editors.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab &amp; medication editors · Rohy docs">
+    <meta name="twitter:description" content="Use the catalogue editors to add and curate the lab tests and medications trainees can order. Two surfaces sit over the same data for the duration of the catalogue migration. Pi…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/admin/catalogue-editors.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/admin/catalogue-editors.html","name":"Lab & medication editors · Rohy docs","description":"Use the catalogue editors to add and curate the lab tests and medications trainees can order. Two surfaces sit over the same data for the duration of the catalogue migration. Pi…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Admin","item":"https://mohsaqr.github.io/rohySimulator/docs/admin/"},{"@type":"ListItem","position":4,"name":"Lab & medication editors","item":"https://mohsaqr.github.io/rohySimulator/docs/admin/catalogue-editors.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +108,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -116,8 +128,16 @@
                     <a href="catalogue-editors.html" aria-current="page">Lab &amp; medication editors</a>
                     <a href="voice-providers.html">Voice / TTS providers</a>
                     <a href="pathology-slides.html">Pathology slides</a>
+                    <a href="case-packages.html">Case packages</a>
                     <a href="multi-tenant.html">Multi-tenant operations</a>
                     <a href="system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -176,6 +196,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -187,7 +208,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -202,6 +225,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -212,13 +237,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -246,8 +275,8 @@ of the catalogue migration. Pick the right one for the task.</p>
 <tbody><tr>
 <td><code>/api/master/*</code></td>
 <td>Legacy settings editors</td>
-<td>educator and above</td>
-<td>Scope-blind: writes are global to the tenant data set.</td>
+<td>writes need a platform admin (an admin in the platform tenant)</td>
+<td>Scope-blind: writes are global.</td>
 </tr>
 <tr>
 <td><code>/api/catalogue/*</code></td>
@@ -256,8 +285,9 @@ of the catalogue migration. Pick the right one for the task.</p>
 <td>Scope-aware: students may add to their own scope; search proxies live here.</td>
 </tr>
 </tbody></table></div>
-<p>Both are reachable from <strong>Settings → Lab Tests</strong> and
-<strong>Settings → Medications</strong>. Endpoints:
+<p>The editors are <strong>Settings → Lab Database</strong> and <strong>Settings → Medications</strong>.
+The Lab Database editor writes through <code>/api/labs/*</code>, which also requires a
+platform admin. Endpoints:
 <a href="../reference/api/catalogue.html">catalogue API reference</a> and the
 <code>master/*</code> endpoints in the <a href="../reference/api/admin.html">admin API reference</a>.</p>
 <h2 id="the-scope-model">The scope model</h2>
@@ -289,12 +319,12 @@ requires the <code>/promote</code> path.</p>
 greyed/absent edit button on a Curated row is expected for non-admins.</p>
 <h2 id="add-or-edit-a-lab-test">Add or edit a lab test</h2>
 <ol>
-<li>Open <strong>Settings → Lab Tests</strong>.</li>
+<li>Open <strong>Settings → Lab Database</strong>.</li>
 <li>Use <strong>Add Test</strong> to create one, or pick a row to edit.</li>
-<li>Set the clinical fields: test code, name, group, specimen type,
-reference range, critical thresholds, unit, and
-<strong>turnaround minutes</strong> (defaults to the platform default if left
-blank; see <a href="platform-settings.html">Platform settings</a>).</li>
+<li>Set the fields: test name, group, category (male, female or both),
+normal minimum and maximum, unit, and optional normal sample values.
+Turnaround is not set here; educators set it per case (see
+<a href="platform-settings.html">Platform settings</a>).</li>
 <li>Save. You can also <strong>Import Lab Tests from CSV</strong> for bulk loads.</li>
 </ol>
 <h2 id="add-or-edit-a-medication">Add or edit a medication</h2>
@@ -361,8 +391,8 @@ Promote to <strong>tenant</strong> only when a class will rely on it, and reserv
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

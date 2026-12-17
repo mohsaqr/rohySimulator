@@ -3,15 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Installing Rohy · Rohy docs</title>
-    <meta name="description" content="This document covers putting Rohy on a machine: local dev, single classroom box, multi-user systemd install, Docker, and air-gapped sites. Once installed, see DEPLOY.md for prod…">
+    <title>Installing Rohy (docs) · Rohy docs</title>
+    <meta name="description" content="Installing Rohy. This document covers putting Rohy on a machine: local dev, single classroom box, multi-user systemd install, Docker, and air-gapped sites. Once installed, see DEPLOY.md for prod… (docs/INSTALL.md)">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/INSTALL.html">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 
-    <meta property="og:title" content="Installing Rohy · Rohy docs">
-    <meta property="og:description" content="This document covers putting Rohy on a machine: local dev, single classroom box, multi-user systemd install, Docker, and air-gapped sites. Once installed, see DEPLOY.md for prod…">
-    <meta property="og:image" content="../assets/patient-room.jpg">
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="Installing Rohy (docs) · Rohy docs">
+    <meta property="og:description" content="Installing Rohy. This document covers putting Rohy on a machine: local dev, single classroom box, multi-user systemd install, Docker, and air-gapped sites. Once installed, see DEPLOY.md for prod… (docs/INSTALL.md)">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/INSTALL.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Installing Rohy (docs) · Rohy docs">
+    <meta name="twitter:description" content="Installing Rohy. This document covers putting Rohy on a machine: local dev, single classroom box, multi-user systemd install, Docker, and air-gapped sites. Once installed, see DEPLOY.md for prod… (docs/INSTALL.md)">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/INSTALL.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/INSTALL.html","name":"Installing Rohy (docs) · Rohy docs","description":"Installing Rohy. This document covers putting Rohy on a machine: local dev, single classroom box, multi-user systemd install, Docker, and air-gapped sites. Once installed, see DEPLOY.md for prod… (docs/INSTALL.md)","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Installing Rohy","item":"https://mohsaqr.github.io/rohySimulator/docs/INSTALL.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +60,7 @@
         <h1>Installing Rohy</h1>
         <nav class="subnav" aria-label="On this page">
             <span class="subnav-label">On this page</span>
+            <a href="#quick-start-docker-about-five-minutes">Quick start (Docker, about five minutes)</a>
             <a href="#choose-a-path">Choose a path</a>
             <a href="#prerequisites">Prerequisites</a>
             <a href="#published-release-recommended">Published release (recommended)</a>
@@ -107,6 +118,8 @@
                     <a href="educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="educator/assigning-cases.html">Assigning cases</a>
                     <a href="educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="educator/pathology-cases.html">Building a pathology case</a>
                     <a href="educator/agents.html">Agent personas</a>
                     <a href="educator/scenarios.html">Scenario timelines</a>
                     <a href="educator/languages.html">Languages &amp; multilingual cases</a>
@@ -125,8 +138,16 @@
                     <a href="admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="admin/pathology-slides.html">Pathology slides</a>
+                    <a href="admin/case-packages.html">Case packages</a>
                     <a href="admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="admin/system-logs.html">System logs</a>
+                    <a href="licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="licence.html">Licence &amp; permitted use</a>
+                    <a href="product/index.html">Product overview</a>
+                    <a href="security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -185,6 +206,7 @@
                     <summary>Other documents</summary>
                     <a href="ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="audits/index.html">Audits</a>
+                    <a href="audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="changelog.html">Changelog</a>
@@ -196,7 +218,9 @@
                     <a href="design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="design/index.html">Design</a>
+                    <a href="design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -211,6 +235,8 @@
                     <a href="reference/api/agents.html">agents API</a>
                     <a href="reference/api/analytics.html">analytics API</a>
                     <a href="reference/api/auth.html">auth API</a>
+                    <a href="reference/api/case-course.html">case-course API</a>
+                    <a href="reference/api/case-packages.html">case-packages API</a>
                     <a href="reference/api/cases.html">cases API</a>
                     <a href="reference/api/catalogue.html">catalogue API</a>
                     <a href="reference/api/cohorts.html">cohorts API</a>
@@ -221,13 +247,17 @@
                     <a href="reference/api/notification.html">notification API</a>
                     <a href="reference/api/orders.html">orders API</a>
                     <a href="reference/api/oyon.html">oyon API</a>
+                    <a href="reference/api/pathology-read.html">pathology-read API</a>
                     <a href="reference/api/patient-record.html">patient-record API</a>
+                    <a href="reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="reference/api/plugins.html">plugins API</a>
                     <a href="reference/api/proxy.html">proxy API</a>
                     <a href="reference/api/registration.html">registration API</a>
+                    <a href="reference/api/report.html">report API</a>
                     <a href="reference/api/sessions.html">sessions API</a>
                     <a href="reference/api/surveys.html">surveys API</a>
                     <a href="reference/api/tenants.html">tenants API</a>
+                    <a href="reference/api/terms.html">terms API</a>
                     <a href="reference/api/treatments-library.html">treatments-library API</a>
                     <a href="reference/api/uploads.html">uploads API</a>
                     <a href="reference/api/users.html">users API</a>
@@ -245,6 +275,55 @@ sites. Once installed, see <a href="DEPLOY.html">DEPLOY.md</a> for production
 hardening (TLS, reverse proxy, env, security checklist) and
 <a href="UPDATING.html">UPDATING.md</a> for ongoing upgrades.</p>
 <hr>
+<h2 id="quick-start-docker-about-five-minutes">Quick start (Docker, about five minutes)</h2>
+<p>The shortest path runs the published image. You need Docker with Compose v2
+(Docker Desktop on macOS or Windows, Docker Engine on Linux), ports 80 and 443
+free, and no clone or build (on Windows, run the commands in WSL or Git Bash):</p>
+<pre><code class="language-bash">mkdir rohy &amp;&amp; cd rohy
+curl -fsSLO https://raw.githubusercontent.com/mohsaqr/rohySimulator/main/deploy/docker/compose.image.yml
+curl -fsSLO https://raw.githubusercontent.com/mohsaqr/rohySimulator/main/deploy/docker/Caddyfile
+cat &gt; .env &lt;&lt;EOF
+ROHY_HOSTNAME=localhost
+ROHY_ADMIN_USERNAME=admin
+ROHY_ADMIN_PASSWORD=Rohy-$(openssl rand -hex 12)-Aa1
+EOF
+docker compose -f compose.image.yml up -d
+grep ROHY_ADMIN_PASSWORD .env        # your first admin password
+</code></pre>
+<p>The first start downloads about 1.2 GB (the compressed image) and takes a
+minute or two to become healthy (<code>docker compose -f compose.image.yml ps</code>).
+Then:</p>
+<ol>
+<li><p><strong>Open <a href="https://localhost/rohy/">https://localhost/rohy/</a>.</strong> Caddy serves it with a certificate from
+its own internal authority, so the browser warns once; accept it for a
+local trial (the comments in the <code>Caddyfile</code> explain trusting that CA or
+switching to Let&#39;s Encrypt).</p>
+</li>
+<li><p><strong>Log in as <code>admin</code></strong> with the password from <code>.env</code>. That account is
+created on the first boot only, while the database is empty. After the
+first login you may delete the <code>ROHY_ADMIN_PASSWORD</code> line; it is never
+applied again.</p>
+</li>
+<li><p><strong>Configure the AI engine.</strong> The Platform setup wizard opens for the admin;
+its <strong>AI engine</strong> step takes an LLM provider (OpenAI, Anthropic,
+OpenRouter, Groq, Together AI, Azure OpenAI, a local LM Studio or Ollama, or
+any OpenAI-compatible server), a model and a key. <strong>Until this is done the
+virtual patients cannot talk.</strong> Details: <a href="ADMIN_FIRST_RUN.html">ADMIN_FIRST_RUN.md</a>.</p>
+</li>
+<li><p><strong>Install the imaging content</strong> if you use the PACS and Pathology rooms
+(about 780 MB, verified by SHA-256):</p>
+<pre><code class="language-bash">docker compose -f compose.image.yml exec rohy npm run setup:content
+docker compose -f compose.image.yml restart rohy
+</code></pre>
+</li>
+</ol>
+<p>For a server with a real hostname, set <code>ROHY_HOSTNAME</code> to it and see
+<a href="#docker">§ Docker</a> for TLS. To upgrade later:
+<code>docker compose -f compose.image.yml pull &amp;&amp; docker compose -f compose.image.yml up -d</code>.
+If ports 80/443 are taken, add <code>CADDY_HTTP_PORT=8080</code>, <code>CADDY_HTTPS_PORT=8443</code>
+and <code>FRONTEND_URL=https://localhost:8443/rohy</code> to <code>.env</code> and open
+<a href="https://localhost:8443/rohy/">https://localhost:8443/rohy/</a>.</p>
+<hr>
 <h2 id="choose-a-path">Choose a path</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -256,8 +335,8 @@ hardening (TLS, reverse proxy, env, security checklist) and
 </thead>
 <tbody><tr>
 <td><strong>Pre-built release</strong> (fastest)</td>
-<td><a href="#published-release-recommended">§ Published release</a></td>
-<td><code>docker pull ghcr.io/mohsaqr/rohy:latest</code>: image already built, models baked in</td>
+<td><a href="#quick-start-docker-about-five-minutes">§ Quick start</a>, <a href="#published-release-recommended">§ Published release</a></td>
+<td><code>docker compose -f compose.image.yml up -d</code>: image already built, models baked in</td>
 </tr>
 <tr>
 <td><strong>Local dev</strong> (your laptop)</td>
@@ -267,7 +346,7 @@ hardening (TLS, reverse proxy, env, security checklist) and
 <tr>
 <td><strong>Single machine</strong> (lab / classroom)</td>
 <td><a href="#single-machine-local-install">§ Local install</a></td>
-<td><code>bash deploy/local-install.sh</code>: runs as your user, no root needed</td>
+<td><code>bash deploy/local-install.sh</code>: runs as your user, no root, no Docker</td>
 </tr>
 <tr>
 <td><strong>Linux + systemd</strong> (multi-user prod)</td>
@@ -277,7 +356,7 @@ hardening (TLS, reverse proxy, env, security checklist) and
 <tr>
 <td><strong>Docker (build from source)</strong></td>
 <td><a href="#docker">§ Docker</a></td>
-<td><code>docker compose -f deploy/docker/compose.yml up -d --build</code>: Caddy auto-TLS, persistent volumes</td>
+<td><code>docker compose -f deploy/docker/compose.yml up -d --build</code>: Caddy TLS, named volumes</td>
 </tr>
 <tr>
 <td><strong>Air-gapped</strong> (no internet on target)</td>
@@ -285,27 +364,20 @@ hardening (TLS, reverse proxy, env, security checklist) and
 <td>One signed tarball, sha256-verified, platform-stamped</td>
 </tr>
 </tbody></table></div>
-<p>After any path → <a href="#imaging-content">§ Imaging content</a> (advanced channel only),
-then <a href="#first-boot">§ First boot</a> and <a href="#smoke-verify">§ Smoke verify</a>.</p>
+<p>After any path → <a href="#first-boot">§ First boot</a> (first admin, <strong>AI engine</strong>),
+<a href="#imaging-content">§ Imaging content</a> and <a href="#smoke-verify">§ Smoke verify</a>.</p>
 <h3 id="which-channel">Which channel</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>tag</th>
-<th>what it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>current</code></td>
-<td>the stable, <strong>pre-plugin</strong> build: no PACS, Pathology or ECG rooms</td>
-</tr>
-<tr>
-<td><code>advanced</code></td>
-<td>those rooms included; needs imaging content installed (below)</td>
-</tr>
-</tbody></table></div>
-<p>Take <code>current</code> if you do not teach imaging. There is nothing to install and
-nothing below applies to you.</p>
+<p>There is one: the <code>current</code> tag. It includes the PACS, Pathology and ECG
+rooms. The <code>advanced</code> tag is kept on the same commit for installs that
+already follow it; it is no longer a different build.</p>
+<p>A plugin room shows only on a case that has material for it: Pathology
+needs a slide or gross photograph, ECG an ECG document. PACS opens on a case
+with imaging studies <strong>or</strong> once a learner orders imaging, and the default
+case orders four, so it appears on the first case. An educator can also
+switch any room off for a case in the case wizard&#39;s Rooms step.</p>
+<p>If you do not teach imaging, set <code>ROHY_STARTER_CONTENT=off</code> (see below).
+The PACS room then reports that no content is configured instead of showing
+starter studies.</p>
 <hr>
 <h2 id="prerequisites">Prerequisites</h2>
 <div class="table-wrap"><table>
@@ -319,7 +391,7 @@ nothing below applies to you.</p>
 <tbody><tr>
 <td><strong>Node.js</strong></td>
 <td>22.x (LTS)</td>
-<td>Express 5 + Vite 7 require ≥20. Rohy targets 22</td>
+<td>Vite 7 requires 20.19+ or 22.12+. Rohy targets 22. Not needed for the Docker paths</td>
 </tr>
 <tr>
 <td><strong>npm</strong></td>
@@ -366,8 +438,11 @@ this Rohy checkout:</p>
 </code></pre>
 <p>The helper reads <code>scripts/room3d-version.json</code>, uses <code>ROOM3D_GIT_TOKEN</code> as a
 one-shot HTTP credential when the repository is private, and removes Git
-metadata after cloning. <code>deploy/preflight.sh</code> checks for the package (step 9),
-and <code>npm run build</code> refuses a missing or mismatched version.</p>
+metadata after cloning. Re-running it is a no-op when the pinned version is
+already there; anything else at that path is reported and left alone.
+<code>deploy/local-install.sh</code> and <code>deploy/bootstrap.sh</code> call it for you.
+<code>deploy/preflight.sh</code> checks for the package (step 9), and <code>npm run build</code>
+refuses a missing or mismatched version.</p>
 <hr>
 <h2 id="published-release-recommended">Published release (recommended)</h2>
 <p>If a release has been tagged, pulling the pre-built image is the fastest
@@ -398,17 +473,22 @@ install. Every tag publishes three artifacts:</p>
 </tbody></table></div>
 <p>Each has a <code>.sha256</code> sidecar for integrity verification.</p>
 <h3 id="docker-pull-smallest-simplest">Docker pull (smallest, simplest)</h3>
-<pre><code class="language-bash">git clone https://github.com/mohsaqr/rohySimulator.git rohy   # for compose + Caddyfile
+<p><code>deploy/docker/compose.image.yml</code> runs the published image. It is the same
+stack as <code>compose.yml</code> (Caddy, the same environment and volumes) without the
+<code>build:</code> block. The <a href="#quick-start-docker-about-five-minutes">Quick start</a>
+downloads just that file and the <code>Caddyfile</code>; from a clone it works in place:</p>
+<pre><code class="language-bash">git clone https://github.com/mohsaqr/rohySimulator.git rohy
 cd rohy
 cp deploy/docker/.env.example deploy/docker/.env
-# edit deploy/docker/.env — at minimum CADDY_DOMAIN and JWT_SECRET
-
-# Pull the published image instead of building
-sed -i.bak &#39;s|build:.*|image: ghcr.io/mohsaqr/rohy:latest|&#39; deploy/docker/compose.yml
-docker compose -f deploy/docker/compose.yml up -d
+# edit deploy/docker/.env: ROHY_HOSTNAME, and ROHY_ADMIN_USERNAME + ROHY_ADMIN_PASSWORD
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml up -d
 </code></pre>
 <p>This skips the ~10-minute local build entirely. Models, vendor wasm, and
-all dependencies are already inside the image.</p>
+all dependencies are already inside the image. <code>latest</code> follows the newest
+release on <code>main</code>; set <code>ROHY_IMAGE_TAG=&lt;tag&gt;</code> in <code>.env</code> to pin one (the tags
+are listed on the <a href="https://github.com/mohsaqr/rohySimulator/releases">releases page</a>).
+Do not edit <code>compose.yml</code> to swap <code>build:</code> for <code>image:</code>: its <code>build:</code> block
+has nested keys, and a one-line rewrite leaves invalid YAML behind.</p>
 <h3 id="air-gap-tarball-zero-network-target">Air-gap tarball (zero-network target)</h3>
 <pre><code class="language-bash"># On a host that CAN reach the internet (this is the only network step):
 TAG=v0.1.0   # the release you want
@@ -428,14 +508,18 @@ sudo systemctl start rohy
 <pre><code class="language-bash"># On a connected host:
 curl -LO https://github.com/mohsaqr/rohySimulator/releases/download/$TAG/rohy-airgap-docker-*-linux-amd64-*.tar.gz
 
-# Transfer to the offline target, then:
-docker load &lt; rohy-airgap-docker-*-linux-amd64-*.tar.gz
-docker compose -f deploy/docker/compose.yml up -d
+# Transfer it, plus deploy/docker/compose.image.yml and deploy/docker/Caddyfile,
+# to the offline target. Then, in the folder holding the two files:
+docker load &lt; rohy-airgap-docker-*-linux-amd64-*.tar.gz     # loads ghcr.io/mohsaqr/rohy:$TAG
+printf &#39;ROHY_IMAGE_TAG=%s\nROHY_HOSTNAME=your-host\n&#39; &quot;$TAG&quot; &gt; .env   # plus ROHY_ADMIN_* as in the Quick start
+docker compose -f compose.image.yml up -d                   # the image is local, so nothing is pulled
 </code></pre>
 <hr>
 <h2 id="local-development">Local development</h2>
 <pre><code class="language-bash">git clone https://github.com/mohsaqr/rohySimulator.git
 cd rohySimulator
+git clone https://github.com/mohsaqr/dynajs.git ../dynajs &amp;&amp; (cd ../dynajs &amp;&amp; npm install)
+bash scripts/clone-room3d.sh ../3D             # the pinned Bedside package
 npm install                                    # also fetches Oyon models (~93 MB)
 cp server/.env.example server/.env
 # edit server/.env — at minimum set JWT_SECRET (server refuses to start without it)
@@ -445,14 +529,14 @@ npm run dev
 <li><strong>Frontend</strong>: <a href="http://localhost:5173">http://localhost:5173</a></li>
 <li><strong>Backend API</strong>: <a href="http://localhost:3000">http://localhost:3000</a></li>
 <li><strong>Default seeded users</strong>: <code>admin</code> / <code>admin123</code>, <code>student</code> / <code>student123</code>
-→ refused in production unless <code>ALLOW_DEFAULT_USERS=1</code>. Change them before any real user touches the box.</li>
+→ never seeded in production, which also refuses to boot with <code>ALLOW_DEFAULT_USERS=1</code>. Change them before any real user touches the box.</li>
 </ul>
 <p>If <code>npm install</code> ran without <code>curl</code> or network, Oyon does not work until you re-fetch:</p>
 <pre><code class="language-bash">npm run setup:oyon          # idempotent — only fetches missing files
 </code></pre>
 <hr>
 <h2 id="imaging-content">Imaging content</h2>
-<p><strong>Advanced channel only.</strong> The PACS and Pathology rooms read gigabytes of
+<p><strong>If you teach with imaging.</strong> The PACS and Pathology rooms read gigabytes of
 pixels: DICOM series and Deep Zoom tile pyramids, far too large to
 live in the repository or the image. They are published separately and
 installed with one command:</p>
@@ -460,9 +544,15 @@ installed with one command:</p>
 </code></pre>
 <p>That fetches 741 MB of imaging (48 studies) and 35 MB of cardiac pathology
 (27 slides), verifies both by SHA-256, and installs them under
-<code>server/plugin-content/</code>, which rohy serves from its own disk. It is
-idempotent: re-running after an upgrade is a no-op unless the content version
-changed.</p>
+<code>server/plugin-content/</code> (or <code>ROHY_STARTER_CONTENT_DIR</code>, if set), which rohy
+serves from its own disk. It is idempotent: re-running after an upgrade is a
+no-op unless the content version changed. <strong>Restart rohy afterwards</strong> if it was
+already running: the server remembers a missing content directory until it
+restarts.</p>
+<p>In Docker, run the same command inside the container, then restart it:</p>
+<pre><code class="language-bash">docker compose -f deploy/docker/compose.image.yml exec rohy npm run setup:content   # or compose.yml
+docker compose -f deploy/docker/compose.image.yml restart rohy
+</code></pre>
 <p>The imaging is de-identified in the DICOM headers, and the pixels of every
 ultrasound and angiographic study have been reviewed by hand for identifiers
 burned into the image itself: text no header operation can reach. Where any
@@ -470,8 +560,7 @@ were found they are masked. Clinical and technical annotation (view, stage,
 heart rate, ECG, depth, probe) is left intact because it carries no identity
 and you need it to read the study.</p>
 <p><strong>This is a required step.</strong> The default case orders four imaging
-studies, so a learner on the advanced channel reaches the PACS room on the
-first case they open. Without content that room is empty.</p>
+studies, so a learner reaches the PACS room on the first case they open. Without content that room is empty.</p>
 <h3 id="installing-from-a-file-no-credentials-at-all">Installing from a file: no credentials at all</h3>
 <p>The installer verifies each archive against the SHA-256 recorded in
 <code>scripts/content-sources.json</code>. The host the bytes came from plays no part
@@ -499,44 +588,69 @@ nothing:</p>
 <pre><code>ROHY_PLUGIN_ORIGINS=pacs=https://slides.example.edu
 ROHY_PLUGIN_ORIGIN_TOKENS=pacs=…       # if that origin is closed
 </code></pre>
-<p>A configured origin always wins over installed content. To run the advanced
-channel with <strong>no</strong> imaging at all, set <code>ROHY_STARTER_CONTENT=off</code>. The rooms
+<p>A configured origin always wins over installed content. To run with <strong>no</strong>
+imaging at all, set <code>ROHY_STARTER_CONTENT=off</code>. The rooms
 then report honestly that no content is configured, which is the right state
 for a deployment that must show only its own material.</p>
 <h3 id="known-gaps">Known gaps</h3>
-<p>The Docker image and the air-gap tarballs do <strong>not</strong> yet carry imaging content.
-On those paths, run <code>npm run setup:content</code> inside the container or on the host
-after installing.</p>
+<p>The Docker image and the air-gap tarballs do <strong>not</strong> carry imaging content;
+install it as above after the stack is up. Images built from this revision on
+set <code>ROHY_STARTER_CONTENT_DIR=/var/lib/rohy-content</code>, which both compose files
+mount as the <code>rohy-content</code> volume, so the content survives an image upgrade.
+Older images (up to and including <code>v3.1.3</code>) install it inside the container
+itself: it survives a restart but not a <code>pull</code> + <code>up -d</code>, after which you run
+the command again.</p>
 <hr>
 <h2 id="single-machine-local-install">Single-machine local install</h2>
 <p>For a classroom or lab box where one person owns the machine and there is
 no shared <code>systemd</code> unit. Runs as your user, no root needed.</p>
 <pre><code class="language-bash">git clone https://github.com/mohsaqr/rohySimulator.git
 cd rohySimulator
-bash deploy/local-install.sh --port 4000
+bash deploy/local-install.sh --port 4000 --allow-defaults
+npm run production
 </code></pre>
-<p><code>local-install.sh</code> will:</p>
+<p>Then open <a href="http://127.0.0.1:4000/">http://127.0.0.1:4000/</a>. <code>local-install.sh</code> is idempotent and will:</p>
 <ul>
-<li>Install npm dependencies (<code>npm ci</code>)</li>
-<li>Generate a <code>server/.env</code> with a random <code>JWT_SECRET</code> if none exists</li>
-<li>Run a production build (<code>npm run build</code>)</li>
-<li>Print the start command: typically <code>NODE_ENV=production node server/server.js</code></li>
+<li>Check for Node 20.19+ or 22.12+, npm and git</li>
+<li>Clone and build the <code>dynajs</code> sibling, and install the pinned <code>3D</code> sibling,
+beside the checkout if they are missing</li>
+<li>Install npm dependencies (<code>npm install</code>, which also fetches the Oyon models)</li>
+<li>Build for the site root: there is no proxy in front of Express on this
+path, so the app is served at <code>/</code>, not <code>/rohy/</code></li>
+<li>Generate <code>server/.env</code> with a random <code>JWT_SECRET</code>, <code>ROHY_DB</code> and the cache
+path under <code>data/</code>, if no <code>server/.env</code> exists</li>
+<li>With <code>--allow-defaults</code>, provision an <code>admin</code> with a generated password,
+printed once. Without it, the first account you register becomes the admin.</li>
 </ul>
-<p>Disable Oyon at install time with <code>--no-oyon</code> (sets <code>OYON_ENABLED=0</code> in
-the generated env). Toggle later by editing <code>server/.env</code>.</p>
+<p>Useful flags: <code>--host 0.0.0.0</code> to listen on the LAN (the browser microphone
+then needs HTTPS: see <code>scripts/gen-self-signed-tls.sh</code>), <code>--with-piper</code> for
+offline TTS, <code>--prewarm-kokoro</code> to download the voice model now, <code>--no-oyon</code>
+to set <code>OYON_ENABLED=0</code>. Then sign in, finish the <strong>AI engine</strong> step, and run
+<code>npm run setup:content</code> for the imaging rooms.</p>
 <hr>
 <span class="anchor-alias" id="linux--systemd-bootstrap"></span><h2 id="linux-systemd-bootstrap">Linux + systemd (bootstrap)</h2>
-<p>The packaged path for a real multi-user deploy on a Linux box. Creates a
-dedicated user, installs to <code>/opt/repos/rohy</code>, writes
-<code>/etc/rohy/env</code>, drops a <code>/etc/systemd/system/rohy.service</code>, configures
-nginx (or Caddy) with the right reverse-proxy rules, and runs migrations.</p>
-<pre><code class="language-bash">git clone https://github.com/mohsaqr/rohySimulator.git /tmp/rohy-bootstrap
-cd /tmp/rohy-bootstrap
-sudo deploy/bootstrap.sh \
+<p>The packaged path for a real multi-user deploy on a Linux box. It builds
+rohy <strong>in the checkout it is run from</strong>, writes <code>/etc/rohy/env</code>, drops a
+<code>/etc/systemd/system/rohy.service</code> whose <code>WorkingDirectory</code> is
+<code>ROHY_REPO_DIR</code> (default <code>/opt/repos/rohy</code>), configures nginx (or Caddy), and
+starts the service; migrations run on its first start. So clone into
+<code>ROHY_REPO_DIR</code>, as the service user, which must already exist:</p>
+<pre><code class="language-bash">sudo adduser --system --group --home /home/rohy rohy       # once; bootstrap does not create it
+sudo mkdir -p /opt/repos &amp;&amp; sudo chown rohy:rohy /opt/repos  # the siblings are cloned beside the checkout
+cd /opt/repos
+sudo -u rohy git clone https://github.com/mohsaqr/rohySimulator.git rohy
+cd rohy
+sudo ROHY_USER=rohy deploy/bootstrap.sh \
     --frontend-url=https://your-host/rohy \
-    --admin-bootstrap
+    --admin-bootstrap \
+    --with-dynajs
 </code></pre>
-<p>Common flags:</p>
+<p>It needs Node 20.19+ or 22.12+. The default apt package on Debian 12 and
+Ubuntu 24.04 is Node 18, so install Node 22 from
+<a href="https://github.com/nodesource/distributions">NodeSource</a> first; the script
+stops with that instruction otherwise. The pinned <code>3D</code> sibling is installed
+automatically.</p>
+<p>Flags:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -547,45 +661,54 @@ sudo deploy/bootstrap.sh \
 </thead>
 <tbody><tr>
 <td><code>--frontend-url=URL</code></td>
-<td>required</td>
-<td>Public URL (must end with <code>/rohy</code> if behind a path-prefixed reverse proxy)</td>
-</tr>
-<tr>
-<td><code>--user=NAME</code></td>
-<td><code>rohy</code></td>
-<td>OS user the service runs as</td>
-</tr>
-<tr>
-<td><code>--repo-dir=PATH</code></td>
-<td><code>/opt/repos/rohy</code></td>
-<td>Where the source lives</td>
-</tr>
-<tr>
-<td><code>--db-path=PATH</code></td>
-<td><code>/opt/data/rohy/database.sqlite</code></td>
-<td>SQLite file (survives <code>rohy-update</code> rebuilds)</td>
-</tr>
-<tr>
-<td><code>--proxy=nginx|caddy|none</code></td>
-<td><code>nginx</code></td>
-<td>Which reverse proxy to configure (or none)</td>
-</tr>
-<tr>
-<td><code>--port=N</code></td>
-<td><code>4000</code></td>
-<td>Express upstream port (proxied by nginx/Caddy)</td>
+<td>unset</td>
+<td>Public URL (ends with <code>/rohy</code> behind the shipped nginx/Caddy config). Without it the service is not started until you edit <code>/etc/rohy/env</code></td>
 </tr>
 <tr>
 <td><code>--admin-bootstrap</code></td>
 <td>off</td>
-<td>Print a one-time admin credentials prompt at the end</td>
+<td>Write <code>ROHY_ADMIN_USERNAME=admin</code> and a generated <code>ROHY_ADMIN_PASSWORD</code> into the env file and print the password once</td>
 </tr>
 <tr>
-<td><code>--no-oyon</code></td>
+<td><code>--with-dynajs</code></td>
 <td>off</td>
-<td>Set <code>OYON_ENABLED=0</code> in <code>/etc/rohy/env</code></td>
+<td>Clone and build the <code>dynajs</code> sibling if it is missing (needed on a fresh box)</td>
+</tr>
+<tr>
+<td><code>--reverse-proxy=nginx|caddy|none</code></td>
+<td><code>nginx</code></td>
+<td>Which reverse proxy to configure. <code>none</code> builds the app for the site root and binds <code>0.0.0.0</code></td>
+</tr>
+<tr>
+<td><code>--no-nginx</code></td>
+<td></td>
+<td>Same as <code>--reverse-proxy=none</code></td>
+</tr>
+<tr>
+<td><code>--no-piper</code></td>
+<td>Piper on</td>
+<td>Skip the Piper TTS venv</td>
+</tr>
+<tr>
+<td><code>--prewarm-kokoro</code></td>
+<td>off</td>
+<td>Download the Kokoro voice model now (~330 MB)</td>
+</tr>
+<tr>
+<td><code>--skip-build</code></td>
+<td>build on</td>
+<td>Skip <code>npm install</code> + build (CI produced the build)</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>off</td>
+<td>Print every step without doing it</td>
 </tr>
 </tbody></table></div>
+<p>Paths and the port come from the environment: <code>ROHY_USER</code> (default: the user
+who ran <code>sudo</code>), <code>ROHY_REPO_DIR</code>, <code>ROHY_DATA_DIR</code> (<code>/opt/data/rohy</code>, the
+database), <code>ROHY_HF_CACHE</code>, <code>ROHY_ENV_FILE</code> (<code>/etc/rohy/env</code>), <code>ROHY_PORT</code>
+(<code>4000</code>). Set <code>OYON_ENABLED=0</code> in <code>/etc/rohy/env</code> to turn Oyon off.</p>
 <p>Re-running <code>bootstrap.sh</code> is <strong>idempotent</strong>: it detects existing
 state and skips what is already done. It is safe to use as an upgrade tool
 too, though <a href="UPDATING.html"><code>bin/rohy-update</code></a> is the operator path for that.</p>
@@ -596,23 +719,51 @@ sudo journalctl -u rohy -f             # live logs
 <hr>
 <h2 id="docker">Docker</h2>
 <p>For ad-hoc deploys, ephemeral test environments, or operators who
-prefer to avoid systemd. Caddy reverse-proxies with auto-TLS via Let&#39;s
-Encrypt. Persistent volumes hold the SQLite DB and Oyon model bundles.</p>
+prefer to avoid systemd. Caddy reverse-proxies; the shipped Caddyfile uses Caddy&#39;s internal
+certificate authority, and its foot explains the switch to Let&#39;s Encrypt.
+Named volumes hold the database, the speech and Oyon models, uploads
+and the pathology slide library.</p>
 <pre><code class="language-bash">cd deploy/docker
 cp .env.example .env
-# edit .env — at minimum CADDY_DOMAIN and JWT_SECRET
-docker compose up -d --build
+# edit .env — at minimum ROHY_HOSTNAME, and ROHY_ADMIN_USERNAME + ROHY_ADMIN_PASSWORD
+# (JWT_SECRET is generated on first boot if unset)
+docker compose up -d --build                    # builds from this checkout
+# or, with no build, the published image:
+docker compose -f compose.image.yml up -d
 </code></pre>
-<p>Compose file: <code>deploy/docker/compose.yml</code>. Two services:</p>
+<p>Compose files: <code>deploy/docker/compose.yml</code> builds the image from the
+checkout; <code>deploy/docker/compose.image.yml</code> runs <code>ghcr.io/mohsaqr/rohy</code>
+and is otherwise identical (a test keeps them in step). Two services:</p>
 <ul>
-<li><code>rohy</code>: node 22 + sqlite3, builds from the repo, exposes 4000</li>
-<li><code>caddy</code>: reverse proxy with <code>Caddyfile</code> template</li>
+<li><code>rohy</code>: node 22 + sqlite3, listens on 4000 inside the bridge network (not published)</li>
+<li><code>caddy</code>: reverse proxy with <code>Caddyfile</code> template, publishes 80 and 443</li>
 </ul>
-<p>Persistent volumes:</p>
+<p>Persistent volumes (named volumes, prefixed with the Compose project name):</p>
 <ul>
-<li><code>./data:/opt/data/rohy</code>: SQLite DB lives here</li>
-<li><code>./oyon-cache:/opt/repos/rohy/OyonR/standalone/vendor</code>: wasm/mjs vendor cache</li>
+<li><code>rohy-db</code> → <code>/var/lib/rohy</code>: the SQLite database</li>
+<li><code>rohy-secrets</code> → <code>/var/lib/rohy-secrets</code>: the generated JWT signing secret
+(losing it logs everyone out)</li>
+<li><code>rohy-hf-cache</code> → <code>/var/cache/rohy-hf</code>: downloaded speech and Oyon models</li>
+<li><code>rohy-uploads</code> → <code>/opt/rohy/public/uploads</code>: uploaded images</li>
+<li><code>rohy-plugin-library</code> → <code>/var/lib/rohy-plugin-library</code>: imported pathology
+slides. The image sets <code>ROHY_PLUGIN_LIBRARY_DIRS</code> to it, so case packages
+with slides import with no further setup. Importing a slide from a link
+uses the image&#39;s libvips (left out when built with <code>INCLUDE_VIPS=0</code>) and
+also needs an import allowlist; see
+<a href="admin/pathology-slides.html#what-an-operator-provisions">Pathology slides</a>.
+Plan the volume&#39;s size: a slide package is gigabytes.</li>
+<li><code>rohy-content</code> → <code>/var/lib/rohy-content</code>: the PACS/Pathology content from
+<code>setup:content</code> (images built from this revision on; see
+<a href="#known-gaps">Known gaps</a>)</li>
 </ul>
+<p>Configuration reaches the container through Compose only. <code>server/.env</code> is
+not copied into the image; the container receives the variables listed under
+<code>environment:</code> in <code>compose.yml</code>, filled from <code>deploy/docker/.env</code>. To pass
+another variable, add it to that list. Without <code>JWT_SECRET</code>, the entrypoint
+generates one on first boot and keeps it on the <code>rohy-secrets</code> volume.</p>
+<p>The image is built with <code>npm run build</code>, so the app is served under <code>/rohy/</code>:
+Caddy strips the prefix before the request reaches Rohy and redirects <code>/</code> to
+<code>/rohy/</code>. Open <code>https://&lt;ROHY_HOSTNAME&gt;/rohy/</code>.</p>
 <p><code>OYON_ENABLED=1</code> is the compose default. Disable with <code>OYON_ENABLED=0</code>
 in <code>.env</code>.</p>
 <hr>
@@ -698,19 +849,33 @@ darwin-arm64 bundle cannot get unpacked onto linux-x86_64 by accident.</p>
 <ol>
 <li><strong>Migrations + seeders auto-run</strong> on first start (see
 <code>migrations/MANIFEST.md</code> for the additive-only policy).</li>
-<li><strong>First registered user becomes admin</strong> if zero users exist. After
-that, registrations default to <code>student</code>.</li>
-<li><strong>Default seeded users</strong> are present in dev (<code>admin/admin123</code>,
-<code>student/student123</code>) but <strong>refused in production</strong> unless
-<code>ALLOW_DEFAULT_USERS=1</code>. Change them before exposing the box.</li>
+<li><strong>The first admin</strong> comes from one of these, on the first boot only
+(while the users table is empty):<ul>
+<li><code>ROHY_ADMIN_USERNAME</code> + <code>ROHY_ADMIN_PASSWORD</code> in the env (<code>.env</code> for
+Docker, <code>/etc/rohy/env</code> for systemd, <code>server/.env</code> otherwise). The
+password must have 8+ characters with an upper-case letter, a
+lower-case letter and a digit, or the account is not created.
+<code>--admin-bootstrap</code> / <code>--allow-defaults</code> generate one for you.</li>
+<li>Otherwise <strong>the first account registered through the UI becomes admin</strong>.
+Set <code>ROHY_SETUP_TOKEN</code> to require that token as the invite code for that
+first registration. After that, registrations default to <code>student</code>.</li>
+<li>Development only: <code>admin/admin123</code> and <code>student/student123</code> are seeded
+when <code>NODE_ENV</code> is not <code>production</code>. Production refuses them, and
+refuses to boot with <code>ALLOW_DEFAULT_USERS=1</code>.</li>
+</ul>
+</li>
+<li><strong>Configure the AI engine</strong> (the admin&#39;s Platform setup wizard, or
+Settings): an LLM provider, model and key. Without it the patients cannot
+answer. See <a href="ADMIN_FIRST_RUN.html">ADMIN_FIRST_RUN.md</a>.</li>
 </ol>
 <p>On systemd boxes:</p>
 <pre><code class="language-bash">sudo systemctl status rohy
 sudo journalctl -u rohy -n 50              # last 50 log lines
 </code></pre>
 <p>In Docker:</p>
-<pre><code class="language-bash">docker compose logs -f rohy
+<pre><code class="language-bash">docker compose -f deploy/docker/compose.image.yml logs -f rohy   # or compose.yml
 </code></pre>
+<p>The rohy container&#39;s boot log names which admin bootstrap is active.</p>
 <hr>
 <h2 id="smoke-verify">Smoke verify</h2>
 <p>End-to-end check from the operator host. Run this after every install
@@ -784,7 +949,7 @@ verification</a>.</p>
 </tbody></table></div>
 <p>After Docker:</p>
 <ul>
-<li>Everything is in <code>deploy/docker/</code> plus the volumes <code>./data</code> and <code>./oyon-cache</code>.</li>
+<li>Configuration is the compose file, <code>Caddyfile</code> and <code>.env</code>; state is in the named volumes listed under <a href="#docker">§ Docker</a>.</li>
 </ul>
 <hr>
 <h2 id="troubleshooting-install">Troubleshooting install</h2>
@@ -793,7 +958,10 @@ verification</a>.</p>
 </code></pre>
 <p><strong>Oyon download failed during <code>npm install</code>.</strong> Re-run <code>npm run setup:oyon</code>. Idempotent. Needs internet access to <code>cdn.jsdelivr.net</code>.</p>
 <p><strong>Native module mismatch (<code>Error: ELF header invalid</code>).</strong> Cross-platform bundle. Rebuild on the target&#39;s OS+arch, or use <code>--mode=docker</code>.</p>
-<p><strong><code>bootstrap.sh</code> fails at <code>npm ci</code>.</strong> Likely a Node version mismatch. Confirm <code>node --version</code> is 22.x. The script prints <code>WARN</code> if the detected version is outside the supported range.</p>
+<p><strong><code>bootstrap.sh</code> stops at &quot;node … is too old&quot;.</strong> The distro package is Node 18. Install Node 22 from NodeSource and re-run; the script is idempotent.</p>
+<p><strong><code>npm run build</code> fails at <code>verify:room3d</code>.</strong> The <code>../3D</code> sibling is missing or at another version. Run <code>bash scripts/clone-room3d.sh ../3D</code> (a no-op when the pinned version is already there), then <code>npm install</code>.</p>
+<p><strong>Docker: <code>docker compose up</code> says the port is already allocated.</strong> Something else holds 80 or 443. Set <code>CADDY_HTTP_PORT</code>/<code>CADDY_HTTPS_PORT</code> and a matching <code>FRONTEND_URL</code> in <code>.env</code> (see the <a href="#quick-start-docker-about-five-minutes">Quick start</a>).</p>
+<p><strong>Docker: the rohy container keeps restarting with &quot;FRONTEND_URL is not set&quot;.</strong> <code>ROHY_HOSTNAME</code> is empty. Set it in <code>.env</code> next to the compose file (or pass <code>--env-file</code>).</p>
 <p><strong>Port 4000 already in use.</strong> Change with <code>--port=N</code> (bootstrap) or <code>PORT=N</code> (env). Express falls through to the next free port automatically in dev but not in production.</p>
 <p><strong>nginx 502 immediately after install.</strong> Express needs ~3-6s to finish migrations + seed checks. Wait, then <code>sudo systemctl status rohy</code>. If still 502 after 30s, check <code>journalctl -u rohy</code>: most often the cause is a missing env var.</p>
 <p><strong>Oyon disabled but Settings tab still loads.</strong> Expected. Disabled mode shows a friendly panel in place of 404s. Re-enable: <code>OYON_ENABLED=1</code> in <code>/etc/rohy/env</code>, then <code>sudo systemctl restart rohy</code>.</p>
@@ -854,8 +1022,8 @@ verification</a>.</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

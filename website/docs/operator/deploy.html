@@ -3,15 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Deploying Rohy to production · Rohy docs</title>
+    <title>Deploying Rohy to production (operator) · Rohy docs</title>
     <meta name="description" content="Once you have installed (see Install), this document covers production hardening: reverse proxy, TLS, environment, security checklist, deploy verification, and monitoring. For o…">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/operator/deploy.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
-    <meta property="og:title" content="Deploying Rohy to production · Rohy docs">
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="Deploying Rohy to production (operator) · Rohy docs">
     <meta property="og:description" content="Once you have installed (see Install), this document covers production hardening: reverse proxy, TLS, environment, security checklist, deploy verification, and monitoring. For o…">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/operator/deploy.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Deploying Rohy to production (operator) · Rohy docs">
+    <meta name="twitter:description" content="Once you have installed (see Install), this document covers production hardening: reverse proxy, TLS, environment, security checklist, deploy verification, and monitoring. For o…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/operator/deploy.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/operator/deploy.html","name":"Deploying Rohy to production (operator) · Rohy docs","description":"Once you have installed (see Install), this document covers production hardening: reverse proxy, TLS, environment, security checklist, deploy verification, and monitoring. For o…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Operator","item":"https://mohsaqr.github.io/rohySimulator/docs/operator/"},{"@type":"ListItem","position":4,"name":"Deploying Rohy to production","item":"https://mohsaqr.github.io/rohySimulator/docs/operator/deploy.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +116,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -124,8 +136,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group" open>
                     <summary>Running Rohy in Production</summary>
@@ -184,6 +204,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -195,7 +216,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -210,6 +233,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -220,13 +245,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -277,16 +306,13 @@ artifact</em> before the tag is finalised, so &quot;tag exists&quot; already mea
 &quot;verified to boot.&quot; Building from source on a fresh box adds 10-12 min
 to deploy time and re-walks every install-path failure mode that the
 nightly install-from-scratch workflow already catches.</p>
-<p>The compose file ships with <code>build:</code> directive uncommented for the
-source path. Switch to image-pull:</p>
-<pre><code class="language-yaml"># deploy/docker/compose.yml
-services:
-  rohy:
-    # build: { context: ../.., dockerfile: deploy/docker/Dockerfile }
-    image: ghcr.io/mohsaqr/rohy:v2.8.0
-    # ... rest of service config unchanged
+<p><code>deploy/docker/compose.yml</code> builds from source. For the pulled image use
+<code>deploy/docker/compose.image.yml</code>, which is the same service definition with
+<code>image: ghcr.io/mohsaqr/rohy:${ROHY_IMAGE_TAG:-latest}</code> in place of <code>build:</code>:</p>
+<pre><code class="language-bash"># in deploy/docker/.env: ROHY_IMAGE_TAG=vX.Y.Z
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml up -d
 </code></pre>
-<p>Pin to an exact tag (not <code>:latest</code>) for reproducible deploys. Operators
+<p>Pin <code>ROHY_IMAGE_TAG</code> to an exact tag (not <code>latest</code>) for reproducible deploys. Operators
 who deploy <code>:latest</code> get a moving target with every push to <code>main</code> once
 more tags are published.</p>
 <hr>
@@ -296,21 +322,21 @@ more tags are published.</p>
 <li><input disabled="" type="checkbox"> <strong>Strong, unique <code>JWT_SECRET</code></strong> in <code>/etc/rohy/env</code> (<code>openssl rand -hex 32</code>). Server refuses to start without one.</li>
 <li><input disabled="" type="checkbox"> <strong>HTTPS in front</strong> of Express. Port 4000 stays off the public network: nginx, Caddy, or Cloudflare Tunnel sit in front of it.</li>
 <li><input disabled="" type="checkbox"> <strong><code>FRONTEND_URL</code></strong> set to your public origin so CORS allows only that origin.</li>
-<li><input disabled="" type="checkbox"> <strong>Default seeded users disabled</strong> (default in <code>NODE_ENV=production</code>: confirm <code>ALLOW_DEFAULT_USERS</code> is <em>not</em> set).</li>
+<li><input disabled="" type="checkbox"> <strong>Default seeded users disabled.</strong> <code>NODE_ENV=production</code> never seeds them, and <code>ALLOW_DEFAULT_USERS=1</code> is a fatal boot error there. Provision the first admin with <code>ROHY_ADMIN_USERNAME</code> / <code>ROHY_ADMIN_PASSWORD</code> (or <code>--admin-bootstrap</code>).</li>
 <li><input disabled="" type="checkbox"> <strong>First admin password rotated</strong> if you used <code>--admin-bootstrap</code>. Default credentials are intentionally short-lived.</li>
-<li><input disabled="" type="checkbox"> <strong>Rate limits reviewed</strong> in <strong>Platform Settings → Rate limits</strong>.</li>
+<li><input disabled="" type="checkbox"> <strong>Rate limits reviewed</strong> in <strong>Settings → Platform → AI / LLM → Rate Limits &amp; Quotas</strong>.</li>
 <li><input disabled="" type="checkbox"> <strong>LLM API keys scoped</strong> to this app: at minimum, separate from your personal keys. Anthropic / OpenAI / Google all support per-project keys.</li>
-<li><input disabled="" type="checkbox"> <strong>Retention sweep cron installed</strong> (see the <a href="retention.html">Retention &amp; purges runbook</a>).</li>
+<li><input disabled="" type="checkbox"> <strong>Retention set</strong>: the activity-log sweep cron installed, and any <code>ROHY_RETENTION_*_DAYS</code> horizons chosen (see the <a href="retention.html">Retention &amp; purges runbook</a>).</li>
 <li><input disabled="" type="checkbox"> <strong>Off-site backup configured</strong> (see <a href="updating.html#off-site-backups">Updating § Off-site backups</a>).</li>
 <li><input disabled="" type="checkbox"> <strong>Observability log shipper wired</strong> to NDJSON stdout, or set <code>ROHY_LOG_LEVEL=warn</code> if you do not ship logs (see <a href="observability.html">Observability runbook</a>).</li>
-<li><input disabled="" type="checkbox"> <strong>Migration to Postgres considered</strong> if you expect &gt;50 concurrent users (Stage E8 adapter is ready; see <a href="#postgres-readiness">§ Postgres</a>).</li>
+<li><input disabled="" type="checkbox"> <strong>Concurrency planned</strong> if you expect &gt;50 concurrent users: Rohy runs on SQLite only (see <a href="#postgres-readiness">§ Postgres</a>).</li>
 <li><input disabled="" type="checkbox"> <strong>Deploy verifier wired</strong> into your CI/cron (see <a href="#deploy-verification-live-monitoring">§ Deploy verification</a>).</li>
 <li><input disabled="" type="checkbox"> <strong>Contract probe armed</strong> if you care about Oyon validator drift (see <a href="#oyon-contract-probe-armed-deploy-verification">§ Contract probe</a>).</li>
 </ul>
 <hr>
 <h2 id="reverse-proxy">Reverse proxy</h2>
 <h3 id="nginx-default">nginx (default)</h3>
-<p><code>bootstrap.sh --proxy=nginx</code> writes a tested vhost. The key parts (if
+<p><code>bootstrap.sh</code> (default <code>--reverse-proxy=nginx</code>) writes a tested vhost. The key parts (if
 you are rolling your own):</p>
 <pre><code class="language-nginx">server {
     listen 443 ssl http2;
@@ -343,21 +369,31 @@ you are rolling your own):</p>
 </code></pre>
 <p>Reload after edits: <code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code>.</p>
 <h3 id="caddy">Caddy</h3>
-<p><code>deploy/docker/compose.yml</code> ships with Caddy. Auto-TLS via Let&#39;s
-Encrypt, no cert renewal cron needed. The Caddyfile template:</p>
-<pre><code class="language-text">{$CADDY_DOMAIN} {
-    reverse_proxy rohy:4000
-    encode gzip
-    tls {$CADDY_EMAIL}
-}
+<p><code>deploy/docker/compose.yml</code> ships with Caddy and <code>deploy/docker/Caddyfile</code>.
+The site block answers <code>{$ROHY_HOSTNAME:localhost}</code> and uses <code>tls internal</code>
+(Caddy&#39;s own certificate authority, which browsers warn about until you trust
+it). To use Let&#39;s Encrypt, follow the instructions at the foot of the
+Caddyfile. The routing it carries:</p>
+<pre><code class="language-text">handle_path /rohy/* { reverse_proxy rohy:4000 }   # strips /rohy
+handle /            { redir /rohy/ 302 }
 </code></pre>
+<p>plus explicit handlers for <code>/rohy/api/tts*</code> (streamed audio, not buffered),
+the health probes, and the Oyon paths <code>/oyon/*</code>, <code>/standalone/*</code> and
+<code>/api/addons/oyon*</code>.</p>
 <p>For a non-Docker Caddy, the principle is identical: <code>reverse_proxy 127.0.0.1:4000</code> with the path-prefix you want.</p>
 <h3 id="path-prefix-vs-root">Path-prefix vs root</h3>
-<p><code>bootstrap.sh --frontend-url=https://your-host/rohy</code> builds the SPA
-with <code>--base=/rohy/</code>. For root-mount (<code>https://your-host/</code>), pass
-<code>--frontend-url=https://your-host</code> (no trailing path) and the build
-runs with <code>--base=/</code>. <strong>Do not mix</strong>: a SPA built with <code>/rohy/</code> base
-served at <code>/</code> will 404 every asset.</p>
+<p><code>npm run build</code> builds the app for <code>/rohy/</code> (<code>vite build --base=/rohy/</code>).
+<code>bootstrap.sh</code>, <code>local-install.sh</code>, <code>rohy-update</code> and the Docker image all run
+it, so every supported install is served at <code>https://your-host/rohy/</code>, behind
+a proxy that strips <code>/rohy</code> before the request reaches Rohy: the nginx
+<code>location /rohy/</code> block above, or Caddy&#39;s <code>handle_path /rohy/*</code>. Every address
+the app loads (API calls, uploads, slides, Oyon, lessons) carries that prefix.
+<code>--frontend-url</code> sets only <code>FRONTEND_URL</code>, the allowed origin; it does not
+change the build.</p>
+<p>To serve at the root instead, build with <code>npx vite build --base=/</code> and copy
+<code>dist/</code> to <code>frontend/</code>. <code>rohy-update</code> runs <code>npm run build</code> again on every
+update, so a root-served install must be rebuilt by hand after each one.
+<strong>Do not mix</strong>: an app built for <code>/rohy/</code> and served at <code>/</code> 404s every asset.</p>
 <hr>
 <h2 id="tls">TLS</h2>
 <h3 id="public-host-let39s-encrypt">Public host (Let&#39;s Encrypt)</h3>
@@ -377,7 +413,9 @@ must accept the cert manually</strong> the first time. For deploy verification
 against a self-signed host, pass <code>ROHY_INSECURE=1</code> to <code>tech-test.sh</code>.</p>
 <hr>
 <h2 id="environment-reference">Environment reference</h2>
-<p>Set in <code>/etc/rohy/env</code> (systemd) or <code>deploy/docker/.env</code> (compose). The
+<p>Set in <code>/etc/rohy/env</code> (systemd) or <code>deploy/docker/.env</code> (compose). Compose
+passes the container only the variables listed under <code>environment:</code> in
+<code>deploy/docker/compose.yml</code>; add any other variable there. The
 authoritative list is <a href="../reference/config/index.html">Config &amp; env</a>; the
 production-critical subset is below.</p>
 <h3 id="required">Required</h3>
@@ -419,7 +457,7 @@ production-critical subset is below.</p>
 </tr>
 <tr>
 <td><code>JWT_EXPIRY</code></td>
-<td><code>4h</code></td>
+<td><code>7d</code></td>
 <td>Token TTL. Roles/status refresh from <code>users</code> on every request anyway.</td>
 </tr>
 <tr>
@@ -429,13 +467,18 @@ production-critical subset is below.</p>
 </tr>
 <tr>
 <td><code>OYON_ENABLED</code></td>
-<td><code>1</code></td>
-<td>Disable Oyon routes (<code>0</code>): Settings tab shows a friendly panel, binary bundles still ship.</td>
+<td><code>1</code> in <code>deploy/env.example</code> and compose; off when unset</td>
+<td>Oyon routes mount only when this is <code>1</code>. Any other value: Settings tab shows a friendly panel, binary bundles still ship.</td>
+</tr>
+<tr>
+<td><code>ROHY_ADMIN_USERNAME</code>, <code>ROHY_ADMIN_PASSWORD</code></td>
+<td>unset</td>
+<td>Provision the first admin on first boot, while the users table is empty.</td>
 </tr>
 <tr>
 <td><code>ALLOW_DEFAULT_USERS</code></td>
 <td>unset</td>
-<td>Set to <code>1</code> to keep seeded <code>admin/admin123</code> and similar accounts in production (do not use unless you are seeding and immediately rotating).</td>
+<td>Seeds the demo accounts (<code>admin/admin123</code>) in development. <strong>Fatal at boot</strong> when <code>NODE_ENV=production</code>.</td>
 </tr>
 </tbody></table></div>
 <h3 id="observability">Observability</h3>
@@ -463,12 +506,15 @@ production-critical subset is below.</p>
 <td>Log a warning when a SQL query exceeds this.</td>
 </tr>
 <tr>
-<td><code>ROHY_RETENTION_DAYS</code></td>
-<td><code>90</code></td>
-<td>Default retention for time-bounded logs (overrideable in Platform Settings).</td>
+<td><code>ROHY_RETENTION_LOGIN_LOGS_DAYS</code> and the other <code>ROHY_RETENTION_*_DAYS</code></td>
+<td>unset (off)</td>
+<td>Horizons for the in-process retention scheduler; see <a href="retention.html">Retention &amp; purges</a>.</td>
 </tr>
 </tbody></table></div>
-<h3 id="llm-set-per-provider-in-platform-settings-but-env-overrides-work">LLM (set per-provider in Platform Settings, but env overrides work)</h3>
+<h3 id="llm">LLM</h3>
+<p>The platform LLM provider, model, base URL and key are set in
+<strong>Settings → Platform → AI / LLM</strong>, not in the environment. Two env keys are
+read:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -477,12 +523,8 @@ production-critical subset is below.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>GEMINI_API_KEY</code></td>
-<td>Override Platform Settings. Per-platform precedence: platform-setting → env → none.</td>
-</tr>
-<tr>
-<td><code>OLLAMA_BASE_URL</code>, <code>LM_STUDIO_BASE_URL</code></td>
-<td>Local LLM endpoints. Default to <code>http://localhost:11434</code> and <code>http://localhost:1234</code>.</td>
+<td><code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code></td>
+<td>Used when the voice-mode model override routes to that vendor (a <code>claude-*</code> or <code>gpt-*</code> model). <code>OPENAI_API_KEY</code> also serves OpenAI TTS.</td>
 </tr>
 </tbody></table></div>
 <hr>
@@ -570,17 +612,21 @@ without parsing journalctl.</li>
 </ul>
 <hr>
 <h2 id="retention">Retention</h2>
-<p>Time-bounded tables (logs, audit, login_logs, llm_request_log,
-tts_usage, learning_events, oyon_emotion_records when retention is
-configured per-tenant) are swept by:</p>
-<pre><code class="language-bash">node scripts/retention-sweep.js
+<p><code>system_audit_log</code> is never swept: its rows form a hash chain.</p>
+<ul>
+<li><strong>In-process scheduler</strong>, daily, no setup: deletes Oyon measurements past
+each tenant&#39;s <strong>Retention (days)</strong> (<strong>Settings → Oyon</strong>), and
+identifier logs (<code>login_logs</code>, ended login sessions, superseded terms
+acceptances, decided registration requests) past the <code>ROHY_RETENTION_*_DAYS</code>
+horizons you set. Each horizon is off until set.</li>
+<li><strong>Activity-log sweep</strong>, needs cron: <code>event_log</code>, <code>learning_events</code>,
+<code>interactions</code>, <code>alarm_events</code>, <code>llm_request_log</code>, <code>client_logs</code> and
+<code>learning_events_rejected</code>. It is a dry run unless <code>--apply</code> is passed;
+the default horizon is 365 days.</li>
+</ul>
+<pre><code class="language-text">23 4 * * 0 cd /opt/repos/rohy &amp;&amp; /usr/bin/node scripts/sweep-retention.js --days 90 --apply --json | logger -t rohy-retention
 </code></pre>
-<p>Cron pattern (runs daily at 03:00):</p>
-<pre><code class="language-text">0 3 * * * cd /opt/repos/rohy &amp;&amp; /usr/bin/node scripts/retention-sweep.js &gt;&gt; /var/log/rohy/retention-sweep.log 2&gt;&amp;1
-</code></pre>
-<p>Default retention is 90 days, overrideable in <strong>Platform Settings →
-Retention</strong>. Per-tenant Oyon retention is set in <strong>Settings → Oyon</strong>
-(uses <code>oyon_settings.retention_days</code>). Full detail is in the
+<p>Full detail is in the
 <a href="retention.html">Retention &amp; purges runbook</a>.</p>
 <hr>
 <h2 id="backups">Backups</h2>
@@ -606,21 +652,12 @@ sudo rohy-update rollback                             # restore most-recent
 <h2 id="postgres-readiness">Postgres readiness</h2>
 <p>Stage E8 (Connection pooling + portability) added a Promise-based
 <code>dbAdapter.js</code> shim with SQL fragment helpers (<code>now()</code>, <code>upsert()</code>).
-The codebase is Postgres-ready in the sense that:</p>
-<ul>
-<li>All SQL goes through the adapter</li>
-<li>No SQLite-specific syntax in route handlers</li>
-<li><code>uuid_generate_v4()</code> style functions are abstracted</li>
-</ul>
-<p>What is needed to flip:</p>
-<ol>
-<li>Provision Postgres (managed: RDS / Cloud SQL / Neon / Supabase, or self-hosted)</li>
-<li>Set <code>ROHY_DB_DRIVER=postgres</code> and <code>ROHY_DB_URL=postgresql://...</code> in env</li>
-<li>Run migrations against the new DB (the runner accepts both drivers)</li>
-<li>Re-stamp baseline + dump from SQLite to Postgres if you have data to migrate</li>
-</ol>
-<p>Worth doing if you expect &gt;50 concurrent users or want to scale the
-read path with read replicas. SQLite is fine for everything below that
+There is no Postgres driver yet: SQLite is the only database Rohy runs on.
+The adapter is groundwork, some route handlers still use SQLite-specific
+SQL such as <code>datetime(&#39;now&#39;, …)</code>, and no Postgres connection variable is
+read today.</p>
+<p>A Postgres path would matter above ~50 concurrent users or for read
+replicas. SQLite is fine for everything below that
 on modern hardware: a Raspberry Pi 4 with WAL mode reaches ~100
 sustained req/s, measured in <code>bench/</code>.</p>
 <hr>
@@ -628,10 +665,10 @@ sustained req/s, measured in <code>bench/</code>.</p>
 <h3 id="what-is-protected-by-default">What is protected by default</h3>
 <ul>
 <li><strong>Secrets redacted</strong> before any response leaves the server (<code>server/redaction.js</code> policy at Stage E5). API keys, tokens, password hashes scrubbed.</li>
-<li><strong>CSRF</strong>: the SPA authenticates with bearer tokens. Classic CSRF does not apply to bearer-token auth. The <code>rohy_session</code> cookie exists only for the <em>standalone</em> Oyon page.</li>
+<li><strong>CSRF</strong>: the SPA authenticates with the HttpOnly <code>rohy_auth</code> cookie, and every cookie-authenticated state-changing request must carry an <code>X-CSRF-Token</code> header matching the <code>rohy_csrf</code> cookie (double-submit). Bearer-header clients are exempt. See <a href="../integrator/api-auth.html">API authentication</a>.</li>
 <li><strong>CORS</strong> scoped to <code>FRONTEND_URL</code>.</li>
-<li><strong>Rate limits</strong>: 10 logins / 15min / IP, 5 registrations / hour / IP, 600 req/min/IP general (configurable in Platform Settings).</li>
-<li><strong>bcrypt</strong> password hashing, JWT tokens with 4h default TTL.</li>
+<li><strong>Rate limits</strong>: 10 logins / 15 min / IP, 5 registrations / hour / IP, and a general limit of 600 req/min per signed-in user or 1200 req/min per anonymous IP (<code>ROHY_GENERAL_USER_RATE_PER_MIN</code>, <code>ROHY_GENERAL_ANON_RATE_PER_MIN</code>).</li>
+<li><strong>bcrypt</strong> password hashing, JWT tokens with a 7-day default TTL, revocable server-side.</li>
 <li><strong>Audit logging</strong> on sensitive mutations (Stage E4): <code>oldValue</code>, <code>newValue</code>, metadata, hash chain.</li>
 <li><strong>Soft-delete + retention sweep</strong> (Stage E7).</li>
 <li><strong>Multi-tenant scoping</strong> (<code>tenant_id</code> on 40+ tables, <code>requireSameTenant()</code> middleware).</li>
@@ -696,9 +733,9 @@ surfaced in the UI as <strong>Teacher</strong>.</p>
 tables, scoped queries everywhere, <code>requireSameTenant()</code> middleware
 prevents cross-tenant reads. Single-tenant deploys still create a
 default tenant (id=1) so the schema is consistent.</p>
-<p>To enable a second tenant: create the row in <code>tenants</code>, then assign
-users via <code>users.tenant_id</code>. The admin UI exposes this under
-<strong>Settings → Users → Tenant assignment</strong>.</p>
+<p>To enable a second tenant: create it with <code>POST /api/tenants</code>, then move
+users with <code>POST /api/users/:id/tenant</code>. Both require an admin of the
+default tenant. See <a href="../admin/multi-tenant.html">Multi-tenant operations</a>.</p>
 <h3 id="cohorts">Cohorts</h3>
 <p>Optional grouping within a tenant. <code>cohorts</code> table + <code>cohort_members</code>.
 Used by analytics roll-ups to filter by class / group / cohort. See the
@@ -722,7 +759,7 @@ Used by analytics roll-ups to filter by class / group / cohort. See the
 </tr>
 <tr>
 <td><strong>Local TTS (Kokoro)</strong></td>
-<td>Set <strong>Voice → Provider</strong> to anything else; Kokoro download skips.</td>
+<td>Untick <strong>enabled</strong> on the Kokoro card in <strong>Settings → Voice</strong>. Characters whose voice is a Kokoro voice then fail with an error until re-picked; no voice is substituted.</td>
 </tr>
 <tr>
 <td><strong>Cloud LLMs</strong></td>
@@ -730,11 +767,11 @@ Used by analytics roll-ups to filter by class / group / cohort. See the
 </tr>
 <tr>
 <td><strong>Self-registration</strong></td>
-<td>Set <code>ALLOW_REGISTRATION=0</code> in env. Users must be created by an admin.</td>
+<td><strong>Settings → Platform → Users</strong> → registration policy <strong>Closed</strong> (the default on a fresh install). Users must be created by an admin.</td>
 </tr>
 <tr>
 <td><strong>Default seeded users</strong></td>
-<td>Default in <code>NODE_ENV=production</code>. Re-enable for dev with <code>ALLOW_DEFAULT_USERS=1</code>.</td>
+<td>Never seeded in <code>NODE_ENV=production</code>; <code>ALLOW_DEFAULT_USERS=1</code> is fatal there. Seeded in development.</td>
 </tr>
 </tbody></table></div>
 <hr>
@@ -794,8 +831,8 @@ Used by analytics roll-ups to filter by class / group / cohort. See the
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

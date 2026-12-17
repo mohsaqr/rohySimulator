@@ -6,12 +6,22 @@
     <title>Contributing &amp; tests · Rohy docs</title>
     <meta name="description" content="What you must satisfy before a change lands. This is the developer-facing companion to the docs style guide for prose; the rules below are about code.">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/integrator/contributing.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Contributing &amp; tests · Rohy docs">
     <meta property="og:description" content="What you must satisfy before a change lands. This is the developer-facing companion to the docs style guide for prose; the rules below are about code.">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/integrator/contributing.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contributing &amp; tests · Rohy docs">
+    <meta name="twitter:description" content="What you must satisfy before a change lands. This is the developer-facing companion to the docs style guide for prose; the rules below are about code.">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/integrator/contributing.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/integrator/contributing.html","name":"Contributing & tests · Rohy docs","description":"What you must satisfy before a change lands. This is the developer-facing companion to the docs style guide for prose; the rules below are about code.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Integrator","item":"https://mohsaqr.github.io/rohySimulator/docs/integrator/"},{"@type":"ListItem","position":4,"name":"Contributing & tests","item":"https://mohsaqr.github.io/rohySimulator/docs/integrator/contributing.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +64,7 @@
             <a href="#vitest-is-split-into-two-projects">Vitest is split into two projects</a>
             <a href="#the-coverage-ratchet-is-real-raise-never-lower">The coverage ratchet is real — raise, never lower</a>
             <a href="#lint-zero-errors">Lint: zero errors</a>
+            <a href="#browser-tests">Browser tests</a>
             <a href="#build-sanity">Build sanity</a>
             <a href="#before-you-commit-checklist">Before you commit (checklist)</a>
             <a href="#never-commit-session-artifacts">Never commit session artifacts</a>
@@ -100,6 +111,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -118,8 +131,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -178,6 +199,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -189,7 +211,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -204,6 +228,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -214,13 +240,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -233,11 +263,11 @@
             </nav>
             <article class="md-body">
 <p>What you must satisfy before a change lands. This is the developer-facing
-companion to the <a href="../reference/glossary.html">docs style guide</a> for prose; the
+companion to the <a href="../contributing.html">docs style guide</a> for prose; the
 rules below are about code.</p>
 <h2 id="esm-only">ESM only</h2>
 <p>The repo is <code>&quot;type&quot;: &quot;module&quot;</code>. Use <code>import</code> / <code>export</code> everywhere. The few
-<code>.cjs</code> files (e.g. <code>scripts/seed-acute-cases.cjs</code>) are intentional
+<code>.cjs</code> files (e.g. <code>server/scripts/seed-acute-cases.cjs</code>) are intentional
 CommonJS for scripts that need it — don&#39;t add new ones without a reason.</p>
 <h2 id="vitest-is-split-into-two-projects">Vitest is split into two projects</h2>
 <p><code>vitest.config.js</code> defines two named projects with different environments:</p>
@@ -257,7 +287,7 @@ CommonJS for scripts that need it — don&#39;t add new ones without a reason.</
 <tr>
 <td><code>server</code></td>
 <td><code>node</code> (sqlite file / spawns Express)</td>
-<td><code>tests/server/**/*.test.{js,jsx}</code></td>
+<td><code>tests/server/**/*.test.{js,jsx}</code>, <code>server/plugins/**/*.test.{js,jsx}</code></td>
 </tr>
 </tbody></table></div>
 <p>Running a single test <strong>requires <code>--project</code></strong> so the right environment
@@ -274,8 +304,9 @@ npm run test:ci       # JUnit XML + v8 coverage (ratchet gates apply)
 npm run bench         # vitest bench mode (bench/**, runs in the node project)
 </code></pre>
 <p>A server test that boots a real Express via <code>startTestServer()</code> in
-<code>beforeAll</code> gets a 30s <code>hookTimeout</code> (parallel sqlite-migration boots are
-slow on CI) — don&#39;t lower it to mask a genuinely stuck hook.</p>
+<code>beforeAll</code> gets a 90s <code>hookTimeout</code>, and server tests a 30s <code>testTimeout</code>
+(parallel sqlite-migration boots are slow on CI) — don&#39;t lower them to mask
+a genuinely stuck hook.</p>
 <span class="anchor-alias" id="the-coverage-ratchet-is-real--raise-never-lower"></span><h2 id="the-coverage-ratchet-is-real-raise-never-lower">The coverage ratchet is real — raise, never lower</h2>
 <p><code>npm run test:ci</code> enforces v8 coverage floors. The current floors:</p>
 <pre><code class="language-text">statements: 45
@@ -298,8 +329,56 @@ should fail the gate.</p>
 </code></pre>
 <p>Zero-error policy. There are 7 pre-existing tracked warnings — don&#39;t add
 more, and don&#39;t &quot;fix&quot; them by widening rule disables.</p>
+<h3 id="addresses-carry-the-base-path">Addresses carry the base path</h3>
+<p>A production build is served under <code>/rohy/</code>, so a hand-written root address
+in client code works at <code>/</code> and 404s on a real install. ESLint rejects, in
+<code>src/**/*.{js,jsx}</code> (tests and <code>src/config/api.js</code> excepted), a string or
+template literal that starts with <code>/api/</code>, <code>/uploads/</code>, <code>/oyon/</code>,
+<code>/standalone/</code>, <code>/avatars/</code> or <code>/docs/</code> unless it is passed straight to
+<code>apiUrl()</code> or <code>baseUrl()</code>. Build addresses with those two helpers from
+<code>src/config/api.js</code>, or call <code>apiFetch</code>, which does. A relative
+<code>./uploads/…</code> resolves under the base and is allowed.</p>
+<h2 id="browser-tests">Browser tests</h2>
+<p>Playwright needs a build first, and the two suites need different builds:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Build</th>
+<th>Run</th>
+<th>Served at</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Main e2e (<code>tests/e2e/</code>, <code>playwright.config.js</code>)</td>
+<td><code>npm run build:e2e</code></td>
+<td><code>npm run test:e2e</code></td>
+<td><code>/</code></td>
+</tr>
+<tr>
+<td>Base path (<code>tests/basepath/</code>, <code>playwright.basepath.config.js</code>)</td>
+<td><code>npm run build:basepath</code></td>
+<td><code>npm run test:basepath</code></td>
+<td><code>/rohy/</code>, behind <code>tests/basepath/proxy.mjs</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-bash">npm run test:e2e:install      # once: Chromium for Playwright
+npm run build:e2e &amp;&amp; npm run test:e2e
+npm run build:basepath &amp;&amp; npm run test:basepath
+</code></pre>
+<p>The base-path run puts a proxy in front of the server that strips <code>/rohy</code>
+and answers 404 for every other path, as an install behind Caddy does. A
+learner walks every room of a case with a pathology slide; the slide must
+load from <code>/rohy/api/plugins/…</code>, no request may leave <code>/rohy/</code>, and no app,
+Oyon or plugin file may fail. CI runs it as the job <strong>Playwright under a base
+path</strong>. Its reporters are <code>list</code> and <code>html</code>, so it does not post to Prova.</p>
+<p>The <code>tests/e2e/gate-*.spec.js</code> files (<code>gate-core</code>, <code>gate-screen</code>,
+<code>gate-rooms</code>, <code>gate-exam</code>, <code>gate-alarms</code>, <code>gate-debrief</code>, <code>gate-oncall</code>)
+automate core cases of the release gate in Prova. Each test asserts every
+clause of its case&#39;s expected text and is listed under that case&#39;s <code>covers:</code>
+in <code>prova/rohy-cases.yaml</code>; see <a href="https://github.com/mohsaqr/rohySimulator/blob/main/prova/README.md"><code>prova/README.md</code></a>.</p>
 <h2 id="build-sanity">Build sanity</h2>
-<pre><code class="language-bash">npm run build           # vite build --base=/rohy/ → dist/ → frontend/
+<pre><code class="language-bash">npm run build           # docs site, then vite build --base=/rohy/ → dist/ → frontend/
 </code></pre>
 <p><code>dynajs</code> (a <code>file:</code> sibling dependency) must be built before <code>npm run build</code>
 here. The other <code>file:</code> dependency, <code>oyon</code>, is the in-repo <code>OyonR/</code>
@@ -376,8 +455,8 @@ messages carry <strong>no <code>Co-Authored-By: Claude</code> line</strong>, per
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

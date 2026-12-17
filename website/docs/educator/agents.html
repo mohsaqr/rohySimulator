@@ -6,12 +6,22 @@
     <title>Agent personas · Rohy docs</title>
     <meta name="description" content="An agent is an LLM-driven character with its own identity, system prompt, voice, avatar and behaviour. The simulated patient, the debrief discussant, a consultant and a nurse ar…">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/educator/agents.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Agent personas · Rohy docs">
     <meta property="og:description" content="An agent is an LLM-driven character with its own identity, system prompt, voice, avatar and behaviour. The simulated patient, the debrief discussant, a consultant and a nurse ar…">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/educator/agents.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agent personas · Rohy docs">
+    <meta name="twitter:description" content="An agent is an LLM-driven character with its own identity, system prompt, voice, avatar and behaviour. The simulated patient, the debrief discussant, a consultant and a nurse ar…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/educator/agents.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/educator/agents.html","name":"Agent personas · Rohy docs","description":"An agent is an LLM-driven character with its own identity, system prompt, voice, avatar and behaviour. The simulated patient, the debrief discussant, a consultant and a nurse ar…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Educator","item":"https://mohsaqr.github.io/rohySimulator/docs/educator/"},{"@type":"ListItem","position":4,"name":"Agent personas","item":"https://mohsaqr.github.io/rohySimulator/docs/educator/agents.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,6 +62,7 @@
             <span class="subnav-label">On this page</span>
             <a href="#agent-types">Agent types</a>
             <a href="#what-you-configure">What you configure</a>
+            <a href="#what-an-agent-knows-about-the-case">What an agent knows about the case</a>
             <a href="#voice-precedence">Voice precedence</a>
             <a href="#defaults">Defaults</a>
             <a href="#reference">Reference</a>
@@ -98,6 +109,8 @@
                     <a href="cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="assigning-cases.html">Assigning cases</a>
                     <a href="case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="pathology-cases.html">Building a pathology case</a>
                     <a href="agents.html" aria-current="page">Agent personas</a>
                     <a href="scenarios.html">Scenario timelines</a>
                     <a href="languages.html">Languages &amp; multilingual cases</a>
@@ -116,8 +129,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -176,6 +197,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -187,7 +209,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -202,6 +226,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -212,13 +238,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -234,7 +264,7 @@
 voice, avatar and behaviour. The simulated patient, the debrief discussant, a
 consultant and a nurse are all agents. You edit them in the full-page <strong>Agent
 persona editor</strong>, reachable from the <strong>Agents</strong> step of the
-<a href="case-wizard.html">case wizard</a> or from <strong>Settings → Agent Personas</strong>.</p>
+<a href="case-wizard.html">case wizard</a> or from <strong>Settings → Agents</strong>.</p>
 <h2 id="agent-types">Agent types</h2>
 <p>The editor supports these types:</p>
 <div class="table-wrap"><table>
@@ -273,10 +303,29 @@ persona editor</strong>, reachable from the <strong>Agents</strong> step of the
 <td>Lab / radiology technicians</td>
 </tr>
 <tr>
+<td><strong>Pathologist</strong></td>
+<td>On-call specialist who discusses the case&#39;s pathology</td>
+</tr>
+<tr>
+<td><strong>Cardiologist</strong></td>
+<td>On-call specialist who discusses the case&#39;s ECGs</td>
+</tr>
+<tr>
+<td><strong>Radiologist</strong></td>
+<td>On-call specialist who discusses the case&#39;s imaging</td>
+</tr>
+<tr>
+<td><strong>Laboratory specialist</strong></td>
+<td>On-call specialist who discusses the case&#39;s laboratory results</td>
+</tr>
+<tr>
 <td><strong>Other</strong></td>
 <td>Custom agent type</td>
 </tr>
 </tbody></table></div>
+<p>The four on-call specialists are reached through the on-call phone. Each one
+is briefed with the findings of its own room only, never the patient&#39;s story
+or the diagnosis.</p>
 <h2 id="what-you-configure">What you configure</h2>
 <p>The editor groups every concern on one page:</p>
 <ul>
@@ -289,25 +338,45 @@ how the debrief is run.</li>
 <li><code>Dos</code> / <code>Don&#39;ts</code> <strong>and behaviour</strong>: communication style
 (<strong>Professional</strong>, <strong>Educational</strong>, <strong>Emotional</strong>, <strong>Concise</strong>) and
 conversational constraints.</li>
-<li><strong>LLM</strong>: leave on <strong>Use Platform Default</strong>, or override the provider
-(<strong>OpenAI</strong>, <strong>Anthropic</strong>, <strong>OpenRouter</strong>, <strong>Custom Endpoint</strong>) and its
-endpoint/key for this persona.</li>
-<li><strong>Memory access</strong>: which categories of what the trainee did the agent is
-allowed to &quot;know&quot;: History (OBTAINED), Physical Exam (EXAMINED), Tests
-(ELICITED), Observations (NOTED), Orders (ORDERED), Administered, Changes
-(CHANGED), Communication (EXPRESSED). This setting separates what the AI
-knows from what the trainee must discover. Restrict it so an agent keeps
-back findings the learner has yet to uncover.</li>
-<li><strong>Context filter</strong>: how much patient data the agent sees: <strong>Full
-Context</strong>, <strong>History Only</strong>, <strong>Vitals Only</strong>, or <strong>Minimal</strong>.</li>
-<li><strong>Unlock trigger</strong>: when the agent becomes available: <strong>After case ends
-(debrief)</strong> or <strong>Always available</strong>. The discussant is the debrief carve-out.</li>
+<li><strong>LLM override</strong>: leave on <strong>Use Platform Default</strong>, or override the
+provider (<strong>OpenAI</strong>, <strong>Anthropic</strong>, <strong>OpenRouter</strong>, <strong>Custom Endpoint</strong>),
+model, key, temperature and maximum tokens for this persona. The server
+resolves the model in the order agent → session → platform.</li>
+<li><strong>Patient record access</strong>: checkboxes for History (OBTAINED), Physical
+Exam (EXAMINED), Tests Elicited (ELICITED), Observations (NOTED), Orders
+(ORDERED), Administered, Changes (CHANGED) and Communication (EXPRESSED).
+The choice is saved with the persona, but it does not currently change
+what the agent is told. Use the case&#39;s knowledge setting below for that.</li>
+<li><strong>Context filter</strong>: <strong>Full Context</strong>, <strong>History Only</strong>, <strong>Vitals Only</strong> or
+<strong>Minimal</strong>. This is a legacy setting. It applies only to an agent that has
+no stored knowledge setting. The shipped nurse, consultant, family member,
+discussant and specialist personas all have one.</li>
+<li><strong>Unlock trigger</strong> (discussant only): <strong>After case ends (debrief)</strong> or
+<strong>Always available</strong>.</li>
+</ul>
+<h2 id="what-an-agent-knows-about-the-case">What an agent knows about the case</h2>
+<p>Set this per case. In the wizard&#39;s <strong>Agents</strong> step, edit an agent and use
+<strong>What this agent knows about the case</strong>. The server builds the agent&#39;s
+prompt from it before the conversation starts:</p>
+<ul>
+<li><strong>Knows</strong>: <strong>Nothing</strong> (the learner must present the case), <strong>A shift
+handover</strong>, <strong>A brief summary</strong>, <strong>The history</strong>, or <strong>The whole chart</strong>.
+The server builds the first two itself, so the learner&#39;s browser cannot
+widen them.</li>
+<li><strong>Also give it the expected diagnosis</strong>: adds the authored diagnosis,
+treatment plan and learning objectives. It is off for every persona by
+default and needs the whole chart.</li>
+<li><strong>Tell it what the learner has done</strong>: the record of orders, examinations
+and treatments in this session, read from the server.</li>
 </ul>
 <h2 id="voice-precedence">Voice precedence</h2>
-<p>An agent&#39;s configured voice is one tier of a five-tier resolution:
-<strong>platform → case → agent → session → user</strong>. Keeping a per-case patient
-voice out of the discussant is a locked invariant. If a voice sounds wrong,
-check which tier is winning as well as the agent&#39;s own voice field.</p>
+<p>An agent&#39;s voice is resolved in this order: the voice set for it on the
+case, then the voice on the persona, then the platform&#39;s default voice for
+the case language. A configured voice is played exactly as configured. If
+its engine is unavailable, the agent reports an error and Rohy does not
+substitute another voice. A per-case patient voice never reaches the
+discussant. If a voice sounds wrong, check the case&#39;s voice before the
+persona&#39;s.</p>
 <h2 id="defaults">Defaults</h2>
 <p>Built-in (<code>is_default</code>) personas can be reset to their shipped definition
 from the editor. The reset round-trips through a dedicated server endpoint so
@@ -369,8 +438,8 @@ are unaffected.</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

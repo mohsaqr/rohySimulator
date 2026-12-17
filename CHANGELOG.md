@@ -11,6 +11,17 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.16] — 2026-12-18
+
+### Changed
+- **The public website is ready for search and for GitHub Pages.** Every page has its own title, description,
+  canonical address, link-preview image and structured data; a generated `sitemap.xml` lists all 154 pages, and the
+  build fails on a missing or duplicated entry. The home page gains a FAQ and links the new quick start.
+- The screenshots page explains each section and every picture, with descriptive alt text.
+- "What's new" covers the releases since 3.0 beta. The licence text is v1.5 with the Rohy Additional Permission
+  everywhere; the provider list no longer names Google Gemini, which Rohy does not support as a language model.
+- A `website-pages` workflow publishes `website/` to GitHub Pages.
+
 ## [3.1.15] — 2026-12-18
 
 ### Changed

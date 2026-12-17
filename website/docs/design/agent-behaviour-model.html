@@ -4,14 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Supporting-agent behaviour model · Rohy docs</title>
-    <meta name="description" content="Status: design proposal. Sections 1–3 describe what rohy does today; sections 4 onward are unbuilt and specified here so they can be argued with before they are written.">
+    <meta name="description" content="Status: part built. Sections 1–3 describe what rohy does today. §4 shipped in v3.0.0-beta.91 and is marked up accordingly. Sections 5 onward remain unbuilt and are specified her…">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/design/agent-behaviour-model.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Supporting-agent behaviour model · Rohy docs">
-    <meta property="og:description" content="Status: design proposal. Sections 1–3 describe what rohy does today; sections 4 onward are unbuilt and specified here so they can be argued with before they are written.">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:description" content="Status: part built. Sections 1–3 describe what rohy does today. §4 shipped in v3.0.0-beta.91 and is marked up accordingly. Sections 5 onward remain unbuilt and are specified her…">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/design/agent-behaviour-model.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Supporting-agent behaviour model · Rohy docs">
+    <meta name="twitter:description" content="Status: part built. Sections 1–3 describe what rohy does today. §4 shipped in v3.0.0-beta.91 and is marked up accordingly. Sections 5 onward remain unbuilt and are specified her…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/design/agent-behaviour-model.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/design/agent-behaviour-model.html","name":"Supporting-agent behaviour model · Rohy docs","description":"Status: part built. Sections 1–3 describe what rohy does today. §4 shipped in v3.0.0-beta.91 and is marked up accordingly. Sections 5 onward remain unbuilt and are specified her…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Design","item":"https://mohsaqr.github.io/rohySimulator/docs/design/"},{"@type":"ListItem","position":4,"name":"Supporting-agent behaviour model","item":"https://mohsaqr.github.io/rohySimulator/docs/design/agent-behaviour-model.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +63,7 @@
             <a href="#1-four-axes-not-three-patterns">1. Four axes, not three patterns</a>
             <a href="#2-what-is-already-built">2. What is already built</a>
             <a href="#3-scenario-2-helpful-nurse-is-already-authorable">3. Scenario 2 (helpful nurse) is already authorable</a>
-            <a href="#4-the-missing-primitive-briefed-knowledge">4. The missing primitive: briefed knowledge</a>
+            <a href="#4-the-missing-primitive-briefed-knowledge-built-beta91">4. The missing primitive: briefed knowledge — BUILT (beta.91)</a>
             <a href="#5-stance">5. Stance</a>
             <a href="#6-initiative-and-why-the-distractor-does-not-work-without-it">6. Initiative — and why the distractor does not work without it</a>
             <a href="#7-the-learner-role-gap">7. The learner-role gap</a>
@@ -102,6 +112,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -120,8 +132,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -180,6 +200,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -191,7 +212,9 @@
                     <a href="audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="index.html">Design</a>
+                    <a href="oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -206,6 +229,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -216,13 +241,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -234,9 +263,10 @@
                 </details>
             </nav>
             <article class="md-body">
-<p><strong>Status:</strong> design proposal. Sections 1–3 describe what rohy does today;
-sections 4 onward are unbuilt and specified here so they can be argued
-with before they are written.</p>
+<p><strong>Status:</strong> part built. Sections 1–3 describe what rohy does today.
+<strong>§4 shipped in v3.0.0-beta.91</strong> and is marked up accordingly. Sections 5
+onward remain unbuilt and are specified here so they can be argued with
+before they are written.</p>
 <p>A rohy case has one main virtual agent — the patient — and may have any
 number of <em>supporting</em> agents: a bedside nurse, an on-call consultant, a
 family member, a debrief tutor. This document is about the supporting
@@ -266,7 +296,7 @@ presets is what makes the space feel small.</p>
 <tr>
 <td><strong>Knowledge</strong></td>
 <td><em>What</em> do they know?</td>
-<td>⚠️ static tier only</td>
+<td>✅ built (§4)</td>
 </tr>
 <tr>
 <td><strong>Stance</strong></td>
@@ -322,13 +352,19 @@ persona ships <code>response_time 0/0</code>, and a delay is something a case
 author opts into. See §7 for the history — the previous default made
 &quot;instant&quot; literally unreachable, and it is worth reading before anyone
 proposes reintroducing a floor.</p>
-<span class="anchor-alias" id="knowledge--half-built"></span><h3 id="knowledge-half-built">Knowledge — half built</h3>
-<p><code>agent_templates.context_filter</code> picks how much of the case file the
-agent is given: <code>full</code> · <code>history</code> · <code>vitals</code> · <code>minimal</code>. A second
-control, <code>memory_access</code>, gates the patient-record narrative by verb
-(<code>OBTAINED</code>, <code>EXAMINED</code>, <code>ELICITED</code>, <code>ORDERED</code>, …).</p>
-<p>Both are chosen by the <strong>author</strong>, and both read from the <strong>case
-record</strong>. That distinction is the whole of §4.</p>
+<span class="anchor-alias" id="knowledge--built-see-4"></span><h3 id="knowledge-built-see-4">Knowledge — built, see §4</h3>
+<p>Superseded by <code>config.knowledge</code>. What this section used to describe:
+<code>agent_templates.context_filter</code> (<code>full</code> · <code>history</code> · <code>vitals</code> ·
+<code>minimal</code>) plus <code>memory_access</code>, a verb filter on the patient-record
+narrative.</p>
+<p>Both were chosen by the <strong>author</strong> and both read from the <strong>case
+record</strong> — the distinction that motivated §4. Two footnotes worth
+keeping, because both were discovered only when §4 was built:
+<code>context_filter</code>&#39;s per-case override was stored and never read, and
+<code>memory_access</code> reached no runtime object at all (its one consumer
+called a method defined nowhere). Neither control did what this section
+claimed. <code>context_filter</code> survives as a legacy fallback that
+<code>normalizeKnowledge</code> maps; <code>memory_access</code> is gone.</p>
 <span class="anchor-alias" id="stance-and-initiative--absent"></span><h3 id="stance-and-initiative-absent">Stance and initiative — absent</h3>
 <p>No agent has a disposition beyond whatever its <code>system_prompt</code> says in
 prose, and no agent ever speaks without being spoken to. Every turn is
@@ -341,36 +377,52 @@ experienced nurse orients the learner, that is an authoring exercise —
 write the persona, attach it, publish.</p>
 <p>Worth stating plainly so nobody budgets engineering for it.</p>
 <hr>
-<h2 id="4-the-missing-primitive-briefed-knowledge">4. The missing primitive: <code>briefed</code> knowledge</h2>
-<p>Everything interesting about a <em>delayed, unaware</em> agent depends on one
-thing that does not exist.</p>
-<p>Today an agent&#39;s situational knowledge comes from
-<code>buildDebriefingContext()</code>, which assembles the case record filtered by
-the author&#39;s <code>context_filter</code> tier. So a nurse configured as &quot;arrives at
-minute 5, knows nothing&quot; still arrives knowing whatever the author let
-her know. The handoff the learner performs is theatre: they can say
-&quot;she&#39;s crashing, help&quot; and receive a fully briefed, competent colleague.
-Nothing reads what they said. Nothing can be wrong because of what they
+<span class="anchor-alias" id="4-the-missing-primitive-briefed-knowledge--built-beta91"></span><h2 id="4-the-missing-primitive-briefed-knowledge-built-beta91">4. The missing primitive: <code>briefed</code> knowledge — BUILT (beta.91)</h2>
+<p>Everything interesting about a <em>delayed, unaware</em> agent depended on one
+thing that did not exist. It does now; the problem is recorded here
+because it is the reason the axis has the shape it has.</p>
+<p>An agent&#39;s situational knowledge came from <code>buildDebriefingContext()</code>,
+which assembled the case record filtered by the author&#39;s
+<code>context_filter</code> tier. So a nurse configured as &quot;arrives at minute 5,
+knows nothing&quot; still arrived knowing whatever the author let her know.
+The handoff the learner performed was theatre: they could say &quot;she&#39;s
+crashing, help&quot; and receive a fully briefed, competent colleague.
+Nothing read what they said. Nothing could be wrong because of what they
 left out.</p>
-<h3 id="proposal">Proposal</h3>
-<p>Add a <strong>knowledge source</strong> alongside the existing tier:</p>
-<pre><code>knowledge_source:  &#39;case&#39;      -- today&#39;s behaviour: read the record
-                 | &#39;briefed&#39;   -- read ONLY the learner&#39;s handoff
-                 | &#39;hybrid&#39;    -- role-plausible baseline + handoff
+<h3 id="what-shipped">What shipped</h3>
+<p>One ordered axis rather than a source beside a tier — the two collapsed
+once it was clear <code>context_filter</code> was the same question asked twice.
+<code>config.knowledge</code> in <code>server/shared/agentKnowledge.js</code>:</p>
+<pre><code>scope:  &#39;none&#39;      -- the proposal&#39;s `briefed`: knows ONLY what the
+                       learner says in this conversation
+      | &#39;handover&#39;  -- the proposal&#39;s `hybrid`: a shift handover —
+                       identity, reason for presentation, live vitals
+      | &#39;summary&#39;   -- the case in outline, with the initial vitals
+      | &#39;history&#39;   -- the patient&#39;s story and the clinical records
+      | &#39;chart&#39;     -- everything the chart holds
+answerKey: boolean  -- the expected diagnosis, plan and objectives
+record:    boolean  -- the server-rendered encounter record
 </code></pre>
+<p>Three deviations from the proposal above, each for a reason:</p>
 <ul>
-<li><strong><code>case</code></strong> — unchanged. The default. Existing agents keep working.</li>
-<li><strong><code>briefed</code></strong> — the agent&#39;s context block is assembled from the
-learner&#39;s own turns in this conversation, plus a role-plausible
-baseline of what anyone in that role would know on walking in (the
-patient exists, they are in a bed, their name and age). Nothing else.
-Vitals, history, orders, results: absent unless the learner said them.</li>
-<li><strong><code>hybrid</code></strong> — for the doctor called to a ward: knows the ward and
-that a patient deteriorated, not the specifics.</li>
+<li><strong>A config key, not an <code>agent_templates</code> column.</strong> The proposal
+predates the specialist <code>disclosure</code> gate, which proved the pattern.
+A config key gets the per-case override for free; a column would have
+been template-global, so an educator could not vary it per case —
+which is most of the point.</li>
+<li><strong><code>answerKey</code> is separate.</strong> Not in the proposal, and the defect that
+made this urgent: <code>context_filter: &#39;full&#39;</code> was the only rung carrying
+the configured results and it emitted the expected diagnosis with
+them. There was no way to give an agent the chart without the answer.</li>
+<li><strong><code>record</code> is separate.</strong> An agent at <code>none</code> was still handed the
+learner&#39;s full action log by the <code>RECORD_AGENT_TYPES</code> allowlist. &quot;You
+know nothing about this patient&quot; plus a complete list of everything
+ordered is a lie the learner cannot detect.</li>
 </ul>
-<p><code>context_filter</code> keeps its current meaning and applies <em>after</em> the
-source: it bounds what a <code>case</code>-sourced agent may see, and is inert for
-a <code>briefed</code> one.</p>
+<p><code>context_filter</code> is not read as a tier any more. It survives only as the
+fallback <code>normalizeKnowledge</code> maps when an agent carries no
+<code>config.knowledge</code>, so an install nobody has backfilled keeps exactly
+the behaviour it had — <code>full</code> included, answer key and all.</p>
 <h3 id="why-this-is-the-load-bearing-item">Why this is the load-bearing item</h3>
 <p>It is where the pedagogy lives. An agent acting on an incomplete handoff
 and <strong>visibly getting it wrong</strong> — asking for the allergy the learner
@@ -379,24 +431,34 @@ given — teaches more than any post-hoc rubric, and it does so in the
 moment, from the learner&#39;s own omission. It is also the natural input to
 a handoff-quality measure in the debrief, which is the assessment payload
 the &quot;unaware agent&quot; scenario is really after.</p>
-<h3 id="shape">Shape</h3>
+<h3 id="how-it-was-actually-done">How it was actually done</h3>
 <ul>
-<li>Migration: <code>agent_templates.knowledge_source TEXT DEFAULT &#39;case&#39;</code>
-(nullable, additive; NULL reads as <code>&#39;case&#39;</code>).</li>
-<li><code>buildDebriefingContext()</code> branches on the source before it touches
-the record.</li>
-<li>A new prompt block making the ignorance explicit and non-negotiable,
-because a model handed a thin context will cheerfully invent a rich
-one. It must sit next to <code>roleAnchor()</code> and be as blunt: <em>you know
-only what appears below; if you were not told something, you do not
-know it; ask rather than assume.</em></li>
-<li>The handoff transcript needs marking as such, so the assembler can
-tell &quot;what the learner told this agent&quot; from the whole conversation.</li>
+<li><strong>No migration for the config.</strong> <code>seedDefaultAgents</code> already runs a
+key-absent <code>json_patch</code> backfill on every boot, which is idempotent
+and never clobbers an educator&#39;s value. Migration 0063 carries only
+the two prompt-PROSE corrections, which cannot be patched that way.</li>
+<li><strong>The server assembles <code>none</code> and <code>handover</code>, not the client.</strong> The
+route drops whatever situation the browser sent, exactly as the
+specialist path does. This was not in the proposal and is the most
+important part: an agent that knows only what the learner tells it
+must not have its ignorance enforced by the learner&#39;s own browser.</li>
+<li><strong>The ignorance block</strong> is <code>BRIEF_UNBRIEFED</code> in
+<code>services/situationBrief.js</code>, in the same prompt slot as a
+specialist&#39;s CASE BRIEF — after the persona and its dos/donts, so an
+educator cannot author a &quot;do&quot; that argues with it and have the model
+read it last.</li>
+<li><strong>The handoff transcript needed no marking.</strong> <code>agentConversations</code> is
+already keyed per agent type, so the conversation IS the handoff.
+The work was subtraction, not plumbing.</li>
+<li><strong>Live vitals come from <code>session_vitals</code></strong>, which the monitor persists
+on a deadband crossing — so a handover carries real current
+observations without trusting the browser&#39;s text.</li>
 </ul>
-<p><strong>Estimated effort:</strong> medium. The migration and branch are small; the
-prompt engineering to stop a model back-filling plausible clinical
-detail is the real work, and it needs evaluation against a small model
-(voice mode uses one) before it can be trusted.</p>
+<p><strong>Effort, as predicted:</strong> the branch was small and the prompt
+engineering was the real work. The back-filling estimate holds: the
+wording that stops a model inventing a presentation is repetitive and
+closes each escape route by name. <strong>Still outstanding: evaluation
+against the small model voice mode uses.</strong></p>
 <hr>
 <h2 id="5-stance">5. Stance</h2>
 <p>Once knowledge is separable from behaviour, stance is a small addition:</p>
@@ -490,31 +552,39 @@ own merits regardless of which agent scenarios ship.</p>
 <tbody><tr>
 <td>1A · unaware nurse called in</td>
 <td><code>on-call</code>, delay N</td>
-<td><strong><code>briefed</code></strong></td>
+<td><strong><code>none</code></strong></td>
 <td>supportive</td>
 <td>—</td>
-<td>§4</td>
+<td><strong>nothing — authorable</strong></td>
 </tr>
 <tr>
 <td>1B · unaware doctor, nurse learner</td>
 <td><code>on-call</code>, delay N</td>
-<td><strong><code>briefed</code></strong></td>
+<td><strong><code>none</code></strong></td>
 <td>supportive</td>
 <td>—</td>
-<td>§4 + §7</td>
+<td>§7</td>
 </tr>
 <tr>
 <td>2 · helpful bedside nurse</td>
 <td><code>present</code>, instant</td>
-<td><code>case</code>/<code>full</code></td>
+<td><code>chart</code></td>
 <td>supportive</td>
 <td>—</td>
-<td><strong>nothing — authorable today</strong></td>
+<td><strong>nothing — authorable</strong></td>
+</tr>
+<tr>
+<td>2b · nurse who just took shift</td>
+<td><code>present</code>, instant</td>
+<td><strong><code>handover</code></strong></td>
+<td>supportive</td>
+<td>—</td>
+<td><strong>nothing — authorable</strong></td>
 </tr>
 <tr>
 <td>3 · anxious family member</td>
 <td><code>present</code>, instant</td>
-<td><code>case</code>/<code>history</code></td>
+<td><code>history</code></td>
 <td><strong>obstructive</strong></td>
 <td><strong>proactive</strong></td>
 <td>§5 + §6</td>
@@ -522,16 +592,17 @@ own merits regardless of which agent scenarios ship.</p>
 <tr>
 <td>— · wrong-headed colleague</td>
 <td>any</td>
-<td><code>case</code></td>
+<td>any</td>
 <td><strong>misleading</strong></td>
 <td>—</td>
 <td>§5</td>
 </tr>
 </tbody></table></div>
-<p>Suggested order: <strong>§4 first</strong> — it unblocks both 1A and 1B, it is the
-one with real pedagogical content, and it is medium rather than large.
-§5 is cheap once §4 lands. §7 is a project. §6 is a project with a UX
-risk that should be prototyped before it is scheduled.</p>
+<p>§4 shipped in v3.0.0-beta.91 and unblocked 1A outright; 1B still waits
+on §7. <strong>§5 (stance) is the cheap next step</strong> now that knowledge is
+separable from behaviour, which was its precondition. §7 is a project.
+§6 is a project with a UX risk that should be prototyped before it is
+scheduled.</p>
 <hr>
 <h2 id="9-appendix-the-arrival-delay-incident">9. Appendix: the arrival-delay incident</h2>
 <p>Recorded because it is the reason §2 says &quot;instant by default&quot;, and
@@ -630,8 +701,8 @@ to fail against the pre-fix code before being committed.</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

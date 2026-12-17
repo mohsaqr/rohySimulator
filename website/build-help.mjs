@@ -54,12 +54,14 @@ const { body, sections } = renderBody(readFileSync(README, 'utf8'), {
     rewriteHref, rewriteImgSrc, escapedTokens,
 });
 
-const description = 'The Rohy reference: status, requirements, install, the rooms, '
-    + 'features, architecture, configuration, testing, documentation and licence.';
+const description = 'Help for Rohy, the AI virtual patient simulator: requirements, installation, '
+    + 'the clinical rooms, features, architecture, configuration, testing and licence.';
 
 const html = shell({
     depth: 0,
-    title: 'Help · Rohy',
+    path: 'help.html',
+    ogType: 'website',
+    title: 'Help and reference · Rohy virtual patient simulator',
     description,
     current: 'help',
     eyebrow: 'Help',

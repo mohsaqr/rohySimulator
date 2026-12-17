@@ -6,12 +6,22 @@
     <title>API authentication · Rohy docs</title>
     <meta name="description" content="Every /api/* endpoint except the public health probes and the login/register pair requires an authenticated request. This page is the contract for getting and using a token. End…">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/integrator/api-auth.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="API authentication · Rohy docs">
     <meta property="og:description" content="Every /api/* endpoint except the public health probes and the login/register pair requires an authenticated request. This page is the contract for getting and using a token. End…">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/integrator/api-auth.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="API authentication · Rohy docs">
+    <meta name="twitter:description" content="Every /api/* endpoint except the public health probes and the login/register pair requires an authenticated request. This page is the contract for getting and using a token. End…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/integrator/api-auth.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/integrator/api-auth.html","name":"API authentication · Rohy docs","description":"Every /api/* endpoint except the public health probes and the login/register pair requires an authenticated request. This page is the contract for getting and using a token. End…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Integrator","item":"https://mohsaqr.github.io/rohySimulator/docs/integrator/"},{"@type":"ListItem","position":4,"name":"API authentication","item":"https://mohsaqr.github.io/rohySimulator/docs/integrator/api-auth.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +108,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -116,8 +128,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -176,6 +196,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -187,7 +208,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -202,6 +225,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -212,13 +237,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -249,7 +278,10 @@ yet set. A present-but-malformed <code>Authorization</code> header is treated as
 client bug: it returns <strong>400</strong> with a <code>code</code> (<code>no-scheme-separator</code>,
 <code>unsupported-scheme</code>, <code>empty-token</code>, <code>whitespace-in-token</code>) rather than
 silently falling through to 401.</p>
-<p><code>/api/auth/login</code> returns the JWT in the JSON body <strong>and</strong> sets two cookies:</p>
+<p><code>/api/auth/login</code> sets two cookies, and returns the JWT in the JSON body
+only to a caller that needs it: a request with no <code>Sec-Fetch-Site</code> header
+(curl, Node, server-to-server clients) or a browser login that opts in with
+<code>X-Rohy-Auth: bearer</code>. A browser SPA gets the cookies alone. The cookies:</p>
 <ul>
 <li><code>rohy_auth</code> — HttpOnly, the JWT. Browser JS cannot read it.</li>
 <li><code>rohy_csrf</code> — <strong>not</strong> HttpOnly, a CSRF token. Browser JS reads it.</li>
@@ -277,11 +309,12 @@ and expiry, <code>authenticateToken</code> looks up the token&#39;s SHA-256 hash
 force-logout, or password change), even though the JWT is still
 cryptographically valid.</li>
 <li>Row exists and <code>expires_at</code> is past → <strong>401 Session expired</strong>.</li>
-<li>No row at all → accepted (legacy token issued before this check landed;
-bounded by the 4h JWT TTL).</li>
+<li>No row at all → <strong>401 Session not found</strong> (<code>code: session_unknown</code>). Every
+login, register and refresh records a row before the token leaves the
+server, so a token with no row was not issued by this server.</li>
 </ul>
-<p>The default JWT TTL is 4h (<code>JWT_EXPIRY</code> env var overrides it, e.g. <code>7d</code> for
-a kiosk). Logout revokes the exact session via the stashed token hash;
+<p>The default JWT TTL is 7 days (<code>JWT_EXPIRY</code> overrides it, e.g. <code>4h</code> for a
+tighter window). Logout revokes the exact session via the stashed token hash;
 admins revoke others via the active-sessions admin endpoints.</p>
 <h2 id="roles">Roles</h2>
 <p>Authorization is rank comparison, never string equality:</p>
@@ -323,7 +356,7 @@ curl -s -b cookies.txt -X POST http://localhost:3000/api/settings/log \
   -d &#39;{&quot;event&quot;:&quot;docs-smoke-test&quot;}&#39;
 
 # 4. Log out — this flips is_active=0 on the active_sessions row, so the
-#    token is dead even before its 4h TTL.
+#    token is dead even before its TTL runs out.
 curl -s -b cookies.txt -X POST http://localhost:3000/api/auth/logout \
   -H &quot;X-CSRF-Token: $CSRF&quot;
 </code></pre>
@@ -383,8 +416,8 @@ client never reads it; it only ever reads <code>rohy_csrf</code> to populate the
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

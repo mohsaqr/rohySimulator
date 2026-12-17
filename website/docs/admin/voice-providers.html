@@ -4,14 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Voice / TTS providers · Rohy docs</title>
-    <meta name="description" content="Use this page to choose the text-to-speech provider, supply its key, and keep voices valid after a provider switch. The controls are in Settings → Platform → Voice and require t…">
+    <meta name="description" content="Use this page to enable text-to-speech engines, supply their keys, and set the per-language default voices. The controls are in Settings → Voice and require the admin role.">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/admin/voice-providers.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Voice / TTS providers · Rohy docs">
-    <meta property="og:description" content="Use this page to choose the text-to-speech provider, supply its key, and keep voices valid after a provider switch. The controls are in Settings → Platform → Voice and require t…">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:description" content="Use this page to enable text-to-speech engines, supply their keys, and set the per-language default voices. The controls are in Settings → Voice and require the admin role.">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/admin/voice-providers.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Voice / TTS providers · Rohy docs">
+    <meta name="twitter:description" content="Use this page to enable text-to-speech engines, supply their keys, and set the per-language default voices. The controls are in Settings → Voice and require the admin role.">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/admin/voice-providers.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/admin/voice-providers.html","name":"Voice / TTS providers · Rohy docs","description":"Use this page to enable text-to-speech engines, supply their keys, and set the per-language default voices. The controls are in Settings → Voice and require the admin role.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Admin","item":"https://mohsaqr.github.io/rohySimulator/docs/admin/"},{"@type":"ListItem","position":4,"name":"Voice / TTS providers","item":"https://mohsaqr.github.io/rohySimulator/docs/admin/voice-providers.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,10 +60,10 @@
         <h1>Voice / TTS providers</h1>
         <nav class="subnav" aria-label="On this page">
             <span class="subnav-label">On this page</span>
-            <a href="#the-four-providers">The four providers</a>
-            <a href="#switch-provider">Switch provider</a>
+            <a href="#the-four-engines">The four engines</a>
+            <a href="#enable-or-disable-an-engine">Enable or disable an engine</a>
             <a href="#provider-keys">Provider keys</a>
-            <a href="#default-voice-and-the-boot-audit">Default voice and the boot audit</a>
+            <a href="#default-voices-and-the-boot-audit">Default voices and the boot audit</a>
             <a href="#rate-and-pitch">Rate and pitch</a>
         </nav>
     </div>
@@ -98,6 +108,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -116,8 +128,16 @@
                     <a href="catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="voice-providers.html" aria-current="page">Voice / TTS providers</a>
                     <a href="pathology-slides.html">Pathology slides</a>
+                    <a href="case-packages.html">Case packages</a>
                     <a href="multi-tenant.html">Multi-tenant operations</a>
                     <a href="system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -176,6 +196,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -187,7 +208,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -202,6 +225,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -212,13 +237,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -230,14 +259,18 @@
                 </details>
             </nav>
             <article class="md-body">
-<p>Use this page to choose the text-to-speech provider, supply its key, and
-keep voices valid after a provider switch. The controls are in
-<strong>Settings → Platform → Voice</strong> and require the <strong>admin</strong> role.</p>
-<h2 id="the-four-providers">The four providers</h2>
+<p>Use this page to enable text-to-speech engines, supply their keys, and set
+the per-language default voices. The controls are in <strong>Settings → Voice</strong> and require the <strong>admin</strong> role.</p>
+<p>There is no platform engine to switch. <strong>Each voice owns its engine</strong>: the
+engine is derived from the voice id by exact catalogue membership, so a
+Kokoro voice always plays on Kokoro and a Google voice always plays on
+Google. Per-character voices are picked in the case editor (the patient
+voice) and in <strong>Settings → Agents</strong> (each agent persona).</p>
+<h2 id="the-four-engines">The four engines</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Provider</th>
+<th>Engine</th>
 <th>Type</th>
 <th>Use when</th>
 <th>What it needs</th>
@@ -246,14 +279,14 @@ keep voices valid after a provider switch. The controls are in
 <tbody><tr>
 <td><strong>Kokoro</strong></td>
 <td>Local, in-process</td>
-<td>Offline / classroom. The shipped default. Fast, English-only.</td>
-<td>Bundled. ~2s first-call warmup.</td>
+<td>Offline / classroom. Expressive. Voice packs cover English, Spanish, French, Italian, Hindi, Japanese, Portuguese and Chinese.</td>
+<td>Bundled. ~3 s model load on the first synthesis after a restart.</td>
 </tr>
 <tr>
 <td><strong>Piper</strong></td>
 <td>Local subprocess</td>
-<td>Multilingual, lower quality.</td>
-<td>Install Piper on the server and drop voices into <code>server/data/piper/voices/</code>.</td>
+<td>Fast, more robotic. The free way to cover German, Finnish and Swedish.</td>
+<td>Install Piper with <code>server/scripts/install-piper.sh</code> and put <code>.onnx</code> voices in <code>server/data/piper/</code>.</td>
 </tr>
 <tr>
 <td><strong>Google</strong></td>
@@ -265,27 +298,26 @@ keep voices valid after a provider switch. The controls are in
 <td><strong>OpenAI</strong></td>
 <td>Cloud</td>
 <td>Six fixed voices (<code>alloy</code>, <code>echo</code>, <code>fable</code>, <code>nova</code>, <code>onyx</code>, <code>shimmer</code>).</td>
-<td>Reuses the OpenAI key by default.</td>
+<td>An OpenAI key; reuses the platform LLM key when the LLM provider is OpenAI.</td>
 </tr>
 </tbody></table></div>
-<p>A fresh install ships with <strong>Kokoro</strong> active and a valid voice already on
-every shipped persona, so audio works immediately after the LLM is
-configured.</p>
-<h2 id="switch-provider">Switch provider</h2>
+<p>A fresh install ships with every engine enabled. Kokoro works with no
+configuration; the shipped personas carry Kokoro voices, so audio works
+immediately after the LLM is configured.</p>
+<h2 id="enable-or-disable-an-engine">Enable or disable an engine</h2>
 <ol>
-<li>Open <strong>Settings → Platform → Voice</strong>.</li>
-<li>Change the <strong>TTS provider</strong>.</li>
-<li><strong>Save</strong>.</li>
+<li>Open <strong>Settings → Voice</strong>.</li>
+<li>Under <strong>Configured voice providers</strong>, each engine has a status card and
+an <strong>enabled</strong> checkbox. The card shows &quot;✓ ready&quot; or the reason it
+cannot play (for example &quot;piper binary not installed&quot; or &quot;no API key&quot;).</li>
+<li>Click <strong>Save voice settings</strong>.</li>
 </ol>
-<p>If the provider is <strong>Piper</strong> and it is not installed on the server, the
-tab shows a &quot;Piper is not installed&quot; warning until you install it.</p>
 <aside class="callout callout-danger">
-<p class="callout-title">Re-pick voices after a provider switch</p>
-<p>Voice ids are provider-specific. The shipped Kokoro ids (for example
-<code>am_michael</code>, <code>af_bella</code>) are <strong>not valid</strong> for Google / OpenAI / Piper.
-After switching, open each agent persona under <strong>Settings → Agent
-Personas</strong> and pick a voice from the new provider&#39;s catalogue. Any persona
-left with a stale id is silent.</p>
+<p class="callout-title">A configured voice is never substituted</p>
+<p>If a case or persona names a voice whose engine is disabled, missing its
+key, or unavailable, that character goes silent with an error. Rohy does not
+swap in another voice. To fix it, re-enable the engine or re-pick the voice
+in the case editor or under <strong>Settings → Agents</strong>.</p>
 </aside>
 <h2 id="provider-keys">Provider keys</h2>
 <p>Keys are stored in <code>platform_settings</code> and redacted in audit logs. The
@@ -293,16 +325,16 @@ exact environment-variable names (<code>GOOGLE_TTS_API_KEY</code>, <code>OPENAI_
 and related signing material) are listed in the
 <a href="../reference/config/index.html">Config &amp; environment reference</a>. Keep a key out of
 commits, logs and support bundles.</p>
-<p>OpenAI TTS reuses the OpenAI LLM key by default. If your LLM key belongs to a
-different provider, set the OpenAI key explicitly before selecting OpenAI TTS.</p>
-<h2 id="default-voice-and-the-boot-audit">Default voice and the boot audit</h2>
-<p>Voice resolution is one-tier: whatever voice is set on the agent persona
-(or overridden on the case) is what plays. There is no demographic
-fallback. Set the default by picking a voice on each shipped persona.</p>
-<p>On every server start the voice-catalogue audit checks stored voices
-against the active provider and logs exactly one line on success:</p>
-<pre><code class="language-text">voice catalogue audit clean
-</code></pre>
+<p>OpenAI TTS reuses the platform LLM key when the LLM provider is OpenAI. If
+your LLM key belongs to a different provider, enter an <strong>OpenAI TTS API key</strong>
+before using OpenAI voices.</p>
+<h2 id="default-voices-and-the-boot-audit">Default voices and the boot audit</h2>
+<p><strong>Default voices (platform-wide)</strong> holds one voice per app language. A
+default speaks only for a character that has <strong>no</strong> voice configured. It
+never replaces a configured voice. A language with no default stays silent
+with an error rather than using a wrong-language voice.</p>
+<p>On every server start the voice-catalogue audit checks each stored persona
+and case voice against the engine that owns it, and logs:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -313,24 +345,24 @@ against the active provider and logs exactly one line on success:</p>
 </thead>
 <tbody><tr>
 <td><code>voice catalogue audit clean</code></td>
-<td>Stored voices match the active provider. This is the healthy state.</td>
+<td>Every stored voice has a usable engine. This is the healthy state.</td>
 <td>None.</td>
 </tr>
 <tr>
-<td><code>tts_provider unset; skipping voice catalogue audit</code></td>
-<td>The provider was explicitly cleared.</td>
-<td>Pick a provider in <strong>Settings → Platform → Voice</strong>.</td>
+<td><code>stale case_voice values detected</code></td>
+<td>A case or persona stores a voice that is in no catalogue, or whose engine is not usable here. Those characters fail loudly until fixed.</td>
+<td>Re-pick the voice in <strong>Settings → Agents</strong> (persona) or the case editor (case), or restore its engine.</td>
 </tr>
 <tr>
-<td><code>stale case_voice values detected</code></td>
-<td>A case or persona has a voice id invalid for the active provider. Those rows are silent.</td>
-<td>Open each named row and pick a valid voice, or switch back to the provider that had it.</td>
+<td><code>default voice unplayable</code></td>
+<td>A per-language default voice needs an engine that is not usable, or does not speak that language.</td>
+<td>Pick another default for that language.</td>
 </tr>
 </tbody></table></div>
 <h2 id="rate-and-pitch">Rate and pitch</h2>
-<p>Platform-wide speed (typically <code>0.8</code>–<code>1.2</code>) and pitch (semitones; <code>0</code> is
-neutral) defaults are set on this tab. Personas and cases can override
-them. Endpoints for the TTS surface are in the
+<p>Platform-wide <strong>Speech rate</strong> (0.5×–1.5×) and <strong>Pitch</strong> (semitones; <code>0</code> is
+neutral; applied by Google only) defaults are set on this tab. Personas and
+cases can override them. Endpoints for the TTS surface are in the
 <a href="../reference/api/proxy.html">proxy API reference</a>.</p>
             </article>
         </div>
@@ -381,8 +413,8 @@ them. Endpoints for the TTS surface are in the
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

@@ -6,12 +6,22 @@
     <title>Treatments &amp; medications · Rohy docs</title>
     <meta name="description" content="You order and give treatments from the Treatments panel on the patient screen. Treatments act on the patient over time and feed into the vitals engine, so both what you give and…">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/trainee/treatments.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Treatments &amp; medications · Rohy docs">
     <meta property="og:description" content="You order and give treatments from the Treatments panel on the patient screen. Treatments act on the patient over time and feed into the vitals engine, so both what you give and…">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/trainee/treatments.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Treatments &amp; medications · Rohy docs">
+    <meta name="twitter:description" content="You order and give treatments from the Treatments panel on the patient screen. Treatments act on the patient over time and feed into the vitals engine, so both what you give and…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/trainee/treatments.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/trainee/treatments.html","name":"Treatments & medications · Rohy docs","description":"You order and give treatments from the Treatments panel on the patient screen. Treatments act on the patient over time and feed into the vitals engine, so both what you give and…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Trainee","item":"https://mohsaqr.github.io/rohySimulator/docs/trainee/"},{"@type":"ListItem","position":4,"name":"Treatments & medications","item":"https://mohsaqr.github.io/rohySimulator/docs/trainee/treatments.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +63,8 @@
             <a href="#open-the-treatments-panel">Open the Treatments panel</a>
             <a href="#order-a-treatment">Order a treatment</a>
             <a href="#contraindication-and-high-alert-warnings">Contraindication and high-alert warnings</a>
-            <a href="#administer-and-discontinue">Administer and discontinue</a>
-            <a href="#records-and-memory">Records and memory</a>
+            <a href="#give-and-stop-a-treatment">Give and stop a treatment</a>
+            <a href="#records">Records</a>
             <a href="#next-steps">Next steps</a>
         </nav>
     </div>
@@ -99,6 +109,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -117,8 +129,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -177,6 +197,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -188,7 +209,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -203,6 +226,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -213,13 +238,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -266,21 +295,23 @@ are flagged in the orders list.</li>
 a considered decision, and be ready to explain your reasoning in the
 <a href="debrief.html">debrief</a>.</p>
 </aside>
-<h2 id="administer-and-discontinue">Administer and discontinue</h2>
+<h2 id="give-and-stop-a-treatment">Give and stop a treatment</h2>
 <p>An order moves through statuses you act on from the orders list:</p>
 <ul>
-<li><strong>Ordered</strong>: placed and awaiting administration. Click <strong>Administer</strong> to
-give it. Administering starts the treatment&#39;s effect on the patient.</li>
-<li><strong>In progress</strong>: being given; you can <strong>Discontinue</strong> it.</li>
+<li><strong>Ordered</strong>: placed and awaiting administration. Click <strong>Give</strong> to give
+it. Giving it starts the treatment&#39;s effect on the patient.</li>
+<li><strong>In progress</strong>: being given; click <strong>Stop</strong> to discontinue it.</li>
 </ul>
-<p>Watch the <a href="vitals.html">monitor</a> after you administer. The patient&#39;s
-vitals respond to treatment over time, and a manually pinned vital set by
-your instructor is preserved across those changes.</p>
-<h2 id="records-and-memory">Records and memory</h2>
-<p>The same floating strip has <strong>Records</strong> (the patient&#39;s existing clinical
-records for this case) and <strong>Memory</strong> (what the patient record has captured
-about your session so far). Use them to check what is already known before
-you treat.</p>
+<p>Watch the <a href="vitals.html">monitor</a> after you give a treatment. The
+patient&#39;s vitals respond over time, and a manually pinned vital set by your
+instructor is preserved across those changes.</p>
+<p>Under the monitor, the <strong>Active Treatments</strong> panel lists each drug acting on
+the patient with its own change to the vital signs, for example
+<code>Atropine HR +12</code>. When more than one is active, the sum is shown underneath.</p>
+<h2 id="records">Records</h2>
+<p>The same floating strip has <strong>Records</strong>: the patient&#39;s existing clinical
+records for this case. Use it to check what is already known before you
+treat.</p>
 <h2 id="next-steps">Next steps</h2>
 <ul>
 <li><a href="vitals.html">Vitals &amp; alarms</a></li>
@@ -336,8 +367,8 @@ you treat.</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

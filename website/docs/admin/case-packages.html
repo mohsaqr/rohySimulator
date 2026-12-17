@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Case packages · Rohy docs</title>
+    <meta name="description" content="A case package is one .rohycase file that moves a whole case to another Rohy server: the case itself, its agents, its labs and imaging, its treatment rubric, the media it shows,…">
+    <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/admin/case-packages.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="Case packages · Rohy docs">
+    <meta property="og:description" content="A case package is one .rohycase file that moves a whole case to another Rohy server: the case itself, its agents, its labs and imaging, its treatment rubric, the media it shows,…">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/admin/case-packages.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Case packages · Rohy docs">
+    <meta name="twitter:description" content="A case package is one .rohycase file that moves a whole case to another Rohy server: the case itself, its agents, its labs and imaging, its treatment rubric, the media it shows,…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/admin/case-packages.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/admin/case-packages.html","name":"Case packages · Rohy docs","description":"A case package is one .rohycase file that moves a whole case to another Rohy server: the case itself, its agents, its labs and imaging, its treatment rubric, the media it shows,…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Admin","item":"https://mohsaqr.github.io/rohySimulator/docs/admin/"},{"@type":"ListItem","position":4,"name":"Case packages","item":"https://mohsaqr.github.io/rohySimulator/docs/admin/case-packages.html"}]}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+<!-- ── Fixed nav (identical on every page) ───────────────────── -->
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="../../index.html">
+            <span class="brand-dot"></span>
+            <span>rohy</span>
+        </a>
+        <nav class="nav-links" aria-label="Site">
+            <a href="../../index.html">Overview</a>
+            <a href="../../rooms.html">Rooms</a>
+            <a href="../../screenshots.html">Screenshots</a>
+            <a href="../../whats-new.html">What's new</a>
+            <a href="../../docs/index.html" aria-current="page">Docs</a>
+            <a href="../../help.html">Help</a>
+            <a href="../../index.html#install" class="optional">Install</a>
+            <a href="../../about.html">About the author</a>
+            <a class="nav-cta" href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub →</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- ── Hero ──────────────────────────────────────────────────── -->
+<section class="hero compact" id="top">
+    <div class="wrap hero-inner">
+        <span class="eyebrow accent">Admin</span>
+        <h1>Case packages</h1>
+        <nav class="subnav" aria-label="On this page">
+            <span class="subnav-label">On this page</span>
+            <a href="#turn-case-packages-on">Turn case packages on</a>
+            <a href="#export-a-case">Export a case</a>
+            <a href="#import-a-case">Import a case</a>
+            <a href="#what-travels">What travels</a>
+            <a href="#the-course">The course</a>
+            <a href="#what-the-import-refuses">What the import refuses</a>
+            <a href="#limits-and-settings">Limits and settings</a>
+        </nav>
+    </div>
+</section>
+
+<!-- ── Rendered Markdown ─────────────────────────────────────── -->
+<section class="tight">
+    <div class="wrap">
+        <div class="docs-layout">
+            <nav class="docs-sidebar" aria-label="Documentation">
+                <details class="docs-group">
+                    <summary>Rohy product architecture</summary>
+                    <a href="../product/index.html">Overview</a>
+                    <a href="../product/analytics.html">Analytics, evidence &amp; research traces</a>
+                    <a href="../product/clinical-infrastructure.html">Clinical simulation infrastructure</a>
+                    <a href="../product/case-authoring.html">Case building &amp; scenario authoring</a>
+                    <a href="../product/users-courses-management.html">Users, courses &amp; management</a>
+                    <a href="../product/platform-technologies-operations.html">Platform technologies &amp; operations</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Using the Simulator</summary>
+                    <a href="../trainee/index.html">Overview</a>
+                    <a href="../trainee/getting-started.html">Getting started</a>
+                    <a href="../trainee/rooms.html">The rooms</a>
+                    <a href="../trainee/history.html">Taking a history</a>
+                    <a href="../trainee/room-3d.html">Bedside</a>
+                    <a href="../trainee/examination.html">Physical examination</a>
+                    <a href="../trainee/investigations.html">Ordering labs &amp; imaging</a>
+                    <a href="../trainee/ecg.html">12-lead ECG</a>
+                    <a href="../trainee/pathology.html">Reading a pathology slide</a>
+                    <a href="../trainee/imaging-reading-room.html">The PACS reading room</a>
+                    <a href="../trainee/treatments.html">Treatments &amp; medications</a>
+                    <a href="../trainee/vitals.html">Vitals &amp; alarms</a>
+                    <a href="../trainee/voice.html">Voice mode</a>
+                    <a href="../trainee/debrief.html">Debrief</a>
+                    <a href="../trainee/courses.html">Courses, lessons &amp; surveys</a>
+                    <a href="../trainee/faq.html">FAQ &amp; troubleshooting</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Teaching with Rohy</summary>
+                    <a href="../educator/index.html">Overview</a>
+                    <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
+                    <a href="../educator/assigning-cases.html">Assigning cases</a>
+                    <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
+                    <a href="../educator/agents.html">Agent personas</a>
+                    <a href="../educator/scenarios.html">Scenario timelines</a>
+                    <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
+                    <a href="../educator/reporting.html">Reporting &amp; analytics</a>
+                    <a href="../educator/tna.html">TNA analytics</a>
+                    <a href="../educator/oyon-analytics.html">Oyon emotion analytics</a>
+                    <a href="../educator/classroom-policy.html">Classroom policy</a>
+                    <a href="../educator/faq.html">FAQ &amp; troubleshooting</a>
+                </details>
+                <details class="docs-group" open>
+                    <summary>Administering Rohy</summary>
+                    <a href="index.html">Overview</a>
+                    <a href="first-week.html">First-week checklist</a>
+                    <a href="users-roles.html">Users &amp; roles (RBAC)</a>
+                    <a href="platform-settings.html">Platform settings</a>
+                    <a href="catalogue-editors.html">Lab &amp; medication editors</a>
+                    <a href="voice-providers.html">Voice / TTS providers</a>
+                    <a href="pathology-slides.html">Pathology slides</a>
+                    <a href="case-packages.html" aria-current="page">Case packages</a>
+                    <a href="multi-tenant.html">Multi-tenant operations</a>
+                    <a href="system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Running Rohy in Production</summary>
+                    <a href="../operator/index.html">Overview</a>
+                    <a href="../operator/install.html">Install</a>
+                    <a href="../operator/deploy.html">Deploy &amp; harden</a>
+                    <a href="../operator/updating.html">Update</a>
+                    <a href="../operator/update-strategy.html">Update strategy</a>
+                    <a href="../operator/backup-restore.html">Backup &amp; restore</a>
+                    <a href="../operator/migrations.html">Migrations runbook</a>
+                    <a href="../operator/retention.html">Retention &amp; purges</a>
+                    <a href="../operator/observability.html">Observability</a>
+                    <a href="../operator/incidents.html">Incident playbooks</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Building on Rohy</summary>
+                    <a href="../integrator/index.html">Overview</a>
+                    <a href="../integrator/architecture.html">Architecture seams</a>
+                    <a href="../integrator/api-auth.html">API authentication</a>
+                    <a href="../integrator/embedding.html">Embedding the avatar kit</a>
+                    <a href="../integrator/providers.html">Adding a TTS/LLM provider</a>
+                    <a href="../integrator/knowledge-base.html">Knowledge base</a>
+                    <a href="../integrator/contributing.html">Contributing &amp; tests</a>
+                    <a href="../integrator/vendored-packages.html">Vendored packages</a>
+                    <a href="../integrator/i18n-review.html">Translation review (XLIFF)</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Reference (generated)</summary>
+                    <a href="../reference/api/index.html">API</a>
+                    <a href="../reference/data/index.html">Data model</a>
+                    <a href="../reference/config/index.html">Config &amp; env</a>
+                    <a href="../reference/cli/index.html">CLI &amp; ops</a>
+                    <a href="../reference/glossary.html">Glossary</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Tutorials &amp; media</summary>
+                    <a href="../tutorials/index.html">Overview</a>
+                    <a href="../tutorials/trainee-quickstart.html">Trainee quickstart</a>
+                    <a href="../tutorials/educator-quickstart.html">Educator quickstart</a>
+                    <a href="../tutorials/operator-quickstart.html">Operator quickstart</a>
+                    <a href="../tutorials/walkthrough-acute-cases.html">Walkthrough: acute cases</a>
+                    <a href="../tutorials/media-kit.html">Media kit</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Security &amp; Compliance</summary>
+                    <a href="../security/index.html">Overview</a>
+                    <a href="../security/rbac.html">RBAC &amp; auth model</a>
+                    <a href="../security/audit-chain.html">Audit chain</a>
+                    <a href="../security/redaction.html">Redaction &amp; PII</a>
+                    <a href="../security/retention.html">Data retention</a>
+                    <a href="../security/oyon-ai-act.html">Oyon &amp; EU AI Act</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
+                    <a href="../security/hardening.html">Hardening checklist</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Other documents</summary>
+                    <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
+                    <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
+                    <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
+                    <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
+                    <a href="../changelog.html">Changelog</a>
+                    <a href="../contributing.html">Documentation style guide &amp; docs-as-code contract</a>
+                    <a href="../contributing/imaging-content.html">How imaging and slides reach a deployment</a>
+                    <a href="../contributing/index.html">Contributing</a>
+                    <a href="../DEPLOY.html">Deploying Rohy to production</a>
+                    <a href="../design/agent-behaviour-model.html">Supporting-agent behaviour model</a>
+                    <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
+                    <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
+                    <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
+                    <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
+                    <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
+                    <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
+                    <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
+                    <a href="../DOCUMENTATION-PLAN.html">Rohy Enterprise Documentation &amp; Support: Execution Plan</a>
+                    <a href="../DOCUMENTATION-QA.html">Documentation QA: Stage 6</a>
+                    <a href="../INSTALL.html">Installing Rohy</a>
+                    <a href="../license.html">License</a>
+                    <a href="../OYON_INTEGRATION_PLAYBOOK.html">Oyon Integration Playbook</a>
+                    <a href="../OYON_INTEGRATION_POLICY.html">Oyon Integration Policy</a>
+                    <a href="../OYONR_INTEGRATION_NOTE.html">OyonR Integration Note</a>
+                    <a href="../reference/api/admin.html">admin API</a>
+                    <a href="../reference/api/agents.html">agents API</a>
+                    <a href="../reference/api/analytics.html">analytics API</a>
+                    <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
+                    <a href="../reference/api/cases.html">cases API</a>
+                    <a href="../reference/api/catalogue.html">catalogue API</a>
+                    <a href="../reference/api/cohorts.html">cohorts API</a>
+                    <a href="../reference/api/health.html">health API</a>
+                    <a href="../reference/api/help.html">help API</a>
+                    <a href="../reference/api/lessons.html">lessons API</a>
+                    <a href="../reference/api/notes.html">notes API</a>
+                    <a href="../reference/api/notification.html">notification API</a>
+                    <a href="../reference/api/orders.html">orders API</a>
+                    <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
+                    <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
+                    <a href="../reference/api/plugins.html">plugins API</a>
+                    <a href="../reference/api/proxy.html">proxy API</a>
+                    <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
+                    <a href="../reference/api/sessions.html">sessions API</a>
+                    <a href="../reference/api/surveys.html">surveys API</a>
+                    <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
+                    <a href="../reference/api/treatments-library.html">treatments-library API</a>
+                    <a href="../reference/api/uploads.html">uploads API</a>
+                    <a href="../reference/api/users.html">users API</a>
+                    <a href="../reference/data/tables.html">Tables</a>
+                    <a href="../reference/index.html">Reference</a>
+                    <a href="../release-notes/index.html">Release notes</a>
+                    <a href="../UPDATE-STRATEGY.html">Update strategy for rohy</a>
+                    <a href="../UPDATING.html">Updating rohy</a>
+                </details>
+            </nav>
+            <article class="md-body">
+<p>A case package is one <code>.rohycase</code> file that moves a whole case to another Rohy
+server: the case itself, its agents, its labs and imaging, its treatment rubric,
+the media it shows, and its course with the lessons.</p>
+<p>Case packages are <strong>off by default</strong> and only admins can use them. Until you
+turn them on, nothing in the case list changes. The existing <strong>Export to JSON</strong>
+and <strong>Import</strong> buttons stay as they are either way. They move only the case&#39;s
+own record, with none of the media and none of the related tables.</p>
+<h2 id="turn-case-packages-on">Turn case packages on</h2>
+<p>Settings → <strong>Platform</strong> → <strong>General</strong> → <strong>Case packages</strong> → tick <strong>Allow case
+packages</strong>. Do this on both servers: the one you export from and the one you
+import into.</p>
+<h2 id="export-a-case">Export a case</h2>
+<p>Settings → <strong>Cases</strong> → the package button on the case&#39;s row
+(<strong>Export as a case package (case and media)</strong>).</p>
+<p>Rohy gathers the case and its media, writes the package, and your browser
+downloads it. The dialog says what was carried and what was only referenced.</p>
+<h2 id="import-a-case">Import a case</h2>
+<p>Settings → <strong>Cases</strong> → <strong>Import package</strong> → choose the <code>.rohycase</code> file.</p>
+<p>The file uploads in pieces, so a large package also works behind a proxy that
+caps request size. The import always creates a <strong>new</strong> case, with its own id
+and case code. It never changes an existing case.</p>
+<p>After the upload the server reads, checks and places the media. A package with
+whole-slide images holds tens of thousands of tile files, so these steps can
+take minutes. The dialog shows each step with the files and bytes done so far
+and the time elapsed.</p>
+<ul>
+<li><strong>Cancel import</strong> stops the import. If the case has not been saved yet,
+nothing is created and the files already placed are removed. Once the case
+is saved, Cancel is refused and the import finishes.</li>
+<li><strong>Close — the import continues</strong> only closes the dialog. The import keeps
+running on the server. The case list then shows <strong>Import running — show</strong>,
+and later <strong>Import finished — show the result</strong>, also after you leave
+Settings and come back. Do not import the same package again while it runs:
+every import creates another case.</li>
+</ul>
+<p>When the import finishes, the dialog lists anything the receiving server lacks.
+Read the list before you publish the case. Below it, <strong>Next steps</strong> says what
+still has to happen before learners can play the case:</p>
+<ul>
+<li>the new case is <strong>hidden from learners</strong>. <strong>Show to learners</strong> makes it
+available;</li>
+<li>the new course has <strong>no members</strong>. <strong>Open Courses</strong> to add learners or a
+join code;</li>
+<li>how many lessons the course has and how many wait until the learner has
+played the case.</li>
+</ul>
+<p>The report also says which slides and media files were already on this server
+and which were copied.</p>
+<h2 id="what-travels">What travels</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>In the package</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Images, videos and sounds uploaded in the case editor (radiology, examination)</td>
+<td>Carried</td>
+</tr>
+<tr>
+<td>Pathology slides from the <a href="pathology-slides.html">slide library</a></td>
+<td>Carried: tiles, preview and calibration. The scanner&#39;s original file is not carried</td>
+</tr>
+<tr>
+<td>Slides and PACS studies that ship with Rohy</td>
+<td>Referenced by name and checksum, not copied</td>
+</tr>
+<tr>
+<td>Slides served by your own content origin</td>
+<td>Carried, and placed in the receiving server&#39;s slide library</td>
+</tr>
+<tr>
+<td>PACS studies served by your own content origin</td>
+<td>Referenced only: a receiving server has nowhere to store DICOM it did not ship</td>
+</tr>
+<tr>
+<td>ECG recordings and photos embedded in a case</td>
+<td>Already part of the case</td>
+</tr>
+<tr>
+<td>Files used by the case&#39;s lessons (images, PDFs and other documents)</td>
+<td>Carried</td>
+</tr>
+</tbody></table></div>
+<h2 id="the-course">The course</h2>
+<p>A case linked to a course takes the course with it: every lesson, its sections
+and their order, whether it is published, and which lessons are
+<a href="../educator/course-and-questionnaires.html">locked behind the case</a>. The pre- and
+post-tests and the questionnaires are part of the case and travel with it in any
+case.</p>
+<p>The import creates a <strong>new course</strong> with the same name, owned by the person who
+imports, linked to the new case. Two courses never end up with the same name:
+if the name carries the exported case&#39;s code (<code>… (FI-0010)</code>), the new case&#39;s
+code replaces it (<code>… (FI-0011)</code>); if another course already has the name, the
+new case&#39;s code is added. The course&#39;s settings record the name and case code
+it was exported with. The same lessons are locked behind the new
+case. The course has <strong>no learners</strong>: the learners of one server are not those
+of another. Add them in <strong>Courses</strong> before you assign the case.</p>
+<p>Not carried, and listed in the export&#39;s notes:</p>
+<ul>
+<li>a lesson locked behind a <strong>different</strong> case of the same course. Without that
+case it could never wait for anything and would open with the material it was
+holding back;</li>
+<li>the platform&#39;s <strong>default course</strong>, which holds the cases of every language.
+A case in it moves without a course.</li>
+</ul>
+<p>A server older than 3.0.0-rc.40 refuses a package that carries a course, rather
+than import the case and leave the course out.</p>
+<p>Content that ships with Rohy is referenced because every server that installed
+it has the same files. The import compares checksums. If the receiving server
+lacks a referenced item, or has a different version of it, the report says so.
+Install the shipped content with <code>npm run setup:content</code>, or point the plugin at
+the same content origin.</p>
+<p>Personas are matched by type, name <strong>and prompt</strong>. If the receiving server has a
+persona with the same name but a different prompt, the import creates a copy
+named <code>&lt;name&gt; (imported)</code> rather than attach the local one.</p>
+<h2 id="what-the-import-refuses">What the import refuses</h2>
+<p>The import checks the whole package before it writes anything, and refuses it
+when:</p>
+<ul>
+<li>the package contains anything but the case, its manifest and its declared
+media files</li>
+<li>a file does not match its checksum</li>
+<li>a slide file is not part of a deep-zoom layout</li>
+<li>the disk would be left with less free space than the configured margin</li>
+<li>the package carries slides or specimen photographs and this server has no
+slide library (<code>ROHY_PLUGIN_LIBRARY_DIRS</code>, see
+<a href="pathology-slides.html#what-an-operator-provisions">Pathology slides</a>).
+A pathology case without its slides is not the case that was exported, so
+nothing is created (<code>case_package_no_library</code>). Set the library, restart
+Rohy and import the package again.</li>
+<li>Rohy cannot write to that slide library: the directory is missing and cannot
+be created, or belongs to another user (<code>case_package_library_unwritable</code>).
+The message names the directory. <code>GET /api/health/plugins</code> shows the same as
+<code>&quot;writable&quot;: false</code>.</li>
+<li>the course has a lesson whose link is not a file of the package or a web
+address (<code>https://…</code>)</li>
+</ul>
+<p>A file posing as an image (an HTML page renamed <code>.png</code>, say) is left out and
+listed in the report. If the database write fails after files were placed, the
+placed files are removed again.</p>
+<p>An imported slide is never written over an existing slide. If its library id
+is taken by a different slide, the import gives it a new id. A slide that is
+already in this server&#39;s library (same files, same calibration, same tenant)
+is reused, not copied again. Files an operating system leaves in a folder,
+such as <code>.DS_Store</code>, <code>Thumbs.db</code>, <code>desktop.ini</code> and <code>._*</code>, are not part of a
+slide: they are never exported or imported and do not stop a slide being
+reused.</p>
+<h2 id="limits-and-settings">Limits and settings</h2>
+<p>Three server variables set the size limit, the staging directory and the
+free-space margin. They are listed in the
+<a href="../reference/config/index.html">configuration reference</a>, and the endpoints are in the
+<a href="../reference/api/case-packages.html">case-packages API reference</a>.</p>
+<p>Imported slides land in the slide library, and Rohy serves them from there.
+A Docker install has a library by default; see
+<a href="pathology-slides.html#what-an-operator-provisions">Pathology slides</a>.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="../../index.html">
+                    <span class="brand-dot"></span>
+                    <span>rohy</span>
+                </a>
+                <p>
+                    AI-enabled virtual patient simulation platform for clinical reasoning research
+                    and education. Built by Mohammed Saqr, Professor of Computer Science,
+                    University of Eastern Finland.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <a href="../../index.html">Overview</a>
+                <a href="../../rooms.html">Rooms</a>
+                <a href="../../screenshots.html">Screenshots</a>
+                <a href="../../whats-new.html">What's new</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../about.html">About the author</a>
+                <a href="../../index.html#install">Install</a>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <a href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/blob/main/README.md" target="_blank" rel="noopener">README</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/releases" target="_blank" rel="noopener">Releases</a>
+                <a href="../../docs/license.html">License</a>
+            </div>
+            <div class="footer-col">
+                <h4>Docs</h4>
+                <a href="../../docs/index.html">Docs home</a>
+                <a href="../../docs/INSTALL.html">Install</a>
+                <a href="../../docs/DEPLOY.html">Deploy</a>
+                <a href="../../docs/UPDATING.html">Updating</a>
+                <a href="../../docs/trainee/index.html">Trainee guides</a>
+                <a href="../../docs/reference/index.html">Reference</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../site.js"></script>
+</body>
+</html>

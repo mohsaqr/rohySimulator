@@ -6,12 +6,22 @@
     <title>Hardening checklist · Rohy docs</title>
     <meta name="description" content="Production hardening beyond the install and deploy steps. This page is for the security reviewer signing off a deployment; the operator-facing deploy procedure is the canonical …">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/security/hardening.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Hardening checklist · Rohy docs">
     <meta property="og:description" content="Production hardening beyond the install and deploy steps. This page is for the security reviewer signing off a deployment; the operator-facing deploy procedure is the canonical …">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/security/hardening.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hardening checklist · Rohy docs">
+    <meta name="twitter:description" content="Production hardening beyond the install and deploy steps. This page is for the security reviewer signing off a deployment; the operator-facing deploy procedure is the canonical …">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/security/hardening.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/security/hardening.html","name":"Hardening checklist · Rohy docs","description":"Production hardening beyond the install and deploy steps. This page is for the security reviewer signing off a deployment; the operator-facing deploy procedure is the canonical …","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Security","item":"https://mohsaqr.github.io/rohySimulator/docs/security/"},{"@type":"ListItem","position":4,"name":"Hardening checklist","item":"https://mohsaqr.github.io/rohySimulator/docs/security/hardening.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,6 +110,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -118,8 +130,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -178,6 +198,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -189,7 +210,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -204,6 +227,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -214,13 +239,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -281,8 +310,10 @@ verifier below.</li>
 </ul>
 <span class="anchor-alias" id="identity--access"></span><h2 id="identity-access">Identity &amp; access</h2>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>Default seeded users are disabled.</strong> This is the default under
-<code>NODE_ENV=production</code>; confirm <code>ALLOW_DEFAULT_USERS</code> is <strong>not</strong> set.</li>
+<li><input disabled="" type="checkbox"> <strong>Default seeded users are disabled.</strong> Under <code>NODE_ENV=production</code>
+the demo accounts are never seeded, and <code>ALLOW_DEFAULT_USERS=1</code> is a
+fatal boot error. Provision the first admin with <code>ROHY_ADMIN_USERNAME</code>
+and <code>ROHY_ADMIN_PASSWORD</code>.</li>
 <li><input disabled="" type="checkbox"> <strong>First admin password rotated</strong> if a bootstrap credential was used.</li>
 <li><input disabled="" type="checkbox"> <strong>Role/tenant model understood</strong> — access is rank comparison and the
 live <code>users</code> row is re-read every request, so demotion/suspension is
@@ -293,13 +324,15 @@ operator accounts; add it via the reverse proxy (e.g. OIDC / Authelia).</li>
 </ul>
 <h2 id="data-lifecycle">Data lifecycle</h2>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>Retention sweep cron installed</strong> and the window set deliberately
-(default 90 days). The sweep is a physical <code>DELETE</code> — see
-<a href="retention.html">Data retention</a>.</li>
+<li><input disabled="" type="checkbox"> <strong>Retention set deliberately.</strong> The in-process scheduler applies Oyon
+and identifier-log retention daily; the activity-log sweep
+(<code>scripts/sweep-retention.js --apply</code>) needs a cron job. Both are a
+physical <code>DELETE</code> — see <a href="retention.html">Data retention</a>.</li>
 <li><input disabled="" type="checkbox"> <strong>Per-tenant Oyon retention reviewed</strong> if Oyon is enabled
 (Settings → Oyon).</li>
 <li><input disabled="" type="checkbox"> <strong>Off-site, ideally encrypted, backups configured</strong> before enabling
-the retention cron, since the sweep also truncates <code>system_audit_log</code>.</li>
+the retention cron. The sweep never touches <code>system_audit_log</code>, but the
+rows it deletes are gone.</li>
 <li><input disabled="" type="checkbox"> <strong>Audit-chain verification has an owner.</strong> Decide who runs
 <code>verifyAuditChain</code> / <code>bash scripts/audit-auditlog.sh</code> and how a
 non-<code>ok</code> result is escalated (it is a tamper indicator, not a
@@ -308,7 +341,7 @@ data-quality bug). See <a href="audit-chain.html">Audit chain</a>.</li>
 <h2 id="optional-features">Optional features</h2>
 <ul>
 <li><input disabled="" type="checkbox"> <strong>Oyon governance sign-off obtained</strong> if <code>OYON_ENABLED=1</code>, including
-EU AI Act Art. 5 review. Disable with <code>OYON_ENABLED=0</code>
+EU AI Act Art. 5 review. Oyon is off unless <code>OYON_ENABLED=1</code>
 (<a href="../reference/config/index.html">config reference</a>). See
 <a href="oyon-ai-act.html">Oyon &amp; EU AI Act</a>.</li>
 <li><input disabled="" type="checkbox"> <strong>Medical-training scope communicated</strong> — only synthetic data, no
@@ -343,7 +376,7 @@ Wire the relevant ones into CI / cron:</p>
 </tr>
 <tr>
 <td><code>bash scripts/audit-retention.sh</code></td>
-<td>Retention window + sweep behavior</td>
+<td>Retention and user purge</td>
 </tr>
 <tr>
 <td><code>bash scripts/audit-tenant.sh</code></td>
@@ -420,8 +453,8 @@ built to support these postures but holds no formal attestation. See the
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

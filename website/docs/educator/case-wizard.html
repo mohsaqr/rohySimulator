@@ -6,12 +6,22 @@
     <title>Authoring a case (wizard) · Rohy docs</title>
     <meta name="description" content="The step-by-step case wizard builds a complete clinical case: patient, presentation, vitals, labs, imaging, exam findings, treatments and agents.">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/educator/case-wizard.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Authoring a case (wizard) · Rohy docs">
     <meta property="og:description" content="The step-by-step case wizard builds a complete clinical case: patient, presentation, vitals, labs, imaging, exam findings, treatments and agents.">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/educator/case-wizard.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Authoring a case (wizard) · Rohy docs">
+    <meta name="twitter:description" content="The step-by-step case wizard builds a complete clinical case: patient, presentation, vitals, labs, imaging, exam findings, treatments and agents.">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/educator/case-wizard.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/educator/case-wizard.html","name":"Authoring a case (wizard) · Rohy docs","description":"The step-by-step case wizard builds a complete clinical case: patient, presentation, vitals, labs, imaging, exam findings, treatments and agents.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Educator","item":"https://mohsaqr.github.io/rohySimulator/docs/educator/"},{"@type":"ListItem","position":4,"name":"Authoring a case (wizard)","item":"https://mohsaqr.github.io/rohySimulator/docs/educator/case-wizard.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +60,8 @@
         <h1>Authoring a case (wizard)</h1>
         <nav class="subnav" aria-label="On this page">
             <span class="subnav-label">On this page</span>
-            <a href="#the-11-steps">The 11 steps</a>
+            <a href="#the-steps">The steps</a>
+            <a href="#choosing-the-rooms">Choosing the rooms</a>
             <a href="#quick-start-with-persona-defaults">Quick start with persona defaults</a>
             <a href="#templates">Templates</a>
             <a href="#after-authoring">After authoring</a>
@@ -98,6 +109,8 @@
                     <a href="cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="assigning-cases.html">Assigning cases</a>
                     <a href="case-wizard.html" aria-current="page">Authoring a case (wizard)</a>
+                    <a href="course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="pathology-cases.html">Building a pathology case</a>
                     <a href="agents.html">Agent personas</a>
                     <a href="scenarios.html">Scenario timelines</a>
                     <a href="languages.html">Languages &amp; multilingual cases</a>
@@ -116,8 +129,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -176,6 +197,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -187,7 +209,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -202,6 +226,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -212,13 +238,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -235,13 +265,20 @@ presentation, vitals, labs, imaging, exam findings, treatments and agents.</p>
 <p>Open <strong>Settings → Cases</strong>, then create a new case or edit an existing one to
 enter the wizard. You can jump between steps freely using the step strip; the
 draft auto-saves and shows a last-saved time.</p>
-<h2 id="the-11-steps">The 11 steps</h2>
-<p>The wizard has eleven steps. They are, in order:</p>
+<p>In the app, the <strong>New Case</strong> and <strong>Edit</strong> buttons are shown to admins. An
+educator&#39;s tab reads <strong>Select Case</strong> and lists the cases to run.</p>
+<h2 id="the-steps">The steps</h2>
+<p>The wizard has fourteen steps. The <strong>Plugins</strong> step is hidden when no
+installed plugin has an editor. They are, in order:</p>
 <ol>
-<li><strong>Demographics</strong>: patient name, age, gender, weight, height/BMI and the
-identity fields the simulated patient uses.</li>
-<li><strong>Avatar</strong>: the patient&#39;s 3D head and its framing. See
-<a href="agents.html">Agent personas</a> for how avatar precedence works.</li>
+<li><strong>Demographics</strong>: patient name, age, gender, weight, height/BMI, the
+identity fields the simulated patient uses, and the <strong>Case language</strong>. The
+case language is the language the patient and agents speak and the
+language speech recognition listens in, whatever language the learner&#39;s
+interface uses. You choose it when you create the case, and it cannot be
+changed afterwards.</li>
+<li><strong>Avatar &amp; Voice</strong>: the patient&#39;s 3D head, its framing and its voice. See
+<a href="agents.html">Agent personas</a> for how voice precedence works.</li>
 <li><strong>Story</strong>: the case description and the patient&#39;s system prompt: who they
 are, their symptoms, history and personality. This is the narrative the
 patient agent speaks from.</li>
@@ -251,7 +288,7 @@ built-in or public template. See <a href="scenarios.html">Scenario timelines</a>
 EtCO₂). When a scenario is set, its first keyframe defines these; the
 wizard flags when manual vitals differ from the scenario&#39;s first frame.</li>
 <li><strong>Labs</strong>: the lab results the case exposes when a trainee orders them.</li>
-<li><strong>Radiology</strong>: imaging studies and their findings.</li>
+<li><strong>Radiology &amp; diagnostics</strong>: imaging studies and their findings.</li>
 <li><strong>Exam</strong>: physical examination findings by system.</li>
 <li><strong>Records</strong>: the clinical record: chief complaint, present illness, risk
 factors, differential, management plan and structured history. History
@@ -262,6 +299,13 @@ configured effects.</li>
 <li><strong>Agents</strong>: the personas attached to the case, such as the patient, the
 discussant and a consultant. Edit a persona from here to open the
 <a href="agents.html">Agent persona editor</a>.</li>
+<li><strong>Plugins</strong>: material for plugin rooms such as Pathology, the ECG and
+PACS. The step appears only when an installed plugin has an editor.</li>
+<li><strong>Rooms</strong>: which rooms learners get on this case. See
+<a href="#choosing-the-rooms">Choosing the rooms</a>.</li>
+<li><strong>Course</strong>: when the course materials open, which lessons wait for the
+case, and the case&#39;s questionnaires. See
+<a href="course-and-questionnaires.html">Course materials and questionnaires</a>.</li>
 </ol>
 <aside class="callout callout-tip">
 <p class="callout-title">Tip</p>
@@ -269,6 +313,41 @@ discussant and a consultant. Edit a persona from here to open the
 story and scenario first, run the case yourself, then return to refine labs,
 imaging, exam and treatments.</p>
 </aside>
+<h2 id="choosing-the-rooms">Choosing the rooms</h2>
+<p>A case has one examination room. Under <strong>Examination room</strong> in the <strong>Rooms</strong>
+step, choose one:</p>
+<ul>
+<li><strong>Physical examination (default)</strong>: the body-map <strong>Examination</strong> room.</li>
+<li><strong>3D Bedside</strong>: the immersive 3D room, in place of the Examination room.
+It is offered only when the Bedside package is installed.</li>
+<li><strong>None</strong>: no examination room on this case.</li>
+</ul>
+<p>A case never has both. A case saved before this choice existed, with Bedside
+switched on, now has Bedside and no Examination room.</p>
+<p>Every other room is on by default, and you can switch any of them off except
+<strong>Patient</strong>, where the case is played. A case built around the history and a
+set of slides, for example, can keep Patient and Pathology and switch off
+everything else.</p>
+<p>A room you switch off is hidden and locked for learners:</p>
+<ul>
+<li>It has no tab in the room bar and cannot be entered.</li>
+<li>The server refuses its actions. Lab and imaging orders, examination
+findings and the debrief conversation all answer with an error.</li>
+<li>Anything configured for it is kept. Switching the room back on restores it
+unchanged.</li>
+</ul>
+<p>It also changes two things elsewhere:</p>
+<ul>
+<li><strong>The on-call phone.</strong> The phone is on every case. A specialist whose rooms
+are all off is still listed, but does not answer: the call rings and ends
+with &quot;No answer&quot;. The radiologist answers while either Radiology or PACS is
+on.</li>
+<li><strong>End &amp; Debrief.</strong> With the <strong>Consultant</strong> room off, End &amp; Debrief ends the
+case and opens the case summary. A <strong>Case summary</strong> button then reopens it.</li>
+</ul>
+<p>A plugin room such as Pathology also needs material to appear: switching it
+on does not show an empty room. A session that is already running keeps the
+rooms it started with.</p>
 <h2 id="quick-start-with-persona-defaults">Quick start with persona defaults</h2>
 <p>The wizard can pre-fill a worked example (a 62-year-old angina presentation)
 across demographics, story, vitals and records. Use it to see how a complete
@@ -339,8 +418,8 @@ case stay out of a session already in progress
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

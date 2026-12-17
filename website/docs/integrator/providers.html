@@ -6,12 +6,22 @@
     <title>Adding a TTS / LLM provider · Rohy docs</title>
     <meta name="description" content="Rohy already ships four TTS providers (Kokoro, Piper, OpenAI, Google) behind POST /api/tts, and several LLM providers behind POST /api/proxy/llm. This page describes the real co…">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/integrator/providers.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Adding a TTS / LLM provider · Rohy docs">
     <meta property="og:description" content="Rohy already ships four TTS providers (Kokoro, Piper, OpenAI, Google) behind POST /api/tts, and several LLM providers behind POST /api/proxy/llm. This page describes the real co…">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/integrator/providers.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Adding a TTS / LLM provider · Rohy docs">
+    <meta name="twitter:description" content="Rohy already ships four TTS providers (Kokoro, Piper, OpenAI, Google) behind POST /api/tts, and several LLM providers behind POST /api/proxy/llm. This page describes the real co…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/integrator/providers.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/integrator/providers.html","name":"Adding a TTS / LLM provider · Rohy docs","description":"Rohy already ships four TTS providers (Kokoro, Piper, OpenAI, Google) behind POST /api/tts, and several LLM providers behind POST /api/proxy/llm. This page describes the real co…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Integrator","item":"https://mohsaqr.github.io/rohySimulator/docs/integrator/"},{"@type":"ListItem","position":4,"name":"Adding a TTS / LLM provider","item":"https://mohsaqr.github.io/rohySimulator/docs/integrator/providers.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +61,7 @@
         <nav class="subnav" aria-label="On this page">
             <span class="subnav-label">On this page</span>
             <a href="#the-tts-provider-contract">The TTS provider contract</a>
-            <a href="#register-in-proxy-routesjs">Register in proxy-routes.js</a>
+            <a href="#register-the-engine">Register the engine</a>
             <a href="#llm-providers">LLM providers</a>
             <a href="#ui-surface">UI surface</a>
         </nav>
@@ -97,6 +107,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -115,8 +127,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -175,6 +195,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -186,7 +207,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -201,6 +224,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -211,13 +236,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -303,51 +332,61 @@ ORT-WASM crash on a corrupt model can&#39;t take the whole Node process down.
 Transient errors do not set the flag (next call retries). Expose a
 <code>xDisabledReason()</code> hook so a healthcheck can surface it. Cloud providers
 skip this and just need an API-key / quota error path.</p>
-<h2 id="register-in-proxy-routesjs">Register in <code>proxy-routes.js</code></h2>
-<p><code>server/routes/proxy-routes.js</code> is the dispatch point. Steps:</p>
+<h2 id="register-the-engine">Register the engine</h2>
+<p>Rohy has no platform engine setting: <strong>the voice owns its engine</strong>. The
+engine is derived from the voice id by exact catalogue membership
+(<code>deriveVoiceProvider</code> in <code>server/services/ttsProviders.js</code>), so a new
+engine must have a catalogue that is disjoint from the others. Steps:</p>
 <ol>
-<li>Add your provider id to <code>VOICE_TTS_PROVIDERS</code>
-(currently <code>[&#39;piper&#39;, &#39;kokoro&#39;, &#39;openai&#39;, &#39;google&#39;, &#39;browser&#39;]</code>).</li>
-<li>In <code>resolveTtsVoice(provider, requestedVoice)</code>, add a <code>case</code> that
-<code>import()</code>s your <code>isMyproviderVoice</code> and returns
-<code>{ ok: false, reason }</code> on a miss. There is <strong>no hardcoded fallback
-voice</strong> — an unknown voice is surfaced to the admin, not silently
-swapped, so a persona authored under another provider is visible.</li>
-<li>In <code>handleTtsSynthesis</code>, add an <code>if (ttsProvider === &#39;myprovider&#39;)</code>
-branch that dynamically imports your module, honors the same
-<code>rate</code> → <code>speed</code> clamp window the other providers use (keep cases
-portable across providers), and either pipes
-<code>synthesizeMyproviderStream(...)</code> when the client asks for streaming
-(<code>?stream=1</code> or <code>Accept: application/x-rohy-pcm-stream</code>) or returns
-<code>synthesizeMyproviderWav(...)</code> as <code>audio/wav</code> with <code>Cache-Control: no-store</code>.</li>
+<li>Add your provider id to <code>TTS_PROVIDERS</code> in
+<code>server/shared/voiceIdentity.js</code> (currently
+<code>[&#39;kokoro&#39;, &#39;google&#39;, &#39;openai&#39;, &#39;piper&#39;]</code>). The client imports the same
+list, and the enable toggle (<code>tts_provider_enabled_&lt;id&gt;</code>) follows from it.</li>
+<li>In <code>server/services/ttsProviders.js</code>, add a <code>case</code> to
+<code>providerHasVoice()</code> that <code>import()</code>s your <code>isMyproviderVoice</code>, add the
+id to the probe list in <code>deriveVoiceProvider()</code>, and add a <code>case</code> to the
+capability check behind <code>getProviderStatus()</code> that returns
+<code>{ capable, reason }</code> (binary installed, key set, and so on).
+<code>tests/server/voiceIdentity.disjointness.test.js</code> enforces that no voice
+id belongs to two catalogues.</li>
+<li>In <code>server/routes/proxy-routes.js</code>, add an <code>if (plan.provider === &#39;myprovider&#39;)</code> branch to <code>synthesizeToResponse()</code> that dynamically
+imports your module, honors the same <code>rate</code> → <code>speed</code> clamp the other
+providers use, and either pipes <code>synthesizeMyproviderStream(...)</code> when
+the client asks for streaming (<code>?stream=1</code> or <code>Accept: application/x-rohy-pcm-stream</code>) or returns <code>synthesizeMyproviderWav(...)</code>
+as <code>audio/wav</code> with <code>Cache-Control: no-store</code>. Add a per-million-character
+rate to <code>TTS_COST_PER_M_CHARS</code>.</li>
 </ol>
-<p>Provider selection rules already enforced by the route — don&#39;t reinvent:</p>
+<p>Rules the route already enforces — don&#39;t reinvent:</p>
 <ul>
 <li>The runtime <code>POST /api/tts</code> route ignores any <code>provider</code> in the body or
-query. The active provider is <strong>always</strong> <code>platform_settings.tts_provider</code>
-(default <code>kokoro</code>). This is the path every patient/discussant voice uses.</li>
+query. It derives the engine from the voice. A configured voice is
+literal: if its engine is unknown, disabled, unkeyed or not installed, the
+route returns <strong>400</strong> <code>invalid_voice</code>. There is <strong>no fallback voice</strong> on
+the server.</li>
 <li><code>POST /api/tts/preview</code> (admin-only) is the <strong>only</strong> path that honors a
-<code>provider</code> override on the body/query, so admins can audition a voice
-without flipping the platform setting.</li>
-<li>Budget enforcement (<code>enforceBudget</code> / <code>recordUsage</code> keyed
-<code>tts-&lt;provider&gt;</code>) and the per-user usage row run <strong>before</strong> synthesis. A
-429 with a budget-exceeded body is returned if over budget. Keep your
-branch after these calls.</li>
+<code>provider</code> override on the body/query, so admins can audition a voice.</li>
+<li>The synthesis queue (429 <code>tts_busy</code> when full), the budget reservation
+(<code>reserveBudget</code> keyed <code>tts-&lt;provider&gt;</code>, 429 when over budget) and the
+per-user usage row all run <strong>before</strong> <code>synthesizeToResponse()</code>. Keep your
+branch inside it.</li>
 </ul>
 <h2 id="llm-providers">LLM providers</h2>
 <p>LLM dispatch is also in <code>proxy-routes.js</code>, under <code>POST /api/proxy/llm</code>. The
 contract differs from TTS: it resolves provider/model/endpoint/key with a
 strict <strong>agent &gt; session &gt; platform</strong> precedence, emits SSE deltas on the
 streaming branch, and records token usage + cost against
-<code>llm_model_pricing</code>. To add a vendor, extend the <code>provider === &#39;...&#39;</code>
-request-builder branch (it already special-cases <code>anthropic</code> vs the
-OpenAI-compatible shape) and add a pricing row. Reuse the existing
+<code>llm_model_pricing</code>. To add a vendor, register it in
+<code>server/shared/llmCatalogue.js</code> (<code>LLM_PROVIDERS</code>, its models in
+<code>LLM_MODELS</code>, prices in <code>LLM_MODEL_PRICING</code>; never hardcode a provider or
+model id anywhere else), then extend the <code>provider === &#39;...&#39;</code>
+request-builder branch in <code>proxy-routes.js</code> if it is not OpenAI-compatible
+(the branch already special-cases <code>anthropic</code>). Reuse the existing
 precedence resolution and budget calls rather than parallel logic.</p>
 <h2 id="ui-surface">UI surface</h2>
-<p>Add a tab/section under <code>src/components/settings/VoiceSettingsTab.jsx</code> so an
-admin can select and preview the new provider. The preview button calls
-<code>POST /api/tts/preview</code> with the <code>provider</code> override; it does <strong>not</strong> touch
-the runtime path.</p>
+<p><code>src/components/settings/VoiceSettingsTab.jsx</code> renders one status card per
+entry in <code>TTS_PROVIDERS</code>; add your engine&#39;s label and blurb to its
+<code>ENGINE_INFO</code> map. The card&#39;s test button calls <code>POST /api/tts/preview</code>; it
+does <strong>not</strong> touch the runtime path.</p>
 <aside class="callout callout-warning">
 <p class="callout-title">Warning</p>
 <p>Voice resolution, lipsync morphs, and the discussant voice path are covered
@@ -404,8 +443,8 @@ discussant). Adding a provider must not loosen it — run the e2e suite. See
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

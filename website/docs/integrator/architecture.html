@@ -6,12 +6,22 @@
     <title>Architecture seams · Rohy docs</title>
     <meta name="description" content="This page maps the request path and the cross-cutting machinery you can&amp;#39;t infer from any single route file. Read it before you add an endpoint, touch the DB, or debug why a …">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/integrator/architecture.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Architecture seams · Rohy docs">
     <meta property="og:description" content="This page maps the request path and the cross-cutting machinery you can&amp;#39;t infer from any single route file. Read it before you add an endpoint, touch the DB, or debug why a …">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/integrator/architecture.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Architecture seams · Rohy docs">
+    <meta name="twitter:description" content="This page maps the request path and the cross-cutting machinery you can&amp;#39;t infer from any single route file. Read it before you add an endpoint, touch the DB, or debug why a …">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/integrator/architecture.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/integrator/architecture.html","name":"Architecture seams · Rohy docs","description":"This page maps the request path and the cross-cutting machinery you can&#39;t infer from any single route file. Read it before you add an endpoint, touch the DB, or debug why a …","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Integrator","item":"https://mohsaqr.github.io/rohySimulator/docs/integrator/"},{"@type":"ListItem","position":4,"name":"Architecture seams","item":"https://mohsaqr.github.io/rohySimulator/docs/integrator/architecture.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +109,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -117,8 +129,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -177,6 +197,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -188,7 +209,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -203,6 +226,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -213,13 +238,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -245,25 +274,35 @@ Kokoro warmup, the voice-catalogue audit. It does <em>not</em> define routes.</l
 <li><strong><code>server/routes.js</code></strong> — route-group composition. It mounts the health
 router, the rate limiter, the per-route timeout, then every area router,
 and conditionally mounts Oyon.</li>
-<li><strong><code>server/routes/&lt;area&gt;-routes.js</code></strong> — the ~20 area routers that hold the
-200+ actual handlers (largest: <code>admin-routes.js</code>, <code>analytics-routes.js</code>,
+<li><strong><code>server/routes/&lt;area&gt;-routes.js</code></strong> — the ~30 area routers that hold the
+400+ actual handlers (largest: <code>admin-routes.js</code>, <code>analytics-routes.js</code>,
 <code>orders-routes.js</code>).</li>
 </ol>
 <p>Never inline a new endpoint in <code>server.js</code>. Pick the matching area router
-(or <code>routes.js</code> for the legacy <code>/api/master/*</code> surface) and add it there.</p>
+(the legacy <code>/api/master/*</code> surface lives in <code>admin-routes.js</code>) and add it
+there.</p>
 <h2 id="mount-order-in-routesjs-order-is-load-bearing">Mount order in <code>routes.js</code> (order is load-bearing)</h2>
-<pre><code class="language-text">healthRoutes            // public, BEFORE the limiter so probes can&#39;t be throttled
-generalLimiter          // 600 req/min/IP; skips /tts and /proxy/llm
+<pre><code class="language-text">probeLimiter            // 30/min per IP on /ready and /health/plugins only
+healthRoutes            // public, BEFORE the general limiter
+generalLimiter          // 600/min per user, 1200/min per anonymous IP;
+                        //   skips /tts, /proxy/llm and /plugins/ (own limiters)
+/plugins, /report, /reports → their own per-user limiters
 routeTimeout()          // 504 after ROHY_ROUTE_TIMEOUT_MS (default 30s); skips streams
 /catalogue → catalogueRouter
-authRoutes, usersRoutes, tenantsRoutes, uploadsRoutes,
+authRoutes, usersRoutes, registrationRoutes, tenantsRoutes, uploadsRoutes,
 casesRoutes, sessionsRoutes, analyticsRoutes, notificationRoutes,
-ordersRoutes, proxyRoutes, adminRoutes, patientRecordRoutes,
-agentsRoutes, notesRoutes, cohortsRoutes
+ordersRoutes, treatmentsLibraryRoutes, proxyRoutes, adminRoutes,
+patientRecordRoutes, agentsRoutes, notesRoutes, cohortsRoutes,
+lessonsRoutes, surveysRoutes, helpRoutes, reportRoutes, termsRoutes,
+casePackagesRoutes, caseCourseRoutes, pluginSessionStateRoutes,
+pathologyReadRoutes, pluginsRoutes
+plugin slot router, then the plugin content proxy (catch-all)
 /addons/oyon → live router OR a structured 503 stub
 </code></pre>
-<p>Health and readiness are mounted <strong>before</strong> <code>generalLimiter</code> on purpose: a
-request storm must not be able to rate-limit the monitoring probes. The
+<p>Health is mounted <strong>before</strong> <code>generalLimiter</code> on purpose: a request storm
+must not be able to rate-limit the liveness probe. <code>/ready</code> and
+<code>/health/plugins</code> do real work, so they carry their own 30-per-minute
+limiter; <code>/health</code> stays unlimited. The
 per-route timeout is mounted <strong>after</strong> the limiter (so probes are already
 answered and exempt) and <strong>before</strong> the handlers (so they&#39;re all covered).
 It internally skips <code>/tts</code> and <code>/proxy/llm</code> because those are legitimate
@@ -274,7 +313,8 @@ long-running streams.</p>
 <li><code>OYON_ENABLED=1</code> and the module imports → the live router.</li>
 <li><code>OYON_ENABLED=1</code> but the import throws → a JSON 503 stub with
 <code>code: &#39;OYON_IMPORT_FAILED&#39;</code>.</li>
-<li><code>OYON_ENABLED</code> unset → a JSON 503 stub with <code>code: &#39;OYON_DISABLED&#39;</code>.</li>
+<li><code>OYON_ENABLED</code> unset or any value other than <code>1</code> → a JSON 503 stub with
+<code>code: &#39;OYON_DISABLED&#39;</code>.</li>
 </ul>
 <p>The stub matters: an unrouted path would produce a bare Express 404 with no
 JSON body, and the frontend would show a generic &quot;Request failed (404)&quot; with
@@ -416,8 +456,8 @@ authz for the catalogue is centralized in <code>canMutate()</code> in
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

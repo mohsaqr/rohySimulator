@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Building a pathology case · Rohy docs</title>
+    <meta name="description" content="This guide takes a pathology case from scanned glass slides to a case your learners read in the Pathology room: the slides, the gross specimen, the task, the answer key, the cou…">
+    <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/educator/pathology-cases.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="Building a pathology case · Rohy docs">
+    <meta property="og:description" content="This guide takes a pathology case from scanned glass slides to a case your learners read in the Pathology room: the slides, the gross specimen, the task, the answer key, the cou…">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/educator/pathology-cases.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building a pathology case · Rohy docs">
+    <meta name="twitter:description" content="This guide takes a pathology case from scanned glass slides to a case your learners read in the Pathology room: the slides, the gross specimen, the task, the answer key, the cou…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/educator/pathology-cases.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/educator/pathology-cases.html","name":"Building a pathology case · Rohy docs","description":"This guide takes a pathology case from scanned glass slides to a case your learners read in the Pathology room: the slides, the gross specimen, the task, the answer key, the cou…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Educator","item":"https://mohsaqr.github.io/rohySimulator/docs/educator/"},{"@type":"ListItem","position":4,"name":"Building a pathology case","item":"https://mohsaqr.github.io/rohySimulator/docs/educator/pathology-cases.html"}]}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+<!-- ── Fixed nav (identical on every page) ───────────────────── -->
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="../../index.html">
+            <span class="brand-dot"></span>
+            <span>rohy</span>
+        </a>
+        <nav class="nav-links" aria-label="Site">
+            <a href="../../index.html">Overview</a>
+            <a href="../../rooms.html">Rooms</a>
+            <a href="../../screenshots.html">Screenshots</a>
+            <a href="../../whats-new.html">What's new</a>
+            <a href="../../docs/index.html" aria-current="page">Docs</a>
+            <a href="../../help.html">Help</a>
+            <a href="../../index.html#install" class="optional">Install</a>
+            <a href="../../about.html">About the author</a>
+            <a class="nav-cta" href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub →</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- ── Hero ──────────────────────────────────────────────────── -->
+<section class="hero compact" id="top">
+    <div class="wrap hero-inner">
+        <span class="eyebrow accent">Educator</span>
+        <h1>Building a pathology case</h1>
+        <nav class="subnav" aria-label="On this page">
+            <span class="subnav-label">On this page</span>
+            <a href="#1-what-your-administrator-sets-up-once">1. What your administrator sets up once</a>
+            <a href="#2-put-the-slide-files-where-the-server-can-fetch-them">2. Put the slide files where the server can fetch them</a>
+            <a href="#3-write-the-patient-case">3. Write the patient case</a>
+            <a href="#4-import-the-slides-and-build-the-pathology-material">4. Import the slides and build the pathology material</a>
+            <a href="#5-write-the-task-and-the-protected-answer-key">5. Write the task and the protected answer key</a>
+            <a href="#6-check-what-the-learner-sees">6. Check what the learner sees</a>
+            <a href="#keep-the-answer-out-of-sight">Keep the answer out of sight</a>
+            <a href="#7-lock-the-teaching-material-behind-the-case">7. Lock the teaching material behind the case</a>
+            <a href="#8-assign-run-and-share-the-case">8. Assign, run and share the case</a>
+            <a href="#related-pages">Related pages</a>
+        </nav>
+    </div>
+</section>
+
+<!-- ── Rendered Markdown ─────────────────────────────────────── -->
+<section class="tight">
+    <div class="wrap">
+        <div class="docs-layout">
+            <nav class="docs-sidebar" aria-label="Documentation">
+                <details class="docs-group">
+                    <summary>Rohy product architecture</summary>
+                    <a href="../product/index.html">Overview</a>
+                    <a href="../product/analytics.html">Analytics, evidence &amp; research traces</a>
+                    <a href="../product/clinical-infrastructure.html">Clinical simulation infrastructure</a>
+                    <a href="../product/case-authoring.html">Case building &amp; scenario authoring</a>
+                    <a href="../product/users-courses-management.html">Users, courses &amp; management</a>
+                    <a href="../product/platform-technologies-operations.html">Platform technologies &amp; operations</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Using the Simulator</summary>
+                    <a href="../trainee/index.html">Overview</a>
+                    <a href="../trainee/getting-started.html">Getting started</a>
+                    <a href="../trainee/rooms.html">The rooms</a>
+                    <a href="../trainee/history.html">Taking a history</a>
+                    <a href="../trainee/room-3d.html">Bedside</a>
+                    <a href="../trainee/examination.html">Physical examination</a>
+                    <a href="../trainee/investigations.html">Ordering labs &amp; imaging</a>
+                    <a href="../trainee/ecg.html">12-lead ECG</a>
+                    <a href="../trainee/pathology.html">Reading a pathology slide</a>
+                    <a href="../trainee/imaging-reading-room.html">The PACS reading room</a>
+                    <a href="../trainee/treatments.html">Treatments &amp; medications</a>
+                    <a href="../trainee/vitals.html">Vitals &amp; alarms</a>
+                    <a href="../trainee/voice.html">Voice mode</a>
+                    <a href="../trainee/debrief.html">Debrief</a>
+                    <a href="../trainee/courses.html">Courses, lessons &amp; surveys</a>
+                    <a href="../trainee/faq.html">FAQ &amp; troubleshooting</a>
+                </details>
+                <details class="docs-group" open>
+                    <summary>Teaching with Rohy</summary>
+                    <a href="index.html">Overview</a>
+                    <a href="cohorts.html">Classes (cohorts) &amp; join codes</a>
+                    <a href="assigning-cases.html">Assigning cases</a>
+                    <a href="case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="pathology-cases.html" aria-current="page">Building a pathology case</a>
+                    <a href="agents.html">Agent personas</a>
+                    <a href="scenarios.html">Scenario timelines</a>
+                    <a href="languages.html">Languages &amp; multilingual cases</a>
+                    <a href="reporting.html">Reporting &amp; analytics</a>
+                    <a href="tna.html">TNA analytics</a>
+                    <a href="oyon-analytics.html">Oyon emotion analytics</a>
+                    <a href="classroom-policy.html">Classroom policy</a>
+                    <a href="faq.html">FAQ &amp; troubleshooting</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Administering Rohy</summary>
+                    <a href="../admin/index.html">Overview</a>
+                    <a href="../admin/first-week.html">First-week checklist</a>
+                    <a href="../admin/users-roles.html">Users &amp; roles (RBAC)</a>
+                    <a href="../admin/platform-settings.html">Platform settings</a>
+                    <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
+                    <a href="../admin/voice-providers.html">Voice / TTS providers</a>
+                    <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
+                    <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
+                    <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Running Rohy in Production</summary>
+                    <a href="../operator/index.html">Overview</a>
+                    <a href="../operator/install.html">Install</a>
+                    <a href="../operator/deploy.html">Deploy &amp; harden</a>
+                    <a href="../operator/updating.html">Update</a>
+                    <a href="../operator/update-strategy.html">Update strategy</a>
+                    <a href="../operator/backup-restore.html">Backup &amp; restore</a>
+                    <a href="../operator/migrations.html">Migrations runbook</a>
+                    <a href="../operator/retention.html">Retention &amp; purges</a>
+                    <a href="../operator/observability.html">Observability</a>
+                    <a href="../operator/incidents.html">Incident playbooks</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Building on Rohy</summary>
+                    <a href="../integrator/index.html">Overview</a>
+                    <a href="../integrator/architecture.html">Architecture seams</a>
+                    <a href="../integrator/api-auth.html">API authentication</a>
+                    <a href="../integrator/embedding.html">Embedding the avatar kit</a>
+                    <a href="../integrator/providers.html">Adding a TTS/LLM provider</a>
+                    <a href="../integrator/knowledge-base.html">Knowledge base</a>
+                    <a href="../integrator/contributing.html">Contributing &amp; tests</a>
+                    <a href="../integrator/vendored-packages.html">Vendored packages</a>
+                    <a href="../integrator/i18n-review.html">Translation review (XLIFF)</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Reference (generated)</summary>
+                    <a href="../reference/api/index.html">API</a>
+                    <a href="../reference/data/index.html">Data model</a>
+                    <a href="../reference/config/index.html">Config &amp; env</a>
+                    <a href="../reference/cli/index.html">CLI &amp; ops</a>
+                    <a href="../reference/glossary.html">Glossary</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Tutorials &amp; media</summary>
+                    <a href="../tutorials/index.html">Overview</a>
+                    <a href="../tutorials/trainee-quickstart.html">Trainee quickstart</a>
+                    <a href="../tutorials/educator-quickstart.html">Educator quickstart</a>
+                    <a href="../tutorials/operator-quickstart.html">Operator quickstart</a>
+                    <a href="../tutorials/walkthrough-acute-cases.html">Walkthrough: acute cases</a>
+                    <a href="../tutorials/media-kit.html">Media kit</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Security &amp; Compliance</summary>
+                    <a href="../security/index.html">Overview</a>
+                    <a href="../security/rbac.html">RBAC &amp; auth model</a>
+                    <a href="../security/audit-chain.html">Audit chain</a>
+                    <a href="../security/redaction.html">Redaction &amp; PII</a>
+                    <a href="../security/retention.html">Data retention</a>
+                    <a href="../security/oyon-ai-act.html">Oyon &amp; EU AI Act</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
+                    <a href="../security/hardening.html">Hardening checklist</a>
+                </details>
+                <details class="docs-group">
+                    <summary>Other documents</summary>
+                    <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
+                    <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
+                    <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
+                    <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
+                    <a href="../changelog.html">Changelog</a>
+                    <a href="../contributing.html">Documentation style guide &amp; docs-as-code contract</a>
+                    <a href="../contributing/imaging-content.html">How imaging and slides reach a deployment</a>
+                    <a href="../contributing/index.html">Contributing</a>
+                    <a href="../DEPLOY.html">Deploying Rohy to production</a>
+                    <a href="../design/agent-behaviour-model.html">Supporting-agent behaviour model</a>
+                    <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
+                    <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
+                    <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
+                    <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
+                    <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
+                    <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
+                    <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
+                    <a href="../DOCUMENTATION-PLAN.html">Rohy Enterprise Documentation &amp; Support: Execution Plan</a>
+                    <a href="../DOCUMENTATION-QA.html">Documentation QA: Stage 6</a>
+                    <a href="../INSTALL.html">Installing Rohy</a>
+                    <a href="../license.html">License</a>
+                    <a href="../OYON_INTEGRATION_PLAYBOOK.html">Oyon Integration Playbook</a>
+                    <a href="../OYON_INTEGRATION_POLICY.html">Oyon Integration Policy</a>
+                    <a href="../OYONR_INTEGRATION_NOTE.html">OyonR Integration Note</a>
+                    <a href="../reference/api/admin.html">admin API</a>
+                    <a href="../reference/api/agents.html">agents API</a>
+                    <a href="../reference/api/analytics.html">analytics API</a>
+                    <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
+                    <a href="../reference/api/cases.html">cases API</a>
+                    <a href="../reference/api/catalogue.html">catalogue API</a>
+                    <a href="../reference/api/cohorts.html">cohorts API</a>
+                    <a href="../reference/api/health.html">health API</a>
+                    <a href="../reference/api/help.html">help API</a>
+                    <a href="../reference/api/lessons.html">lessons API</a>
+                    <a href="../reference/api/notes.html">notes API</a>
+                    <a href="../reference/api/notification.html">notification API</a>
+                    <a href="../reference/api/orders.html">orders API</a>
+                    <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
+                    <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
+                    <a href="../reference/api/plugins.html">plugins API</a>
+                    <a href="../reference/api/proxy.html">proxy API</a>
+                    <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
+                    <a href="../reference/api/sessions.html">sessions API</a>
+                    <a href="../reference/api/surveys.html">surveys API</a>
+                    <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
+                    <a href="../reference/api/treatments-library.html">treatments-library API</a>
+                    <a href="../reference/api/uploads.html">uploads API</a>
+                    <a href="../reference/api/users.html">users API</a>
+                    <a href="../reference/data/tables.html">Tables</a>
+                    <a href="../reference/index.html">Reference</a>
+                    <a href="../release-notes/index.html">Release notes</a>
+                    <a href="../UPDATE-STRATEGY.html">Update strategy for rohy</a>
+                    <a href="../UPDATING.html">Updating rohy</a>
+                </details>
+            </nav>
+            <article class="md-body">
+<p>This guide takes a pathology case from scanned glass slides to a case your
+learners read in the <strong>Pathology</strong> room: the slides, the gross specimen, the
+task, the answer key, the course materials that open afterwards, and moving the
+finished case to another server.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Check that slide imports are switched on</td>
+<td>your administrator, once</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Put the slide files where the server can fetch them</td>
+<td>a web folder</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Write the patient case</td>
+<td>the case wizard</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Import the slides and build the pathology material</td>
+<td>wizard → <strong>Plugins</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Write the task and the protected answer key</td>
+<td>the same editor</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Check what the learner sees</td>
+<td><strong>Learner preview</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Lock the teaching material behind the case, add questionnaires</td>
+<td>wizard → <strong>Course</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Assign, run, and share the case</td>
+<td>Settings → Cases</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-what-your-administrator-sets-up-once">1. What your administrator sets up once</h2>
+<p>Slides are imported <strong>from a link</strong>. Rohy downloads the file, reads its scanner
+optics, cuts it into zoomable tiles and files it in the slide library. You
+cannot upload a slide from your browser.</p>
+<p>Nothing imports until your administrator has done three things. Each is
+described in <a href="../admin/pathology-slides.html">Pathology slides</a>:</p>
+<ul>
+<li>installed <strong>libvips</strong> on the server and given it a slide library directory
+(<a href="../admin/pathology-slides.html#what-an-operator-provisions">What an operator provisions</a>);</li>
+<li>named the hosts slides may come from (<code>ROHY_PLUGIN_IMPORT_ORIGINS</code>);</li>
+<li>in Settings → <strong>Plugins</strong> → Pathology, ticked <strong>Allow importing slides from a
+link</strong> and added the host
+(<a href="../admin/pathology-slides.html#import-policy">Import policy</a>).</li>
+</ul>
+<p>If the <strong>Import from link</strong> field is missing from the slide library, one of
+these is not done yet. Ask your administrator.</p>
+<h2 id="2-put-the-slide-files-where-the-server-can-fetch-them">2. Put the slide files where the server can fetch them</h2>
+<p>Accepted formats are <code>.svs</code>, <code>.ndpi</code>, <code>.tiff</code>, <code>.tif</code>, <code>.dzi</code> and a <code>.zip</code>
+holding one slide. Multi-file formats such as <code>.mrxs</code> are not supported. The
+default size limit is 4 GiB per slide.</p>
+<p>Place each file at an <code>http://</code> or <code>https://</code> address on a host your
+administrator allowed, for example a university file server. The address must
+point at the file itself, not at a page that links to it.</p>
+<aside class="callout callout-tip">
+<p class="callout-title">Name the files neutrally</p>
+<p>An import without a label is listed in the slide library under its file name.
+A file named <code>colorectal_adenocarcinoma_HE.ndpi</code> tells anyone who sees the
+library the answer. Rename it <code>A1_HE.ndpi</code> before you publish it, or give it a
+neutral label when you import it.</p>
+</aside>
+<h2 id="3-write-the-patient-case">3. Write the patient case</h2>
+<p>Open Settings → <strong>Cases</strong> and create a case. The
+<a href="case-wizard.html">case wizard</a> walks through the patient, the story and
+the records. A pathology-led case can keep the clinical story short: the
+patient and the referral set the scene, and the work happens on the slides.</p>
+<p>Keep the case <strong>name</strong> and <strong>description</strong> free of the diagnosis. Learners see
+both before they start, so &quot;Pentti, 75 – abdominal pain and fever&quot; works, and
+&quot;Pentti, 75 (colon tumour)&quot; gives the answer away. See
+<a href="#keep-the-answer-out-of-sight">Keep the answer out of sight</a>.</p>
+<h2 id="4-import-the-slides-and-build-the-pathology-material">4. Import the slides and build the pathology material</h2>
+<p>In the wizard, go to the <strong>Plugins</strong> step and select <strong>Open editor</strong> on
+Pathology. This opens the <strong>Pathology Case Studio</strong>. Its <strong>Case outline</strong> down
+the left lists the parts of the case:</p>
+<ul>
+<li><strong>Case overview</strong></li>
+<li><strong>Clinical metadata</strong>: what every learner sees as context</li>
+<li><strong>Specimen parts</strong>: each part of the specimen, with its gross photographs,
+its blocks and its slides</li>
+<li><strong>Learner activities</strong>: the task and its protected answer key</li>
+</ul>
+<h3 id="import-a-slide">Import a slide</h3>
+<ol>
+<li>In a specimen part, select <strong>Add slide</strong> → <strong>Add slide from the slide
+library</strong> → <strong>Import from link</strong>.</li>
+<li>Paste the slide&#39;s address, give it a neutral <strong>Label (optional)</strong> such as
+<code>A1 — HE</code>, and select <strong>Import</strong>.</li>
+<li>Watch the card move through <code>QUEUED</code>, <code>DOWNLOADING</code>, <code>PROBING</code>, <code>TILING</code> and
+<code>READY</code>. Slides convert one at a time, so a second import waits for the
+first. Tiling reads the pyramid the scanner already wrote, so most slides
+finish within minutes.</li>
+<li>When the slide is <code>READY</code>, preview it and add it to the case.</li>
+</ol>
+<p>Two other endings are possible:</p>
+<ul>
+<li><strong>Needs calibration</strong>: the file carried no scanner optics. Select <strong>Add
+calibration</strong> and enter the magnification it was scanned at and the µm per
+pixel. Rohy does not guess these, because every length and area a learner
+measures is computed from them. A slide without calibration cannot be added
+to a case.</li>
+<li><strong>Failed</strong>: the card gives the reason. <strong>Remove</strong> deletes the slide.</li>
+</ul>
+<p>A slide already in the library, imported for another case, can be added the
+same way without importing it again: search the library, preview, add.</p>
+<h3 id="label-each-slide">Label each slide</h3>
+<p>Each slide has a <strong>Slide label</strong>, a <strong>Stain</strong> and a <strong>Block</strong>. The label and the
+stain are what the learner sees in the slide list, so use the block name and
+the stain only: <code>A1 — HE</code>, <code>A1 — CDX2</code>, <code>B1 — HE</code>.</p>
+<p>A block is created automatically with your first slide. Add one yourself
+(<strong>Add block</strong>, <strong>Block label</strong> such as <code>A1</code>) when you want to name it or when
+several slides were cut from the same block.</p>
+<h3 id="specimen-parts-and-gross-photographs">Specimen parts and gross photographs</h3>
+<p>A case with more than one specimen, such as a resection, a lymph node and a
+liver biopsy, gets one <strong>specimen part</strong> each (<strong>Add specimen part</strong>). For each
+part you can fill in:</p>
+<ul>
+<li><strong>Gross description</strong>: what the specimen looked like, in words. Describe what
+is there (&quot;a 4.5 × 3.8 cm firm, grey-white area&quot;), not what it means.</li>
+<li><strong>Dimensions</strong> and <strong>Weight</strong>.</li>
+<li><strong>Gross photographs</strong>: drop JPEG, PNG, HEIC or WebP files on the part, or
+choose them. They are stored in the case and shown to the learner as a
+contact sheet in the order you set. Enter a <strong>Plate width (mm)</strong> to give the
+learner a scale bar.</li>
+</ul>
+<p>You can also <strong>reference</strong> a photograph kept with your slides instead of
+storing it in the case. A referenced photograph must be <strong>pinned</strong> before the
+case can be published: select <strong>Pin now</strong> once its address is reachable.</p>
+<h3 id="clinical-metadata">Clinical metadata</h3>
+<p><strong>Case title</strong>, <strong>Accession</strong>, <strong>Specimen summary</strong> and <strong>Clinical history</strong>.
+Every learner sees this as the referral. Write it as a clinician would fill a
+request form: the history and the question, without the answer.</p>
+<h2 id="5-write-the-task-and-the-protected-answer-key">5. Write the task and the protected answer key</h2>
+<p>Under <strong>Learner activities</strong>, select <strong>Add activity</strong>.</p>
+<p><strong>Learner activity</strong> is public: the <strong>Prompt</strong> (&quot;Examine the specimens and give
+your diagnosis&quot;) and the <strong>Instructions</strong> the learner reads in the <strong>Report</strong>
+tab.</p>
+<p>Select <strong>Create protected rubric</strong> for the part learners never receive. The
+server removes it from every copy of the case it sends to a learner. It holds:</p>
+<ul>
+<li><strong>Hints</strong>, one per line. Learners reveal them one at a time with the <strong>Hint</strong>
+button, and each request is recorded. Under exam conditions there are none.</li>
+<li><strong>Expected diagnosis</strong>, <strong>Accepted synonyms</strong>, <strong>Required terms</strong> and
+<strong>Rejected terms</strong>, used to judge the submitted report.</li>
+</ul>
+<p>On each slide, <strong>Add scoring for this slide</strong> adds a <strong>Per-slide rubric</strong>:</p>
+<ul>
+<li><strong>Regions of interest</strong>: each finding the learner must reach. Select <strong>Add
+ROI</strong> and give it a <strong>Label</strong>, its position (in level-0 slide pixels), the
+<strong>Minimum objective (x)</strong> it must be viewed at, how long it must stay in view
+(<strong>Dwell (ms)</strong>), and whether it is a <strong>Critical finding</strong>.</li>
+<li><strong>Screening (x)</strong> and <strong>Coverage (x)</strong>: the power the slide should be screened
+at, and the coverage grid used to measure how much of it was screened.</li>
+</ul>
+<p>After the learner submits a report, the room shows <strong>How this slide was read</strong>:
+key findings reached, critical findings, how much of the slide was screened,
+the highest power used and the time spent. A finding the learner missed is
+listed with the reason: never on screen, insufficient magnification or
+insufficient dwell. See
+<a href="../trainee/pathology.html#writing-the-report">Reading a pathology slide</a> for the
+learner&#39;s side.</p>
+<p>Select <strong>Done</strong> to close the editor, then save the case.</p>
+<h2 id="6-check-what-the-learner-sees">6. Check what the learner sees</h2>
+<p>The Case Studio has a <strong>Learner preview</strong>. It shows the case exactly as a
+learner receives it, with the protected rubric removed. Events and work in the
+preview are isolated and not saved.</p>
+<p>In the wizard&#39;s <strong>Rooms</strong> step, check that <strong>Pathology</strong> is switched on. A case
+built around a history and its slides can switch off the rooms it does not use,
+such as labs or radiology. See <a href="case-wizard.html#choosing-the-rooms">Choosing the rooms</a>.</p>
+<h2 id="keep-the-answer-out-of-sight">Keep the answer out of sight</h2>
+<p>A learner sees a lot before they write a word, and each of these can give the
+diagnosis away:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Visible to the learner</th>
+<th>Give away</th>
+<th>Write instead</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Case name and description</td>
+<td>&quot;(colon tumour)&quot;, &quot;staging lymph nodes and liver&quot;</td>
+<td>&quot;Abdominal pain and fever&quot;</td>
+</tr>
+<tr>
+<td>Slide label</td>
+<td>&quot;Colorectal adenocarcinoma, HE&quot;</td>
+<td>&quot;A1 — HE&quot;</td>
+</tr>
+<tr>
+<td>Gross description</td>
+<td>&quot;tumour&quot;, &quot;invasion&quot;, &quot;no metastases&quot;</td>
+<td>sizes, colours, consistency</td>
+</tr>
+<tr>
+<td>Clinical history</td>
+<td>&quot;for staging&quot;</td>
+<td>the presenting history and the question</td>
+</tr>
+<tr>
+<td>Course lesson titles</td>
+<td>&quot;Colorectal adenocarcinoma&quot;</td>
+<td>lock the lesson (step 7)</td>
+</tr>
+<tr>
+<td>Questionnaire options</td>
+<td>a distractor such as &quot;metastasis&quot;, which implies a cancer work-up</td>
+<td>distractors from the same differential</td>
+</tr>
+<tr>
+<td>Slide library names</td>
+<td><code>adenocarcinoma.ndpi</code>, &quot;Colon tumour, HE&quot;</td>
+<td><code>A1_HE.ndpi</code>, &quot;A1 — HE&quot;</td>
+</tr>
+</tbody></table></div>
+<p>The answer belongs in four places only: the protected rubric, the case&#39;s
+diagnosis and learning objectives, and course lessons locked behind the case.</p>
+<h2 id="7-lock-the-teaching-material-behind-the-case">7. Lock the teaching material behind the case</h2>
+<p>Lessons that teach the diagnosis can wait until the learner has worked the
+case. In the wizard&#39;s <strong>Course</strong> step, set <strong>Minutes after the learner starts
+the case</strong> and <strong>Every pathology slide opened</strong>, then tick the lessons that
+wait.</p>
+<p>The same step adds questionnaires: a pre-test and post-test with the same
+questions, a reflection during the case, or a questionnaire after the lessons
+open. Both are described in
+<a href="course-and-questionnaires.html">Course materials and questionnaires</a>.</p>
+<h2 id="8-assign-run-and-share-the-case">8. Assign, run and share the case</h2>
+<ul>
+<li>Assign the case to a class: <a href="assigning-cases.html">Assigning cases</a>.</li>
+<li>Run it yourself as a learner before your class does.</li>
+<li>Learners&#39; annotations and reports are saved with their session.</li>
+</ul>
+<p>To move the finished case to another Rohy, export it as a <strong>case package</strong>
+(Settings → <strong>Cases</strong> → <strong>Export as a case package (case and media)</strong>). The
+package carries the case, its agents, its gross photographs, its imported
+slides with their tiles, preview and calibration, and its course with the
+lessons and their locks. It does not carry the scanner&#39;s original file or the
+course&#39;s learners. Your administrator turns packages on and imports them: see
+<a href="../admin/case-packages.html">Case packages</a>.</p>
+<aside class="callout callout-warning">
+<p class="callout-title">Keep your original scans</p>
+<p>Slides are tiled at the magnification your administrator set, 10× by
+default. A package carries those tiles, not the original scan, so keep the
+original files if you may need full resolution later.</p>
+</aside>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../admin/pathology-slides.html">Pathology slides</a>: the administrator&#39;s setup, import
+policy and conversion settings</li>
+<li><a href="../trainee/pathology.html">Reading a pathology slide</a>: the room from the learner&#39;s
+side</li>
+<li><a href="case-wizard.html">Authoring a case (wizard)</a>: every wizard step</li>
+<li><a href="course-and-questionnaires.html">Course materials and questionnaires</a></li>
+<li><a href="../admin/case-packages.html">Case packages</a></li>
+<li><a href="assigning-cases.html">Assigning cases</a></li>
+</ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="../../index.html">
+                    <span class="brand-dot"></span>
+                    <span>rohy</span>
+                </a>
+                <p>
+                    AI-enabled virtual patient simulation platform for clinical reasoning research
+                    and education. Built by Mohammed Saqr, Professor of Computer Science,
+                    University of Eastern Finland.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <a href="../../index.html">Overview</a>
+                <a href="../../rooms.html">Rooms</a>
+                <a href="../../screenshots.html">Screenshots</a>
+                <a href="../../whats-new.html">What's new</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../about.html">About the author</a>
+                <a href="../../index.html#install">Install</a>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <a href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/blob/main/README.md" target="_blank" rel="noopener">README</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/releases" target="_blank" rel="noopener">Releases</a>
+                <a href="../../docs/license.html">License</a>
+            </div>
+            <div class="footer-col">
+                <h4>Docs</h4>
+                <a href="../../docs/index.html">Docs home</a>
+                <a href="../../docs/INSTALL.html">Install</a>
+                <a href="../../docs/DEPLOY.html">Deploy</a>
+                <a href="../../docs/UPDATING.html">Updating</a>
+                <a href="../../docs/trainee/index.html">Trainee guides</a>
+                <a href="../../docs/reference/index.html">Reference</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../site.js"></script>
+</body>
+</html>

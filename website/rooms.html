@@ -3,15 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>The rooms · Rohy</title>
-    <meta name="description" content="Every room in the Rohy clinical simulation: Patient, Bedside, Examination, Laboratory, Radiology and diagnostics with a DICOM reading room and a 12-lead ECG workstation, Pathology, and the Consultant room with the post-case debrief.">
+    <title>Clinical simulation rooms: patient, exam, labs, ECG, PACS · Rohy</title>
+    <meta name="description" content="The rooms of the Rohy virtual patient simulator: Patient, 3D Bedside, Examination, Laboratory, Radiology, 12-lead ECG, Pathology, PACS and the Consultant debrief.">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/rooms.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-    <meta property="og:title" content="The rooms · Rohy">
-    <meta property="og:description" content="Each task has its own room inside one running case: Patient, Bedside, Examination, Laboratory, Radiology, 12-lead ECG, Pathology, PACS, Consultant.">
-    <meta property="og:image" content="assets/room-3d.jpg">
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="Clinical simulation rooms: patient, exam, labs, ECG, PACS · Rohy">
+    <meta property="og:description" content="The rooms of the Rohy virtual patient simulator: Patient, 3D Bedside, Examination, Laboratory, Radiology, 12-lead ECG, Pathology, PACS and the Consultant debrief.">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/rooms.html">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/room-3d.jpg">
+    <meta property="og:image:alt" content="The 3D Bedside room in Rohy: a patient in a hospital bed with a live monitor and a spoken caption.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Clinical simulation rooms: patient, exam, labs, ECG, PACS · Rohy">
+    <meta name="twitter:description" content="The rooms of the Rohy virtual patient simulator: Patient, 3D Bedside, Examination, Laboratory, Radiology, 12-lead ECG, Pathology, PACS and the Consultant debrief.">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/room-3d.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/rooms.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/rooms.html","name":"Clinical simulation rooms: patient, exam, labs, ECG, PACS · Rohy","description":"The rooms of the Rohy virtual patient simulator: Patient, 3D Bedside, Examination, Laboratory, Radiology, 12-lead ECG, Pathology, PACS and the Consultant debrief.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"The rooms","item":"https://mohsaqr.github.io/rohySimulator/rooms.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +62,9 @@
             Rohy organises the encounter into peer rooms. The core rooms are Patient,
             Examination, Laboratory, Radiology and Consultant. Plugin rooms appear
             in the navigator when the case enables them: Bedside, 12-lead ECG, Pathology and
-            PACS. The case keeps running while the learner moves between them. Laboratory results become ready while
+            PACS. The educator chooses the rooms for each case in the case wizard, including one
+            examination room per case: the 2D Physical examination room or the 3D Bedside. The
+            case keeps running while the learner moves between them. Laboratory results become ready while
             the learner is talking to the patient, a consultant arrives while imaging is being
             reviewed, and treatment effects continue in the background. Clinical practice
             requires attention distributed across several sources of information and several
@@ -363,6 +375,8 @@
                 <li><strong>Switching rooms keeps everything.</strong> The case, the timeline, the findings, the orders and the transcript persist across room changes.</li>
                 <li><strong>The results badge.</strong> When a laboratory or imaging result becomes ready and has yet to be opened, a count badge appears on the Laboratory or Radiology button. It refreshes roughly every ten seconds and clears once the result is opened.</li>
                 <li><strong>Refresh-safe.</strong> Reloading the page or reopening the tab brings the learner back to the same room, the same case and the same progress. A session ends only through End &amp; Debrief, loading a different case, or an instructor ending it.</li>
+                <li><strong>Rooms chosen per case.</strong> The Rooms step of the case wizard switches rooms off for a case, and the server enforces the choice for learners. A running session keeps the rooms it started with. The Patient room is always on.</li>
+                <li><strong>The on-call phone.</strong> A phone icon present in every room calls the case's specialists: a pathologist, a cardiologist, a radiologist and a laboratory specialist, by push-to-talk voice or by typed message.</li>
                 <li><strong>Room-stamped events.</strong> Every action carries the room it happened in, so analytics can separate behaviour by setting and gaze can be mapped per screen.</li>
                 <li><strong>Small distinctions with large meaning.</strong> Ordering is distinct from viewing, viewing from understanding, acknowledging from treating, navigating from ending, asking from examining, and a treatment order from an administered intervention. These boundaries make the learner's path interpretable.</li>
             </ul>
@@ -460,8 +474,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

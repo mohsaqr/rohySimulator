@@ -4,14 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Retention &amp; purges · Rohy docs</title>
-    <meta name="description" content="How time-bounded log data ages out of Rohy: the sweep script, the environment windows it honours, and the separate per-tenant Oyon retention path.">
+    <meta name="description" content="Retention &amp; purges: Rohy virtual patient simulator documentation. How data ages out of Rohy. There are two paths:">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/operator/retention.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Retention &amp; purges · Rohy docs">
-    <meta property="og:description" content="How time-bounded log data ages out of Rohy: the sweep script, the environment windows it honours, and the separate per-tenant Oyon retention path.">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:description" content="Retention &amp; purges: Rohy virtual patient simulator documentation. How data ages out of Rohy. There are two paths:">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/operator/retention.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Retention &amp; purges · Rohy docs">
+    <meta name="twitter:description" content="Retention &amp; purges: Rohy virtual patient simulator documentation. How data ages out of Rohy. There are two paths:">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/operator/retention.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/operator/retention.html","name":"Retention & purges · Rohy docs","description":"Retention & purges: Rohy virtual patient simulator documentation. How data ages out of Rohy. There are two paths:","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Operator","item":"https://mohsaqr.github.io/rohySimulator/docs/operator/"},{"@type":"ListItem","position":4,"name":"Retention & purges","item":"https://mohsaqr.github.io/rohySimulator/docs/operator/retention.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,11 +60,9 @@
         <h1>Retention &amp; purges</h1>
         <nav class="subnav" aria-label="On this page">
             <span class="subnav-label">On this page</span>
-            <a href="#what-gets-swept">What gets swept</a>
-            <a href="#run-it-on-a-schedule">Run it on a schedule</a>
-            <a href="#how-the-window-is-resolved">How the window is resolved</a>
-            <a href="#per-tenant-oyon-retention">Per-tenant Oyon retention</a>
-            <a href="#verifying-a-sweep">Verifying a sweep</a>
+            <a href="#the-in-process-scheduler">The in-process scheduler</a>
+            <a href="#the-log-sweep-script">The log sweep script</a>
+            <a href="#verifying-retention">Verifying retention</a>
             <a href="#related">Related</a>
         </nav>
     </div>
@@ -99,6 +107,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -117,8 +127,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group" open>
                     <summary>Running Rohy in Production</summary>
@@ -177,6 +195,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -188,7 +207,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -203,6 +224,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -213,13 +236,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -231,20 +258,71 @@
                 </details>
             </nav>
             <article class="md-body">
-<p>How time-bounded log data ages out of Rohy: the sweep script, the
-environment windows it honours, and the separate per-tenant Oyon
-retention path.</p>
+<p>How data ages out of Rohy. There are two paths:</p>
+<ul>
+<li>the <strong>in-process scheduler</strong>, which runs inside the server once a day and
+applies per-tenant Oyon retention and the optional identifier-log
+horizons;</li>
+<li>the <strong>log sweep script</strong>, <code>scripts/sweep-retention.js</code>, which deletes
+time-bounded activity logs and runs only when you schedule it.</li>
+</ul>
+<p>The audit log (<code>system_audit_log</code>) is never swept by either. Its rows form a
+<a href="../security/audit-chain.html">hash chain</a>, and deleting any of them would make
+verification report tampering.</p>
 <aside class="callout callout-tip">
 <p class="callout-title">Reference</p>
-<p><code>retention-sweep.js</code> invocation and the <code>ROHY_RETENTION_*</code> env vars are
-single-sourced in <a href="../reference/cli/index.html">CLI &amp; ops</a> and
-<a href="../reference/config/index.html">Config &amp; env</a>. Terms are locked in the
-<a href="../reference/glossary.html">Glossary</a>.</p>
+<p>Script invocation and the <code>ROHY_RETENTION_*</code> env vars are single-sourced in
+<a href="../reference/cli/index.html">CLI &amp; ops</a> and <a href="../reference/config/index.html">Config &amp; env</a>. Terms
+are locked in the <a href="../reference/glossary.html">Glossary</a>.</p>
 </aside>
 <hr>
-<h2 id="what-gets-swept">What gets swept</h2>
-<p><code>scripts/retention-sweep.js</code> deletes rows older than the retention
-window from these time-bounded tables:</p>
+<h2 id="the-in-process-scheduler">The in-process scheduler</h2>
+<p><code>server/lib/retention.js</code> starts with the server. The first run comes 5–20
+minutes after boot, then once a day (±1 hour of jitter). Each run:</p>
+<ul>
+<li>deletes Oyon measurements older than each tenant&#39;s <strong>Retention (days)</strong>
+(<code>oyon_settings.retention_days</code>), from <code>oyon_emotion_records</code>,
+<code>oyon_signal_windows</code>, <code>oyon_signal_events</code> and <code>oyon_raw_streams</code>;</li>
+<li>deletes identifier logs past a horizon, but only for the ones you set
+(each is off when unset):</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it removes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ROHY_RETENTION_LOGIN_LOGS_DAYS</code></td>
+<td><code>login_logs</code> rows older than N days</td>
+</tr>
+<tr>
+<td><code>ROHY_RETENTION_ACTIVE_SESSIONS_DAYS</code></td>
+<td>ended or expired login sessions whose last activity is older than N days</td>
+</tr>
+<tr>
+<td><code>ROHY_RETENTION_TERMS_ACCEPTANCES_DAYS</code></td>
+<td>superseded terms acceptances older than N days; each user&#39;s latest acceptance is always kept</td>
+</tr>
+<tr>
+<td><code>ROHY_RETENTION_REGISTRATION_DAYS</code></td>
+<td>decided registration requests older than N days (pending ones are kept), and the IP of invite uses older than N days</td>
+</tr>
+</tbody></table></div>
+<p>Deletes run in batches of 1,000 rows so no statement holds the write lock
+for long. Every run logs one <code>retention sweep finished</code> line. A run that
+removed anything also appends one <code>retention_sweep</code> row to the audit log,
+with the counts in its metadata.</p>
+<p>Set <code>ROHY_RETENTION_SCHEDULER=0</code> to turn the scheduler off and leave
+retention to an external job.</p>
+<h3 id="per-tenant-oyon-retention">Per-tenant Oyon retention</h3>
+<p>Set it under <strong>Settings → Oyon</strong> for the tenant. A tenant with no
+retention configured keeps its Oyon records until one is set.</p>
+<hr>
+<h2 id="the-log-sweep-script">The log sweep script</h2>
+<p><code>scripts/sweep-retention.js</code> deletes rows older than a horizon from these
+time-bounded tables:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -261,11 +339,11 @@ window from these time-bounded tables:</p>
 <td><code>timestamp</code></td>
 </tr>
 <tr>
-<td><code>interactions</code></td>
-<td><code>timestamp</code></td>
+<td><code>learning_events_rejected</code></td>
+<td><code>received_at</code></td>
 </tr>
 <tr>
-<td><code>system_audit_log</code></td>
+<td><code>interactions</code></td>
 <td><code>timestamp</code></td>
 </tr>
 <tr>
@@ -276,76 +354,43 @@ window from these time-bounded tables:</p>
 <td><code>llm_request_log</code></td>
 <td><code>request_timestamp</code></td>
 </tr>
+<tr>
+<td><code>client_logs</code></td>
+<td><code>received_at</code></td>
+</tr>
 </tbody></table></div>
-<p>All deletes plus the Oyon sweep (below) run inside <strong>one transaction</strong>,
-and the script writes a single <code>system_audit_log</code> row recording the
-per-table counts, the per-tenant Oyon counts, and the resolved window.
-If anything fails the whole transaction rolls back, so a partial sweep
-cannot happen.</p>
-<p>It prints a JSON summary on success:</p>
-<pre><code class="language-bash">node scripts/retention-sweep.js
+<p>It is a <strong>dry run</strong> unless you pass <code>--apply</code>. The horizon is <code>--days N</code>
+(default <strong>365 days</strong>). <code>--json</code> prints one machine-readable summary.</p>
+<pre><code class="language-bash">node scripts/sweep-retention.js                    # dry run: what would be deleted
+node scripts/sweep-retention.js --days 90 --apply  # delete rows older than 90 days
 </code></pre>
-<pre><code class="language-json">{
-  &quot;retention_seconds&quot;: 7776000,
-  &quot;retention_days&quot;: 90,
-  &quot;deleted&quot;: { &quot;event_log&quot;: 0, &quot;learning_events&quot;: 0 }
-}
+<p>The sweep is not automatic. Schedule it with cron, for example weekly:</p>
+<pre><code class="language-text">23 4 * * 0 cd /opt/repos/rohy &amp;&amp; /usr/bin/node scripts/sweep-retention.js --days 90 --apply --json | logger -t rohy-retention
 </code></pre>
+<aside class="callout callout-warning">
+<p class="callout-title">`retention-sweep.js` is deprecated</p>
+<p><code>scripts/retention-sweep.js</code> now only delegates to <code>sweep-retention.js</code>. It
+maps <code>ROHY_RETENTION_DAYS</code> / <code>RETENTION_DAYS</code> onto <code>--days</code>, ignores the
+<code>*_SECONDS</code> variables, and is also a dry run unless <code>--apply</code> is passed. A
+cron line written for the old script deletes nothing until you add
+<code>--apply</code>. Move existing cron lines to <code>sweep-retention.js</code>.</p>
+</aside>
 <hr>
-<h2 id="run-it-on-a-schedule">Run it on a schedule</h2>
-<p>The sweep is not automatic; it requires a cron job. Daily at 03:00:</p>
-<pre><code class="language-text">0 3 * * * cd /opt/repos/rohy &amp;&amp; /usr/bin/node scripts/retention-sweep.js &gt;&gt; /var/log/rohy/retention-sweep.log 2&gt;&amp;1
-</code></pre>
-<p>Confirm <code>/var/log/rohy/</code> exists and is writable by the cron user. This
-line is part of the production checklist in
-<a href="deploy.html#retention">Deploy &amp; harden</a>.</p>
-<hr>
-<h2 id="how-the-window-is-resolved">How the window is resolved</h2>
-<p>The script picks the retention window from the first source that is set,
-in this order:</p>
-<ol>
-<li><code>ROHY_RETENTION_SECONDS</code></li>
-<li><code>RETENTION_SECONDS</code></li>
-<li><code>ROHY_RETENTION_DAYS</code> (× 86400)</li>
-<li><code>RETENTION_DAYS</code> (× 86400)</li>
-<li><strong>Platform Settings</strong>: the <code>retention_days</code> (then <code>log_retention_days</code>)
-row in <code>platform_settings</code></li>
-<li><strong>Default: 90 days</strong> if none of the above resolve</li>
-</ol>
-<p>The normal operator control is <strong>Platform Settings → Retention</strong> in
-the admin UI; the env vars are an override for pinning the same
-window in <code>/etc/rohy/env</code> regardless of DB state. A value of <code>0</code>
-is honoured (everything past &quot;now&quot; is swept), so set it as an
-explicit choice.</p>
-<hr>
-<h2 id="per-tenant-oyon-retention">Per-tenant Oyon retention</h2>
-<p>Oyon emotion records (<code>oyon_emotion_records</code>) use a separate window
-from the global one above. Their retention is per tenant, read from
-<code>oyon_settings.retention_days</code> for each tenant, and applied by the
-shared <code>sweepOyonRetention()</code> helper. The sweep script invokes that
-helper inside the same transaction so the audit row covers both the
-global deletes and the Oyon per-tenant deletes.</p>
-<p>Set it in the UI under <strong>Settings → Oyon</strong> for the tenant. A tenant with
-no <code>retention_days</code> configured keeps its Oyon records until one is set;
-Oyon data is not caught by the 90-day global default.</p>
-<hr>
-<h2 id="verifying-a-sweep">Verifying a sweep</h2>
-<p>After a scheduled run, the result is queryable from the audit log
-(newest first):</p>
+<h2 id="verifying-retention">Verifying retention</h2>
 <ul>
-<li>The <code>system_audit_log</code> row has <code>action = &#39;retention_sweep&#39;</code>,
-<code>username = &#39;retention-sweep&#39;</code>, the per-table <code>deleted</code> counts and the
-<code>oyon_per_tenant</code> breakdown in <code>new_value</code>, and the resolved
-<code>retention_seconds</code> / <code>retention_days</code> in <code>metadata</code>.</li>
-<li>Tail the cron log: <code>tail -n 20 /var/log/rohy/retention-sweep.log</code>.</li>
+<li>The scheduler&#39;s runs appear in the server log as
+<code>retention sweep finished</code>, and in the audit log as <code>retention_sweep</code>
+rows when anything was removed.</li>
+<li>The sweep script prints its per-table counts; with <code>--json</code> the summary
+carries <code>horizon_days</code>, <code>totalDeleted</code> and <code>results</code>.</li>
 </ul>
-<p>A run that deletes 0 rows is normal and healthy: it means nothing has
-aged past the window yet.</p>
+<p>A run that deletes 0 rows is normal and healthy: nothing has aged past the
+window yet.</p>
 <hr>
 <h2 id="related">Related</h2>
 <ul>
-<li><a href="deploy.html#retention">Deploy &amp; harden</a>: where the cron line sits in the prod checklist</li>
-<li><a href="observability.html">Observability</a>: the audit-log and NDJSON surfaces the sweep writes to</li>
+<li><a href="deploy.html#retention">Deploy &amp; harden</a>: where retention sits in the prod checklist</li>
+<li><a href="observability.html">Observability</a>: the audit-log and NDJSON surfaces</li>
 <li><a href="backup-restore.html">Backup &amp; restore</a>: snapshots are pruned by a separate, backup-specific policy</li>
 </ul>
             </article>
@@ -397,8 +442,8 @@ aged past the window yet.</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

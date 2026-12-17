@@ -3,15 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>What's new since version 1 · Rohy</title>
-    <meta name="description" content="What changed in Rohy from the 1.0.0 release to the 3.0 beta: multimodal patient interaction, a multi-agent care team, specialised clinical rooms, DICOM, pathology and ECG reading instruments, courses and teaching operations, Oyon affect and gaze capture, and transition-network learning analytics.">
+    <title>What's new in Rohy 3.1 · virtual patient simulator releases</title>
+    <meta name="description" content="Rohy release notes from 1.0 to 3.1: eight languages, per-agent knowledge, the on-call specialist phone, case packages, hands-free voice and two security audits.">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/whats-new.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-    <meta property="og:title" content="What's new since version 1 · Rohy">
-    <meta property="og:description" content="From a virtual-patient chat with a monitor to a course-aware, research-ready clinical simulation platform.">
-    <meta property="og:image" content="assets/patient-room.jpg">
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="What's new in Rohy 3.1 · virtual patient simulator releases">
+    <meta property="og:description" content="Rohy release notes from 1.0 to 3.1: eight languages, per-agent knowledge, the on-call specialist phone, case packages, hands-free voice and two security audits.">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/whats-new.html">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What's new in Rohy 3.1 · virtual patient simulator releases">
+    <meta name="twitter:description" content="Rohy release notes from 1.0 to 3.1: eight languages, per-agent knowledge, the on-call specialist phone, case packages, hands-free voice and two security audits.">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/whats-new.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/whats-new.html","name":"What's new in Rohy 3.1 · virtual patient simulator releases","description":"Rohy release notes from 1.0 to 3.1: eight languages, per-agent knowledge, the on-call specialist phone, case packages, hands-free voice and two security audits.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"What's new","item":"https://mohsaqr.github.io/rohySimulator/whats-new.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +42,7 @@
             <a href="rooms.html">Rooms</a>
             <a href="screenshots.html">Screenshots</a>
             <a href="whats-new.html" aria-current="page">What's new</a>
+            <a href="docs/index.html">Docs</a>
             <a href="help.html">Help</a>
             <a href="index.html#install" class="optional">Install</a>
             <a href="about.html">About the author</a>
@@ -45,24 +56,27 @@
 <!-- ── Hero ──────────────────────────────────────────────────── -->
 <section class="hero compact" id="top">
     <div class="wrap hero-inner">
-        <span class="eyebrow accent">What's new since v1.0.0</span>
+        <span class="eyebrow accent">What's new · Rohy 3.1</span>
         <h1>From a virtual patient to a <span class="accent">clinical simulation platform.</span></h1>
         <p class="sub">
             Version 1.0.0 shipped a text-based virtual patient with a basic monitor, a single
             room, session persistence, an admin case editor and multi-tenant authentication.
-            The current line, 3.0.0-beta.9, adds multimodal patient interaction, a multi-agent
-            care team, specialised clinical rooms including the PACS, Pathology and 12-lead ECG plugin rooms,
-            course-aware teaching operations, Oyon affect and gaze capture, transition-network
-            learning analytics, six interface languages, and enterprise access control.
+            The current release, 3.1.13 of 17 December 2026, is a full AI virtual patient
+            simulator: multimodal patient interaction, a multi-agent care team with an on-call
+            specialist phone, specialised clinical rooms chosen per case, course-aware teaching
+            with case packages and questionnaires, Oyon affect and gaze capture,
+            transition-network learning analytics, eight interface languages, and two
+            independent security audits.
         </p>
         <div class="summary-strip reveal">
-            <div class="metric"><strong>3.0.0-beta.9</strong><span>Current line, 3 September 2026</span></div>
+            <div class="metric"><strong>3.1.13</strong><span>Current release, 17 December 2026</span></div>
             <div class="metric"><strong>9</strong><span>Peer rooms, up from one at 1.0.0</span></div>
             <div class="metric"><strong>130+</strong><span>Canonical learning-event verbs</span></div>
-            <div class="metric"><strong>6</strong><span>Languages across cases, voices and the interface</span></div>
+            <div class="metric"><strong>8</strong><span>Languages across cases, voices and the interface</span></div>
         </div>
         <nav class="subnav" aria-label="On this page">
             <span class="subnav-label">On this page</span>
+            <a href="#since-beta">Since 3.0 beta</a>
             <a href="#platform">Platform</a>
             <a href="#teaching">Teaching</a>
             <a href="#research">Research</a>
@@ -71,8 +85,150 @@
     </div>
 </section>
 
+<!-- ── Since the 3.0 beta ────────────────────────────────────── -->
+<section id="since-beta" class="band">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow accent">Since 3.0.0-beta.17 · September to December 2026</span>
+            <h2>What changed between the 3.0 beta and Rohy 3.1.</h2>
+            <p>The 3.0 line moved through release candidates to 3.1.0 on 1 November 2026 and to 3.1.13 on 17 December 2026. The main changes for learners, educators, researchers and operators, with the version each one landed in. The <a href="docs/changelog.html" style="color: var(--cyan);">changelog</a> holds every entry.</p>
+        </div>
+        <div class="cards reveal">
+            <article class="card">
+                <span class="card-index">3.0.0-beta.27 to beta.29 · September 2026</span>
+                <h3>Eight interface languages</h3>
+                <p>French and Kazakh join English, German, Spanish, Italian, Finnish and Swedish.</p>
+                <ul>
+                    <li>French and Kazakh (in Cyrillic) are in the language registry, each with a full interface catalogue.</li>
+                    <li>Kazakh speech comes from Piper voices; French adds Google Chirp 3 HD voices.</li>
+                    <li>The patient's alarm lines follow the case language in all eight languages (rc.59).</li>
+                    <li>The top-bar menu folds the eight languages into one Language row (rc.50).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-beta.91 · September 2026</span>
+                <h3>What each agent knows</h3>
+                <p>One knowledge setting for every persona, per case.</p>
+                <ul>
+                    <li>Scope runs none, handover, summary, history and chart.</li>
+                    <li>The answer key is a separate switch, off by default.</li>
+                    <li>A nurse set to handover receives a shift handover built on the server from the recorded observations.</li>
+                    <li>Learners receive no answer key through the order API (rc.53).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-beta.85 to beta.102 · September 2026</span>
+                <h3>The on-call specialist phone</h3>
+                <p>A phone in every room reaches the case's specialists.</p>
+                <ul>
+                    <li>A pathologist, a cardiologist, a radiologist and a laboratory specialist.</li>
+                    <li>Push-to-talk calls with the agent's own voice, live captions, mute and typing.</li>
+                    <li>The laboratory and radiology specialists are on every case.</li>
+                    <li>Specialists answer like colleagues and keep the diagnosis to the learner (rc.76).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-beta.110 to rc.87 · September to October 2026</span>
+                <h3>Rooms chosen per case</h3>
+                <p>The educator decides which rooms a case offers.</p>
+                <ul>
+                    <li>A Rooms step in the case wizard switches rooms off, and the server locks them for learners.</li>
+                    <li>A running session keeps the rooms it started with.</li>
+                    <li>One examination room per case: 2D Physical examination, 3D Bedside or none (rc.87).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-rc.9 to rc.40 · October 2026</span>
+                <h3>Case packages, course gates and questionnaires</h3>
+                <p>Cases travel between servers and sit inside a course.</p>
+                <ul>
+                    <li>A <code>.rohycase</code> package exports a case with its media and, from rc.40, its course. The feature is off by default and admin-only.</li>
+                    <li>Course lessons can stay locked until the learner has worked on the case.</li>
+                    <li>Case questionnaires: single-choice, multiple-choice and free text, including pre- and post-tests, in a 14th wizard step.</li>
+                    <li>Case version history with restore in the editor (rc.9).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-rc.70 to 3.1.3 · October to November 2026</span>
+                <h3>Voice</h3>
+                <p>Faster speech and hands-free conversation.</p>
+                <ul>
+                    <li>Kokoro can synthesise on a remote GPU host, set up in Settings → Voice.</li>
+                    <li>Hands-free conversation: a short pause ends the turn and the learner can interrupt the patient (3.1.1, a learner preference, off by default).</li>
+                    <li>One voice engine for the patient chat, the phone, the debrief and the Bedside (3.1.2).</li>
+                    <li>A switch turns a reasoning model's thinking off; for gpt-oss-120b the first reply went from about 680 ms to about 260 ms (rc.74).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-rc.16 to 3.1.12 · October to December 2026</span>
+                <h3>Cases that keep the diagnosis to the learner</h3>
+                <p>The seeded cases teach by discovery.</p>
+                <ul>
+                    <li>The default STEMI case, version 2: a real 12-lead ECG, Killip I throughout, a care team and a treatment rubric.</li>
+                    <li>Eight of the nine built-in cases stopped telling the patient its own diagnosis (3.1.10), and the original STEMI case followed (3.1.12).</li>
+                    <li>Spoken greetings lose their stage directions (3.1.10).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-beta.55 to 3.1.5 · September to November 2026</span>
+                <h3>Oyon consent and control</h3>
+                <p>Learning measures are opt-in at every level.</p>
+                <ul>
+                    <li>Teachers switch Oyon on per course, and learners opt in themselves (rc.86).</li>
+                    <li>Learners can delete their own Oyon data.</li>
+                    <li>One camera consent; heart rate and breathing are a learner preference, off by default (rc.90).</li>
+                    <li>Voice capture stores measurements of each turn and keeps the recording out of storage (beta.55). OyonR moves to 3.5.14 (3.1.5).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-beta.56 to beta.61 · September 2026</span>
+                <h3>Text and voice analytics</h3>
+                <p>Typing and speaking become analysable signals.</p>
+                <ul>
+                    <li>Text and Voice tabs in Learning Analytics, aggregated across the course, case, student and date filters.</li>
+                    <li>Writing-process charts.</li>
+                    <li>Typing and voice as sources for transition network analysis.</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-rc.48 to 3.1.0 · October to November 2026</span>
+                <h3>Security and load</h3>
+                <p>Two audits and a load test, every finding fixed with a regression test.</p>
+                <ul>
+                    <li>A load test with 30 learners served 96,390 requests with 0 errors at 419 requests per second (rc.48).</li>
+                    <li>Audit 1 found 4 critical or high and about 40 medium and low issues, all fixed in rc.78.</li>
+                    <li>Audit 2, by nine independent reviewers, found 9 high and about 30 medium issues, all fixed in rc.89.</li>
+                    <li>Terms of use, enforced by the server, in the reader's language.</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.0.0-beta.47 to 3.1.8 · September to December 2026</span>
+                <h3>Install and operations</h3>
+                <p>Safer defaults for a new server.</p>
+                <ul>
+                    <li>The installers generate the first administrator's password (rc.78).</li>
+                    <li>Production binds to 127.0.0.1 unless <code>ROHY_BIND</code> is set; Docker sets 0.0.0.0 (rc.89).</li>
+                    <li>The Docker image serves its own slide library and ships OpenSlide (rc.39, rc.51).</li>
+                    <li>Read-only smoke tests run after <code>rohy-update apply</code> (beta.47), and <code>npm ci</code> works again on Linux x64 (3.1.8).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.1.13 · 17 December 2026</span>
+                <h3>A clearer licence</h3>
+                <p>The Carm Research License v1.5 with the Rohy Additional Permission.</p>
+                <ul>
+                    <li>Non-commercial hosting, cases, content and modules are free and need no notice.</li>
+                    <li>Core modifications are free with an email notice to saqr@saqr.me before the modified version reaches others.</li>
+                    <li>Commercial use, use inside another product, distribution of modified copies and rebranding need written permission.</li>
+                    <li>Copies obtained earlier keep the terms they came with. <a href="docs/license.html" style="color: var(--cyan);">Full licence →</a></li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
 <!-- ── Baseline ──────────────────────────────────────────────── -->
-<section class="tight">
+<section class="tight" id="baseline">
     <div class="wrap">
         <div class="cards two reveal">
             <article class="card">
@@ -89,14 +245,15 @@
                 </ul>
             </article>
             <article class="card">
-                <span class="card-index">Version 3.0.0-beta.9 · September 2026</span>
-                <h3>The current line</h3>
+                <span class="card-index">Version 3.1.13 · December 2026</span>
+                <h3>The current release</h3>
                 <p>The same core, inside an integrated clinical environment.</p>
                 <ul>
                     <li>Voice, 3D avatars, lipsync and a 3D bedside room</li>
-                    <li>Patient, nurse, consultant, family and discussant agents</li>
+                    <li>Patient, nurse, consultant, family and discussant agents, an on-call specialist phone, and knowledge set per agent</li>
                     <li>Core rooms for the patient, examination, laboratory, radiology and debrief, plus Bedside, 12-lead ECG, Pathology and PACS plugin rooms</li>
-                    <li>Courses, lessons, surveys, rosters and assigned access</li>
+                    <li>Courses, lessons, surveys, questionnaires, case packages, rosters and assigned access</li>
+                    <li>Eight interface languages</li>
                     <li>Oyon affect, gaze, head pose, posture and rPPG capture</li>
                     <li>Transition-network analytics with clustering</li>
                 </ul>
@@ -274,10 +431,10 @@
                 </ul>
             </article>
             <article class="card">
-                <h3>Six languages</h3>
+                <h3>Eight languages</h3>
                 <p>Language is a property of the case.</p>
                 <ul>
-                    <li>English, German, Spanish, Italian, Finnish and Swedish across the learner and instructor interface.</li>
+                    <li>English, German, Spanish, Italian, Finnish, Swedish, French and Kazakh across the learner and instructor interface.</li>
                     <li>Language-aware cases, voices and model directives.</li>
                     <li>Immutable case languages and codes.</li>
                 </ul>
@@ -382,7 +539,7 @@
         <div class="section-head reveal">
             <span class="eyebrow accent">Release arc</span>
             <h2>The change by product generation.</h2>
-            <p>The progression from the first public release to the current 3.0 beta. Full entries are in the repository changelog and on the releases page.</p>
+            <p>The progression from the first public release to Rohy 3.1. Full entries are in the <a href="docs/changelog.html" style="color: var(--cyan);">changelog</a> and on the releases page.</p>
         </div>
         <div class="timeline reveal">
             <article class="release">
@@ -480,6 +637,96 @@
                     <p>A 3D bedside room as the second room in the navigator, rendered from a sibling package as a plugin. The patient lies in bed with the live monitor, the camera wheel and the examination wheel; findings open the same chart and persist like the 2D room's; the chart and IV pole open Records and Treatments. The major bump marks the new sibling dependency and the plugin capability surface. Existing APIs and data shapes are unchanged.</p>
                 </div>
             </article>
+            <article class="release">
+                <div>
+                    <div class="release-version">v3.0.0-beta.27 – beta.29</div>
+                    <div class="release-date">6 September 2026</div>
+                </div>
+                <div>
+                    <h3>French and Kazakh</h3>
+                    <p>French and Kazakh join the six existing interface languages, each with a full catalogue. Kazakh is written in Cyrillic and speaks through Piper voices.</p>
+                </div>
+            </article>
+            <article class="release">
+                <div>
+                    <div class="release-version">v3.0.0-beta.83 – beta.113</div>
+                    <div class="release-date">17 – 23 September 2026</div>
+                </div>
+                <div>
+                    <h3>The phone, the knowledge setting, rooms per case</h3>
+                    <p>The on-call specialist phone, one knowledge setting for every persona with the answer key as a separate switch, and rooms that an educator switches on or off for each case.</p>
+                </div>
+            </article>
+            <article class="release">
+                <div>
+                    <div class="release-version">v3.0.0-rc.1</div>
+                    <div class="release-date">24 September 2026</div>
+                </div>
+                <div>
+                    <h3>The first release candidate</h3>
+                    <p>The beta line as deployed to the production server, tagged as the first 3.0 release candidate.</p>
+                </div>
+            </article>
+            <article class="release">
+                <div>
+                    <div class="release-version">v3.0.0-rc.26 – rc.48</div>
+                    <div class="release-date">10 – 12 October 2026</div>
+                </div>
+                <div>
+                    <h3>Case packages, course gates and load</h3>
+                    <p>Case packages, course lessons that open after the case, case questionnaires, and a load test with 30 learners that served 96,390 requests with 0 errors.</p>
+                </div>
+            </article>
+            <article class="release">
+                <div>
+                    <div class="release-version">v3.0.0-rc.78 and rc.89</div>
+                    <div class="release-date">24 – 26 October 2026</div>
+                </div>
+                <div>
+                    <h3>Two security audits</h3>
+                    <p>Two read-only audits, the second by nine independent reviewers. Every code-level finding is fixed, each with a regression test.</p>
+                </div>
+            </article>
+            <article class="release">
+                <div>
+                    <div class="release-version">v3.1.0</div>
+                    <div class="release-date">1 November 2026</div>
+                </div>
+                <div>
+                    <h3>Rohy 3.1</h3>
+                    <p>The security and consent pass of rc.89 to rc.91, plus fixes for every open bug report that code can fix.</p>
+                </div>
+            </article>
+            <article class="release">
+                <div>
+                    <div class="release-version">v3.1.1 – v3.1.3</div>
+                    <div class="release-date">2 November 2026</div>
+                </div>
+                <div>
+                    <h3>Hands-free voice</h3>
+                    <p>Hands-free conversation as a learner preference and one voice engine for the patient chat, the phone, the debrief and the Bedside.</p>
+                </div>
+            </article>
+            <article class="release">
+                <div>
+                    <div class="release-version">v3.1.10 – v3.1.12</div>
+                    <div class="release-date">11 – 12 December 2026</div>
+                </div>
+                <div>
+                    <h3>Cases that keep their diagnosis</h3>
+                    <p>The built-in cases stop telling the patient its own diagnosis, and spoken greetings lose their stage directions.</p>
+                </div>
+            </article>
+            <article class="release">
+                <div>
+                    <div class="release-version">v3.1.13</div>
+                    <div class="release-date">17 December 2026</div>
+                </div>
+                <div>
+                    <h3>Carm Research License v1.5</h3>
+                    <p>The licence moves to the Carm Research License v1.5 with the Rohy Additional Permission: non-commercial hosting, cases, content and modules are free.</p>
+                </div>
+            </article>
         </div>
     </div>
 </section>
@@ -488,7 +735,7 @@
 <section class="closing band">
     <div class="wrap reveal">
         <span class="eyebrow accent">Bottom line</span>
-        <h2>One platform surface.</h2>
+        <h2>One platform for clinical simulation.</h2>
         <p>
             The important shift is the integration. Cases, courses, users, assigned access,
             agents, rooms, vitals, voice, reading instruments, Oyon, logs, analytics, exports
@@ -548,8 +795,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

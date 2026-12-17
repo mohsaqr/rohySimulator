@@ -6,12 +6,22 @@
     <title>Config &amp; environment reference · Rohy docs</title>
     <meta name="description" content="Every environment variable Rohy reads, scanned from source across server/**, bin/**, and scripts/**, cross-referenced against server/config/validateEnv.js for required-ness and …">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/reference/config/">
+    <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Config &amp; environment reference · Rohy docs">
     <meta property="og:description" content="Every environment variable Rohy reads, scanned from source across server/**, bin/**, and scripts/**, cross-referenced against server/config/validateEnv.js for required-ness and …">
-    <meta property="og:image" content="../../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/reference/config/">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Config &amp; environment reference · Rohy docs">
+    <meta name="twitter:description" content="Every environment variable Rohy reads, scanned from source across server/**, bin/**, and scripts/**, cross-referenced against server/config/validateEnv.js for required-ness and …">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/reference/config/#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/reference/config/","name":"Config & environment reference · Rohy docs","description":"Every environment variable Rohy reads, scanned from source across server/**, bin/**, and scripts/**, cross-referenced against server/config/validateEnv.js for required-ness and …","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Reference","item":"https://mohsaqr.github.io/rohySimulator/docs/reference/"},{"@type":"ListItem","position":4,"name":"Config & environment reference","item":"https://mohsaqr.github.io/rohySimulator/docs/reference/config/"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,6 +113,8 @@
                     <a href="../../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../../educator/agents.html">Agent personas</a>
                     <a href="../../educator/scenarios.html">Scenario timelines</a>
                     <a href="../../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -121,8 +133,16 @@
                     <a href="../../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../../admin/case-packages.html">Case packages</a>
                     <a href="../../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../../admin/system-logs.html">System logs</a>
+                    <a href="../../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../../licence.html">Licence &amp; permitted use</a>
+                    <a href="../../product/index.html">Product overview</a>
+                    <a href="../../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -181,6 +201,7 @@
                     <summary>Other documents</summary>
                     <a href="../../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../../audits/index.html">Audits</a>
+                    <a href="../../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../../changelog.html">Changelog</a>
@@ -192,7 +213,9 @@
                     <a href="../../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../../design/index.html">Design</a>
+                    <a href="../../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -207,6 +230,8 @@
                     <a href="../api/agents.html">agents API</a>
                     <a href="../api/analytics.html">analytics API</a>
                     <a href="../api/auth.html">auth API</a>
+                    <a href="../api/case-course.html">case-course API</a>
+                    <a href="../api/case-packages.html">case-packages API</a>
                     <a href="../api/cases.html">cases API</a>
                     <a href="../api/catalogue.html">catalogue API</a>
                     <a href="../api/cohorts.html">cohorts API</a>
@@ -217,13 +242,17 @@
                     <a href="../api/notification.html">notification API</a>
                     <a href="../api/orders.html">orders API</a>
                     <a href="../api/oyon.html">oyon API</a>
+                    <a href="../api/pathology-read.html">pathology-read API</a>
                     <a href="../api/patient-record.html">patient-record API</a>
+                    <a href="../api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../api/plugins.html">plugins API</a>
                     <a href="../api/proxy.html">proxy API</a>
                     <a href="../api/registration.html">registration API</a>
+                    <a href="../api/report.html">report API</a>
                     <a href="../api/sessions.html">sessions API</a>
                     <a href="../api/surveys.html">surveys API</a>
                     <a href="../api/tenants.html">tenants API</a>
+                    <a href="../api/terms.html">terms API</a>
                     <a href="../api/treatments-library.html">treatments-library API</a>
                     <a href="../api/uploads.html">uploads API</a>
                     <a href="../api/users.html">users API</a>
@@ -245,6 +274,7 @@
 <p>The following variables carry credentials or signing material. Never commit them, log them, or expose them to the browser. Store them in the operator env file with restricted permissions:</p>
 <ul>
 <li><code>ANTHROPIC_API_KEY</code></li>
+<li><code>AUDIT_HASH_KEY</code></li>
 <li><code>GITHUB_TOKEN</code></li>
 <li><code>GOOGLE_API_KEY</code></li>
 <li><code>GOOGLE_TTS_API_KEY</code></li>
@@ -252,9 +282,13 @@
 <li><code>OPENAI_API_KEY</code></li>
 <li><code>ROHY_ADMIN_PASSWORD</code></li>
 <li><code>ROHY_CONTENT_TOKEN</code></li>
+<li><code>ROHY_KOKORO_API_KEY</code></li>
 <li><code>ROHY_PASSWORD</code></li>
 <li><code>ROHY_PLUGIN_ORIGIN_TOKENS</code></li>
+<li><code>ROHY_PROVA_INSTALLATION_KEY</code></li>
+<li><code>ROHY_SETUP_TOKEN</code></li>
 <li><code>ROHY_TOKEN</code></li>
+<li><code>SURVEY_DEDUPE_KEY</code></li>
 </ul>
 </aside>
 <h2 id="core-server">Core server</h2>
@@ -273,21 +307,21 @@
 <td>No</td>
 <td>—</td>
 <td>HTTPS listen port (used when TLS cert/key are set).</td>
-<td><code>server/server.js:56</code></td>
+<td><code>server/server.js:78</code></td>
 </tr>
 <tr>
 <td><code>NODE_ENV</code></td>
 <td>No</td>
 <td><code>development</code></td>
 <td>Runtime mode; <code>production</code> tightens defaults and enables prod-only validation.</td>
-<td><code>server/logger.js:40</code><br><code>server/logger.js:41</code><br><code>server/middleware/csrf.js:71</code><br><em>+11 more</em></td>
+<td><code>server/logger.js:40</code><br><code>server/logger.js:41</code><br><code>server/middleware/authTtl.js:65</code><br><em>+13 more</em></td>
 </tr>
 <tr>
 <td><code>PORT</code></td>
 <td>No</td>
 <td>—</td>
 <td>HTTP listen port.</td>
-<td><code>server/server.js:48</code></td>
+<td><code>server/server.js:58</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="authsecurity">Auth/security</h2>
@@ -306,14 +340,21 @@
 <td>No</td>
 <td>—</td>
 <td>Bootstrap-only flag to seed default users on first boot.</td>
-<td><code>server/seeders/users.js:111</code></td>
+<td><code>server/seeders/users.js:113</code></td>
+</tr>
+<tr>
+<td><code>AUDIT_HASH_KEY</code></td>
+<td>No</td>
+<td>—</td>
+<td><em>see source</em> <strong>⚠ secret — see security note above.</strong></td>
+<td><code>server/audit-chain.js:75</code></td>
 </tr>
 <tr>
 <td><code>GITHUB_TOKEN</code></td>
 <td>No</td>
 <td>—</td>
 <td>Fallback credential for <code>npm run setup:content</code> when ROHY_CONTENT_TOKEN is unset. Install-time only; no runtime code reads it. <strong>⚠ secret — see security note above.</strong></td>
-<td><code>scripts/setup-content.mjs:90</code></td>
+<td><code>scripts/setup-content.mjs:96</code></td>
 </tr>
 <tr>
 <td><code>JWT_EXPIRY</code></td>
@@ -325,51 +366,58 @@
 <tr>
 <td><code>JWT_SECRET</code></td>
 <td>Yes</td>
-<td>—</td>
+<td><code>rohy-audit-digest</code> / <code>rohy-survey-dedupe</code></td>
 <td>Secret used to sign/verify auth + audit tokens. Fatal if unset. <em>Fatal if unset (validateEnv pushes an error).</em> <strong>⚠ secret — see security note above.</strong></td>
-<td><code>server/middleware/auth.js:16</code></td>
+<td><code>server/audit-chain.js:75</code><br><code>server/lib/pluginOpaqueRefs.js:59</code><br><code>server/lib/requestPrincipal.js:28</code><br><em>+4 more</em></td>
 </tr>
 <tr>
 <td><code>ROHY_ADMIN_EMAIL</code></td>
 <td>No</td>
 <td>—</td>
 <td>Email for the provisioned first admin. Defaults to &lt;username&gt;@rohy.local.</td>
-<td><code>server/seeders/users.js:58</code></td>
+<td><code>server/seeders/users.js:60</code></td>
 </tr>
 <tr>
 <td><code>ROHY_ADMIN_NAME</code></td>
 <td>No</td>
 <td>—</td>
 <td>Display name for the provisioned first admin. Defaults to &quot;System Administrator&quot;.</td>
-<td><code>server/seeders/users.js:59</code></td>
+<td><code>server/seeders/users.js:61</code></td>
 </tr>
 <tr>
 <td><code>ROHY_ADMIN_PASSWORD</code></td>
 <td>No</td>
 <td>—</td>
 <td>Password for the provisioned first admin. Must satisfy the normal password policy or the seeder refuses it. <strong>⚠ secret — see security note above.</strong></td>
-<td><code>server/seeders/users.js:57</code></td>
+<td><code>server/seeders/users.js:59</code></td>
 </tr>
 <tr>
 <td><code>ROHY_ADMIN_USERNAME</code></td>
 <td>No</td>
 <td>—</td>
 <td>Provisions the first admin on first boot (with ROHY_ADMIN_PASSWORD). Applied only while the users table is empty.</td>
-<td><code>server/seeders/users.js:56</code></td>
+<td><code>server/seeders/users.js:58</code></td>
 </tr>
 <tr>
 <td><code>ROHY_CONTENT_TOKEN</code></td>
 <td>No</td>
 <td>—</td>
 <td>A GitHub token with read access to the content repository, read by <code>npm run setup:content</code> if set. The content repository is now PUBLIC, so no credential is needed and this variable can be left unset; it remains supported for a deployment that mirrors the archives behind its own private release. Install-time only: nothing at runtime reads it. <code>GITHUB_TOKEN</code> is accepted as a fallback, as is the <code>gh</code> CLI when the machine is logged in. Installing from a local file with <code>--from</code> needs no token at all, because the installer trusts the archive&#39;s SHA-256 rather than the host it came from. <strong>⚠ secret — see security note above.</strong></td>
-<td><code>scripts/setup-content.mjs:90</code></td>
+<td><code>scripts/setup-content.mjs:96</code></td>
 </tr>
 <tr>
 <td><code>ROHY_DISABLE_AUTH_RATE_LIMIT</code></td>
 <td>No</td>
 <td>—</td>
 <td>Disables the auth-endpoint rate limiter (dev/test).</td>
-<td><code>server/routes/auth-routes.js:81</code><br><code>server/routes/registration-routes.js:38</code></td>
+<td><code>server/routes/auth-routes.js:182</code><br><code>server/routes/registration-routes.js:46</code><br><code>server/routes/terms-routes.js:57</code><br><em>+1 more</em></td>
+</tr>
+<tr>
+<td><code>ROHY_KOKORO_API_KEY</code></td>
+<td>No</td>
+<td><code>&#39;&#39; (empty string)</code></td>
+<td>Bearer key for ROHY_KOKORO_URL, and sent ONLY to that URL — never to a URL saved in Settings → Voice. A key saved in Settings overrides it. Missing while the URL is set: every request is refused and speech falls back to the local model (boot warns). <strong>⚠ secret — see security note above.</strong></td>
+<td><code>server/services/kokoroTts.js:637</code></td>
 </tr>
 <tr>
 <td><code>ROHY_PLUGIN_ORIGIN_TOKENS</code></td>
@@ -379,32 +427,53 @@
 <td><code>server/lib/pluginOriginTokens.js:84</code></td>
 </tr>
 <tr>
+<td><code>ROHY_PROVA_INSTALLATION_KEY</code></td>
+<td>No</td>
+<td><code>&#39;&#39; (empty string)</code></td>
+<td>An installation key minted in Prova (Installations ▸ Add a trusted installation) for an installation we run: its reports go straight to triage. Unset, rohy registers itself with Prova on first use (production: at start) and its reports wait in Prova&#39;s unverified queue until someone trusts the installation. <strong>⚠ secret — see security note above.</strong></td>
+<td><code>server/routes/report-routes.js:57</code></td>
+</tr>
+<tr>
+<td><code>ROHY_SETUP_TOKEN</code></td>
+<td>No</td>
+<td><code>&#39;&#39; (empty string)</code></td>
+<td><em>see source</em> <strong>⚠ secret — see security note above.</strong></td>
+<td><code>server/routes/auth-routes.js:91</code><br><code>server/routes/auth-routes.js:94</code></td>
+</tr>
+<tr>
 <td><code>ROHY_TOKEN</code></td>
 <td>No</td>
 <td>—</td>
 <td><em>see source</em> <strong>⚠ secret — see security note above.</strong></td>
-<td><code>scripts/llm-language-smoke.mjs:47</code><br><code>scripts/translate-locales.mjs:77</code></td>
+<td><code>scripts/llm-language-smoke.mjs:47</code><br><code>scripts/translate-locales.mjs:121</code></td>
 </tr>
 <tr>
 <td><code>ROHY_TRUST_PROXY</code></td>
 <td>No</td>
 <td><code>loopback</code></td>
 <td>Express <code>trust proxy</code> setting (proxy hop count / IP / preset).</td>
-<td><code>server/server.js:65</code></td>
+<td><code>server/server.js:89</code></td>
+</tr>
+<tr>
+<td><code>SURVEY_DEDUPE_KEY</code></td>
+<td>No</td>
+<td>—</td>
+<td><em>see source</em> <strong>⚠ secret — see security note above.</strong></td>
+<td><code>server/routes/surveys-routes.js:49</code></td>
 </tr>
 <tr>
 <td><code>TLS_CERT_PATH</code></td>
 <td>No</td>
 <td><code>&#39;&#39; (empty string)</code></td>
 <td>Path to TLS certificate; must be paired with <code>TLS_KEY_PATH</code>. <em>Conditionally required: if either of TLS_CERT_PATH / TLS_KEY_PATH is set, both must be.</em></td>
-<td><code>server/routes/help-routes.js:130</code><br><code>server/server.js:57</code></td>
+<td><code>server/routes/help-routes.js:180</code><br><code>server/server.js:79</code></td>
 </tr>
 <tr>
 <td><code>TLS_KEY_PATH</code></td>
 <td>No</td>
 <td><code>&#39;&#39; (empty string)</code></td>
 <td>Path to TLS private key; must be paired with <code>TLS_CERT_PATH</code>. <em>Conditionally required: if either of TLS_CERT_PATH / TLS_KEY_PATH is set, both must be.</em></td>
-<td><code>server/routes/help-routes.js:130</code><br><code>server/server.js:58</code></td>
+<td><code>server/routes/help-routes.js:180</code><br><code>server/server.js:80</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="database">Database</h2>
@@ -484,14 +553,14 @@
 <td>No</td>
 <td>—</td>
 <td>Per-route request timeout (ms).</td>
-<td><code>server/middleware/routeTimeout.js:38</code></td>
+<td><code>server/middleware/routeTimeout.js:62</code></td>
 </tr>
 <tr>
 <td><code>ROHY_SHUTDOWN_GRACE_MS</code></td>
 <td>No</td>
 <td>—</td>
 <td>Graceful-shutdown drain window (ms).</td>
-<td><code>server/server.js:401</code></td>
+<td><code>server/server.js:567</code></td>
 </tr>
 <tr>
 <td><code>ROHY_SLOW_QUERY_MS</code></td>
@@ -499,6 +568,13 @@
 <td>—</td>
 <td>Threshold (ms) above which a DB query is logged as slow.</td>
 <td><code>server/observability.js:22</code><br><code>server/observability.js:29</code></td>
+</tr>
+<tr>
+<td><code>ROHY_STREAM_ROUTE_TIMEOUT_MS</code></td>
+<td>No</td>
+<td>—</td>
+<td><em>see source</em></td>
+<td><code>server/middleware/routeTimeout.js:66</code></td>
 </tr>
 <tr>
 <td><code>VERBOSE</code></td>
@@ -520,11 +596,25 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code>FRONTEND_URL</code></td>
+<td><code>EXTRA_CORS_ORIGINS</code></td>
 <td>No</td>
 <td>—</td>
+<td><em>see source</em></td>
+<td><code>server/server.js:115</code></td>
+</tr>
+<tr>
+<td><code>FRONTEND_URL</code></td>
+<td>No</td>
+<td><code>&#39;&#39; (empty string)</code></td>
 <td>Public frontend origin; drives CORS allow-list. <em>Recommended in production (validateEnv warns when unset).</em> <em>Recommended in production (CORS rejects non-localhost origins when unset).</em></td>
-<td><code>server/server.js:77</code></td>
+<td><code>server/middleware/authTtl.js:66</code><br><code>server/server.js:114</code></td>
+</tr>
+<tr>
+<td><code>ROHY_EXTRA_ORIGINS</code></td>
+<td>No</td>
+<td>—</td>
+<td><em>see source</em></td>
+<td><code>server/server.js:116</code></td>
 </tr>
 <tr>
 <td><code>ROHY_PLUGIN_IMPORT_ORIGINS</code></td>
@@ -557,28 +647,28 @@
 <td>No</td>
 <td>—</td>
 <td>Anthropic API credential (LLM). <strong>⚠ secret — see security note above.</strong></td>
-<td><code>server/routes/proxy-routes.js:388</code></td>
+<td><code>server/routes/proxy-routes.js:753</code></td>
 </tr>
 <tr>
 <td><code>GOOGLE_API_KEY</code></td>
 <td>No</td>
 <td>—</td>
 <td>Google API credential. <strong>⚠ secret — see security note above.</strong></td>
-<td><code>server/services/googleTts.js:127</code></td>
+<td><code>server/services/googleTts.js:139</code></td>
 </tr>
 <tr>
 <td><code>GOOGLE_TTS_API_KEY</code></td>
 <td>No</td>
 <td>—</td>
 <td>Google Text-to-Speech API credential. <strong>⚠ secret — see security note above.</strong></td>
-<td><code>server/routes/admin-routes.js:1719</code><br><code>server/routes/admin-routes.js:1744</code><br><code>server/routes/admin-routes.js:1745</code><br><em>+2 more</em></td>
+<td><code>server/routes/admin-routes.js:1835</code><br><code>server/routes/admin-routes.js:1860</code><br><code>server/routes/admin-routes.js:1861</code><br><em>+2 more</em></td>
 </tr>
 <tr>
 <td><code>OPENAI_API_KEY</code></td>
 <td>No</td>
 <td>—</td>
 <td>OpenAI API credential (LLM / TTS). <strong>⚠ secret — see security note above.</strong></td>
-<td><code>server/routes/admin-routes.js:1746</code><br><code>server/routes/admin-routes.js:1747</code><br><code>server/routes/proxy-routes.js:394</code><br><em>+2 more</em></td>
+<td><code>server/routes/admin-routes.js:1862</code><br><code>server/routes/admin-routes.js:1863</code><br><code>server/routes/proxy-routes.js:759</code><br><em>+2 more</em></td>
 </tr>
 <tr>
 <td><code>PIPER_BIN</code></td>
@@ -592,21 +682,21 @@
 <td>No</td>
 <td>—</td>
 <td><em>see source</em></td>
-<td><code>server/services/googleTts.js:164</code></td>
+<td><code>server/services/googleTts.js:176</code></td>
 </tr>
 <tr>
 <td><code>ROHY_TEST_FAKE_GOOGLE_TTS</code></td>
 <td>No</td>
 <td>—</td>
 <td>Test hook: stub Google TTS instead of calling the API.</td>
-<td><code>server/services/googleTts.js:172</code></td>
+<td><code>server/services/googleTts.js:184</code></td>
 </tr>
 <tr>
 <td><code>ROHY_TEST_FAKE_KOKORO_TTS</code></td>
 <td>No</td>
 <td>—</td>
 <td><em>see source</em></td>
-<td><code>server/services/kokoroTts.js:244</code></td>
+<td><code>server/services/kokoroTts.js:391</code></td>
 </tr>
 <tr>
 <td><code>ROHY_TEST_FAKE_OPENAI_TTS</code></td>
@@ -632,7 +722,7 @@
 <td>No</td>
 <td>—</td>
 <td>Mounts the Oyon emotion-capture addon as a live router (vs 503 stub).</td>
-<td><code>server/routes.js:39</code><br><code>server/routes/help-routes.js:129</code></td>
+<td><code>server/routes.js:51</code><br><code>server/routes/help-routes.js:179</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="retention">Retention</h2>
@@ -651,28 +741,28 @@
 <td>No</td>
 <td>—</td>
 <td>Data-retention window in days for the retention sweep.</td>
-<td><code>scripts/retention-sweep.js:42</code></td>
+<td><code>scripts/retention-sweep.js:39</code></td>
 </tr>
 <tr>
 <td><code>RETENTION_SECONDS</code></td>
 <td>No</td>
 <td>—</td>
 <td>Data-retention window in seconds (overrides days when set).</td>
-<td><code>scripts/retention-sweep.js:40</code></td>
+<td><code>scripts/retention-sweep.js:41</code></td>
 </tr>
 <tr>
 <td><code>ROHY_RETENTION_DAYS</code></td>
 <td>No</td>
 <td>—</td>
 <td>Data-retention window in days (Rohy-prefixed alias).</td>
-<td><code>scripts/retention-sweep.js:41</code></td>
+<td><code>scripts/retention-sweep.js:39</code></td>
 </tr>
 <tr>
 <td><code>ROHY_RETENTION_SECONDS</code></td>
 <td>No</td>
 <td>—</td>
 <td>Data-retention window in seconds (Rohy-prefixed alias).</td>
-<td><code>scripts/retention-sweep.js:39</code></td>
+<td><code>scripts/retention-sweep.js:41</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="updatedeploy">Update/deploy</h2>
@@ -691,14 +781,14 @@
 <td>No</td>
 <td>—</td>
 <td>Toggles the pre-migration DB snapshot.</td>
-<td><code>server/db.js:482</code></td>
+<td><code>server/migrationRunner.js:373</code></td>
 </tr>
 <tr>
 <td><code>ROHY_NO_AUTO_SEED</code></td>
 <td>No</td>
 <td>—</td>
 <td>Skips automatic seeders on boot.</td>
-<td><code>server/db.js:44</code></td>
+<td><code>server/db.js:62</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="uncategorized">Uncategorized</h2>
@@ -713,32 +803,88 @@
 </tr>
 </thead>
 <tbody><tr>
+<td><code>GITHUB_ACTIONS</code></td>
+<td>No</td>
+<td>—</td>
+<td><em>see source</em></td>
+<td><code>scripts/check-prod-version.mjs:128</code></td>
+</tr>
+<tr>
+<td><code>ROHY_ALLOW_PRIVATE_LLM_HOSTS</code></td>
+<td>No</td>
+<td>—</td>
+<td><em>see source</em></td>
+<td><code>server/lib/outboundUrl.js:216</code></td>
+</tr>
+<tr>
 <td><code>ROHY_BASE_URL</code></td>
 <td>No</td>
 <td><code>http://localhost:3000</code></td>
 <td><em>see source</em></td>
-<td><code>scripts/llm-language-smoke.mjs:26</code><br><code>scripts/translate-locales.mjs:34</code></td>
+<td><code>scripts/llm-language-smoke.mjs:26</code><br><code>scripts/translate-locales.mjs:49</code></td>
+</tr>
+<tr>
+<td><code>ROHY_CASE_PACKAGE_DIR</code></td>
+<td>No</td>
+<td>—</td>
+<td>Where case packages are staged (default: case-packages/ beside the database).</td>
+<td><code>server/services/casePackage.js:255</code><br><code>server/services/casePackage.js:256</code></td>
+</tr>
+<tr>
+<td><code>ROHY_CASE_PACKAGE_MAX_BYTES</code></td>
+<td>No</td>
+<td>—</td>
+<td>Largest case package export or import, in bytes (default 4 GiB).</td>
+<td><code>server/services/casePackage.js:261</code></td>
+</tr>
+<tr>
+<td><code>ROHY_CASE_PACKAGE_MIN_FREE_BYTES</code></td>
+<td>No</td>
+<td>—</td>
+<td>Disk space a case package must leave free, in bytes (default 1 GiB).</td>
+<td><code>server/services/casePackage.js:267</code></td>
 </tr>
 <tr>
 <td><code>ROHY_DISABLE_GENERAL_RATE_LIMIT</code></td>
 <td>No</td>
 <td>—</td>
 <td><em>see source</em></td>
-<td><code>server/routes.js:92</code></td>
+<td><code>server/lib/llmLimits.js:261</code><br><code>server/lib/routeLimiters.js:18</code><br><code>server/lib/ttsLimits.js:27</code><br><em>+2 more</em></td>
 </tr>
 <tr>
 <td><code>ROHY_I18N_GLOSSARY</code></td>
 <td>No</td>
 <td>—</td>
 <td><em>see source</em></td>
-<td><code>scripts/i18n/lib.mjs:310</code></td>
+<td><code>scripts/i18n/lib.mjs:356</code></td>
 </tr>
 <tr>
 <td><code>ROHY_KOKORO_IDLE_UNLOAD_MIN</code></td>
 <td>No</td>
 <td><code>10</code></td>
 <td>Minutes without a synthesis before the Kokoro model is unloaded from RAM (frees ~380 MB on Linux; next voice reply reloads it). 0 = always resident + boot warmup.</td>
-<td><code>server/services/kokoroTts.js:72</code></td>
+<td><code>server/services/kokoroTts.js:167</code></td>
+</tr>
+<tr>
+<td><code>ROHY_KOKORO_MODEL_SHA256</code></td>
+<td>No</td>
+<td><code>&#39;&#39; (empty string)</code></td>
+<td><em>see source</em></td>
+<td><code>server/services/kokoroTts.js:98</code></td>
+</tr>
+<tr>
+<td><code>ROHY_KOKORO_TIMEOUT_MS</code></td>
+<td>No</td>
+<td>—</td>
+<td>Per-request timeout for ROHY_KOKORO_URL, in ms (default 8000). Not a positive integer: fatal at boot.</td>
+<td><code>server/services/kokoroTts.js:638</code></td>
+</tr>
+<tr>
+<td><code>ROHY_KOKORO_URL</code></td>
+<td>No</td>
+<td><code>&#39;&#39; (empty string)</code></td>
+<td>Base URL of an OpenAI-compatible Kokoro host (e.g. <code>https://api.dynasite.org/v1</code>); Kokoro voices are then synthesized there (<code>POST &lt;url&gt;/audio/speech</code>, pcm) one sentence at a time, with the local model only as fallback (not warmed at boot). A failed request speaks locally; 3 failures in a row skip the host for 60 s. A URL saved in Settings → Voice overrides this one. Unset (and none saved) = local synthesis. Malformed is fatal at boot.</td>
+<td><code>server/services/kokoroTts.js:636</code><br><code>server/services/kokoroTts.js:723</code></td>
 </tr>
 <tr>
 <td><code>ROHY_LANGS</code></td>
@@ -752,7 +898,7 @@
 <td>No</td>
 <td>—</td>
 <td><em>see source</em></td>
-<td><code>scripts/i18n/lib.mjs:61</code></td>
+<td><code>scripts/i18n/lib.mjs:89</code></td>
 </tr>
 <tr>
 <td><code>ROHY_PACS_CONTENT</code></td>
@@ -773,14 +919,14 @@
 <td>No</td>
 <td>—</td>
 <td>Deployment-wide ceiling, in bytes, on any plugin setting that binds to it (RPS-1 1.4, <code>ceilingEnv</code>) — today pathology&#39;s <code>imports.maxBytes</code>. A tenant admin may set a value BELOW this and can never set one above it, so an operator who caps a deployment is not overridden by a manifest declaring a larger max. Unset means the manifest&#39;s own max applies; an unparseable value is treated as unset rather than as zero, so a typo cannot silently forbid every legal value.</td>
-<td><code>server/routes/plugins-routes.js:570</code></td>
+<td><code>server/routes/plugins-routes.js:719</code></td>
 </tr>
 <tr>
 <td><code>ROHY_PLUGIN_LIBRARY_DIRS</code></td>
 <td>No</td>
 <td>—</td>
 <td>Comma-separated <code>&lt;pluginId&gt;=&lt;absolute path&gt;</code> map of the managed library directory each plugin&#39;s server module may write in (RPS-1 1.4). Plural, one per plugin, because a singular variable cannot serve a second plugin and &quot;the second plugin needs no host edit&quot; is the claim RPS-1 makes. Paths must be absolute: a relative path resolves against whatever working directory the service happens to have, which differs between a dev shell, a systemd unit and a Docker image. Unset means the plugin has no library and its import surface is unavailable — not an error. Malformed is fatal at boot.</td>
-<td><code>server/lib/pluginServerSlot.js:120</code></td>
+<td><code>server/lib/pluginServerSlot.js:169</code></td>
 </tr>
 <tr>
 <td><code>ROHY_PLUGIN_VIPS_CONCURRENCY</code></td>
@@ -790,25 +936,53 @@
 <td><code>server/lib/pluginSpawn.js:63</code></td>
 </tr>
 <tr>
+<td><code>ROHY_PROVA_URL</code></td>
+<td>No</td>
+<td><code>&#39;&#39; (empty string)</code></td>
+<td>Where &quot;Report a problem&quot; reports go: the Prova service rohy relays to (<code>/api/report</code>, <code>/api/reports/mine</code>, <code>/api/reports/:id/messages</code>). Production defaults to <code>https://prova.lacarm.com</code>; anywhere else reporting is off unless this is set; <code>off</code> turns it off. The browser never talks to Prova — this server adds the signed-in username and the installation key.</td>
+<td><code>server/routes/report-routes.js:49</code></td>
+</tr>
+<tr>
 <td><code>ROHY_REJECTED_EVENTS_ALERT</code></td>
 <td>No</td>
 <td><code>1000</code></td>
 <td><em>see source</em></td>
-<td><code>server/routes/health-routes.js:67</code></td>
+<td><code>server/routes/health-routes.js:68</code></td>
+</tr>
+<tr>
+<td><code>ROHY_REPORT_HOST</code></td>
+<td>No</td>
+<td><code>&#39;&#39; (empty string)</code></td>
+<td>The host Prova shows beside the label, e.g. <code>rohy.lacarm.com</code>. Default: the request&#39;s Host header.</td>
+<td><code>server/routes/report-routes.js:60</code></td>
+</tr>
+<tr>
+<td><code>ROHY_REPORT_KEY_FILE</code></td>
+<td>No</td>
+<td>—</td>
+<td>Where the self-registered installation key is kept (mode 0600). Default: <code>report-key.json</code> beside the database (ROHY_DB).</td>
+<td><code>server/routes/report-routes.js:56</code></td>
+</tr>
+<tr>
+<td><code>ROHY_REPORT_LABEL</code></td>
+<td>No</td>
+<td><code>Rohy</code></td>
+<td>The installation&#39;s name in Prova (&quot;beyza · via &lt;label&gt; · &lt;host&gt;&quot;). Default <code>Rohy</code>.</td>
+<td><code>server/routes/report-routes.js:58</code></td>
 </tr>
 <tr>
 <td><code>ROHY_STARTER_CONTENT</code></td>
 <td>No</td>
 <td><code>&#39;&#39; (empty string)</code></td>
 <td>Set to <code>off</code> to refuse the starter content bundles rohy ships under <code>server/plugin-content/</code>. Those bundles are a licence-audited subset of the plugins&#39; real content origins, served from disk when <code>ROHY_PLUGIN_ORIGINS</code> names no origin for a plugin, so that a fresh deployment finds imaging rather than an environment variable it cannot act on. A configured origin always wins over them. Turn them off where a deployment must show only its own material — a reading room in which an unrelated teaching image appears is a governance problem, not a convenience.</td>
-<td><code>server/routes/health-routes.js:255</code><br><code>server/routes/plugins-routes.js:245</code></td>
+<td><code>server/routes/health-routes.js:289</code><br><code>server/routes/plugins-routes.js:251</code></td>
 </tr>
 <tr>
 <td><code>ROHY_STARTER_CONTENT_DIR</code></td>
 <td>No</td>
 <td>—</td>
-<td>Where the starter content bundles live, overriding <code>server/plugin-content/</code>. The bundles are gigabytes, generated by <code>npm run setup:content</code> and not part of the source tree, so a container wants them on a mounted volume rather than baked into the image. Set this to the mount point. Unset uses the in-tree directory.</td>
-<td><code>server/routes/health-routes.js:252</code><br><code>server/routes/health-routes.js:253</code><br><code>server/routes/plugins-routes.js:234</code></td>
+<td>Where the starter content bundles live, overriding <code>server/plugin-content/</code>. The bundles are gigabytes, generated by <code>npm run setup:content</code> and not part of the source tree, so a container wants them on a mounted volume rather than baked into the image. Set this to the mount point. Read by both the server and <code>npm run setup:content</code>, so the installer writes where the server reads. The Docker image sets it to <code>/var/lib/rohy-content</code> (the <code>rohy-content</code> volume in both compose files). Unset uses the in-tree directory.</td>
+<td><code>scripts/setup-content.mjs:52</code><br><code>scripts/setup-content.mjs:53</code><br><code>server/routes/health-routes.js:286</code><br><em>+2 more</em></td>
 </tr>
 <tr>
 <td><code>ROHY_USERNAME</code></td>
@@ -819,7 +993,7 @@
 </tr>
 </tbody></table></div>
 <hr>
-<p><em>63 variables discovered. Generated by <code>scripts/docs-gen/gen-config.mjs</code> — regenerate with <code>npm run docs:gen:config</code>.</em></p>
+<p><em>83 variables discovered. Generated by <code>scripts/docs-gen/gen-config.mjs</code> — regenerate with <code>npm run docs:gen:config</code>.</em></p>
             </article>
         </div>
     </div>
@@ -869,8 +1043,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

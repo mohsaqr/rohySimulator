@@ -6,12 +6,22 @@
     <title>Data retention · Rohy docs</title>
     <meta name="description" content="Rohy distinguishes soft-delete (a row hidden from reads but still on disk) from physical purge (a row DELETEd permanently). Time-bounded log tables are physically purged on a sc…">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/security/retention.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Data retention · Rohy docs">
     <meta property="og:description" content="Rohy distinguishes soft-delete (a row hidden from reads but still on disk) from physical purge (a row DELETEd permanently). Time-bounded log tables are physically purged on a sc…">
-    <meta property="og:image" content="../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/security/retention.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Data retention · Rohy docs">
+    <meta name="twitter:description" content="Rohy distinguishes soft-delete (a row hidden from reads but still on disk) from physical purge (a row DELETEd permanently). Time-bounded log tables are physically purged on a sc…">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/security/retention.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/security/retention.html","name":"Data retention · Rohy docs","description":"Rohy distinguishes soft-delete (a row hidden from reads but still on disk) from physical purge (a row DELETEd permanently). Time-bounded log tables are physically purged on a sc…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Security","item":"https://mohsaqr.github.io/rohySimulator/docs/security/"},{"@type":"ListItem","position":4,"name":"Data retention","item":"https://mohsaqr.github.io/rohySimulator/docs/security/retention.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,8 +61,7 @@
         <nav class="subnav" aria-label="On this page">
             <span class="subnav-label">On this page</span>
             <a href="#soft-delete-vs-physical-purge">Soft-delete vs physical purge</a>
-            <a href="#retention-windows">Retention windows</a>
-            <a href="#the-purge-sweep">The purge sweep</a>
+            <a href="#what-deletes-data-and-when">What deletes data, and when</a>
             <a href="#per-tenant-oyon-retention">Per-tenant Oyon retention</a>
             <a href="#verifying-retention-posture">Verifying retention posture</a>
         </nav>
@@ -98,6 +107,8 @@
                     <a href="../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../educator/agents.html">Agent personas</a>
                     <a href="../educator/scenarios.html">Scenario timelines</a>
                     <a href="../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -116,8 +127,16 @@
                     <a href="../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../admin/case-packages.html">Case packages</a>
                     <a href="../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../admin/system-logs.html">System logs</a>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../licence.html">Licence &amp; permitted use</a>
+                    <a href="../product/index.html">Product overview</a>
+                    <a href="disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -176,6 +195,7 @@
                     <summary>Other documents</summary>
                     <a href="../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../audits/index.html">Audits</a>
+                    <a href="../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../changelog.html">Changelog</a>
@@ -187,7 +207,9 @@
                     <a href="../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../design/index.html">Design</a>
+                    <a href="../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -202,6 +224,8 @@
                     <a href="../reference/api/agents.html">agents API</a>
                     <a href="../reference/api/analytics.html">analytics API</a>
                     <a href="../reference/api/auth.html">auth API</a>
+                    <a href="../reference/api/case-course.html">case-course API</a>
+                    <a href="../reference/api/case-packages.html">case-packages API</a>
                     <a href="../reference/api/cases.html">cases API</a>
                     <a href="../reference/api/catalogue.html">catalogue API</a>
                     <a href="../reference/api/cohorts.html">cohorts API</a>
@@ -212,13 +236,17 @@
                     <a href="../reference/api/notification.html">notification API</a>
                     <a href="../reference/api/orders.html">orders API</a>
                     <a href="../reference/api/oyon.html">oyon API</a>
+                    <a href="../reference/api/pathology-read.html">pathology-read API</a>
                     <a href="../reference/api/patient-record.html">patient-record API</a>
+                    <a href="../reference/api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../reference/api/plugins.html">plugins API</a>
                     <a href="../reference/api/proxy.html">proxy API</a>
                     <a href="../reference/api/registration.html">registration API</a>
+                    <a href="../reference/api/report.html">report API</a>
                     <a href="../reference/api/sessions.html">sessions API</a>
                     <a href="../reference/api/surveys.html">surveys API</a>
                     <a href="../reference/api/tenants.html">tenants API</a>
+                    <a href="../reference/api/terms.html">terms API</a>
                     <a href="../reference/api/treatments-library.html">treatments-library API</a>
                     <a href="../reference/api/uploads.html">uploads API</a>
                     <a href="../reference/api/users.html">users API</a>
@@ -249,82 +277,42 @@ purged user&#39;s sessions still have a valid (now anonymized) owner rather
 than dangling. Authentication treats a soft-deleted user as inactive: a
 non-<code>NULL</code> <code>deleted_at</code> causes <strong>403</strong> on every request (see
 <a href="rbac.html">RBAC &amp; auth model</a>).</p>
-<h2 id="retention-windows">Retention windows</h2>
-<p>The retention window is resolved by <code>scripts/retention-sweep.js</code> with this
-precedence (first match wins):</p>
-<ol>
-<li><code>ROHY_RETENTION_SECONDS</code></li>
-<li><code>RETENTION_SECONDS</code></li>
-<li><code>ROHY_RETENTION_DAYS</code> (× 86400)</li>
-<li><code>RETENTION_DAYS</code> (× 86400)</li>
-<li>Platform Settings — <code>retention_days</code>, falling back to
-<code>log_retention_days</code></li>
-<li><strong>Default: 90 days</strong></li>
-</ol>
-<p>A negative or non-finite resolved value is rejected; <code>0</code> is allowed (purge
-everything past &quot;now&quot;). These environment variables are documented in the
-<a href="../reference/config/index.html">config reference</a> (<code>RETENTION_DAYS</code>,
-<code>RETENTION_SECONDS</code>, <code>ROHY_RETENTION_DAYS</code>, <code>ROHY_RETENTION_SECONDS</code>).</p>
-<h2 id="the-purge-sweep">The purge sweep</h2>
-<p><code>node scripts/retention-sweep.js</code> runs one transaction that
-physically deletes rows older than the cutoff from the time-bounded tables:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Table</th>
-<th>Time column</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>event_log</code></td>
-<td><code>timestamp</code></td>
-</tr>
-<tr>
-<td><code>learning_events</code></td>
-<td><code>timestamp</code></td>
-</tr>
-<tr>
-<td><code>interactions</code></td>
-<td><code>timestamp</code></td>
-</tr>
-<tr>
-<td><code>system_audit_log</code></td>
-<td><code>timestamp</code></td>
-</tr>
-<tr>
-<td><code>alarm_events</code></td>
-<td><code>triggered_at</code></td>
-</tr>
-<tr>
-<td><code>llm_request_log</code></td>
-<td><code>request_timestamp</code></td>
-</tr>
-</tbody></table></div>
-<p>Inside the <strong>same transaction</strong>, it runs the per-tenant Oyon sweep (below),
-then writes a <code>retention_sweep</code> row into <code>system_audit_log</code> recording the
-per-table deleted counts and the resolved retention window. Because that
-audit row is written before <code>COMMIT</code>, the audit entry covers both the
-global and Oyon deletes atomically, and it feeds the
-<a href="audit-chain.html">hash chain</a> like any other entry.</p>
-<p>Run it on a cron — the documented pattern is daily at 03:00:</p>
-<pre><code class="language-cron">0 3 * * * cd /opt/repos/rohy &amp;&amp; /usr/bin/node scripts/retention-sweep.js &gt;&gt; /var/log/rohy/retention-sweep.log 2&gt;&amp;1
-</code></pre>
+<h2 id="what-deletes-data-and-when">What deletes data, and when</h2>
+<p>Two paths physically delete rows. The <a href="../operator/retention.html">Retention &amp; purges</a>
+operator page has the commands and variables.</p>
+<ul>
+<li><strong>The in-process scheduler</strong> (<code>server/lib/retention.js</code>) runs inside the
+server once a day. It deletes Oyon measurements past each tenant&#39;s
+retention window, and identifier logs (<code>login_logs</code>, ended login
+sessions, superseded terms acceptances, decided registration requests)
+past a horizon the operator sets with <code>ROHY_RETENTION_*_DAYS</code>. Each
+identifier-log horizon is off until it is set. A run that removed anything
+appends one <code>retention_sweep</code> row to the <a href="audit-chain.html">audit chain</a>.
+<code>ROHY_RETENTION_SCHEDULER=0</code> turns it off.</li>
+<li><strong>The log sweep script</strong> (<code>node scripts/sweep-retention.js</code>) deletes
+time-bounded activity logs (<code>event_log</code>, <code>learning_events</code>,
+<code>learning_events_rejected</code>, <code>interactions</code>, <code>alarm_events</code>,
+<code>llm_request_log</code>, <code>client_logs</code>) older than <code>--days N</code> (default 365). It
+is a dry run unless <code>--apply</code> is passed, and it runs only when the operator
+schedules it.</li>
+</ul>
+<p><code>system_audit_log</code> is <strong>never</strong> swept. Its rows form a hash chain, and a gap
+would make verification report tampering. Audit-log retention would need a
+checkpoint-and-snapshot design first.</p>
 <aside class="callout callout-danger">
 <p class="callout-title">Important</p>
-<p>The sweep is a <strong>physical <code>DELETE</code></strong>. Deleted log and audit rows are gone —
-there is no soft-delete tombstone for the time-bounded tables, only the
-single summary audit row. Set the retention window deliberately and keep
-off-site backups (see the <a href="hardening.html">Hardening checklist</a>)
-before installing the cron. A short <code>RETENTION_DAYS</code> will also truncate the
-<code>system_audit_log</code> itself.</p>
+<p>Both paths are a <strong>physical <code>DELETE</code></strong>. Deleted rows are gone; there is no
+soft-delete tombstone for the time-bounded tables. Set each window
+deliberately and keep off-site backups (see the
+<a href="hardening.html">Hardening checklist</a>) before scheduling the sweep.</p>
 </aside>
 <h2 id="per-tenant-oyon-retention">Per-tenant Oyon retention</h2>
-<p>Oyon emotion records have their <strong>own</strong> retention window per tenant, not
-the global one. <code>sweepOyonRetention()</code> reads <code>oyon_settings.retention_days</code>
-for every tenant with a positive value and deletes
-<code>oyon_emotion_records WHERE tenant_id = ? AND window_start &lt; datetime(&#39;now&#39;, &#39;-&lt;days&gt; days&#39;)</code> for each. The deleted counts per tenant
-are folded into the same audit row described above. Per-tenant Oyon
-retention is configured in Settings → Oyon; see
+<p>Oyon measurements have their <strong>own</strong> retention window per tenant, not a
+global one. The scheduler reads <code>oyon_settings.retention_days</code> for every
+tenant with a positive value and deletes rows older than that from
+<code>oyon_emotion_records</code>, <code>oyon_signal_windows</code>, <code>oyon_signal_events</code> and
+<code>oyon_raw_streams</code>. Per-tenant Oyon retention is configured in
+<strong>Settings → Oyon</strong> (<strong>Retention (days)</strong>); see
 <a href="oyon-ai-act.html">Oyon &amp; EU AI Act</a> for the privacy posture of that
 data.</p>
 <h2 id="verifying-retention-posture">Verifying retention posture</h2>
@@ -380,8 +368,8 @@ a running server. Run it as part of deploy verification (see the
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

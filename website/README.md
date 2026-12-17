@@ -12,10 +12,12 @@ repository root `node_modules`) for the two generators.
 | `index.html` | Overview: hero, CRETIC context, the rooms at a glance (one miniature per room card), care team, physiology, analytics, Oyon, authoring, governance, install, author. The full-screen pictures come from `assets/screenshots/`; the Oyon live-signal and gaze panels are older pictures under `assets/`, since the dev database holds no gaze windows and the live panel needs a camera. |
 | `screenshots.html` | **Generated.** Fifteen sections, each with a short paragraph and two or three real screenshots with captions, from sign-in to debrief. The selection and every caption live in `build-screenshots.mjs`; the pictures come from `assets/screenshots/`, which `screenshot-shots.mjs` fills (it records more scenes than the page shows, so a different selection needs no re-shoot). |
 | `rooms.html` | Every room in depth with a screenshot each, shown inside a browser-window frame (`.mock-bar` in `site.css`); the "On this page" row is a strip of tinted miniatures from `assets/screenshots/mini/`. The Pathology picture is the older `assets/pathology-slide.jpg`: the starter slide archive holds no measurable slide, so no local case can open the room (see HANDOFF). Five core rooms (Patient, Examination, Laboratory, Radiology, Consultant) and four plugin rooms (Bedside, 12-lead ECG, Pathology, PACS), in navigator order, plus navigation between rooms. The room list follows `RoomNavigator.jsx` and the plugin manifests, as the root README does. |
-| `whats-new.html` | What changed from v1.0.0 to the current 3.0 beta, with a release arc. |
+| `whats-new.html` | What changed from v1.0.0 to Rohy 3.1: a "Since 3.0 beta" card grid summarising the changelog from 3.0.0-beta.17 to 3.1.13, then the platform, teaching and research themes and a release arc. |
 | `help.html` | **Generated.** The repository `README.md` rendered into the site shell: status, requirements, install, the rooms, features, screenshots, architecture, configuration, testing, documentation, development, roles, author, licence. This is the *public site's* help page. The application has its own **Help & Support** drawer (`src/help/`, 18 role-gated articles linking into the VitePress docs at `/rohy/docs/`); the two are separate surfaces and neither generates the other. |
 | `about.html` | The author: photo, background, research context, licence, and profile links (saqr.me, UEF, Scholar, ORCID, ResearchGate, Scopus, Semantic Scholar, GitHub, LinkedIn, X). |
-| `docs/**/*.html` | **Generated.** Every Markdown document in the repository rendered into the site shell: the 130 files under `docs/`, plus `CHANGELOG.md` as `docs/changelog.html` and `LICENSE` as `docs/license.html`. The output mirrors the source layout, so `docs/trainee/rooms.md` becomes `docs/trainee/rooms.html`. |
+| `sitemap.xml`, `robots.txt` | **Generated** by `build-sitemap.mjs`: every page under its canonical URL, and a robots file pointing at the sitemap. |
+| `favicon.svg` | The site icon, linked from every page. |
+| `docs/**/*.html` | **Generated.** Every Markdown document in the repository rendered into the site shell: the files under `docs/`, plus `CHANGELOG.md` as `docs/changelog.html` and `LICENSE` followed by `LICENSE-ROHY` as `docs/license.html`. The output mirrors the source layout, so `docs/trainee/rooms.md` becomes `docs/trainee/rooms.html`. |
 
 Shared files:
 
@@ -25,6 +27,7 @@ Shared files:
 | `site.js` | Smooth in-page scrolling, reveal-on-scroll, screenshot lightbox. |
 | `build-docs.mjs` | Generates `docs/**` from `../docs/**`, `../CHANGELOG.md` and `../LICENSE`. Exports the page shell, the Markdown pipeline and the slug function. |
 | `build-help.mjs` | Generates `help.html` from `../README.md`, through the shell that `build-docs.mjs` exports. |
+| `build-sitemap.mjs` | Writes `sitemap.xml` and `robots.txt`, and fails the build when a page lacks a title, a meta description, a canonical link or JSON-LD, when a canonical differs from `canonicalUrl()`, when two pages share a title, a description or a canonical, or when a footer names a licence version other than the one `scripts/licenses.manifest.mjs` pins. |
 | `build-screenshots.mjs` | Generates `screenshots.html` from `assets/screenshots/shots.json` and the PNGs beside it, through the same shell. Refuses a manifest entry whose picture is missing. |
 | `screenshot-shots.mjs` | Takes the pictures: one Chromium against a running dev server (`npm run dev`), signed in as the seeded admin, driving every surface and saving `assets/screenshots/<scene>.webp` (PNG when `cwebp` is missing), a 480 px miniature in `assets/screenshots/mini/`, and `shots.json`. The admin's floating Diag pill is hidden in every picture. The seeded case needs an ECG record for the 12-lead ECG scenes; the record used for the pictures was built with `create_case_document()` from `src/components/ecg/caseDocument.js` and saved under `config.ecg` of case 1. `ONLY=a,b` limits the scenes, `PROBE=1` also dumps each scene's accessibility tree. Run it against the seeded dev database only — it starts a session, places orders and edits a case. |
 | `export-gaze-screens.mjs` | Copies one miniature per room stamp from `assets/screenshots/mini/` into `public/gaze-screens/<room>.webp` (`npm run website:gaze-screens`), the pictures the Analytics → Gaze tab draws its per-screen maps over (`src/components/oyon/gazeScreens.js`). Run it after a re-shoot so the app's pictures match the release. |
@@ -49,12 +52,13 @@ run this from the repository root:
 npm run website:build
 ```
 
-That runs the two generators in order:
+That runs the generators in order:
 
 ```bash
-node website/build-docs.mjs      # docs/**, from ../docs, ../CHANGELOG.md, ../LICENSE
-node website/build-help.mjs      # help.html, from ../README.md
+node website/build-docs.mjs         # docs/**, from ../docs, ../CHANGELOG.md, ../LICENSE, ../LICENSE-ROHY
+node website/build-help.mjs         # help.html, from ../README.md
 node website/build-screenshots.mjs  # screenshots.html, from assets/screenshots/shots.json
+node website/build-sitemap.mjs      # sitemap.xml + robots.txt, and the search-metadata check
 ```
 
 The screenshots themselves are not rebuilt by `website:build`; they come
@@ -92,6 +96,35 @@ gives every H2 a slug id, builds the "On this page" pill row from those
 headings, and wraps each table in an `overflow-x: auto` container. A README
 image with no matching file in `assets/` stops the build.
 
+## Search metadata
+
+The site's public address is one constant, `BASE_URL` in `build-docs.mjs`
+(`https://mohsaqr.github.io/rohySimulator/`). Every page carries, from that
+constant:
+
+- a unique `<title>` and meta description,
+- `<link rel="canonical">` with the absolute URL (`canonicalUrl(path)`; an
+  `index.html` is addressed by its directory),
+- Open Graph (`og:site_name`, `og:url`, absolute `og:image`) and a
+  `summary_large_image` Twitter card,
+- the favicon,
+- a JSON-LD graph: a `WebPage` and a `BreadcrumbList` on every page; on
+  `index.html` also the `WebSite`, the `SoftwareApplication` and the
+  `FAQPage` that mirrors the visible FAQ; on `about.html` a `ProfilePage` and
+  the author's `Person`.
+
+Generated pages get all of it from `seoHead()` inside `shell()`. The four
+hand-written pages carry the same tags written out; `build-sitemap.mjs` checks
+them against `canonicalUrl()` on every build, so a hand edit that drifts fails
+`npm run website:build`. A docs page whose title or description would repeat
+another page's gains its folder or its name automatically. Changing `BASE_URL`
+means updating the absolute URLs in the four hand-written heads in the same
+change. The FAQ on `index.html` appears twice, as the visible `<details>` list
+and as the `FAQPage` JSON-LD; edit both together.
+
+`robots.txt` is honoured only at the root of a host. Under a project page
+(`/rohySimulator/`) submit `sitemap.xml` in Google Search Console directly.
+
 ## Writing style
 
 Copy is declarative and states facts. Headlines name what a thing is. Avoid
@@ -117,7 +150,7 @@ from the repository root over any set of pages:
 node tmp/verify-docs-style.mjs website/*.html
 ```
 
-It reports 0 for the five pages of the site itself. Pages under `website/docs/`
+It reports 0 for the hand-written pages and `screenshots.html`. Pages under `website/docs/`
 carry the wording of the Markdown they are generated from, so a hit there is
 fixed in the Markdown.
 
@@ -139,8 +172,11 @@ python3 -m http.server -d website 8080
 
 `website/` is hostable anywhere static:
 
-- **GitHub Pages** — point Pages at this folder, or copy its contents to a
-  `gh-pages` branch root.
+- **GitHub Pages** — `.github/workflows/website-pages.yml` deploys this folder
+  (without the `.mjs` generators and this README) on every push to `main` that
+  touches `website/**`, and on demand. Set Settings → Pages → Source to
+  "GitHub Actions" once. The workflow publishes what is committed, so run
+  `npm run website:build` and commit before pushing.
 - **Netlify / Vercel** — drag the `website/` folder; no build command.
 - **saqr.me** — `scp -r website/* saqr@host:/var/www/rohy-website/` (or
   whatever path the front-door nginx serves).

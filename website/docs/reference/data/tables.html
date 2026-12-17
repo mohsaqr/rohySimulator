@@ -6,12 +6,22 @@
     <title>Tables · Rohy docs</title>
     <meta name="description" content="Generated file — do not edit by hand. Regenerate with npm run docs:gen:data. One section per table; columns in declaration order.">
     <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/reference/data/tables.html">
+    <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 
+    <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Tables · Rohy docs">
     <meta property="og:description" content="Generated file — do not edit by hand. Regenerate with npm run docs:gen:data. One section per table; columns in declaration order.">
-    <meta property="og:image" content="../../../assets/patient-room.jpg">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/reference/data/tables.html">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tables · Rohy docs">
+    <meta name="twitter:description" content="Generated file — do not edit by hand. Regenerate with npm run docs:gen:data. One section per table; columns in declaration order.">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/reference/data/tables.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/reference/data/tables.html","name":"Tables · Rohy docs","description":"Generated file — do not edit by hand. Regenerate with npm run docs:gen:data. One section per table; columns in declaration order.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Reference","item":"https://mohsaqr.github.io/rohySimulator/docs/reference/"},{"@type":"ListItem","position":4,"name":"Tables","item":"https://mohsaqr.github.io/rohySimulator/docs/reference/data/tables.html"}]}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +71,7 @@
             <a href="#body_regions">body_regions</a>
             <a href="#case_agents">case_agents</a>
             <a href="#case_investigations">case_investigations</a>
+            <a href="#case_questionnaire_responses">case_questionnaire_responses</a>
             <a href="#case_treatments">case_treatments</a>
             <a href="#case_versions">case_versions</a>
             <a href="#cases">cases</a>
@@ -103,16 +114,21 @@
             <a href="#medications">medications</a>
             <a href="#oyon_emotion_consents">oyon_emotion_consents</a>
             <a href="#oyon_emotion_records">oyon_emotion_records</a>
+            <a href="#oyon_raw_streams">oyon_raw_streams</a>
             <a href="#oyon_settings">oyon_settings</a>
+            <a href="#oyon_signal_events">oyon_signal_events</a>
             <a href="#oyon_signal_windows">oyon_signal_windows</a>
             <a href="#panel_tests">panel_tests</a>
+            <a href="#pathology_read_assessments">pathology_read_assessments</a>
             <a href="#patient_information">patient_information</a>
             <a href="#patient_record_documents">patient_record_documents</a>
             <a href="#patient_record_events">patient_record_events</a>
             <a href="#physical_exam_findings">physical_exam_findings</a>
             <a href="#platform_settings">platform_settings</a>
             <a href="#plugin_assets">plugin_assets</a>
+            <a href="#plugin_content_reads">plugin_content_reads</a>
             <a href="#plugin_jobs">plugin_jobs</a>
+            <a href="#plugin_session_documents">plugin_session_documents</a>
             <a href="#plugin_settings">plugin_settings</a>
             <a href="#questionnaire_responses">questionnaire_responses</a>
             <a href="#region_default_findings">region_default_findings</a>
@@ -138,6 +154,7 @@
             <a href="#system_audit_log">system_audit_log</a>
             <a href="#team_communications_log">team_communications_log</a>
             <a href="#tenants">tenants</a>
+            <a href="#terms_acceptances">terms_acceptances</a>
             <a href="#treatment_effects">treatment_effects</a>
             <a href="#treatment_orders">treatment_orders</a>
             <a href="#tts_usage">tts_usage</a>
@@ -189,6 +206,8 @@
                     <a href="../../educator/cohorts.html">Classes (cohorts) &amp; join codes</a>
                     <a href="../../educator/assigning-cases.html">Assigning cases</a>
                     <a href="../../educator/case-wizard.html">Authoring a case (wizard)</a>
+                    <a href="../../educator/course-and-questionnaires.html">Course materials &amp; questionnaires</a>
+                    <a href="../../educator/pathology-cases.html">Building a pathology case</a>
                     <a href="../../educator/agents.html">Agent personas</a>
                     <a href="../../educator/scenarios.html">Scenario timelines</a>
                     <a href="../../educator/languages.html">Languages &amp; multilingual cases</a>
@@ -207,8 +226,16 @@
                     <a href="../../admin/catalogue-editors.html">Lab &amp; medication editors</a>
                     <a href="../../admin/voice-providers.html">Voice / TTS providers</a>
                     <a href="../../admin/pathology-slides.html">Pathology slides</a>
+                    <a href="../../admin/case-packages.html">Case packages</a>
                     <a href="../../admin/multi-tenant.html">Multi-tenant operations</a>
                     <a href="../../admin/system-logs.html">System logs</a>
+                    <a href="../../licence.html">Licence &amp; permitted use</a>
+                </details>
+                <details class="docs-group">
+                    <summary>About Rohy</summary>
+                    <a href="../../licence.html">Licence &amp; permitted use</a>
+                    <a href="../../product/index.html">Product overview</a>
+                    <a href="../../security/disclaimer.html">Medical-training disclaimer</a>
                 </details>
                 <details class="docs-group">
                     <summary>Running Rohy in Production</summary>
@@ -267,6 +294,7 @@
                     <summary>Other documents</summary>
                     <a href="../../ADMIN_FIRST_RUN.html">Admin first-run checklist</a>
                     <a href="../../audits/index.html">Audits</a>
+                    <a href="../../audits/pre-release-review-2026-10-09.html">Pre-release review: 2026-10-09</a>
                     <a href="../../audits/stability-audit-2026-05-08.html">Stability Audit - 2026-05-08</a>
                     <a href="../../audits/stability-handoff-2026-05-08.html">Stability Handoff - 2026-05-08</a>
                     <a href="../../changelog.html">Changelog</a>
@@ -278,7 +306,9 @@
                     <a href="../../design/audio-improvements.html">Audio Improvement: Per-Provider Default Voices (Plan v3)</a>
                     <a href="../../design/i18n-plan.html">rohySimulator Internationalization Plan</a>
                     <a href="../../design/index.html">Design</a>
+                    <a href="../../design/oyon-licence-agreement.html">Oyon capture: licence agreement instead of in-app consent pop-ups</a>
                     <a href="../../design/plugin-standard.html">RPS-1: the Rohy Plugin Standard</a>
+                    <a href="../../design/rohy-terms-of-use-draft.html">Rohy: Learning Analytics Principles and Agreement (DRAFT)</a>
                     <a href="../../design/voice-2.0-plan.html">Voice 2.0: The Voice Owns Its Engine (Plan v1.1)</a>
                     <a href="../../design/voice-defaults-plan.html">Voice Defaults: Issue, History, and Implementation Plan</a>
                     <a href="../../DOCUMENTATION-AUDIT.html">Rohy Documentation: Stage 1 Content Audit &amp; Gap Matrix</a>
@@ -293,6 +323,8 @@
                     <a href="../api/agents.html">agents API</a>
                     <a href="../api/analytics.html">analytics API</a>
                     <a href="../api/auth.html">auth API</a>
+                    <a href="../api/case-course.html">case-course API</a>
+                    <a href="../api/case-packages.html">case-packages API</a>
                     <a href="../api/cases.html">cases API</a>
                     <a href="../api/catalogue.html">catalogue API</a>
                     <a href="../api/cohorts.html">cohorts API</a>
@@ -303,13 +335,17 @@
                     <a href="../api/notification.html">notification API</a>
                     <a href="../api/orders.html">orders API</a>
                     <a href="../api/oyon.html">oyon API</a>
+                    <a href="../api/pathology-read.html">pathology-read API</a>
                     <a href="../api/patient-record.html">patient-record API</a>
+                    <a href="../api/plugin-session-state.html">plugin-session-state API</a>
                     <a href="../api/plugins.html">plugins API</a>
                     <a href="../api/proxy.html">proxy API</a>
                     <a href="../api/registration.html">registration API</a>
+                    <a href="../api/report.html">report API</a>
                     <a href="../api/sessions.html">sessions API</a>
                     <a href="../api/surveys.html">surveys API</a>
                     <a href="../api/tenants.html">tenants API</a>
+                    <a href="../api/terms.html">terms API</a>
                     <a href="../api/treatments-library.html">treatments-library API</a>
                     <a href="../api/uploads.html">uploads API</a>
                     <a href="../api/users.html">users API</a>
@@ -324,7 +360,7 @@
 <blockquote>
 <p><strong>Generated file — do not edit by hand.</strong> Regenerate with <code>npm run docs:gen:data</code>. One section per table; columns in declaration order.</p>
 </blockquote>
-<p><strong>96 tables.</strong></p>
+<p><strong>103 tables.</strong></p>
 <h2 id="active_sessions"><code>active_sessions</code></h2>
 <p>Stores active sessions records.</p>
 <p><strong>Introduced by:</strong> base schema (<code>migrations/0001_initial.sql</code>)</p>
@@ -581,6 +617,24 @@
 <td>INTEGER</td>
 <td>NOT NULL DEFAULT 1</td>
 <td><code>0004_tenants.sql</code></td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT &#39;chat&#39;</td>
+<td><code>0061_oncall_specialists.sql</code></td>
+</tr>
+<tr>
+<td><code>call_id</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td><code>0061_oncall_specialists.sql</code></td>
+</tr>
+<tr>
+<td><code>case_agent_id</code></td>
+<td>INTEGER</td>
+<td>—</td>
+<td><code>0061_oncall_specialists.sql</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="agent_session_state"><code>agent_session_state</code></h2>
@@ -1274,6 +1328,92 @@
 <td>DATETIME</td>
 <td>—</td>
 <td><code>0005_retention.sql</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="case_questionnaire_responses"><code>case_questionnaire_responses</code></h2>
+<p>Stores case questionnaire responses records.</p>
+<p><strong>Introduced by:</strong> migration <code>0067_course_gate_questionnaires.sql</code></p>
+<p><strong>Cross-cutting:</strong> <code>tenant-scoped</code> · <code>audit (created_at)</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Added by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>INTEGER</td>
+<td>PRIMARY KEY AUTOINCREMENT</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tenant_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>case_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL REFERENCES cases(id)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>questionnaire_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>attempt</code></td>
+<td>TEXT</td>
+<td>NOT NULL CHECK (attempt IN (&#39;single&#39;, &#39;pre&#39;, &#39;post&#39;))</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL REFERENCES users(id)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>INTEGER</td>
+<td>REFERENCES sessions(id)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>answers</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>questionnaire</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>score</code></td>
+<td>INTEGER</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>max_score</code></td>
+<td>INTEGER</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT (strftime(&#39;%Y-%m-%dT%H:%M:%fZ&#39;, &#39;now&#39;))</td>
+<td>—</td>
 </tr>
 </tbody></table></div>
 <h2 id="case_treatments"><code>case_treatments</code></h2>
@@ -4038,6 +4178,12 @@
 <td>—</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>unlock_case_id</code></td>
+<td>INTEGER</td>
+<td>REFERENCES cases(id)</td>
+<td><code>0067_course_gate_questionnaires.sql</code></td>
+</tr>
 </tbody></table></div>
 <h2 id="llm_model_pricing"><code>llm_model_pricing</code></h2>
 <p>Stores llm model pricing records.</p>
@@ -4191,6 +4337,18 @@
 <td>INTEGER</td>
 <td>NOT NULL DEFAULT 1</td>
 <td><code>0004_tenants.sql</code></td>
+</tr>
+<tr>
+<td><code>agent_type</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td><code>0061_oncall_specialists.sql</code></td>
+</tr>
+<tr>
+<td><code>case_agent_id</code></td>
+<td>INTEGER</td>
+<td>—</td>
+<td><code>0061_oncall_specialists.sql</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="llm_usage"><code>llm_usage</code></h2>
@@ -5146,6 +5304,170 @@
 <td><code>0039_oyon_signal_windows.sql</code></td>
 </tr>
 </tbody></table></div>
+<h2 id="oyon_raw_streams"><code>oyon_raw_streams</code></h2>
+<p>Stores oyon raw streams records.</p>
+<p><strong>Introduced by:</strong> migration <code>0076_oyon_raw_streams.sql</code></p>
+<p><strong>Cross-cutting:</strong> <code>tenant-scoped</code> · <code>audit (created_at)</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Added by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>INTEGER</td>
+<td>PRIMARY KEY AUTOINCREMENT</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tenant_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>case_id</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>raw_reason</code></td>
+<td>(untyped)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>track</code></td>
+<td>and</td>
+<td>part index/count</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>so</code></td>
+<td>(untyped)</td>
+<td>-- a window&#39;s own rows</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>raw</td>
+<td>-only envelope and every continuation part stay -- distinct</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>while</code></td>
+<td>a</td>
+<td>retried POST collapses onto the row already stored. record_id TEXT NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>owner_record_id</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>raw_parent_modality</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>track_id</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>raw_part_id</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>raw_part_index</code></td>
+<td>INTEGER</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>raw_part_count</code></td>
+<td>INTEGER</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>window_start</code></td>
+<td>DATETIME</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>window_end</code></td>
+<td>DATETIME</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>verbatim</code></td>
+<td>(untyped)</td>
+<td>(after the tenant&#39;s per-modality switches and the -- learner&#39;s physiological consent, exactly as the window blocks are gated). streams_json TEXT NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>row_count</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>student_can_view</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>admin_can_view</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>educator_can_view</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>consent_version</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>DATETIME</td>
+<td>NOT NULL DEFAULT CURRENT_TIMESTAMP</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
 <h2 id="oyon_settings"><code>oyon_settings</code></h2>
 <p>Stores oyon settings records.</p>
 <p><strong>Introduced by:</strong> migration <code>0011_oyon_addon.sql</code></p>
@@ -5338,6 +5660,152 @@
 <td>INTEGER</td>
 <td>NOT NULL DEFAULT 1</td>
 <td><code>0041_oyon_consent_v2_signals.sql</code></td>
+</tr>
+<tr>
+<td><code>voice_enabled</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 0</td>
+<td><code>0057_oyon_voice_consent_v3.sql</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="oyon_signal_events"><code>oyon_signal_events</code></h2>
+<p>Stores oyon signal events records.</p>
+<p><strong>Introduced by:</strong> migration <code>0058_oyon_signal_events.sql</code></p>
+<p><strong>Cross-cutting:</strong> <code>tenant-scoped</code> · <code>audit (created_at)</code> · <code>snapshot (student_name_snapshot, case_title_snapshot)</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Added by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>INTEGER</td>
+<td>PRIMARY KEY AUTOINCREMENT</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tenant_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>case_id</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>student_name_snapshot</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>case_title_snapshot</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>so</code></td>
+<td>a</td>
+<td>sequence is (session_id, capture_id) ordered by sequence_index. capture_id TEXT NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sequence_index</code></td>
+<td>INTEGER</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>modality</code></td>
+<td>TEXT</td>
+<td>NOT NULL CHECK (modality IN (&#39;typing&#39;, &#39;voice&#39;))</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>TEXT</td>
+<td>NOT NULL CHECK (source IN (&#39;user&#39;, &#39;ai&#39;, &#39;system&#39;))</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>state_vocabulary</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>occurred_at</code></td>
+<td>DATETIME</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>(untyped)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>op</code></td>
+<td>(untyped)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>phase</code></td>
+<td>(untyped)</td>
+<td>. detail_json TEXT</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>same</code></td>
+<td>semantics</td>
+<td>as oyon_signal_windows. admin_can_view INTEGER NOT NULL DEFAULT 1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>educator_can_view</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>consent_version</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>DATETIME</td>
+<td>NOT NULL DEFAULT CURRENT_TIMESTAMP</td>
+<td>—</td>
 </tr>
 </tbody></table></div>
 <h2 id="oyon_signal_windows"><code>oyon_signal_windows</code></h2>
@@ -5599,6 +6067,12 @@
 <td>NOT NULL DEFAULT CURRENT_TIMESTAMP</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>quality_json</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td><code>0059_oyon_signal_windows_quality.sql</code></td>
+</tr>
 </tbody></table></div>
 <h2 id="panel_tests"><code>panel_tests</code></h2>
 <p>Stores panel tests records.</p>
@@ -5652,6 +6126,92 @@
 <td><code>display_order</code></td>
 <td>INTEGER</td>
 <td>DEFAULT 0</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h2 id="pathology_read_assessments"><code>pathology_read_assessments</code></h2>
+<p>Stores pathology read assessments records.</p>
+<p><strong>Introduced by:</strong> migration <code>0070_pathology_read_assessments.sql</code></p>
+<p><strong>Cross-cutting:</strong> <code>tenant-scoped</code> · <code>audit (created_at)</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Added by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>INTEGER</td>
+<td>PRIMARY KEY AUTOINCREMENT</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tenant_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL REFERENCES sessions(id)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>INTEGER</td>
+<td>REFERENCES users(id)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>case_id</code></td>
+<td>INTEGER</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>activity_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>report_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sample_count</code></td>
+<td>INTEGER</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>read_score</code></td>
+<td>REAL</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>feedback</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT (strftime(&#39;%Y-%m-%dT%H:%M:%fZ&#39;, &#39;now&#39;))</td>
 <td>—</td>
 </tr>
 </tbody></table></div>
@@ -6243,6 +6803,50 @@
 <td>—</td>
 </tr>
 </tbody></table></div>
+<h2 id="plugin_content_reads"><code>plugin_content_reads</code></h2>
+<p>Stores plugin content reads records.</p>
+<p><strong>Introduced by:</strong> migration <code>0068_plugin_content_reads.sql</code></p>
+<p><strong>Cross-cutting:</strong> <code>tenant-scoped</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Added by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tenant_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL REFERENCES users(id)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>plugin_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>first_read_at</code></td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT (strftime(&#39;%Y-%m-%dT%H:%M:%fZ&#39;, &#39;now&#39;))</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
 <h2 id="plugin_jobs"><code>plugin_jobs</code></h2>
 <p>Stores plugin jobs records.</p>
 <p><strong>Introduced by:</strong> migration <code>0049_plugin_jobs_assets.sql</code></p>
@@ -6344,6 +6948,80 @@
 <td><code>finished_at</code></td>
 <td>DATETIME</td>
 <td>—</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h2 id="plugin_session_documents"><code>plugin_session_documents</code></h2>
+<p>Stores plugin session documents records.</p>
+<p><strong>Introduced by:</strong> migration <code>0069_plugin_session_documents.sql</code></p>
+<p><strong>Cross-cutting:</strong> <code>tenant-scoped</code> · <code>audit (created_at, updated_at)</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Added by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>INTEGER</td>
+<td>PRIMARY KEY AUTOINCREMENT</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tenant_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL REFERENCES sessions(id)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>INTEGER</td>
+<td>REFERENCES users(id)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>plugin_id</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>document</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>revision</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT (strftime(&#39;%Y-%m-%dT%H:%M:%fZ&#39;, &#39;now&#39;))</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT (strftime(&#39;%Y-%m-%dT%H:%M:%fZ&#39;, &#39;now&#39;))</td>
 <td>—</td>
 </tr>
 </tbody></table></div>
@@ -6795,6 +7473,12 @@
 <td>to</td>
 <td>nobody but admins user_id INTEGER REFERENCES users(id) -- the account created on approval</td>
 <td>—</td>
+</tr>
+<tr>
+<td><code>cohort_id</code></td>
+<td>INTEGER</td>
+<td>REFERENCES cohorts(id)</td>
+<td><code>0075_registration_request_course.sql</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="scenario_events"><code>scenario_events</code></h2>
@@ -7886,6 +8570,12 @@
 <td>DEFAULT CURRENT_TIMESTAMP</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>dedupe_key</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td><code>0073_privacy_audit_hash_v2_survey_dedupe.sql</code></td>
+</tr>
 </tbody></table></div>
 <h2 id="surveys"><code>surveys</code></h2>
 <p>Stores surveys records.</p>
@@ -8082,6 +8772,12 @@
 <td>GENERATED ALWAYS AS (strftime(&#39;%Y-%m-%dT%H:%M:%fZ&#39;, timestamp)) VIRTUAL</td>
 <td><code>0050_utc_iso_timestamps.sql</code></td>
 </tr>
+<tr>
+<td><code>hash_version</code></td>
+<td>INTEGER</td>
+<td>—</td>
+<td><code>0073_privacy_audit_hash_v2_survey_dedupe.sql</code></td>
+</tr>
 </tbody></table></div>
 <h2 id="team_communications_log"><code>team_communications_log</code></h2>
 <p>Stores team communications log records.</p>
@@ -8175,6 +8871,80 @@
 <td>BOOLEAN</td>
 <td>DEFAULT 0</td>
 <td>—</td>
+</tr>
+</tbody></table></div>
+<h2 id="terms_acceptances"><code>terms_acceptances</code></h2>
+<p>Stores terms acceptances records.</p>
+<p><strong>Introduced by:</strong> migration <code>0060_terms_acceptances.sql</code></p>
+<p><strong>Cross-cutting:</strong> <code>tenant-scoped</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Added by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>INTEGER</td>
+<td>PRIMARY KEY AUTOINCREMENT</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tenant_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>accepted_at</code></td>
+<td>DATETIME</td>
+<td>NOT NULL DEFAULT CURRENT_TIMESTAMP</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ip_address</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>user_agent</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td><code>0066_terms_acceptance_language.sql</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="treatment_effects"><code>treatment_effects</code></h2>
@@ -9131,8 +9901,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../../../docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="../../../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>

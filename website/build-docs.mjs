@@ -20,6 +20,7 @@ import {
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { marked } from 'marked';
+import { CARM_LICENSE_VERSION } from '../scripts/licenses.manifest.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..');
@@ -29,6 +30,84 @@ const ASSETS = join(HERE, 'assets');
 const REPO = 'https://github.com/mohsaqr/rohySimulator';
 const BLOB = `${REPO}/blob/main/`;
 const TREE = `${REPO}/tree/main/`;
+
+// ── Site identity, shared by every page and by build-sitemap.mjs ─────
+
+// The one place the public address of the site is written. Canonical links,
+// Open Graph URLs, JSON-LD and the sitemap all derive from it; the hand-written
+// pages carry the same absolute URLs, and build-sitemap.mjs fails the build
+// when one of them disagrees with canonicalUrl().
+export const BASE_URL = 'https://mohsaqr.github.io/rohySimulator/';
+export const SITE_NAME = 'Rohy';
+export const DEFAULT_OG_IMAGE = 'assets/patient-room.jpg';
+export const DEFAULT_OG_IMAGE_ALT = 'The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.';
+export { CARM_LICENSE_VERSION };
+export const LICENSE_NAME = `Carm Research License v${CARM_LICENSE_VERSION}`;
+export const LICENSE_SUMMARY = 'Free for non-commercial use, including hosting, cases, content and modules. '
+    + 'Commercial use, use inside another product and rebranding need written permission.';
+
+// A page path relative to website/ ("docs/trainee/rooms.html") to its public
+// address. An index.html is addressed by its directory.
+export const canonicalUrl = (path) => BASE_URL + path.replace(/(^|\/)index\.html$/, '$1');
+export const absoluteUrl = (path) => new URL(path, BASE_URL).href;
+
+// JSON inside <script type="application/ld+json">: a "<" is escaped so no
+// string in the data can close the element.
+export const jsonLdScript = (data) => `    <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+// A BreadcrumbList from [{ name, path }] pairs, the site root first.
+export function breadcrumbLd(trail) {
+    return {
+        '@type': 'BreadcrumbList',
+        itemListElement: trail.map((t, i) => ({
+            '@type': 'ListItem', position: i + 1, name: t.name, item: canonicalUrl(t.path),
+        })),
+    };
+}
+
+// Every SEO tag in <head> except <title> and the stylesheet links: description,
+// canonical, Open Graph, Twitter card, favicon and the JSON-LD graph.
+export function seoHead({
+    path, title, description, ogImage = DEFAULT_OG_IMAGE, ogImageAlt = DEFAULT_OG_IMAGE_ALT,
+    ogType = 'website', rel = '', ld = [],
+}) {
+    const url = canonicalUrl(path);
+    const image = absoluteUrl(ogImage);
+    const graph = { '@context': 'https://schema.org', '@graph': ld };
+    return [
+        `    <meta name="description" content="${escapeHtml(description)}">`,
+        '    <meta name="theme-color" content="#09090b">',
+        `    <link rel="canonical" href="${url}">`,
+        `    <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml">`,
+        '',
+        `    <meta property="og:site_name" content="${SITE_NAME}">`,
+        `    <meta property="og:title" content="${escapeHtml(title)}">`,
+        `    <meta property="og:description" content="${escapeHtml(description)}">`,
+        `    <meta property="og:url" content="${url}">`,
+        `    <meta property="og:type" content="${ogType}">`,
+        '    <meta property="og:locale" content="en_US">',
+        `    <meta property="og:image" content="${image}">`,
+        `    <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">`,
+        '    <meta name="twitter:card" content="summary_large_image">',
+        `    <meta name="twitter:title" content="${escapeHtml(title)}">`,
+        `    <meta name="twitter:description" content="${escapeHtml(description)}">`,
+        `    <meta name="twitter:image" content="${image}">`,
+        ...(ld.length ? [jsonLdScript(graph)] : []),
+    ].join('\n');
+}
+
+// The WebPage node every page carries, tied to the WebSite node by @id.
+export function webPageLd({ path, title, description, type = 'WebPage' }) {
+    return {
+        '@type': type,
+        '@id': `${canonicalUrl(path)}#webpage`,
+        url: canonicalUrl(path),
+        name: title,
+        description,
+        inLanguage: 'en',
+        isPartOf: { '@type': 'WebSite', '@id': `${BASE_URL}#website`, name: SITE_NAME, url: BASE_URL },
+    };
+}
 
 // ── Text helpers ─────────────────────────────────────────────────────
 
@@ -147,8 +226,8 @@ ${docs}
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="${rel}docs/license.html">Carm Research License v1.4</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
-            <span>Free for research, teaching, personal learning and non-profit use. Commercial use requires a paid licence.</span>
+            <span>© 2026 Mohammed Saqr · <a href="${rel}docs/license.html">${LICENSE_NAME} with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>${LICENSE_SUMMARY}</span>
         </div>
     </div>
 </footer>`;
@@ -156,11 +235,20 @@ ${docs}
 
 // One template for every generated page. `depth` is how many directories the
 // output file sits below website/, which fixes every relative path on the page.
+//
+// `path` is the output file relative to website/ and fixes the canonical URL.
+// `trail` is the breadcrumb between the site root and this page, as
+// [{ name, path }]; the page itself is appended.
 export function shell({
-    depth, title, description, ogImage = 'assets/patient-room.jpg', current,
-    eyebrow, headline, lead, subnav = '', sidebar = '', body, bodyClass = 'md-body',
+    depth, path, title, description, ogImage = DEFAULT_OG_IMAGE, ogImageAlt, ogType = 'article',
+    trail = [], current, eyebrow, headline, lead, subnav = '', sidebar = '', body, bodyClass = 'md-body',
 }) {
+    if (!path) throw new Error(`shell(): page "${title}" has no path, so it has no canonical URL`);
     const rel = relPrefix(depth);
+    const ld = [
+        webPageLd({ path, title, description }),
+        breadcrumbLd([{ name: SITE_NAME, path: 'index.html' }, ...trail, { name: textOf(headline), path }]),
+    ];
     const subnavHtml = subnav
         ? `\n        <nav class="subnav" aria-label="On this page">
             <span class="subnav-label">On this page</span>
@@ -193,14 +281,7 @@ ${body.trimEnd()}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(title)}</title>
-    <meta name="description" content="${escapeHtml(description)}">
-    <meta name="theme-color" content="#09090b">
-
-    <meta property="og:title" content="${escapeHtml(title)}">
-    <meta property="og:description" content="${escapeHtml(description)}">
-    <meta property="og:image" content="${rel}${ogImage}">
-    <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+${seoHead({ path, title, description, ogImage, ogImageAlt, ogType, rel, ld })}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -561,6 +642,25 @@ function siteName(text) {
 
     const titleFor = (name) => `${name} · Rohy docs`;
 
+    // The breadcrumb above a docs page: Docs, then its first-level section
+    // when that section has an index page of its own.
+    const DOCS_CRUMB = { name: 'Docs', path: 'docs/index.html' };
+    const trailFor = (relPath) => {
+        const dir = dirname(relPath);
+        if (dir === '.') return [DOCS_CRUMB];
+        const head = dir.split('/')[0];
+        const indexKey = `${head}/index`;
+        const isOwnIndex = relPath === `${head}/index.md` || relPath === `${head}/index.html`;
+        return pages.has(indexKey) && !isOwnIndex
+            ? [DOCS_CRUMB, { name: sectionLabel(relPath), path: pages.get(indexKey) }]
+            : [DOCS_CRUMB];
+    };
+
+    // Pages are queued first and written once every title and description is
+    // known, so a duplicate can be told apart before anything reaches disk.
+    const queued = [];
+    const queue = (outPath, spec) => queued.push({ outPath, spec });
+
     for (const s of sources) {
         const outPath = `docs/${s.out}`;
         const outDir = dirname(outPath);
@@ -577,10 +677,16 @@ function siteName(text) {
         const isHome = s.key === 'index';
         const name = isHome ? 'Documentation' : siteName(frontTitle(front) || h1 || s.name);
         const cards = isHome ? cardGrid(groups, pages, outDir) : '';
-        write(outPath, shell({
+        queue(outPath, {
             depth,
-            title: isHome ? 'Rohy docs' : titleFor(name),
-            description: firstParagraph(body) || `${name}. Rohy documentation.`,
+            path: outPath,
+            trail: isHome ? [] : trailFor(s.rel),
+            title: isHome ? 'Rohy documentation: install, teach, author and operate' : titleFor(name),
+            description: isHome
+                ? 'Documentation for Rohy, the AI virtual patient simulator: installation, '
+                    + 'trainee and educator guides, case authoring, administration, operations and reference.'
+                : firstParagraph(body),
+            name,
             current: 'docs',
             eyebrow: isHome ? 'Documentation' : sectionLabel(s.rel),
             headline: escapeHtml(name),
@@ -588,7 +694,7 @@ function siteName(text) {
             subnav: subnavHtml(sections),
             sidebar: sidebarFor(s.key, outDir),
             body: body + cards,
-        }));
+        });
     }
 
     for (const d of generatedIndexes) {
@@ -601,20 +707,23 @@ function siteName(text) {
                 return `<li><a href="${href}">${escapeHtml(basename(s.rel, '.md'))}</a></li>`;
             }).join('\n');
         const name = `${d.charAt(0).toUpperCase()}${d.slice(1)}`;
-        write(outPath, shell({
+        queue(outPath, {
             depth,
+            path: outPath,
+            trail: [DOCS_CRUMB],
             title: titleFor(name),
-            description: `Every document under docs/${d}/.`,
+            description: `Every document under docs/${d}/ in the Rohy virtual patient simulator documentation.`,
+            name,
             current: 'docs',
             eyebrow: 'Documentation',
             headline: escapeHtml(name),
             lead: `Every document under <code>docs/${escapeHtml(d)}/</code>.`,
             sidebar: sidebarFor(`${d}/index`, outDir),
             body: `<ul>\n${items}\n</ul>`,
-        }));
+        });
     }
 
-    // CHANGELOG and LICENSE from the repository root.
+    // CHANGELOG, LICENSE and LICENSE-ROHY from the repository root.
     {
         const outPath = 'docs/changelog.html';
         const escapedTokens = [];
@@ -624,10 +733,13 @@ function siteName(text) {
             escapedTokens,
         });
         if (escapedTokens.length) escapedByFile.set('CHANGELOG.md', escapedTokens);
-        write(outPath, shell({
+        queue(outPath, {
             depth: 1,
-            title: titleFor('Changelog'),
-            description: 'Every released version of Rohy with the changes it carried.',
+            path: outPath,
+            trail: [DOCS_CRUMB],
+            title: 'Changelog · Rohy release notes',
+            description: 'Every released version of Rohy, the AI virtual patient simulator, with the changes it carried.',
+            name: 'Changelog',
             current: 'docs',
             eyebrow: 'Documentation',
             headline: 'Changelog',
@@ -635,21 +747,85 @@ function siteName(text) {
             subnav: subnavHtml(sections.slice(0, 12)),
             sidebar: sidebarFor('changelog', 'docs'),
             body,
-        }));
+        });
     }
     {
-        const text = readFileSync(join(REPO_ROOT, 'LICENSE'), 'utf8');
-        write('docs/license.html', shell({
+        // The licence and its Rohy supplement are rendered as one document,
+        // headings stepped down one level so the page keeps a single H1.
+        const license = readFileSync(join(REPO_ROOT, 'LICENSE'), 'utf8');
+        const addendum = readFileSync(join(REPO_ROOT, 'LICENSE-ROHY'), 'utf8');
+        if (!license.split('\n', 1)[0].includes(LICENSE_NAME)) {
+            missing.push(`LICENSE does not open with "${LICENSE_NAME}" (scripts/licenses.manifest.mjs CARM_LICENSE_VERSION)`);
+        }
+        const demote = (md) => md.replace(/^(#{1,5})[ \t]/gm, '#$1 ');
+        const escapedTokens = [];
+        const { body, sections } = renderBody(`${demote(license)}\n\n${demote(addendum)}`, {
+            rewriteHref: (h) => (/^(https?:|mailto:|#)/.test(h) ? h : BLOB + h.replace(/^\.\//, '')),
+            rewriteImgSrc: (s2) => s2,
+            escapedTokens,
+        });
+        if (escapedTokens.length) escapedByFile.set('LICENSE', escapedTokens);
+        const plain = `<aside class="callout callout-info">
+<p class="callout-title">In plain terms</p>
+<p>Rohy is released under the ${LICENSE_NAME} together with the Rohy Additional Permission, which prevails where the two differ. For non-commercial use:</p>
+<ul>
+<li>Hosting Rohy for anyone, including as a hosted service, is free and needs no notice.</li>
+<li>Creating, adding and sharing cases, scenarios and other content is free and needs no notice.</li>
+<li>Creating and sharing modules that work through the plugin interfaces is free and needs no notice; the module stays its author's.</li>
+<li>Modifying the core code is free; before the modified version reaches others, email <a href="mailto:saqr@saqr.me">saqr@saqr.me</a> the name of the person or institution and a summary of the changes. No approval step follows.</li>
+</ul>
+<p>Commercial use, use of Rohy or its code inside another product, platform or service, distribution of modified copies and rebranding each need prior written permission from the licensor. Both full texts follow.</p>
+</aside>
+`;
+        queue('docs/license.html', {
             depth: 1,
-            title: titleFor('License'),
-            description: 'The Carm Research License v1.4, the licence Rohy is released under.',
+            path: 'docs/license.html',
+            trail: [DOCS_CRUMB],
+            title: `Rohy licence: ${LICENSE_NAME} and Rohy Additional Permission`,
+            description: `Rohy is released under the ${LICENSE_NAME} with the Rohy Additional Permission. `
+                + LICENSE_SUMMARY,
+            name: 'License',
             current: 'docs',
             eyebrow: 'Documentation',
             headline: 'License',
-            lead: 'The Carm Research License v1.4, the licence Rohy is released under.',
+            lead: `The ${LICENSE_NAME}, followed by the Rohy Additional Permission that applies to Rohy.`,
+            subnav: subnavHtml(sections),
             sidebar: sidebarFor('license', 'docs'),
-            body: `<pre><code>${escapeHtml(text.trimEnd())}</code></pre>`,
-        }));
+            body: plain + body,
+        });
+    }
+
+    // Titles and descriptions must be unique across the site for search. A
+    // repeated title gains its folder; an empty, short or repeated description
+    // gains the page name and, if still shared, its source path.
+    const countBy = (key) => queued.reduce((m, q) => m.set(q.spec[key], (m.get(q.spec[key]) || 0) + 1), new Map());
+    const titleCounts = countBy('title');
+    for (const q of queued) {
+        if (titleCounts.get(q.spec.title) > 1) {
+            q.spec.title = `${q.spec.name} (${dirname(q.outPath).replace(/^docs\/?/, '') || 'docs'}) · Rohy docs`;
+        }
+    }
+    for (const q of queued) {
+        if (q.spec.description.length < 50) {
+            const lead = q.spec.description ? ` ${q.spec.description}` : '';
+            q.spec.description = `${q.spec.name}: Rohy virtual patient simulator documentation.${lead}`;
+        }
+    }
+    const descCounts = countBy('description');
+    for (const q of queued) {
+        if (descCounts.get(q.spec.description) > 1) {
+            q.spec.description = `${q.spec.name}. ${q.spec.description}`;
+        }
+    }
+    const descCounts2 = countBy('description');
+    for (const q of queued) {
+        if (descCounts2.get(q.spec.description) > 1) {
+            q.spec.description = `${q.spec.description} (${q.outPath.replace(/\.html$/, '.md')})`;
+        }
+    }
+    for (const q of [...queued].sort((a, b) => a.outPath.localeCompare(b.outPath, 'en'))) {
+        const { name: _name, ...spec } = q.spec;
+        write(q.outPath, shell(spec));
     }
 
     for (const img of copiedImages.sort((a, b) => a.dest.localeCompare(b.dest, 'en'))) {

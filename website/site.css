@@ -282,6 +282,26 @@ section.band {
 .single p.lead { margin-bottom: 24px; }
 .single p { font-size: 17px; line-height: 1.65; margin-bottom: 14px; }
 
+/* ── FAQ (index) ─────────────────────────────────────────── */
+.faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elev);
+    margin-bottom: 12px;
+}
+.faq-item > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 17px;
+}
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary::after { content: "+"; float: right; color: var(--cyan); }
+.faq-item[open] > summary::after { content: "−"; }
+.faq-item > p { padding: 0 20px 16px; margin: 0; color: var(--text-dim); }
+.faq-item a { color: var(--cyan); }
+
 /* ── Card grids (rooms index, what's-new) ──────────────────── */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .cards.two { grid-template-columns: repeat(2, 1fr); }
