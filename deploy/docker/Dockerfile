@@ -261,12 +261,19 @@ RUN mkdir -p /opt/rohy/public/uploads && chown -R node:node /opt/rohy/public
 RUN mkdir -p /var/lib/rohy-plugin-library/pathology \
  && chown -R node:node /var/lib/rohy-plugin-library
 
+# The PACS/Pathology starter content (`npm run setup:content`, ~780 MB). It is
+# downloaded after install, not baked in, and both the installer and the
+# server read ROHY_STARTER_CONTENT_DIR (set below). Before this it landed in
+# /opt/rohy/server/plugin-content, the container's own layer, so every image
+# upgrade threw it away. Node-owned for the same reason as the dirs above.
+RUN mkdir -p /var/lib/rohy-content && chown node:node /var/lib/rohy-content
+
 # Persistent state lives in volumes so `docker compose down && up` doesn't
 # wipe the DB, force a 330 MB Kokoro re-download, or drop uploaded images
 # and imported slides. The generated JWT secret has its own volume
 # (/var/lib/rohy-secrets, see entrypoint.sh): a database backup or a `docker
 # cp` of the DB volume must not carry the signing key with it.
-VOLUME ["/var/lib/rohy", "/var/lib/rohy-secrets", "/var/cache/rohy-hf", "/opt/rohy/public/uploads", "/var/lib/rohy-plugin-library"]
+VOLUME ["/var/lib/rohy", "/var/lib/rohy-secrets", "/var/cache/rohy-hf", "/opt/rohy/public/uploads", "/var/lib/rohy-plugin-library", "/var/lib/rohy-content"]
 
 # ROHY_TRUST_PROXY=uniquelocal, not loopback: Caddy is a separate container,
 # so its requests arrive from a private bridge address (172.x / 10.x), never
@@ -287,6 +294,7 @@ ENV NODE_ENV=production \
     ROHY_DB=/var/lib/rohy/database.sqlite \
     ROHY_SECRETS_DIR=/var/lib/rohy-secrets \
     ROHY_PLUGIN_LIBRARY_DIRS=pathology=/var/lib/rohy-plugin-library/pathology \
+    ROHY_STARTER_CONTENT_DIR=/var/lib/rohy-content \
     TRANSFORMERS_CACHE=/var/cache/rohy-hf \
     ROHY_TRUST_PROXY=uniquelocal
 

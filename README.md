@@ -1,10 +1,44 @@
-# Rohy
+# Rohy: AI virtual patient simulator for clinical education
+
+**Rohy is a self-hosted AI virtual patient simulator for clinical education.** Learners talk to AI patients by text or voice, take a history, examine, order and read labs and imaging, interpret ECGs and pathology slides, give treatment and watch a live monitor respond; educators author the cases and review every step afterwards.
+
+[Quick start](#quick-start) · [Installation guide](docs/INSTALL.md) · [Documentation](docs/index.md) · [Product guide](docs/product/index.md) · [Releases](https://github.com/mohsaqr/rohySimulator/releases)
+
+**What it is for**
+
+- **Learners** in medicine and the other health professions practise clinical encounters end to end: history, examination, investigations, treatment, communication with a nurse, consultant or relative, and a debrief.
+- **Educators** author cases and scenarios, organize courses, cohorts and lessons, and review what each learner did, in order and in context.
+- **Researchers** study clinical reasoning with learning analytics: action sequences, transition networks, patterns and clusters, with optional in-browser emotion and gaze estimates.
+
+## Quick start
+
+Run the published image with Docker (Compose v2), no clone or build. In an empty folder:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/mohsaqr/rohySimulator/main/deploy/docker/compose.image.yml
+curl -fsSLO https://raw.githubusercontent.com/mohsaqr/rohySimulator/main/deploy/docker/Caddyfile
+cat > .env <<EOF
+ROHY_HOSTNAME=localhost
+ROHY_ADMIN_USERNAME=admin
+ROHY_ADMIN_PASSWORD=Rohy-$(openssl rand -hex 12)-Aa1
+EOF
+docker compose -f compose.image.yml up -d
+grep ROHY_ADMIN_PASSWORD .env        # your first admin password
+```
+
+1. Open **https://localhost/rohy/** (accept the browser's warning about Caddy's local certificate) and log in as `admin` with that password. The account is created on the first boot only.
+2. In the **Platform setup** wizard, complete the **AI engine** step: choose an LLM provider (OpenAI, Anthropic, OpenRouter, Groq, Together AI, Azure OpenAI, LM Studio, Ollama or any OpenAI-compatible server), a model and a key. **Until then the patients cannot talk.**
+3. For the PACS and Pathology rooms, install the imaging content (about 780 MB): `docker compose -f compose.image.yml exec rohy npm run setup:content`, then `docker compose -f compose.image.yml restart rohy`.
+
+Other paths (a single machine without Docker, Linux with systemd, building from source, air-gapped sites) and troubleshooting are in the [installation guide](docs/INSTALL.md).
+
+## About Rohy
 
 Rohy is an AI-enabled virtual patient simulation platform. It combines conversational virtual patients, physiologically dynamic monitoring, structured examination, laboratory and imaging workflows, therapeutic interventions, multi-agent clinical interactions, post-case debriefing, and learning analytics within a single environment. The emphasis throughout is on preserving the sequence and context of learner actions.
 
 A case unfolds as a continuous encounter: the learner takes a history, examines the patient, orders and interprets investigations, administers treatment, monitors the response, and communicates with other clinical roles. Session records connect these actions to their timing, room, case and learner context, supporting review of how the encounter developed.
 
-[Product guide](docs/product/index.md) · [Installation](docs/INSTALL.md) · [Documentation](docs/index.md) · [Releases](https://github.com/mohsaqr/rohySimulator/releases) · [CI](https://github.com/mohsaqr/rohySimulator/actions/workflows/ci.yml)
+[CI status](https://github.com/mohsaqr/rohySimulator/actions/workflows/ci.yml)
 
 ## What Rohy brings together
 
@@ -131,7 +165,8 @@ Choose the path that matches the target environment:
 | Classroom or single-machine installation | [Local installer](deploy/local-install.sh) and [installation guide](docs/INSTALL.md). |
 | Linux service with systemd and a reverse proxy | [Bootstrap installer](deploy/bootstrap.sh), then [deployment guide](docs/DEPLOY.md). |
 | Docker built from this checkout | [Compose configuration](deploy/docker/compose.yml) and the example below. |
-| Published container image or offline bundle | [Tagged release assets](https://github.com/mohsaqr/rohySimulator/releases), [Docker build/deployment reference](deploy/docker/Dockerfile), and [installation guide](docs/INSTALL.md). |
+| Published container image | [Quick start](#quick-start) and [`compose.image.yml`](deploy/docker/compose.image.yml). |
+| Offline (air-gapped) bundle | [Tagged release assets](https://github.com/mohsaqr/rohySimulator/releases) and the [installation guide](docs/INSTALL.md#air-gapped-target). |
 | Updating or restoring an existing installation | [Update guide](docs/UPDATING.md). |
 
 For a **Docker source build**, run from the Rohy checkout with Docker Compose installed:
@@ -143,9 +178,9 @@ docker compose --env-file deploy/docker/.env -p rohy \
   -f deploy/docker/compose.yml up -d --build
 ```
 
-This builds the local `rohy:latest` image. The stack includes Caddy and four named volumes: the database, uploads, the model cache and the pathology slide library. The app is served at `https://<ROHY_HOSTNAME>/rohy/`. The container's configuration comes from Compose (`deploy/docker/.env` and the `environment:` list in `compose.yml`); `server/.env` is not copied into the image. Its default TLS configuration uses Caddy's internal certificate authority; public HTTPS configuration is described in the [Caddyfile](deploy/docker/Caddyfile) and [deployment guide](docs/DEPLOY.md). Private Bedside repository access during a Docker build uses the build secret described in the [Dockerfile](deploy/docker/Dockerfile).
+This builds the local `rohy:latest` image. The stack includes Caddy and named volumes for the database, the generated JWT secret, the model cache, uploads, the pathology slide library and the imaging content. The app is served at `https://<ROHY_HOSTNAME>/rohy/`. The container's configuration comes from Compose (`deploy/docker/.env` and the `environment:` list in `compose.yml`); `server/.env` is not copied into the image. Its default TLS configuration uses Caddy's internal certificate authority; public HTTPS configuration is described in the [Caddyfile](deploy/docker/Caddyfile) and [deployment guide](docs/DEPLOY.md). Private Bedside repository access during a Docker build uses the build secret described in the [Dockerfile](deploy/docker/Dockerfile).
 
-When deploying a published image, pin the release you intend to run and configure the service to use that image. The version in [`package.json`](package.json) describes this checkout; it can differ from a published release or a running deployment. Use the [changelog](CHANGELOG.md) for source changes and `/api/health` for the running instance's version.
+To run a published image instead, use [`compose.image.yml`](deploy/docker/compose.image.yml), which is the same stack without the build; set `ROHY_IMAGE_TAG` in `.env` to pin a release rather than following `latest`. The version in [`package.json`](package.json) describes this checkout; it can differ from a published release or a running deployment. Use the [changelog](CHANGELOG.md) for source changes and `/api/health` for the running instance's version.
 
 ## Development and testing
 

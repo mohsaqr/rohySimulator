@@ -49,6 +49,8 @@
 #   1. Detect distro + install package prereqs (apt | dnf | brew).
 #   2. Create persistent dirs + chown them to ROHY_USER.
 #   3. (--with-dynajs) Clone + build dynajs sibling if missing.
+#      Then install the pinned 3D patient-room sibling (../3D) if missing;
+#      `npm run build` refuses to bundle without it.
 #   4. (unless --skip-build) `npm install && npm run build` for rohy.
 #   5. (unless --no-piper) Install Piper venv. Failure is loud, not silent.
 #   6. (--prewarm-kokoro) Download Kokoro model into ROHY_HF_CACHE now.
@@ -86,7 +88,7 @@ for arg in "$@"; do
         --frontend-url)        printf 'use --frontend-url=URL (with =), not space\n' >&2; exit 2 ;;
         --dry-run)             DRY_RUN=1 ;;
         --help|-h)
-            sed -n '2,55p' "$0" | sed 's/^# \?//'
+            sed -n '2,62p' "$0" | sed 's/^# \?//'
             exit 0 ;;
         *)
             printf 'unknown arg: %s (use --help)\n' "$arg" >&2
@@ -217,6 +219,22 @@ case "$PKG_MGR" in
         ;;
 esac
 
+# Debian bookworm and Ubuntu 24.04 ship Node 18 in their default apt
+# repositories, and Vite 7 declares engines "^20.19.0 || >=22.12.0". Without
+# this check the install "succeeds" and the build dies later with an error
+# that never names the Node version.
+if command -v node >/dev/null 2>&1 \
+    && node -e "const [a, b] = process.versions.node.split('.').map(Number); process.exit(a >= 23 || (a === 22 && b >= 12) || (a === 20 && b >= 19) ? 0 : 1)"; then
+    printf '  ✓ node %s\n' "$(node --version)"
+elif (( DRY_RUN )); then
+    printf '  [dry-run] node 20.19+ or 22.12+ is required; found %s\n' "$(node --version 2>/dev/null || echo none)"
+else
+    printf '  ! node %s is too old or missing: rohy needs 20.19+ or 22.12+ (22 recommended).\n' "$(node --version 2>/dev/null || echo '(none)')" >&2
+    printf '  ! The distro package is usually Node 18. Install Node 22 from NodeSource, then re-run:\n' >&2
+    printf '      curl -fsSL https://deb.nodesource.com/setup_22.x | sudo bash - && sudo apt-get install -y nodejs\n' >&2
+    exit 1
+fi
+
 # -- 2. dirs --------------------------------------------------------------
 printf '\n[2/10] persistent dirs\n'
 for d in "$ROHY_DATA_DIR" "$ROHY_HF_CACHE" "$(dirname "$ROHY_ENV_FILE")"; do
@@ -290,6 +308,22 @@ else
     fi
 fi
 
+# -- 3b. 3D patient-room sibling -----------------------------------------
+# package.json declares rohy-3d-patient-room as file:../3D and the build's
+# prebuild gate (verify:room3d) refuses to bundle without the pinned release,
+# so this is not optional the way --with-dynajs is. The helper is idempotent:
+# the pinned version already in place is a no-op, anything else at the path is
+# reported and left alone.
+ROOM3D_DIR="$(cd "$REPO_SRC/.." && pwd)/3D"
+if [[ -f "$REPO_SRC/package.json" ]] && grep -q '"rohy-3d-patient-room": "file:' "$REPO_SRC/package.json" 2>/dev/null; then
+    printf '\n[3b/10] 3D patient-room sibling (%s)\n' "$ROOM3D_DIR"
+    if ! run sudo -u "$ROHY_USER" bash "$REPO_SRC/scripts/clone-room3d.sh" "$ROOM3D_DIR"; then
+        printf '  ! could not install the 3D sibling at %s (see the message above).\n' "$ROOM3D_DIR" >&2
+        printf '  ! For a private mirror, export ROOM3D_GIT_TOKEN and re-run with sudo -E.\n' >&2
+        exit 1
+    fi
+fi
+
 # -- 4. rohy npm install + build -----------------------------------------
 if (( DO_BUILD )); then
     printf '\n[4/10] rohy npm install + build\n'
@@ -314,7 +348,16 @@ if (( DO_BUILD )); then
             printf '  ! Common causes: no curl on PATH, no internet, upstream URL gone.\n' >&2
         fi
     fi
-    run sudo -u "$ROHY_USER" bash -c "cd '$REPO_SRC' && npm run build"
+    if [[ "$DO_PROXY" == "none" ]]; then
+        # `npm run build` bakes in the /rohy/ base path, which only works
+        # behind a proxy that strips it (the nginx/Caddy configs this script
+        # installs do). With no proxy the browser reaches Express directly,
+        # and Express serves the SPA and /api from the root: build for the
+        # root, after the same gates and docs site `npm run build` runs.
+        run sudo -u "$ROHY_USER" bash -c "cd '$REPO_SRC' && npm run prebuild && { npm run docs:build || echo '[build] docs:build failed — continuing without the docs site'; } && npm run build:e2e"
+    else
+        run sudo -u "$ROHY_USER" bash -c "cd '$REPO_SRC' && npm run build"
+    fi
 else
     printf '\n[4/10] rohy npm install + build — SKIPPED (--skip-build)\n'
 fi
@@ -504,7 +547,7 @@ case "$DO_PROXY" in
         ;;
     none)
         printf '\n[9/10] reverse proxy — SKIPPED (--reverse-proxy=none)\n'
-        printf '  rohy will listen directly on :%s — set TLS_CERT_PATH/TLS_KEY_PATH if you want HTTPS.\n' "$ROHY_PORT"
+        printf '  rohy will listen directly on :%s and serve the app from / (no /rohy/ prefix) — set TLS_CERT_PATH/TLS_KEY_PATH if you want HTTPS.\n' "$ROHY_PORT"
         ;;
 esac
 

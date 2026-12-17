@@ -341,3 +341,103 @@ jobs:
         run: |
           docker stop rohy-ci 2>/dev/null || true
           docker rm rohy-ci 2>/dev/null || true
+
+  # The no-build quick start (README.md, docs/INSTALL.md): pull the PUBLISHED
+  # image and start it with deploy/docker/compose.image.yml + Caddy, the way an
+  # operator does. The job above proves the Dockerfile builds; this one proves
+  # the documented commands work against what `latest` actually points at.
+  # Regression lock: docs/INSTALL.md used to tell operators to `sed` compose.yml's
+  # `build:` line into `image:`, which left context/dockerfile/args behind and
+  # produced YAML Compose rejects — nothing ever ran that path.
+  published-image-compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: deploy/docker
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      # The same .env the quick start writes: a hostname and a first admin
+      # whose password is generated, never a well-known one.
+      - name: Write .env as the quick start does
+        run: |
+          ROHY_CI_ADMIN_PASSWORD="Rohy-$(openssl rand -hex 12)-Aa1"
+          echo "::add-mask::$ROHY_CI_ADMIN_PASSWORD"
+          echo "ROHY_CI_ADMIN_PASSWORD=$ROHY_CI_ADMIN_PASSWORD" >> "$GITHUB_ENV"
+          printf '%s\n' \
+            'ROHY_HOSTNAME=localhost' \
+            'ROHY_ADMIN_USERNAME=admin' \
+            "ROHY_ADMIN_PASSWORD=$ROHY_CI_ADMIN_PASSWORD" > .env
+
+      - name: Compose accepts the file
+        run: docker compose -f compose.image.yml config --quiet
+
+      - name: Pull the published image and start the stack
+        run: |
+          docker compose -f compose.image.yml pull
+          docker compose -f compose.image.yml up -d --wait --wait-timeout 240
+
+      - name: Health through Caddy (https://localhost/rohy/api/health)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsSk https://localhost/rohy/api/health > /dev/null; then
+              echo "healthy after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "rohy did not answer through Caddy within 60s"
+          exit 1
+
+      - name: Provisioned admin can log in through Caddy
+        run: |
+          body=$(jq -nc --arg p "$ROHY_CI_ADMIN_PASSWORD" '{username:"admin",password:$p}')
+          code=$(curl -sk -o /tmp/login.json -w '%{http_code}' \
+            -H 'Content-Type: application/json' -d "$body" \
+            https://localhost/rohy/api/auth/login)
+          if [ "$code" != "200" ]; then
+            echo "admin login returned $code: $(cat /tmp/login.json)"
+            exit 1
+          fi
+          echo "provisioned admin logged in"
+
+      # The documented Docker content command, with the 35 MB pathology
+      # archive only (the PACS archive is ~740 MB).
+      - name: setup:content runs inside the container
+        run: |
+          docker compose -f compose.image.yml exec -T rohy npm run setup:content -- --only pathology
+          version=$(curl -fsSk https://localhost/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
+          if [ -z "$version" ]; then
+            echo "pathology content is not reported as installed"
+            curl -sk https://localhost/rohy/api/health/plugins
+            exit 1
+          fi
+          echo "pathology content installed: $version"
+
+      # Images that set ROHY_STARTER_CONTENT_DIR keep the content on the
+      # rohy-content volume, so replacing the container must not lose it.
+      # Older images install into the container layer; say so and skip.
+      - name: Content survives replacing the container
+        run: |
+          dir=$(docker compose -f compose.image.yml exec -T rohy printenv ROHY_STARTER_CONTENT_DIR || true)
+          if [ -z "$dir" ]; then
+            echo "::notice::this image predates ROHY_STARTER_CONTENT_DIR; content lives in the container layer"
+            exit 0
+          fi
+          docker compose -f compose.image.yml up -d --force-recreate --wait --wait-timeout 240 rohy
+          version=$(curl -fsSk https://localhost/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
+          if [ -z "$version" ]; then
+            echo "pathology content was lost when the container was replaced"
+            exit 1
+          fi
+          echo "content survived: $version"
+
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose -f compose.image.yml logs --tail 200
+
+      - name: Tear down
+        if: always()
+        run: docker compose -f compose.image.yml down -v || true

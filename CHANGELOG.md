@@ -11,6 +11,20 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.14] — 2026-12-18
+
+### Fixed
+- **Every documented install path works again.** The "Docker pull" instructions edited `compose.yml` with `sed` and
+  left an invalid file; a standalone `deploy/docker/compose.image.yml` now runs the published image, and a new
+  five-minute **Quick start** opens `docs/INSTALL.md` and the README.
+- `deploy/local-install.sh` and `deploy/bootstrap.sh` fetch the `../3D` sibling, which the build refuses to run
+  without. `local-install.sh` also writes `server/.env` (the server never read the root `.env` it wrote), builds for
+  the root path it serves, honours `--host`, and checks the Node version.
+- Imaging content installed in Docker now lives in a `rohy-content` volume (`ROHY_STARTER_CONTENT_DIR`) and survives
+  an image upgrade.
+- The systemd section listed flags `bootstrap.sh` does not have.
+- A new install-from-scratch CI job pulls the published image, starts it, signs in and installs content.
+
 ## [3.1.13] — 2026-12-17
 
 ### Changed

@@ -45,7 +45,13 @@ import { fileURLToPath } from 'node:url';
 import { installArchiveAtomically, sha256File } from './content-install-utils.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const DEST = join(ROOT, 'server', 'plugin-content');
+// The same override the server reads (server/routes/plugins-routes.js
+// starterRoot()). The Docker image sets it to a directory on a volume, so the
+// content survives replacing the container; without this the installer wrote
+// into the container's own layer and an image upgrade silently discarded it.
+const DEST = process.env.ROHY_STARTER_CONTENT_DIR
+    ? resolve(process.env.ROHY_STARTER_CONTENT_DIR)
+    : join(ROOT, 'server', 'plugin-content');
 const CACHE = join(ROOT, '.content-cache');
 const SOURCES = join(ROOT, 'scripts', 'content-sources.json');
 
@@ -222,7 +228,7 @@ for (const archive of archives) {
         fail(`${archive.plugin}: install failed — ${err.message}`);
     }
 
-    say(`  installed ${archive.files} files to server/plugin-content/${archive.plugin}/`);
+    say(`  installed ${archive.files} files to ${target}/`);
     installed++;
     if (source.kind === 'url' && !args.keep) unlinkSync(cached);
 }
@@ -230,4 +236,5 @@ for (const archive of archives) {
 console.log(`\nsetup-content: ${installed} installed, ${skipped} already present.`);
 if (installed > 0) {
     console.log('rohy serves these from disk when ROHY_PLUGIN_ORIGINS names no origin for the plugin.');
+    console.log('Restart rohy if it is already running: it remembers a missing content directory until restarted.');
 }
