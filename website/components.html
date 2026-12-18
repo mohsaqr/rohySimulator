@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rohy Components: Speech, Embodied Avatars, Gaze and Affect Sensing, and Learning Analytics</title>
+    <meta name="description" content="The components on which the Rohy virtual patient simulator is built: spoken interaction, embodied avatars, consent-based gaze and affect sensing in the browser, and learning analytics of clinical reasoning.">
+    <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/components.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="Rohy Components: Speech, Embodied Avatars, Gaze and Affect Sensing, and Learning Analytics">
+    <meta property="og:description" content="The components on which the Rohy virtual patient simulator is built: spoken interaction, embodied avatars, consent-based gaze and affect sensing in the browser, and learning analytics of clinical reasoning.">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/components.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rohy Components: Speech, Embodied Avatars, Gaze and Affect Sensing, and Learning Analytics">
+    <meta name="twitter:description" content="The components on which the Rohy virtual patient simulator is built: spoken interaction, embodied avatars, consent-based gaze and affect sensing in the browser, and learning analytics of clinical reasoning.">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/components.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/components.html","name":"Rohy Components: Speech, Embodied Avatars, Gaze and Affect Sensing, and Learning Analytics","description":"The components on which the Rohy virtual patient simulator is built: spoken interaction, embodied avatars, consent-based gaze and affect sensing in the browser, and learning analytics of clinical reasoning.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"The components on which the modules are built.","item":"https://mohsaqr.github.io/rohySimulator/components.html"}]}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- ── Fixed nav (identical on every page) ───────────────────── -->
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="index.html">
+            <span class="brand-dot"></span>
+            <span>rohy</span>
+        </a>
+        <nav class="nav-links" aria-label="Site">
+            <a href="index.html">Overview</a>
+            <a href="features.html">Features</a>
+            <a href="modules.html">Modules</a>
+            <a href="components.html" aria-current="page">Components</a>
+            <a href="rooms.html" class="optional">Rooms</a>
+            <a href="screenshots.html">Screenshots</a>
+            <a href="docs/index.html">Docs</a>
+            <a href="docs/INSTALL.html" class="optional">Install</a>
+            <a href="about.html">About</a>
+            <a class="nav-cta" href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub →</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- ── Hero ──────────────────────────────────────────────────── -->
+<section class="hero compact" id="top">
+    <div class="wrap hero-inner">
+        <span class="eyebrow accent">Components</span>
+        <h1>The components on which <span class="accent">the modules are built.</span></h1>
+        <p class="sub">Spoken interaction, embodied avatars, consent-based gaze and affect sensing, and learning analytics.</p>
+        <nav class="subnav" aria-label="On this page">
+            <span class="subnav-label">On this page</span>
+            <a href="#spoken-interaction">Spoken interaction</a>
+            <a href="#embodied-avatars">Embodied avatars</a>
+            <a href="#gaze-and-affect-sensing">Gaze and affect sensing</a>
+            <a href="#learning-analytics">Learning analytics</a>
+        </nav>
+    </div>
+</section>
+
+<!-- ── Rendered Markdown ─────────────────────────────────────── -->
+<section class="tight">
+    <div class="wrap">
+        <article class="md-body article-body">
+<p>The modules of Rohy, described on the <a href="modules.html">modules page</a>, are built on a small number of shared components. Speech and embodied avatars provide the communicative channel through which the patient and the other clinical roles are encountered. Gaze and affect sensing provide an optional record of the learner&#39;s attention and emotional state during the case, collected only with the learner&#39;s consent and only when started by the learner. Learning analytics transform the record of a session into representations of the reasoning process that can be reviewed by educators and studied by researchers. Each component is used across all modules, so that, for example, the gaze of a learner can be related to the monitor, the ECG or the patient within the same session.</p>
+<h2 id="spoken-interaction">Spoken interaction</h2>
+<p>Clinical communication is conducted predominantly in speech, and the reading of a written transcript differs from listening to a patient. Spoken interaction is therefore provided as an alternative to text for the patient and for the other clinical roles. Speech is recognised in the learner&#39;s browser, in the language of the case rather than the language of the interface, so that a case authored in German is conducted in German whatever the learner&#39;s interface settings. In the turn-based mode, each utterance is started and ended explicitly; in the hands-free mode, a turn is ended by a pause, the microphone is reopened after each reply, and the speaker can be interrupted, which allows conversation to proceed at a natural pace. In voice mode the written transcript is hidden by default, so that the learner listens rather than reads, although the full conversation is recorded in either case.</p>
+<p>Replies are synthesised as speech by voice engines hosted on the institution&#39;s server (Kokoro and Piper) or by cloud services (OpenAI and Google). A voice is assigned to each role, which allows the patient, the nurse, the consultant and a relative to be distinguished by voice as well as by content. A configured voice is used exactly as configured: when it cannot be produced, the failure is reported rather than replaced by a different voice. Every case can also be conducted in text, so that spoken interaction remains an addition and not a requirement.</p>
+<h2 id="embodied-avatars">Embodied avatars</h2>
+<p>The patient and the other roles are represented by animated three-dimensional heads, with lip movement synchronised to the synthesised speech. When the optional camera component is enabled, the gaze of the avatar is directed toward the learner, and during alarms toward the monitor. Embodiment provides a nonverbal presence in the encounter and allows the patient to be addressed as a person rather than as a text interface.</p>
+<figure class="shot"><img src="assets/room-3d.jpg" alt="Rohy embodied virtual patient beside the vital-signs monitor" loading="lazy"><figcaption><strong>An embodied patient.</strong> The patient is represented by an animated head that speaks the replies, beside the live monitor.</figcaption></figure>
+
+<h2 id="gaze-and-affect-sensing">Gaze and affect sensing</h2>
+<p>Gaze and affect sensing (the Oyon component) is optional, and no data are collected automatically. Sensing is enabled only after the learner has given explicit consent, and capture begins only when the learner starts it; it can be stopped by the learner at any time. Without consent, nothing is recorded. The component is intended exclusively for research and formative reflection, and may be used for research only when the researchers have obtained the required ethical approval and the permission of the participants. It is not intended for grading or for any consequential decision about a learner. The learner can withdraw consent at any time and can delete all sensing data stored under the learner&#39;s account without the involvement of staff; the erasure of other personal data is carried out by an administrator on request.</p>
+<div class="callout">
+
+<p><strong>Privacy by architecture.</strong> All inference from the camera is performed in the learner&#39;s browser. Raw camera frames and facial landmarks never leave the device, and raw frames are rejected by the server. Only aggregate observations over time windows (ten seconds by default) are retained, and only for sessions in which consent has been given.</p>
+</div>
+
+<p>For each window, the following are estimated: the distribution of eight facial expressions of emotion (anger, contempt, disgust, fear, happiness, neutrality, sadness and surprise), valence and arousal, attention and engagement, and the point of gaze on the screen. Gaze is related to areas of interest such as the patient&#39;s face, the conversation, the ECG trace and the vital signs, which allows the allocation of visual attention to be examined in relation to the clinical events of the case, for example where a learner was looking when an alarm was raised. Rough estimates of heart rate and breathing rate from the camera image require a separate consent; these are labelled as estimates for learning feedback only and not as physiological measurements. Each window carries a confidence value and the proportion of time in which no face was detected, so that unreliable windows can be excluded before conclusions are drawn.</p>
+<figure class="shot"><img src="assets/affect-analytics.jpg" alt="Rohy affect analytics with emotion co-occurrence map, emotion heat strip and valence-arousal plane" loading="lazy"><figcaption><strong>Affect analytics.</strong> The co-occurrence of eight facial expressions, their distribution over the course of a session, and the position of each window on the plane of valence and arousal.</figcaption></figure>
+
+<figure class="shot"><img src="assets/gaze-analytics.jpg" alt="Rohy gaze analytics with screen zones and gaze maps by screen" loading="lazy"><figcaption><strong>Gaze analytics.</strong> The share of gaze per screen zone, gaze centroids per time window, and separate gaze maps for the patient, examination, laboratory, radiology and debriefing screens.</figcaption></figure>
+
+<p>The aggregated observations are presented by learner, by case and by session, and can be compared between learners and groups.</p>
+<h2 id="learning-analytics">Learning analytics</h2>
+<p>Every action taken during a session is recorded as an event with its time, room, case and learner: questions asked, examinations performed, investigations ordered and viewed, treatments given, alarms raised and acknowledged, and movements between rooms. The record of a session is thereby a sequence of reasoning steps, which allows the process of clinical reasoning to be analysed and not only its outcome.</p>
+<p>Transition network analysis is used as the principal representation of this process. Events are first grouped into clinically meaningful states, among them communicating, examining, assessing, investigating, treating, monitoring and reflecting. A network is then constructed in which the nodes are these states and the edges are the transitions between them, weighted by their frequency. Weak edges are pruned so that the dominant course through a case is visible, centrality measures identify the states through which most paths pass, and state frequencies describe how often each state occurred. Networks can be built for a class, for a single learner or for a single session, which allows the course taken by an individual to be compared with that of the class and the point at which it diverged to be identified.</p>
+<figure class="shot"><img src="assets/tna-clusters.jpg" alt="Rohy learning analytics with transition networks and clusters of learners" loading="lazy"><figcaption><strong>Process analysis.</strong> Transition networks and clusters of learners describe the different courses taken through a case.</figcaption></figure>
+
+<p>Further views are provided for activity over time, frequent patterns, process maps, clusters of learners with similar sequences, attention, affect and gaze, and for comparison between sessions and groups. The analytics are descriptive: no automated assessment is performed and no grade is assigned, and a frequent transition is interpreted against the intended course of the case. Session data can be exported for analysis in external software.</p>
+        </article>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html">
+                    <span class="brand-dot"></span>
+                    <span>rohy</span>
+                </a>
+                <p>
+                    A virtual patient simulator for the learning and study of clinical reasoning.
+                    Conceptualized and developed by Mohammed Saqr and co-developed by Sonsoles
+                    López-Pernas, University of Eastern Finland.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <a href="index.html">Overview</a>
+                <a href="features.html">Features</a>
+                <a href="modules.html">Modules</a>
+                <a href="components.html">Components</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="screenshots.html">Screenshots</a>
+                <a href="whats-new.html">What's new</a>
+                <a href="help.html">Reference</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <a href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/blob/main/README.md" target="_blank" rel="noopener">README</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/releases" target="_blank" rel="noopener">Releases</a>
+                <a href="docs/license.html">License</a>
+            </div>
+            <div class="footer-col">
+                <h4>Docs</h4>
+                <a href="docs/index.html">Docs home</a>
+                <a href="docs/INSTALL.html">Install</a>
+                <a href="docs/DEPLOY.html">Deploy</a>
+                <a href="docs/UPDATING.html">Updating</a>
+                <a href="docs/trainee/index.html">Trainee guides</a>
+                <a href="docs/reference/index.html">Reference</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Mohammed Saqr · <a href="docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

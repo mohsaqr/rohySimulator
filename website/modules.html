@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rohy Modules: Scenarios, Patient Monitor, Laboratory, Imaging, ECG, Case Authoring and Courses</title>
+    <meta name="description" content="The modules of the Rohy virtual patient simulator: scenario timelines and clinical deterioration, the live patient monitor and treatment, laboratory, radiology and PACS, twelve-lead ECG, pathology, the case editor, courses and user management.">
+    <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/modules.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="Rohy Modules: Scenarios, Patient Monitor, Laboratory, Imaging, ECG, Case Authoring and Courses">
+    <meta property="og:description" content="The modules of the Rohy virtual patient simulator: scenario timelines and clinical deterioration, the live patient monitor and treatment, laboratory, radiology and PACS, twelve-lead ECG, pathology, the case editor, courses and user management.">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/modules.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rohy Modules: Scenarios, Patient Monitor, Laboratory, Imaging, ECG, Case Authoring and Courses">
+    <meta name="twitter:description" content="The modules of the Rohy virtual patient simulator: scenario timelines and clinical deterioration, the live patient monitor and treatment, laboratory, radiology and PACS, twelve-lead ECG, pathology, the case editor, courses and user management.">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/modules.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/modules.html","name":"Rohy Modules: Scenarios, Patient Monitor, Laboratory, Imaging, ECG, Case Authoring and Courses","description":"The modules of the Rohy virtual patient simulator: scenario timelines and clinical deterioration, the live patient monitor and treatment, laboratory, radiology and PACS, twelve-lead ECG, pathology, the case editor, courses and user management.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"The modules of the simulator.","item":"https://mohsaqr.github.io/rohySimulator/modules.html"}]}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- ── Fixed nav (identical on every page) ───────────────────── -->
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="index.html">
+            <span class="brand-dot"></span>
+            <span>rohy</span>
+        </a>
+        <nav class="nav-links" aria-label="Site">
+            <a href="index.html">Overview</a>
+            <a href="features.html">Features</a>
+            <a href="modules.html" aria-current="page">Modules</a>
+            <a href="components.html">Components</a>
+            <a href="rooms.html" class="optional">Rooms</a>
+            <a href="screenshots.html">Screenshots</a>
+            <a href="docs/index.html">Docs</a>
+            <a href="docs/INSTALL.html" class="optional">Install</a>
+            <a href="about.html">About</a>
+            <a class="nav-cta" href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub →</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- ── Hero ──────────────────────────────────────────────────── -->
+<section class="hero compact" id="top">
+    <div class="wrap hero-inner">
+        <span class="eyebrow accent">Modules</span>
+        <h1>The modules of <span class="accent">the simulator.</span></h1>
+        <p class="sub">Scenarios and clinical deterioration, the patient monitor and treatment, laboratory, radiology and PACS, electrocardiography, pathology, the case editor, courses and user management.</p>
+        <nav class="subnav" aria-label="On this page">
+            <span class="subnav-label">On this page</span>
+            <a href="#scenarios-and-clinical-deterioration">Scenarios and clinical deterioration</a>
+            <a href="#the-live-patient-monitor-and-treatment">The live patient monitor and treatment</a>
+            <a href="#laboratory">Laboratory</a>
+            <a href="#radiology-and-the-pacs-workstation">Radiology and the PACS workstation</a>
+            <a href="#twelve-lead-electrocardiography">Twelve-lead electrocardiography</a>
+            <a href="#pathology">Pathology</a>
+            <a href="#the-case-editor">The case editor</a>
+            <a href="#courses-and-questionnaires">Courses and questionnaires</a>
+            <a href="#classes-and-user-management">Classes and user management</a>
+        </nav>
+    </div>
+</section>
+
+<!-- ── Rendered Markdown ─────────────────────────────────────── -->
+<section class="tight">
+    <div class="wrap">
+        <article class="md-body article-body">
+<p>Rohy is composed of modules, each of which represents one part of clinical work or of its teaching. The clinical modules (the scenario engine, the patient monitor, treatment, laboratory, radiology, electrocardiography and pathology) constitute the simulated encounter. The educational modules (the case editor, courses and questionnaires, classes and user management) allow encounters to be authored, sequenced within a curriculum and delivered to cohorts of learners. The components on which these modules are built, namely speech, embodied avatars, gaze and affect sensing, and learning analytics, are described on the <a href="components.html">components page</a>.</p>
+<h2 id="scenarios-and-clinical-deterioration">Scenarios and clinical deterioration</h2>
+<p>A scenario is the predefined course of a patient&#39;s condition over the duration of a case. It is the module through which time, deterioration and the consequences of management are introduced into the simulation, and it therefore determines whether a case trains the recognition of a diagnosis alone or the management of a patient whose condition changes.</p>
+<p>A scenario is defined as a timeline of keyframes, each of which specifies the state of the patient at a given time: the target vital signs (heart rate, systolic and diastolic blood pressure, oxygen saturation, respiratory rate, temperature and end-tidal carbon dioxide), electrocardiographic conditions (ST-segment elevation, premature ventricular contractions, QRS widening, T-wave inversion and signal noise) and, where required, a change of cardiac rhythm. Between keyframes the vital signs are interpolated, so that the patient passes gradually from one clinical state to the next rather than in discrete steps. A sinus tachycardia may thus be made to progress over minutes to hypotension and hypoxia, or a stable rhythm to ventricular fibrillation at a defined point in the case.</p>
+<p>Sixteen templates are provided as starting points: septic shock progression, STEMI progression to cardiogenic shock, hypertensive crisis, progressive respiratory failure, post-resuscitation recovery, anaphylactic shock, diabetic ketoacidosis, acute ischaemic stroke, pulmonary embolism, upper gastrointestinal bleeding, COPD exacerbation, severe hypoglycaemia, complete heart block, atrial fibrillation with rapid ventricular response, opioid overdose and acute decompensated heart failure. A template seeds the timeline, after which every keyframe can be edited, and scenarios written by educators can be shared for reuse within the institution.</p>
+<p>The state of the patient at any moment is computed as the scenario timeline combined with the effects of the treatments given. Without appropriate management the patient follows the deterioration that has been authored; treatment modifies the trajectory, and its effect develops and decays over time. Values can also be set manually during a running case, and a manually set value is held against the timeline, which allows an instructor to introduce a complication or to stabilise a patient in response to the learner&#39;s performance.</p>
+<p>Several alternative evolutions can be defined for the same patient. They never start automatically: the instructor selects one during the case, or switches to it while the case is running, which allows one case to diverge according to the learner&#39;s management or to the teaching objective. During a running case the scenario can also be moved to any keyframe, paused or reset, and any vital sign can be changed gradually over a chosen period, so that a deterioration is introduced at a pace that resembles clinical reality.</p>
+<p>The labels of keyframes are visible to learners, and neutral labels (a time or an observable event) are recommended so that the course of the illness is inferred rather than announced.</p>
+<figure class="shot"><img src="assets/screenshots/sim-scenarios.webp" alt="Rohy simulator controls with the scenario of an acute chest pain case: keyframes at 0, 10 and 20 minutes labelled initial presentation, worsening with premature ventricular contractions, and deterioration, beside the live monitor" loading="lazy"><figcaption><strong>A scenario during a running case.</strong> The keyframes of an acute chest pain scenario (initial presentation, worsening with premature ventricular contractions, deterioration) are shown beside the live monitor, from which the instructor can move, pause or reset the course of the case or select another scenario.</figcaption></figure>
+
+<figure class="shot"><img src="assets/screenshots/case-scenario.webp" alt="Rohy case editor, Scenario step, with the scenario repository, quick templates, alternative evolutions and the timeline preview" loading="lazy"><figcaption><strong>Authoring a scenario.</strong> In the case editor a scenario is chosen from the repository or a template, alternative evolutions are added, and the resulting timeline is previewed.</figcaption></figure>
+
+<h2 id="the-live-patient-monitor-and-treatment">The live patient monitor and treatment</h2>
+<p>The monitor provides the continuous observation of the patient that is available at the bedside: heart rate with an electrocardiographic trace, blood pressure, oxygen saturation, respiratory rate, temperature and end-tidal carbon dioxide. The displayed rhythm, including sinus rhythm, atrial fibrillation, ventricular rhythms and asystole, is generated from the current rate and the rhythm set by the scenario. When a value crosses its limit an alarm is raised and remains active for as long as the value is abnormal. Alarms can be acknowledged or silenced, but silencing does not change the patient&#39;s condition. The times at which alarms are raised and acknowledged are recorded, which allows the recognition of, and response to, deterioration to be reviewed after the case.</p>
+<p>Treatments are ordered with a dose, a route and a frequency, and are then administered and, where appropriate, stopped. Orders are checked against the patient: possible contraindications are reported with their reason, and high-alert medications are flagged for verification of dose and route, while the decision to proceed is left to the learner. The contribution of each active treatment to the vital signs is displayed beside the monitor, which allows the effect of a single drug to be distinguished from that of the others and from the underlying course of the scenario.</p>
+<h2 id="laboratory">Laboratory</h2>
+<p>The laboratory module reproduces the ordering and reporting of laboratory investigations. A catalogue of 196 tests in 32 groups is provided, ranging from haematology, biochemistry, blood gases and cardiac markers to endocrine, toxicology, drug levels, cerebrospinal fluid and other body fluids, with reference ranges specific to sex where these differ. The results of each case are set by its author, and tests for which no result has been authored return values within the reference range.</p>
+<figure class="shot"><img src="assets/laboratory.jpg" alt="Rohy laboratory module with test catalogue, report and worklist" loading="lazy"><figcaption><strong>The laboratory.</strong> Investigations are selected from the catalogue, and results are returned as reports after the turnaround time of each test.</figcaption></figure>
+
+<p>Each test is assigned a turnaround time, so that results become available while the case continues and must be awaited, sought and acted upon as in clinical practice. Orders are tracked as pending, ready and viewed, and the opening of a result is recorded. The selection of investigations, their timing and whether the results were read are therefore part of the session record. Immediate results can be enabled for a case when the time dimension is not the object of teaching.</p>
+<h2 id="radiology-and-the-pacs-workstation">Radiology and the PACS workstation</h2>
+<p>Imaging is ordered in the radiology module and read in a separate picture archiving and communication system (PACS) workstation, which reproduces the division between the ordering of a study and the reading of its images in hospital practice. Images are released after the turnaround of the study.</p>
+<figure class="shot"><img src="assets/radiology-pacs.jpg" alt="Rohy PACS workstation with a DICOM study" loading="lazy"><figcaption><strong>The PACS workstation.</strong> A DICOM study is displayed for reading, with series navigation, windowing and measurement.</figcaption></figure>
+
+<p>Studies in the DICOM format are presented with their series, in layouts of one to four panes. Stacks of images can be scrolled or played as cine loops, and the proportion of slices reviewed is recorded. Window width and level can be adjusted directly or selected from presets: on computed tomography these are defined in Hounsfield units for lung, mediastinum, abdomen, liver, bone, brain, stroke, subdural and angiographic windows, and on modalities without an absolute scale they are defined relative to the stored window. Distances are measured in millimetres when the pixel spacing is declared, and circular regions return the mean and standard deviation of the values within them. Display adjustments do not alter the stored values, so measurements always refer to the acquired data. A report is written as findings and impression, and the numbers of series opened, images reviewed and measurements taken are attached to it as a record of the reading. The expected findings of the case are withheld by the server and are not available to the learner.</p>
+<h2 id="twelve-lead-electrocardiography">Twelve-lead electrocardiography</h2>
+<p>The electrocardiography module is a reading workstation for a fixed twelve-lead recording, distinct from the live rhythm on the monitor. The recording is displayed on calibrated paper in the conventional layout of three rows of four leads with a rhythm strip, each row preceded by a calibration pulse of 1 mV. Gain (5, 10 or 20 mm/mV) and paper speed (12.5, 25 or 50 mm/s) can be changed, and the signal can be viewed unfiltered, in the diagnostic band of 0.05 to 150 Hz, in the monitoring band of 0.5 to 40 Hz, or with a mains notch filter. The effect of monitoring filters on the ST segment and on R-wave amplitude can therefore be demonstrated on the same recording.</p>
+<figure class="shot"><img src="assets/ecg-workstation.jpg" alt="Rohy twelve-lead ECG workstation with calibrated paper and calipers" loading="lazy"><figcaption><strong>The ECG workstation.</strong> The recording is read on calibrated paper, measured with calipers and interpreted in a structured sequence.</figcaption></figure>
+
+<p>A lead map relates each lead to the position of its electrode and to the myocardial territory it represents (lateral, inferior, septal, anterior), which supports the reasoning on contiguous leads. Calipers measure intervals, amplitudes and rate; each measurement is kept with the lead, gain, speed and filter under which it was taken, and named intervals are compared with conventional adult ranges. When both a QT interval and an RR interval have been measured, the corrected QT is calculated by the Bazett and Fridericia formulae. The interpretation is recorded in a systematic sequence of rate, rhythm, axis, intervals and morphology, followed by a free-text statement. No score is displayed and the expected findings are withheld, so that the reading is carried into the debriefing for discussion.</p>
+<h2 id="pathology">Pathology</h2>
+<p>The pathology module presents whole-slide microscopy and photographs of gross specimens, with magnification, calibrated measurement, annotation and bookmarked fields of view, and a report. A library of de-identified cardiac pathology slides and imaging studies is available for installation.</p>
+<figure class="shot"><img src="assets/pathology-slide.jpg" alt="Rohy whole-slide pathology viewer" loading="lazy"><figcaption><strong>Digital pathology.</strong> A whole-slide image examined at increasing magnification.</figcaption></figure>
+
+<h2 id="the-case-editor">The case editor</h2>
+<p>Cases are authored in a structured editor of fourteen steps: demographics and case language; avatar and voice; the patient&#39;s story and the instructions from which the patient is simulated; the scenario; starting vital signs; laboratory results; imaging and other diagnostics; examination findings by system; the clinical record; the treatments available and their effects; the clinical roles attached to the case; material for the ECG, PACS and pathology modules; the rooms available to learners; and the course materials and questionnaires attached to the case. Inconsistencies, such as starting vital signs that differ from the first keyframe of the scenario, are flagged.</p>
+<figure class="shot"><img src="assets/admin-cases.jpg" alt="Rohy case management listing cases in English, German, Spanish and Italian" loading="lazy"><figcaption><strong>Case management.</strong> Cases in several languages, each identified by a short code and grouped by course.</figcaption></figure>
+
+<p>The language of a case is fixed when the case is created and determines the language in which the patient and the other roles speak and in which speech is recognised, independently of the learner&#39;s interface language. The rooms of a case can be selected, so that a case may be restricted, for example, to the history and a set of pathology slides; a room that is switched off is locked by the server as well as hidden. A case is frozen when a session starts, so that later edits do not affect sessions in progress. Cases are exported and imported as packages that carry their questionnaires and course materials, which allows case libraries to be exchanged between institutions.</p>
+<h2 id="courses-and-questionnaires">Courses and questionnaires</h2>
+<p>Courses organise cases and lessons for cohorts of learners. A lesson can be locked behind a case and released only when conditions set by the educator are met: a minimum time after the learner first started the case, the opening of every pathology slide of the case, or both. The conditions are measured by the server, and the content of a locked lesson, including its title and attached files, is not sent to the learner, because a title alone may disclose the diagnosis. This allows the case to precede instruction, so that the materials are encountered after the learner has reasoned about the patient.</p>
+<p>Questionnaires with single-choice, multiple-choice and free-text questions can be attached to a case and answered once during the case, once after the materials are released, or twice as a pre-test and post-test with identical questions. Graded questionnaires are scored on the server; after a pre-test neither the score nor the correct answers are shown, so that the post-test is not compromised, and after the post-test both scores and the feedback are shown. Responses are exported with one row per answer, together with a copy of the questions as they were asked, which allows learning gains to be analysed directly.</p>
+<h2 id="classes-and-user-management">Classes and user management</h2>
+<p>Classes group learners under one or more teachers and define the scope of reports and analytics. Learners are enrolled individually, in bulk or through a registration code, which can be replaced or disabled at any time. Access is governed by five roles of increasing rank: guest, student, reviewer (who may view sessions and analytics without authoring), teacher and administrator. A role can be granted only up to the rank of the person granting it. Accounts can be created individually or imported from a spreadsheet, sessions can be ended remotely, and a learner&#39;s personal data can be erased on request while the integrity of the records is preserved. Administrative actions are written to a tamper-evident audit log, and several institutions can be served from one installation with their data kept separate.</p>
+        </article>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html">
+                    <span class="brand-dot"></span>
+                    <span>rohy</span>
+                </a>
+                <p>
+                    A virtual patient simulator for the learning and study of clinical reasoning.
+                    Conceptualized and developed by Mohammed Saqr and co-developed by Sonsoles
+                    López-Pernas, University of Eastern Finland.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <a href="index.html">Overview</a>
+                <a href="features.html">Features</a>
+                <a href="modules.html">Modules</a>
+                <a href="components.html">Components</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="screenshots.html">Screenshots</a>
+                <a href="whats-new.html">What's new</a>
+                <a href="help.html">Reference</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <a href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/blob/main/README.md" target="_blank" rel="noopener">README</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/releases" target="_blank" rel="noopener">Releases</a>
+                <a href="docs/license.html">License</a>
+            </div>
+            <div class="footer-col">
+                <h4>Docs</h4>
+                <a href="docs/index.html">Docs home</a>
+                <a href="docs/INSTALL.html">Install</a>
+                <a href="docs/DEPLOY.html">Deploy</a>
+                <a href="docs/UPDATING.html">Updating</a>
+                <a href="docs/trainee/index.html">Trainee guides</a>
+                <a href="docs/reference/index.html">Reference</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Mohammed Saqr · <a href="docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

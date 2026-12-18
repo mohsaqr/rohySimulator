@@ -955,3 +955,9 @@ a:hover .mini::after, a:focus-visible .mini::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
     .mini img, .mini::after { transition: none; }
 }
+
+/* Article pages (features, modules, components): a reading column with
+   figures from the gallery style. */
+.article-body { max-width: 860px; margin: 0 auto; }
+.article-body figure.shot { margin: 32px 0; }
+.article-body figure.shot img { width: 100%; height: auto; }

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rohy Features: Simulation-Based Learning of Clinical Reasoning</title>
+    <meta name="description" content="How Rohy supports the learning of clinical reasoning: history taking, communication, prioritisation under deterioration, interpretation of diagnostic evidence, reflection, learning design and research on clinical learning.">
+    <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/features.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="Rohy Features: Simulation-Based Learning of Clinical Reasoning">
+    <meta property="og:description" content="How Rohy supports the learning of clinical reasoning: history taking, communication, prioritisation under deterioration, interpretation of diagnostic evidence, reflection, learning design and research on clinical learning.">
+    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/features.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rohy Features: Simulation-Based Learning of Clinical Reasoning">
+    <meta name="twitter:description" content="How Rohy supports the learning of clinical reasoning: history taking, communication, prioritisation under deterioration, interpretation of diagnostic evidence, reflection, learning design and research on clinical learning.">
+    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/features.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/features.html","name":"Rohy Features: Simulation-Based Learning of Clinical Reasoning","description":"How Rohy supports the learning of clinical reasoning: history taking, communication, prioritisation under deterioration, interpretation of diagnostic evidence, reflection, learning design and research on clinical learning.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Simulation-based learning of clinical reasoning.","item":"https://mohsaqr.github.io/rohySimulator/features.html"}]}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- ── Fixed nav (identical on every page) ───────────────────── -->
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="index.html">
+            <span class="brand-dot"></span>
+            <span>rohy</span>
+        </a>
+        <nav class="nav-links" aria-label="Site">
+            <a href="index.html">Overview</a>
+            <a href="features.html" aria-current="page">Features</a>
+            <a href="modules.html">Modules</a>
+            <a href="components.html">Components</a>
+            <a href="rooms.html" class="optional">Rooms</a>
+            <a href="screenshots.html">Screenshots</a>
+            <a href="docs/index.html">Docs</a>
+            <a href="docs/INSTALL.html" class="optional">Install</a>
+            <a href="about.html">About</a>
+            <a class="nav-cta" href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub →</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- ── Hero ──────────────────────────────────────────────────── -->
+<section class="hero compact" id="top">
+    <div class="wrap hero-inner">
+        <span class="eyebrow accent">Features</span>
+        <h1>Simulation-based learning of <span class="accent">clinical reasoning.</span></h1>
+        <p class="sub">How the simulator supports history taking, communication, prioritisation, interpretation, reflection, learning design and research.</p>
+        <nav class="subnav" aria-label="On this page">
+            <span class="subnav-label">On this page</span>
+            <a href="#clinical-reasoning-as-the-object-of-practice">Clinical reasoning as the object of practice</a>
+            <a href="#history-taking-and-professional-communication">History taking and professional communication</a>
+            <a href="#prioritisation-under-clinical-deterioration">Prioritisation under clinical deterioration</a>
+            <a href="#interpretation-of-diagnostic-evidence">Interpretation of diagnostic evidence</a>
+            <a href="#reflection-after-the-case">Reflection after the case</a>
+            <a href="#learning-design">Learning design</a>
+            <a href="#research-on-clinical-learning">Research on clinical learning</a>
+            <a href="#availability-and-licence">Availability and licence</a>
+        </nav>
+    </div>
+</section>
+
+<!-- ── Rendered Markdown ─────────────────────────────────────── -->
+<section class="tight">
+    <div class="wrap">
+        <article class="md-body article-body">
+<p>Rohy is a virtual patient simulator, that is, an interactive simulation of a clinical encounter in which the learner assumes the role of the clinician responsible for the patient. The simulation is designed for the learning of clinical reasoning: the process by which information is gathered, hypotheses are formed and tested, evidence is interpreted and decisions on management are made. Because the encounter is simulated, this process can be practised repeatedly, without risk to patients, and with consequences that follow from the decisions taken. An overview of the project is provided on the <a href="index.html">Rohy page</a>.</p>
+<figure class="shot"><img src="assets/room-3d.jpg" alt="Rohy bedside view with a virtual patient describing chest pain and a vital-signs monitor" loading="lazy"><figcaption><strong>A simulated encounter.</strong> A patient presenting with acute chest pain describes the symptoms in lay terms and relates them to a family history of cardiac death. The vital signs on the monitor indicate tachycardia and borderline oxygen saturation. From this point the history, the examination, the investigations and the management are left to the learner.</figcaption></figure>
+
+<h2 id="clinical-reasoning-as-the-object-of-practice">Clinical reasoning as the object of practice</h2>
+<p>In many case-based formats the relevant findings are presented to the learner in advance, and the task is reduced to the recognition of a diagnosis. In Rohy no finding is given before it is sought. The history must be elicited, the examination must be performed, and investigations must be selected, requested and interpreted, so that the diagnosis has to be constructed from evidence gathered by the learner. The completeness, order and timing of this process are therefore part of what is practised and of what can subsequently be reviewed.</p>
+<h2 id="history-taking-and-professional-communication">History taking and professional communication</h2>
+<p>The patient is simulated by a language model instructed to respond as a patient would: in lay language, with concerns and emotions, and without knowledge of the diagnosis. Information is disclosed only in response to appropriate questions, which allows history taking to be practised as a communicative skill rather than read from a case description.</p>
+<p>Clinical work also involves communication with colleagues and relatives. A nurse, a consultant, a relative and on-call specialists can therefore be included in a case. The knowledge of each of these roles is set by the educator, from no knowledge of the case to access to the full record. When a consultant is given no prior knowledge, the case can be judged only on what the learner reports, which enables the presentation of a case, the request for advice and the escalation of care to be practised as distinct skills.</p>
+<h2 id="prioritisation-under-clinical-deterioration">Prioritisation under clinical deterioration</h2>
+<figure class="shot"><img src="assets/patient-room.jpg" alt="Rohy patient room with conversation and vital-signs monitor" loading="lazy"><figcaption><strong>The patient and the monitor.</strong> The conversation with the patient takes place beside a monitor on which the vital signs are continuously updated, so that history taking and the observation of clinical status proceed together.</figcaption></figure>
+
+<p>The patient&#39;s condition is governed by a scenario, that is, a predefined course over time that is altered by the management given. Without appropriate treatment the patient deteriorates, and appropriate treatment changes the trajectory. Vital signs and alarms are displayed as on a clinical monitor. Decisions must therefore be prioritised under time pressure, and the sequence in which assessment and treatment are undertaken carries consequences, as it does in clinical practice. The course of a case can also be modified by an instructor during the session, which allows the level of challenge to be adapted to the learner.</p>
+<h2 id="interpretation-of-diagnostic-evidence">Interpretation of diagnostic evidence</h2>
+<figure class="shot"><img src="assets/ecg-workstation.jpg" alt="Rohy twelve-lead electrocardiogram interpretation workstation" loading="lazy"><figcaption><strong>Electrocardiogram interpretation.</strong> A twelve-lead recording is provided for reading with calipers, rather than accompanied by its report, so that the interpretation is performed by the learner.</figcaption></figure>
+
+<p>The results of investigations are provided as primary material wherever possible. Electrocardiograms are read and measured, radiological images are reviewed and measured, and histopathology slides are examined at different magnifications. Laboratory results are returned with reference ranges after realistic delays. Interpretation is thereby trained in the context of a patient whose management depends on it, rather than as an isolated exercise in pattern recognition.</p>
+<h2 id="reflection-after-the-case">Reflection after the case</h2>
+<figure class="shot"><img src="assets/debrief.jpg" alt="Rohy reflective discussion after a simulated case" loading="lazy"><figcaption><strong>Reflection on the case.</strong> A discussion of the learner's decisions follows the encounter and is based on the record of what was asked, examined, ordered and given.</figcaption></figure>
+
+<p>In simulation-based education, much of the learning is attributed to the structured reflection that follows the encounter, commonly termed debriefing. In Rohy this reflection is guided by a discussant to whom the complete record of the session is provided. Omissions, the order of decisions and the reasoning behind them can thus be examined alongside the final diagnosis, which allows the reflection to address the process of reasoning and not only its outcome.</p>
+<h2 id="learning-design">Learning design</h2>
+<p>Cases are written by educators with a structured editor, which enables the patient, the findings, the course of the illness and the roles involved to be aligned with the intended learning outcomes of a curriculum. Cases can be organised into courses for cohorts of learners, combined with pre- and post-tests, and followed by learning materials that are released only after the case has been attempted, so that the encounter precedes instruction. Each case can be delivered in the language of the learners, and cases can be exchanged between institutions. Individual sessions and cohort reports are made available to educators for formative feedback.</p>
+<h2 id="research-on-clinical-learning">Research on clinical learning</h2>
+<p>Every action taken during a session is recorded with its time and context. Sessions can therefore be analysed as sequences of reasoning steps rather than as final answers alone, which enables the study of how clinical reasoning unfolds, how it differs between learners and groups, and how it changes with instruction. Analyses of sequences, transition networks and process maps are provided for this purpose.</p>
+<figure class="shot"><img src="assets/gaze-analytics.jpg" alt="Rohy analytics of visual attention across screens during a case" loading="lazy"><figcaption><strong>Attention during a case.</strong> With the learner's consent, the distribution of visual attention across the patient, examination, laboratory, radiology and reflection screens is summarised, which allows the allocation of attention during clinical reasoning to be studied.</figcaption></figure>
+
+<p>Optional camera-based measures of attention and affect can be added for research. They are never collected automatically: they are enabled only after the learner has given explicit consent, capture begins only when the learner starts it, and the learner can stop it, withdraw consent and delete the recorded data at any time. Their use in research requires ethical approval and the permission of the participants.</p>
+<div class="callout">
+
+<p><strong>Privacy by design.</strong> Camera images are processed in the learner&#39;s browser and are neither stored nor transmitted; only aggregate measures are retained. Rohy is installed on the institution&#39;s own server, so that all learner data remain under institutional control.</p>
+</div>
+
+<h2 id="availability-and-licence">Availability and licence</h2>
+<p>Rohy is provided free of charge for research, teaching, personal learning and non-profit use under the <a href="docs/license.html">Carm Research License</a> and the <a href="docs/license.html">Rohy Additional Permission</a>. Installation is described in the <a href="docs/INSTALL.html">installation guide</a>. All use of Rohy, especially the collection and analysis of camera, gaze, affect and physiological data, requires the consent of the persons concerned, the required permissions, respect for ethics and privacy, and compliance with applicable law.</p>
+        </article>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html">
+                    <span class="brand-dot"></span>
+                    <span>rohy</span>
+                </a>
+                <p>
+                    A virtual patient simulator for the learning and study of clinical reasoning.
+                    Conceptualized and developed by Mohammed Saqr and co-developed by Sonsoles
+                    López-Pernas, University of Eastern Finland.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <a href="index.html">Overview</a>
+                <a href="features.html">Features</a>
+                <a href="modules.html">Modules</a>
+                <a href="components.html">Components</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="screenshots.html">Screenshots</a>
+                <a href="whats-new.html">What's new</a>
+                <a href="help.html">Reference</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <a href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/blob/main/README.md" target="_blank" rel="noopener">README</a>
+                <a href="https://github.com/mohsaqr/rohySimulator/releases" target="_blank" rel="noopener">Releases</a>
+                <a href="docs/license.html">License</a>
+            </div>
+            <div class="footer-col">
+                <h4>Docs</h4>
+                <a href="docs/index.html">Docs home</a>
+                <a href="docs/INSTALL.html">Install</a>
+                <a href="docs/DEPLOY.html">Deploy</a>
+                <a href="docs/UPDATING.html">Updating</a>
+                <a href="docs/trainee/index.html">Trainee guides</a>
+                <a href="docs/reference/index.html">Reference</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Mohammed Saqr · <a href="docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

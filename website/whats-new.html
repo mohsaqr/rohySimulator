@@ -39,13 +39,14 @@
         </a>
         <nav class="nav-links" aria-label="Site">
             <a href="index.html">Overview</a>
-            <a href="rooms.html">Rooms</a>
+            <a href="features.html">Features</a>
+            <a href="modules.html">Modules</a>
+            <a href="components.html">Components</a>
+            <a href="rooms.html" class="optional">Rooms</a>
             <a href="screenshots.html">Screenshots</a>
-            <a href="whats-new.html" aria-current="page">What's new</a>
             <a href="docs/index.html">Docs</a>
-            <a href="help.html">Help</a>
-            <a href="index.html#install" class="optional">Install</a>
-            <a href="about.html">About the author</a>
+            <a href="docs/INSTALL.html" class="optional">Install</a>
+            <a href="about.html">About</a>
             <a class="nav-cta" href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub →</a>
         </nav>
     </div>
@@ -59,17 +60,17 @@
         <span class="eyebrow accent">What's new · Rohy 3.1</span>
         <h1>From a virtual patient to a <span class="accent">clinical simulation platform.</span></h1>
         <p class="sub">
-            Version 1.0.0 shipped a text-based virtual patient with a basic monitor, a single
-            room, session persistence, an admin case editor and multi-tenant authentication.
-            The current release, 3.1.13 of 17 December 2026, is a full AI virtual patient
-            simulator: multimodal patient interaction, a multi-agent care team with an on-call
-            specialist phone, specialised clinical rooms chosen per case, course-aware teaching
-            with case packages and questionnaires, Oyon affect and gaze capture,
-            transition-network learning analytics, eight interface languages, and two
-            independent security audits.
+            Version 1.0.0 provided a text-based virtual patient with a basic monitor, a single
+            room, session persistence, a case editor and multi-tenant authentication. The current
+            release, 3.1.18 of 18 December 2026, is a virtual patient simulator for the learning
+            and study of clinical reasoning: spoken interaction with embodied patients, clinical
+            roles with controlled knowledge, scenario-driven deterioration, clinical rooms chosen
+            per case, courses with questionnaires and case packages, consent-based gaze and affect
+            sensing, transition-network learning analytics and eight interface languages, tested
+            in two independent security audits.
         </p>
         <div class="summary-strip reveal">
-            <div class="metric"><strong>3.1.13</strong><span>Current release, 17 December 2026</span></div>
+            <div class="metric"><strong>3.1.18</strong><span>Current release, 18 December 2026</span></div>
             <div class="metric"><strong>9</strong><span>Peer rooms, up from one at 1.0.0</span></div>
             <div class="metric"><strong>130+</strong><span>Canonical learning-event verbs</span></div>
             <div class="metric"><strong>8</strong><span>Languages across cases, voices and the interface</span></div>
@@ -91,7 +92,7 @@
         <div class="section-head reveal">
             <span class="eyebrow accent">Since 3.0.0-beta.17 · September to December 2026</span>
             <h2>What changed between the 3.0 beta and Rohy 3.1.</h2>
-            <p>The 3.0 line moved through release candidates to 3.1.0 on 1 November 2026 and to 3.1.13 on 17 December 2026. The main changes for learners, educators, researchers and operators, with the version each one landed in. The <a href="docs/changelog.html" style="color: var(--cyan);">changelog</a> holds every entry.</p>
+            <p>The 3.0 line moved through release candidates to 3.1.0 on 1 November 2026 and to 3.1.18 on 18 December 2026. The main changes for learners, educators, researchers and operators, with the version each one landed in. The <a href="docs/changelog.html" style="color: var(--cyan);">changelog</a> holds every entry.</p>
         </div>
         <div class="cards reveal">
             <article class="card">
@@ -213,14 +214,25 @@
                 </ul>
             </article>
             <article class="card">
-                <span class="card-index">3.1.13 · 17 December 2026</span>
+                <span class="card-index">3.1.14 to 3.1.18 · December 2026</span>
+                <h3>Installation, documentation and the website</h3>
+                <p>Every documented installation path was tested and corrected.</p>
+                <ul>
+                    <li>A published Docker image permits installation within minutes, with a separate volume for the starter content (3.1.14).</li>
+                    <li>The single-machine and server installers fetch every dependency they need and check the Node.js version (3.1.14).</li>
+                    <li>About sixty help pages were checked against the code and corrected, and a plain-language licence page was added (3.1.15).</li>
+                    <li>The website was rewritten, with features, modules and components pages and an explained screenshot gallery (3.1.16, 3.1.18).</li>
+                </ul>
+            </article>
+            <article class="card">
+                <span class="card-index">3.1.13 to 3.1.17 · December 2026</span>
                 <h3>A clearer licence</h3>
                 <p>The Carm Research License v1.5 with the Rohy Additional Permission.</p>
                 <ul>
-                    <li>Non-commercial hosting, cases, content and modules are free and need no notice.</li>
-                    <li>Core modifications are free with an email notice to saqr@saqr.me before the modified version reaches others.</li>
-                    <li>Commercial use, use inside another product, distribution of modified copies and rebranding need written permission.</li>
-                    <li>Copies obtained earlier keep the terms they came with. <a href="docs/license.html" style="color: var(--cyan);">Full licence →</a></li>
+                    <li>Non-commercial hosting and the addition of cases, content and modules are free and require no notice.</li>
+                    <li>Modification of the core code is free after prior notification by email to saqr@saqr.me.</li>
+                    <li>Commercial use, integration into another product, distribution of modified copies and rebranding require written permission.</li>
+                    <li>All use, especially the collection and analysis of camera, gaze, affect and physiological data, requires consent, the required permissions, respect for ethics and privacy, and compliance with applicable law (3.1.17). <a href="docs/license.html" style="color: var(--cyan);">Full licence →</a></li>
                 </ul>
             </article>
         </div>
@@ -245,7 +257,7 @@
                 </ul>
             </article>
             <article class="card">
-                <span class="card-index">Version 3.1.13 · December 2026</span>
+                <span class="card-index">Version 3.1.18 · December 2026</span>
                 <h3>The current release</h3>
                 <p>The same core, inside an integrated clinical environment.</p>
                 <ul>
@@ -719,8 +731,8 @@
             </article>
             <article class="release">
                 <div>
-                    <div class="release-version">v3.1.13</div>
-                    <div class="release-date">17 December 2026</div>
+                    <div class="release-version">v3.1.18</div>
+                    <div class="release-date">18 December 2026</div>
                 </div>
                 <div>
                     <h3>Carm Research License v1.5</h3>
@@ -761,21 +773,22 @@
                     <span>rohy</span>
                 </a>
                 <p>
-                    AI-enabled virtual patient simulation platform for clinical reasoning research
-                    and education. Built by Mohammed Saqr, Professor of Computer Science,
-                    University of Eastern Finland.
+                    A virtual patient simulator for the learning and study of clinical reasoning.
+                    Conceptualized and developed by Mohammed Saqr and co-developed by Sonsoles
+                    López-Pernas, University of Eastern Finland.
                 </p>
             </div>
             <div class="footer-col">
                 <h4>Pages</h4>
                 <a href="index.html">Overview</a>
+                <a href="features.html">Features</a>
+                <a href="modules.html">Modules</a>
+                <a href="components.html">Components</a>
                 <a href="rooms.html">Rooms</a>
                 <a href="screenshots.html">Screenshots</a>
                 <a href="whats-new.html">What's new</a>
-            <a href="docs/index.html">Docs</a>
-                <a href="help.html">Help</a>
-                <a href="about.html">About the author</a>
-                <a href="index.html#install">Install</a>
+                <a href="help.html">Reference</a>
+                <a href="about.html">About</a>
             </div>
             <div class="footer-col">
                 <h4>Project</h4>

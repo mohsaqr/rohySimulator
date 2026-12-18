@@ -37,7 +37,10 @@ const TREE = `${REPO}/tree/main/`;
 // Open Graph URLs, JSON-LD and the sitemap all derive from it; the hand-written
 // pages carry the same absolute URLs, and build-sitemap.mjs fails the build
 // when one of them disagrees with canonicalUrl().
-export const BASE_URL = 'https://mohsaqr.github.io/rohySimulator/';
+// ROHY_SITE_URL overrides it for a build served elsewhere (a test host, a
+// final address); it must end with a slash.
+export const BASE_URL = process.env.ROHY_SITE_URL || 'https://mohsaqr.github.io/rohySimulator/';
+if (!BASE_URL.endsWith('/')) throw new Error(`ROHY_SITE_URL must end with "/": ${BASE_URL}`);
 export const SITE_NAME = 'Rohy';
 export const DEFAULT_OG_IMAGE = 'assets/patient-room.jpg';
 export const DEFAULT_OG_IMAGE_ALT = 'The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.';
@@ -147,13 +150,14 @@ const textOf = (html) => html.replace(/<[^>]+>/g, '')
 
 const NAV = [
     { href: 'index.html', label: 'Overview', key: 'overview' },
-    { href: 'rooms.html', label: 'Rooms', key: 'rooms' },
+    { href: 'features.html', label: 'Features', key: 'features' },
+    { href: 'modules.html', label: 'Modules', key: 'modules' },
+    { href: 'components.html', label: 'Components', key: 'components' },
+    { href: 'rooms.html', label: 'Rooms', key: 'rooms', cls: 'optional' },
     { href: 'screenshots.html', label: 'Screenshots', key: 'screenshots' },
-    { href: 'whats-new.html', label: "What's new", key: 'whats-new' },
     { href: 'docs/index.html', label: 'Docs', key: 'docs' },
-    { href: 'help.html', label: 'Help', key: 'help' },
-    { href: 'index.html#install', label: 'Install', key: 'install', cls: 'optional' },
-    { href: 'about.html', label: 'About the author', key: 'about' },
+    { href: 'docs/INSTALL.html', label: 'Install', key: 'install', cls: 'optional' },
+    { href: 'about.html', label: 'About', key: 'about' },
 ];
 
 const FOOTER_DOCS = [
@@ -198,20 +202,22 @@ export function footerHtml(rel) {
                     <span>rohy</span>
                 </a>
                 <p>
-                    AI-enabled virtual patient simulation platform for clinical reasoning research
-                    and education. Built by Mohammed Saqr, Professor of Computer Science,
-                    University of Eastern Finland.
+                    A virtual patient simulator for the learning and study of clinical reasoning.
+                    Conceptualized and developed by Mohammed Saqr and co-developed by Sonsoles
+                    López-Pernas, University of Eastern Finland.
                 </p>
             </div>
             <div class="footer-col">
                 <h4>Pages</h4>
                 <a href="${rel}index.html">Overview</a>
+                <a href="${rel}features.html">Features</a>
+                <a href="${rel}modules.html">Modules</a>
+                <a href="${rel}components.html">Components</a>
                 <a href="${rel}rooms.html">Rooms</a>
                 <a href="${rel}screenshots.html">Screenshots</a>
                 <a href="${rel}whats-new.html">What's new</a>
-                <a href="${rel}help.html">Help</a>
-                <a href="${rel}about.html">About the author</a>
-                <a href="${rel}index.html#install">Install</a>
+                <a href="${rel}help.html">Reference</a>
+                <a href="${rel}about.html">About</a>
             </div>
             <div class="footer-col">
                 <h4>Project</h4>
@@ -463,11 +469,16 @@ export function subnavHtml(sections) {
 
 // ── Source discovery ─────────────────────────────────────────────────
 
+// Working papers kept in the repository but not published on the site:
+// documentation audits and plans, integration notes, design drafts and
+// agreements. Links to them from published pages resolve to GitHub.
+const INTERNAL_DOCS = /^(audits|design)(\/|$)|^DOCUMENTATION-[^/]*\.md$|^OYONR?_INTEGRATION_[^/]*\.md$/;
+
 function walk(dir, out = []) {
     const entries = readdirSync(dir, { withFileTypes: true })
         .sort((a, b) => a.name.localeCompare(b.name, 'en'));
     for (const e of entries) {
-        if (e.name === '.vitepress') continue;
+        if (e.name === '.vitepress' || INTERNAL_DOCS.test(relative(DOCS_SRC, join(dir, e.name)))) continue;
         const p = join(dir, e.name);
         if (e.isDirectory()) walk(p, out);
         else if (e.name.endsWith('.md')) out.push(p);

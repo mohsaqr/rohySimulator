@@ -5,6 +5,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mohsaqr.github.io/rohySimulator/components.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mohsaqr.github.io/rohySimulator/docs/admin/case-packages.html</loc>
     <priority>0.5</priority>
   </url>
@@ -49,22 +53,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/audits/</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/audits/pre-release-review-2026-10-09.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/audits/stability-audit-2026-05-08.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/audits/stability-handoff-2026-05-08.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mohsaqr.github.io/rohySimulator/docs/changelog.html</loc>
     <priority>0.5</priority>
   </url>
@@ -82,54 +70,6 @@
   </url>
   <url>
     <loc>https://mohsaqr.github.io/rohySimulator/docs/DEPLOY.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/design/agent-behaviour-model.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/design/audio-improvements.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/design/i18n-plan.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/design/</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/design/oyon-licence-agreement.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/design/plugin-standard.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/design/rohy-terms-of-use-draft.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/design/voice-2.0-plan.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/design/voice-defaults-plan.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/DOCUMENTATION-AUDIT.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/DOCUMENTATION-PLAN.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/DOCUMENTATION-QA.html</loc>
     <priority>0.5</priority>
   </url>
   <url>
@@ -278,18 +218,6 @@
   </url>
   <url>
     <loc>https://mohsaqr.github.io/rohySimulator/docs/operator/updating.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/OYON_INTEGRATION_PLAYBOOK.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/OYON_INTEGRATION_POLICY.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mohsaqr.github.io/rohySimulator/docs/OYONR_INTEGRATION_NOTE.html</loc>
     <priority>0.5</priority>
   </url>
   <url>
@@ -597,12 +525,20 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mohsaqr.github.io/rohySimulator/features.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mohsaqr.github.io/rohySimulator/help.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mohsaqr.github.io/rohySimulator/</loc>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mohsaqr.github.io/rohySimulator/modules.html</loc>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mohsaqr.github.io/rohySimulator/rooms.html</loc>

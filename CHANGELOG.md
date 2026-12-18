@@ -11,6 +11,20 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.18] — 2026-12-18
+
+### Changed
+- **The website is one coherent site in a scientific register.** New Features, Modules and Components pages
+  (generated from `website/articles/`) describe the simulator by its purpose in teaching and research, with
+  scenarios and clinical deterioration given the most space. The home page is generated from `website/home/` and
+  its FAQ, and the rooms, screenshots and "What's new" pages are rewritten as prose. Every page carries the same
+  navigation (Overview, Features, Modules, Components, Rooms, Screenshots, Docs, Install, About).
+- Camera-based sensing is described everywhere as optional, enabled only after consent, started by the learner,
+  deletable by the learner, and usable in research only with ethical approval and the participants' permission.
+- Working papers (documentation audits and plans, design drafts and agreements, Oyon integration notes) are no
+  longer published on the site, and the mock browser bars no longer name a non-public host.
+- `ROHY_SITE_URL` sets the site's public address for a build served elsewhere.
+
 ## [3.1.17] — 2026-12-18
 
 ### Changed
