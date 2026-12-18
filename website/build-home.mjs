@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
     BASE_URL, DEFAULT_OG_IMAGE, LICENSE_NAME, SITE_NAME, absoluteUrl, canonicalUrl, escapeHtml,
-    footerHtml, navHtml, seoHead, webPageLd,
+    footerHtml, headLinks, navHtml, pageEndHtml, seoHead, webPageLd,
 } from './build-docs.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -108,14 +108,10 @@ const html = `<!doctype html>
     <title>${escapeHtml(TITLE)}</title>
 ${seoHead({ path: 'index.html', title: TITLE, description: DESCRIPTION, ld })}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css">
+${headLinks('')}
 </head>
 <body>
 
-<!-- ── Fixed nav (identical on every page) ───────────────────── -->
 ${navHtml('', 'overview')}
 
 <main>
@@ -124,7 +120,6 @@ ${body.trim()}
 
 </main>
 
-<!-- ── Footer (identical on every page) ──────────────────────── -->
 ${footerHtml('')}
 
 <!-- ── Lightbox ──────────────────────────────────────────────── -->
@@ -134,7 +129,7 @@ ${footerHtml('')}
     <div class="lightbox-hint">Click outside or press Esc to close</div>
 </div>
 
-<script src="site.js"></script>
+${pageEndHtml('')}
 </body>
 </html>
 `;

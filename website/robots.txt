@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mohsaqr.github.io/rohySimulator/sitemap.xml
+Sitemap: https://saqr.me/rohy/sitemap.xml

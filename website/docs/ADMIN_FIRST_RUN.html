@@ -6,38 +6,62 @@
     <title>Admin first-run checklist · Rohy docs</title>
     <meta name="description" content="INSTALL.md gets Rohy running on a machine. This doc covers what an admin should configure inside the running app before letting learners use it — voices, default personas, LLM p…">
     <meta name="theme-color" content="#09090b">
-    <link rel="canonical" href="https://mohsaqr.github.io/rohySimulator/docs/ADMIN_FIRST_RUN.html">
+    <link rel="canonical" href="https://saqr.me/rohy/docs/ADMIN_FIRST_RUN.html">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 
     <meta property="og:site_name" content="Rohy">
     <meta property="og:title" content="Admin first-run checklist · Rohy docs">
     <meta property="og:description" content="INSTALL.md gets Rohy running on a machine. This doc covers what an admin should configure inside the running app before letting learners use it — voices, default personas, LLM p…">
-    <meta property="og:url" content="https://mohsaqr.github.io/rohySimulator/docs/ADMIN_FIRST_RUN.html">
+    <meta property="og:url" content="https://saqr.me/rohy/docs/ADMIN_FIRST_RUN.html">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
-    <meta property="og:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
+    <meta property="og:image" content="https://saqr.me/rohy/assets/patient-room.jpg">
     <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Admin first-run checklist · Rohy docs">
     <meta name="twitter:description" content="INSTALL.md gets Rohy running on a machine. This doc covers what an admin should configure inside the running app before letting learners use it — voices, default personas, LLM p…">
-    <meta name="twitter:image" content="https://mohsaqr.github.io/rohySimulator/assets/patient-room.jpg">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mohsaqr.github.io/rohySimulator/docs/ADMIN_FIRST_RUN.html#webpage","url":"https://mohsaqr.github.io/rohySimulator/docs/ADMIN_FIRST_RUN.html","name":"Admin first-run checklist · Rohy docs","description":"INSTALL.md gets Rohy running on a machine. This doc covers what an admin should configure inside the running app before letting learners use it — voices, default personas, LLM p…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mohsaqr.github.io/rohySimulator/#website","name":"Rohy","url":"https://mohsaqr.github.io/rohySimulator/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://mohsaqr.github.io/rohySimulator/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://mohsaqr.github.io/rohySimulator/docs/"},{"@type":"ListItem","position":3,"name":"Admin first-run checklist","item":"https://mohsaqr.github.io/rohySimulator/docs/ADMIN_FIRST_RUN.html"}]}]}</script>
+    <meta name="twitter:image" content="https://saqr.me/rohy/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://saqr.me/rohy/docs/ADMIN_FIRST_RUN.html#webpage","url":"https://saqr.me/rohy/docs/ADMIN_FIRST_RUN.html","name":"Admin first-run checklist · Rohy docs","description":"INSTALL.md gets Rohy running on a machine. This doc covers what an admin should configure inside the running app before letting learners use it — voices, default personas, LLM p…","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://saqr.me/rohy/#website","name":"Rohy","url":"https://saqr.me/rohy/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://saqr.me/rohy/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://saqr.me/rohy/docs/"},{"@type":"ListItem","position":3,"name":"Admin first-run checklist","item":"https://saqr.me/rohy/docs/ADMIN_FIRST_RUN.html"}]}]}</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- chrome:head -->
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="../theme/saqrme-chrome.css">
     <link rel="stylesheet" href="../site.css">
+    <!-- /chrome:head -->
 </head>
 <body>
 
-<!-- ── Fixed nav (identical on every page) ───────────────────── -->
-<header class="nav">
-    <div class="wrap">
-        <a class="brand" href="../index.html">
-            <span class="brand-dot"></span>
-            <span>rohy</span>
-        </a>
-        <nav class="nav-links" aria-label="Site">
+<!-- chrome:header -->
+<header class="site-header">
+  <a class="brand" href="/">Mohammed Saqr</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav id="site-nav" aria-label="Main">
+    <ul class="menu">
+      <li><a class="menu-top" href="/">Home</a></li><li class="has-sub">
+          <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">Research <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="submenu"><div class="col"><a class="menu-link" href="/publications/">Publications</a><a class="menu-link" href="/research/coauthorship-map/">Co-authorship Map</a><a class="menu-link" href="/research/author-network/">Collaboration Network</a><a class="menu-link" href="/research/institution-network/">Institutional Collaboration</a></div></div>
+        </li><li class="has-sub wide">
+          <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-active="true">Works <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="submenu"><div class="col"><p class="menu-header">Books</p><a class="menu-link" href="/works/lamethods/">Learning Analytics Methods and Tutorials</a><a class="menu-link" href="/works/advanced/">Advanced Learning Analytics Methods</a><a class="menu-link" href="/works/cer/">Computing Education Research</a><p class="menu-header">Methods &amp; Overviews</p><a class="menu-link" href="/works/tna/">Transition Network Analysis</a><a class="menu-link" href="/centralities/">Centrality Catalogue</a><a class="menu-link" href="/works/methods-software/">Methodological Innovation Software</a><a class="menu-link" href="/works/ai-software/">AI Software</a><a class="menu-link" href="/software/">Software — all tools</a><p class="menu-header">Tutorials</p><a class="menu-link" href="/tutorials/">All tutorials</a><a class="menu-link" href="/readings/">Readings — tutorials &amp; articles</a></div><div class="col"><p class="menu-header">R Packages</p><a class="menu-link" href="/works/r-packages/">All R packages</a><a class="menu-link" href="/tna-pkg/">tna</a><a class="menu-link" href="/cograph-r/">cograph</a><a class="menu-link" href="/nestimate/">Nestimate</a><a class="menu-link" href="/codyna/">codyna</a><a class="menu-link" href="/snakeplot/">snakeplot</a><a class="menu-link" href="/bibnets/">bibnets</a><a class="menu-link" href="/cooccur/">cooccur</a><a class="menu-link" href="/works/cite-r-packages/">Citing the packages</a><p class="menu-header">AI Applications</p><a class="menu-link" href="/chatoyon/">ChatOyon+ — AI Tutoring</a><a class="menu-link" href="/laila/">LAILA — AI LMS</a><a class="menu-link" href="/rohy/">Rohy — Virtual Patient Simulator</a><a class="menu-link" href="/handai-about/">Handai — Data Transformer</a></div></div>
+        </li><li><a class="menu-top" href="/blog/">Blog</a></li><li class="has-sub wide align-right">
+          <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">Interests <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="submenu"><div class="col"><a class="menu-link" href="/interests/">Overview</a><a class="menu-link" href="/research/keyword-network/">Keyword Network</a><hr class="menu-divider"><a class="menu-link" href="/interests/precision-xai/">Precision Explainable AI</a><a class="menu-link" href="/interests/transition-network-analysis/">Transition Network Analysis</a><a class="menu-link" href="/interests/network-analysis/">Network Analysis in Education</a><a class="menu-link" href="/interests/temporal-networks/">Temporal Networks</a></div><div class="col"><a class="menu-link" href="/interests/complex-systems/">Complex Systems</a><a class="menu-link" href="/interests/temporal-methods/">Temporal and Sequence Methods</a><a class="menu-link" href="/interests/learning-analytics/">Learning Analytics</a><hr class="menu-divider"><a class="menu-link" href="/interests/scientometrics/">Scientometrics and Bibliometrics</a></div></div>
+        </li><li class="has-sub align-right">
+          <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">Teaching <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="submenu"><div class="col"><a class="menu-link" href="/teaching/">Teaching Philosophy</a><hr class="menu-divider"><a class="menu-link" href="/teaching/summer-course/">Summer Course: LA &amp; AI in Education</a><a class="menu-link" href="/teaching/learning-analytics/">Learning Analytics</a><a class="menu-link" href="/teaching/social-network-analysis/">Social Network Analysis</a></div></div>
+        </li><li><a class="menu-top" href="/cv/">CV</a></li><li><a class="menu-top" href="/sitemap-visual/">Sitemap</a></li><li><a class="menu-top" href="/get-in-touch/">Contact</a></li>
+      <li class="header-tools">
+        <button class="tool-btn search-btn" type="button" aria-label="Search the site" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hint">Search</span><kbd>Ctrl K</kbd></button>
+      </li>
+    </ul>
+  </nav>
+</header>
+<div class="rohy-bar">
+    <div class="wrap rohy-bar-inner">
+        <a class="rohy-bar-brand" href="../index.html">Rohy</a>
+        <nav class="rohy-bar-links" aria-label="Rohy">
             <a href="../index.html">Overview</a>
             <a href="../features.html">Features</a>
             <a href="../modules.html">Modules</a>
@@ -47,10 +71,11 @@
             <a href="../docs/index.html" aria-current="page">Docs</a>
             <a href="../docs/INSTALL.html" class="optional">Install</a>
             <a href="../about.html">About</a>
-            <a class="nav-cta" href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub →</a>
+            <a class="rohy-bar-out" href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
     </div>
-</header>
+</div>
+<!-- /chrome:header -->
 
 <main>
 
@@ -539,14 +564,12 @@ educator docs separately.</p>
 
 </main>
 
-<footer>
+<!-- chrome:footer -->
+<footer class="rohy-footer">
     <div class="wrap">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a class="brand" href="../index.html">
-                    <span class="brand-dot"></span>
-                    <span>rohy</span>
-                </a>
+                <a class="rohy-footer-brand" href="../index.html">Rohy</a>
                 <p>
                     A virtual patient simulator for the learning and study of clinical reasoning.
                     Conceptualized and developed by Mohammed Saqr and co-developed by Sonsoles
@@ -583,12 +606,28 @@ educator docs separately.</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>© 2026 Mohammed Saqr · <a href="../docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a></span>
             <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
         </div>
     </div>
 </footer>
+<footer class="site-footer">
+  <nav class="footer-links" aria-label="Footer"><a href="/publications/">Publications</a><a href="/software/">Software</a><a href="/blog/">Blog</a><a href="/cv/">CV</a><a href="/get-in-touch/">Contact</a><a href="/sitemap-visual/">Sitemap</a><a href="https://orcid.org/0000-0001-5881-3109">ORCID</a><a href="https://scholar.google.com/citations?user=U-O6R7YAAAAJ">Google Scholar</a><a href="/feed.xml">RSS</a></nav>
+  <p class="copy">© Mohammed Saqr · University of Eastern Finland</p>
+</footer>
+<!-- /chrome:footer -->
 
+<!-- chrome:end -->
+<dialog id="search" aria-label="Search the site">
+  <form method="dialog" class="search-box">
+    <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">
+    <button class="btn" value="close">Esc</button>
+  </form>
+  <ul id="search-results" role="listbox"></ul>
+  <p class="search-hint muted" id="search-hint">Type to search. Use ↑ ↓ and Enter.</p>
+</dialog>
+<script src="/assets/site.js" defer></script>
 <script src="../site.js"></script>
+<!-- /chrome:end -->
 </body>
 </html>

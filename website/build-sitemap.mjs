@@ -26,7 +26,7 @@ function walk(dir, out = []) {
     const entries = readdirSync(dir, { withFileTypes: true })
         .sort((a, b) => a.name.localeCompare(b.name, 'en'));
     for (const e of entries) {
-        if (e.name.startsWith('.') || e.name === 'assets' || e.name === 'node_modules' || e.name === 'home' || e.name === 'articles') continue;
+        if (e.name.startsWith('.') || e.name === 'assets' || e.name === 'node_modules' || e.name === 'home' || e.name === 'articles' || e.name === 'theme') continue;
         const p = join(dir, e.name);
         if (e.isDirectory()) walk(p, out);
         else if (e.name.endsWith('.html')) out.push(relative(HERE, p).split('\\').join('/'));

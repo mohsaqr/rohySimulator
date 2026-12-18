@@ -11,6 +11,16 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.20] — 2026-12-18
+
+### Changed
+- **The website takes the look of saqr.me and is built to be served inside it, at `/rohy/`.** Every page opens
+  with saqr.me's own header, menu and search, followed by a Rohy menu bar, and closes with the Rohy footer and
+  saqr.me's footer. Colours, type and the Geist font come from saqr.me's `/assets/tokens.css`, the menus and search
+  from its `/assets/site.js`. `website/theme/sync-saqrme.mjs` copies saqr.me's current header, search dialog,
+  footer and their style rules into `website/theme/`. The stylesheet is converted from the dark theme to saqr.me's
+  light palette, and the default public address is now https://saqr.me/rohy/.
+
 ## [3.1.19] — 2026-12-18
 
 ### Changed

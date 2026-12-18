@@ -39,7 +39,8 @@ const TREE = `${REPO}/tree/main/`;
 // when one of them disagrees with canonicalUrl().
 // ROHY_SITE_URL overrides it for a build served elsewhere (a test host, a
 // final address); it must end with a slash.
-export const BASE_URL = process.env.ROHY_SITE_URL || 'https://mohsaqr.github.io/rohySimulator/';
+// The site is served inside saqr.me (it loads saqr.me's /assets/ tokens and script), at /rohy/.
+export const BASE_URL = process.env.ROHY_SITE_URL || 'https://saqr.me/rohy/';
 if (!BASE_URL.endsWith('/')) throw new Error(`ROHY_SITE_URL must end with "/": ${BASE_URL}`);
 export const SITE_NAME = 'Rohy';
 export const DEFAULT_OG_IMAGE = 'assets/patient-room.jpg';
@@ -169,38 +170,63 @@ const FOOTER_DOCS = [
     { href: 'docs/reference/index.html', label: 'Reference' },
 ];
 
+// The frame of saqr.me (theme/sync-saqrme.mjs copies it): the site is served inside saqr.me,
+// so every page opens with saqr.me's own header, menu and search, and closes with its footer.
+const THEME = join(HERE, 'theme');
+const saqrme = (name) => readFileSync(join(THEME, name), 'utf8').replace(/^<!--[\s\S]*?-->\n/, '').trimEnd();
+const SAQRME_HEADER = saqrme('saqrme-header.html');
+const SAQRME_SEARCH = saqrme('saqrme-search.html');
+const SAQRME_FOOTER = saqrme('saqrme-footer.html');
+
+// Stylesheets: saqr.me's tokens (colours, type, the Geist font) from its own /assets/, the
+// header and footer rules copied from saqr.me, then Rohy's page styles.
+export function headLinks(rel) {
+    return `    <!-- chrome:head -->
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="${rel}theme/saqrme-chrome.css">
+    <link rel="stylesheet" href="${rel}site.css">
+    <!-- /chrome:head -->`;
+}
+
+// The end of every page: saqr.me's search dialog and menu script, then Rohy's script.
+export function pageEndHtml(rel) {
+    return `<!-- chrome:end -->
+${SAQRME_SEARCH}
+<script src="/assets/site.js" defer></script>
+<script src="${rel}site.js"></script>
+<!-- /chrome:end -->`;
+}
+
 export function navHtml(rel, current) {
     const items = NAV.map((n) => {
         const cls = n.cls ? ` class="${n.cls}"` : '';
         const cur = n.key === current ? ' aria-current="page"' : '';
         return `            <a href="${rel}${n.href}"${cls}${cur}>${n.label}</a>`;
     }).join('\n');
-    return `<header class="nav">
-    <div class="wrap">
-        <a class="brand" href="${rel}index.html">
-            <span class="brand-dot"></span>
-            <span>rohy</span>
-        </a>
-        <nav class="nav-links" aria-label="Site">
+    return `<!-- chrome:header -->
+${SAQRME_HEADER}
+<div class="rohy-bar">
+    <div class="wrap rohy-bar-inner">
+        <a class="rohy-bar-brand" href="${rel}index.html">Rohy</a>
+        <nav class="rohy-bar-links" aria-label="Rohy">
 ${items}
-            <a class="nav-cta" href="${REPO}" target="_blank" rel="noopener">GitHub →</a>
+            <a class="rohy-bar-out" href="${REPO}" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
     </div>
-</header>`;
+</div>
+<!-- /chrome:header -->`;
 }
 
 export function footerHtml(rel) {
     const docs = FOOTER_DOCS
         .map((d) => `                <a href="${rel}${d.href}">${d.label}</a>`)
         .join('\n');
-    return `<footer>
+    return `<!-- chrome:footer -->
+<footer class="rohy-footer">
     <div class="wrap">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a class="brand" href="${rel}index.html">
-                    <span class="brand-dot"></span>
-                    <span>rohy</span>
-                </a>
+                <a class="rohy-footer-brand" href="${rel}index.html">Rohy</a>
                 <p>
                     A virtual patient simulator for the learning and study of clinical reasoning.
                     Conceptualized and developed by Mohammed Saqr and co-developed by Sonsoles
@@ -232,11 +258,13 @@ ${docs}
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="${rel}docs/license.html">${LICENSE_NAME} with the Rohy Additional Permission</a> · <a href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a></span>
+            <span>© 2026 Mohammed Saqr · <a href="${rel}docs/license.html">${LICENSE_NAME} with the Rohy Additional Permission</a></span>
             <span>${LICENSE_SUMMARY}</span>
         </div>
     </div>
-</footer>`;
+</footer>
+${SAQRME_FOOTER}
+<!-- /chrome:footer -->`;
 }
 
 // One template for every generated page. `depth` is how many directories the
@@ -289,14 +317,10 @@ ${body.trimEnd()}
     <title>${escapeHtml(title)}</title>
 ${seoHead({ path, title, description, ogImage, ogImageAlt, ogType, rel, ld })}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${rel}site.css">
+${headLinks(rel)}
 </head>
 <body>
 
-<!-- ── Fixed nav (identical on every page) ───────────────────── -->
 ${navHtml(rel, current)}
 
 <main>
@@ -316,7 +340,7 @@ ${main}
 
 ${footerHtml(rel)}
 
-<script src="${rel}site.js"></script>
+${pageEndHtml(rel)}
 </body>
 </html>
 `;
@@ -853,6 +877,9 @@ function siteName(text) {
         for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
             const h = m[1];
             if (/^(https?:|mailto:|tel:|data:|#|\/\/)/.test(h)) continue;
+            // Root-relative links are saqr.me's own (its header, footer, tokens and script):
+            // the site is served inside saqr.me, and its own links are all relative.
+            if (h.startsWith('/')) continue;
             const [p] = h.split('#');
             if (!p) continue;
             targets.push({ page: relPath, target: join(HERE, dir, p) , raw: h });
