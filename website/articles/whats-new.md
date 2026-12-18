@@ -223,7 +223,7 @@ Clinical media are read and measured.
 
 Laboratory and imaging behave as clinical tasks.
 
-- 201 laboratory tests in 33 groups.
+- Standardized laboratory tests with reference ranges matched to the patient's sex.
 - 74 radiology and diagnostic studies.
 - Sex-specific reference ranges.
 - A one-to-five-minute turnaround band, worklists, and viewed states.

@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.22] — 2026-12-19
+
+### Fixed
+- **Catalogue wording on the website.** Treatments are described as a catalogue of more than 5,000 FDA-approved
+  drugs with intravenous fluids, oxygen therapy and nursing interventions; laboratory tests as standardized, with
+  reference ranges matched to the patient's sex. The counts of the seed files alone (185 medications, 201 tests),
+  given in 3.1.21, understated the catalogue.
+
 ## [3.1.21] — 2026-12-19
 
 ### Changed

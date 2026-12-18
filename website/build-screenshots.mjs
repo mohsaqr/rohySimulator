@@ -79,7 +79,7 @@ const PAGE = [
                 'The Simulator Controls Scenarios tab showing the current scenario "Acute Chest Pain" with steps at 0:00 Initial presentation (active), 10:00 Worsening with PVCs and 20:00 Deterioration, a Build Custom Trend button, and alternative scenarios "Untreated MI Progression" and "Hypertensive Crisis".'],
         ]],
     ['orders', 'Ordering and administering treatment',
-        `Treatments are ordered from a catalogue of 185 medications, 16 intravenous fluids, 13 forms of oxygen therapy and 31 nursing interventions, each with a dose, a route and the physiological effects that follow administration. Ordering and administering are separate steps, so that the full sequence of decision, order, administration and observation of the response is practised.`,
+        `Treatments are ordered from a catalogue of more than 5,000 FDA-approved drugs, intravenous fluids, forms of oxygen therapy and nursing interventions, each with a dose, a route and the physiological effects that follow administration. Ordering and administering are separate steps, so that the full sequence of decision, order, administration and observation of the response is practised.`,
         [
             ['orders-treatments', 'The Treatments tab of the order drawer with the four order categories and the medication list.',
                 'The Order Entry drawer open over the Patient room with Treatments, Records and Memory tabs; under Treatments, category tabs for Medications, IV Fluids, Oxygen and Nursing, a medication search box, entries for intravenous and oral acetaminophen with dose limits and routes, and an empty active-orders panel.'],
@@ -95,10 +95,10 @@ const PAGE = [
                 'The 3D Bedside room: an empty hospital bed and IV pole in a rendered ward, a live monitor panel showing HR 108, SpO2 94, RR 21, NIBP 160/95 and temperature 37.2, the caption "I think it started about an hour ago", a camera selector, and a Tap to talk microphone button.'],
         ]],
     ['labs', 'Laboratory and radiology',
-        `Laboratory investigations are selected from a catalogue of 201 tests in 33 groups, and imaging from a catalogue of 74 studies. Each result becomes available after its own turnaround time and is reported with reference ranges and flags. Because results take time, decisions must be taken while evidence is outstanding, and the investigations requested, their timing and the reading of their results are recorded.`,
+        `Laboratory investigations are selected from a catalogue of standardized tests with reference ranges matched to the patient's sex, and imaging from a catalogue of 74 studies. Each result becomes available after its own turnaround time and is reported with reference ranges and flags. Because results take time, decisions must be taken while evidence is outstanding, and the investigations requested, their timing and the reading of their results are recorded.`,
         [
             ['laboratory-results', 'A potassium result opened as a laboratory report with the reference range and a normal flag. Four earlier orders are still pending in the worklist.',
-                'The Laboratory Investigations room: a test catalogue of 201 tests on the left, a hospital-style report in the centre showing serum potassium 4.60 mEq/L against a reference range of 3.5 to 5 flagged Normal, and a worklist on the right with potassium ready and troponin I, hemoglobin, white cell count and platelet count pending.'],
+                'The Laboratory Investigations room: the test catalogue on the left, a hospital-style report in the centre showing serum potassium 4.60 mEq/L against a reference range of 3.5 to 5 flagged Normal, and a worklist on the right with potassium ready and troponin I, hemoglobin, white cell count and platelet count pending.'],
             ['radiology-report', 'The chest X-ray report with clinical indication, technique, findings and impression, written by the case author.',
                 'The Radiology and diagnostics room: a catalogue of 74 studies on the left, and a Radiology Report for a PA and lateral chest X-ray with clinical indication, technique, findings of clear lungs and a normal cardiac silhouette, and an impression of no acute cardiopulmonary disease.'],
         ]],

@@ -87,6 +87,7 @@
         <nav class="onpage" aria-label="On this page">
             <span class="onpage-label">On this page</span>
             <a href="#unreleased">[Unreleased]</a>
+            <a href="#3121-2026-12-19">[3.1.21] — 2026-12-19</a>
             <a href="#3120-2026-12-18">[3.1.20] — 2026-12-18</a>
             <a href="#3119-2026-12-18">[3.1.19] — 2026-12-18</a>
             <a href="#3118-2026-12-18">[3.1.18] — 2026-12-18</a>
@@ -97,7 +98,6 @@
             <a href="#3113-2026-12-17">[3.1.13] — 2026-12-17</a>
             <a href="#3112-2026-12-12">[3.1.12] — 2026-12-12</a>
             <a href="#3111-2026-12-11">[3.1.11] — 2026-12-11</a>
-            <a href="#3110-2026-12-11">[3.1.10] — 2026-12-11</a>
         </nav>
     </div>
 </header>
@@ -282,8 +282,29 @@ repo root (this updates <code>package.json</code> + <code>package-lock.json</cod
 tag in one step). Add a new section at the top of this file for every
 release before tagging.</p>
 <h2 id="unreleased">[Unreleased]</h2>
-<span class="anchor-alias" id="3120--2026-12-18"></span><h2 id="3120-2026-12-18">[3.1.20] — 2026-12-18</h2>
+<span class="anchor-alias" id="3121--2026-12-19"></span><h2 id="3121-2026-12-19">[3.1.21] — 2026-12-19</h2>
 <h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Every page of the website has one layout, saqr.me&#39;s article page.</strong> A title block at the left (eyebrow,
+title, lead and the sections of the page as plain links) is followed by one reading column with figures and
+their captions inside it. The centred heroes, card grids, alternating picture rows and pill buttons are gone.
+The documentation&#39;s sidebar becomes a &quot;Contents of the documentation&quot; block that folds out at the top of the
+column.</li>
+<li><strong>All pages are generated from one template.</strong> The overview (<code>website/home/overview.md</code>, the approved text of
+the saqr.me Rohy page), the rooms, what&#39;s new and about pages are now Markdown in <code>website/articles/</code> and
+<code>website/home/</code>, rendered through <code>shell()</code> in <code>build-docs.mjs</code>. <code>build-home.mjs</code> keeps its own structured data
+(SoftwareApplication, FAQPage) through a new <code>ld</code> argument of <code>shell()</code>. <code>sync-chrome.mjs</code> and the hand-written
+<code>home/body.html</code> are removed; the screenshot lightbox is part of every page&#39;s end.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Catalogue sizes on the website.</strong> The laboratory has 201 tests in 33 groups (222 entries across
+<code>lab_database.json</code> and <code>lab_cardiac_tests.txt</code>), not 196 in 32. Radiology has 74 studies. Treatments are
+described with their counts: 185 medications in 204 drug and route combinations, 16 intravenous fluids, 13 forms
+of oxygen therapy and 31 nursing interventions (<code>server/data/treatment_effects.json</code>).</li>
+</ul>
+<span class="anchor-alias" id="3120--2026-12-18"></span><h2 id="3120-2026-12-18">[3.1.20] — 2026-12-18</h2>
+<h3 id="changed-1">Changed</h3>
 <ul>
 <li><strong>The website takes the look of saqr.me and is built to be served inside it, at <code>/rohy/</code>.</strong> Every page opens
 with saqr.me&#39;s own header, menu and search, followed by a Rohy menu bar, and closes with the Rohy footer and
@@ -293,7 +314,7 @@ footer and their style rules into <code>website/theme/</code>. The stylesheet is
 light palette, and the default public address is now <a href="https://saqr.me/rohy/">https://saqr.me/rohy/</a>.</li>
 </ul>
 <span class="anchor-alias" id="3119--2026-12-18"></span><h2 id="3119-2026-12-18">[3.1.19] — 2026-12-18</h2>
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 <ul>
 <li><strong>The website holds everything the saqr.me Rohy pages hold.</strong> The About page states the approved credit
 (conceptualized and developed by Mohammed Saqr, co-developed by Sonsoles López-Pernas), the home page links the
@@ -301,7 +322,7 @@ two saqr.me blog posts on Rohy, and the documentation landing page is written in
 of the site.</li>
 </ul>
 <span class="anchor-alias" id="3118--2026-12-18"></span><h2 id="3118-2026-12-18">[3.1.18] — 2026-12-18</h2>
-<h3 id="changed-2">Changed</h3>
+<h3 id="changed-3">Changed</h3>
 <ul>
 <li><strong>The website is one coherent site in a scientific register.</strong> New Features, Modules and Components pages
 (generated from <code>website/articles/</code>) describe the simulator by its purpose in teaching and research, with
@@ -315,7 +336,7 @@ longer published on the site, and the mock browser bars no longer name a non-pub
 <li><code>ROHY_SITE_URL</code> sets the site&#39;s public address for a build served elsewhere.</li>
 </ul>
 <span class="anchor-alias" id="3117--2026-12-18"></span><h2 id="3117-2026-12-18">[3.1.17] — 2026-12-18</h2>
-<h3 id="changed-3">Changed</h3>
+<h3 id="changed-4">Changed</h3>
 <ul>
 <li><strong>The Rohy Additional Permission gains clause (g), lawful and ethical use.</strong> All use of Rohy, especially the
 collection and analysis of camera, gaze, affect and physiological data, requires the consent of the persons
@@ -323,7 +344,7 @@ concerned, the required permissions, respect for ethics and privacy, and complia
 plain-language licence page says the same, and the licence contract test pins the new clause.</li>
 </ul>
 <span class="anchor-alias" id="3116--2026-12-18"></span><h2 id="3116-2026-12-18">[3.1.16] — 2026-12-18</h2>
-<h3 id="changed-4">Changed</h3>
+<h3 id="changed-5">Changed</h3>
 <ul>
 <li><strong>The public website is ready for search and for GitHub Pages.</strong> Every page has its own title, description,
 canonical address, link-preview image and structured data; a generated <code>sitemap.xml</code> lists all 154 pages, and the
@@ -334,7 +355,7 @@ everywhere; the provider list no longer names Google Gemini, which Rohy does not
 <li>A <code>website-pages</code> workflow publishes <code>website/</code> to GitHub Pages.</li>
 </ul>
 <span class="anchor-alias" id="3115--2026-12-18"></span><h2 id="3115-2026-12-18">[3.1.15] — 2026-12-18</h2>
-<h3 id="changed-5">Changed</h3>
+<h3 id="changed-6">Changed</h3>
 <ul>
 <li><strong>The help documentation is current again.</strong> About sixty pages were checked against the code and corrected:
 eight interface languages (was six), the patient answers in the case&#39;s language, only the Patient room is fixed,
@@ -349,7 +370,7 @@ does not exist.</li>
 <li><code>docs/operator/install.md</code> follows the new installation guide.</li>
 </ul>
 <span class="anchor-alias" id="3114--2026-12-18"></span><h2 id="3114-2026-12-18">[3.1.14] — 2026-12-18</h2>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed-1">Fixed</h3>
 <ul>
 <li><strong>Every documented install path works again.</strong> The &quot;Docker pull&quot; instructions edited <code>compose.yml</code> with <code>sed</code> and
 left an invalid file; a standalone <code>deploy/docker/compose.image.yml</code> now runs the published image, and a new
@@ -363,7 +384,7 @@ an image upgrade.</li>
 <li>A new install-from-scratch CI job pulls the published image, starts it, signs in and installs content.</li>
 </ul>
 <span class="anchor-alias" id="3113--2026-12-17"></span><h2 id="3113-2026-12-17">[3.1.13] — 2026-12-17</h2>
-<h3 id="changed-6">Changed</h3>
+<h3 id="changed-7">Changed</h3>
 <ul>
 <li><strong>Rohy moves to the Carm Research License v1.5</strong> (from v1.4), with a new <strong>Rohy Additional Permission</strong>
 (<a href="https://github.com/mohsaqr/rohySimulator/blob/main/LICENSE-ROHY"><code>LICENSE-ROHY</code></a>) that applies to Rohy only and prevails where the two conflict. For non-commercial
@@ -374,7 +395,7 @@ and distributing modified copies need written permission. Copies obtained earlie
 ships its own v1.4 text.</li>
 </ul>
 <span class="anchor-alias" id="3112--2026-12-12"></span><h2 id="3112-2026-12-12">[3.1.12] — 2026-12-12</h2>
-<h3 id="fixed-1">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 <ul>
 <li><strong>The original STEMI case no longer tells the patient its diagnosis.</strong> 3.1.10 corrected eight seeded cases and
 missed this one: on an install where the original was edited, it is kept beside v2 as the default case, and its
@@ -382,7 +403,7 @@ instructions still opened &quot;experiencing an acute myocardial infarction (STE
 sentence; an edited prompt is left alone.</li>
 </ul>
 <span class="anchor-alias" id="3111--2026-12-11"></span><h2 id="3111-2026-12-11">[3.1.11] — 2026-12-11</h2>
-<h3 id="fixed-2">Fixed</h3>
+<h3 id="fixed-3">Fixed</h3>
 <ul>
 <li><strong>Medication lines in the patient&#39;s instructions no longer end in &quot;undefined&quot;</strong> when a medicine has no frequency
 (&quot;Apixaban 5 mg Orale undefined&quot; in the Spanish and Italian cases).</li>
@@ -390,7 +411,7 @@ sentence; an edited prompt is left alone.</li>
 printed, so the German, Spanish and Italian patients never received their history.</li>
 </ul>
 <span class="anchor-alias" id="3110--2026-12-11"></span><h2 id="3110-2026-12-11">[3.1.10] — 2026-12-11</h2>
-<h3 id="fixed-3">Fixed</h3>
+<h3 id="fixed-4">Fixed</h3>
 <ul>
 <li><strong>Eight of the nine built-in cases told the patient its own diagnosis.</strong> Their instructions opened with it
 (&quot;… with diabetic ketoacidosis (DKA)&quot;, &quot;… experiencing a heart attack&quot;, and the same in the German, Spanish and
@@ -403,7 +424,7 @@ aloud: Maria Mercedes, the German anaphylaxis case and the Italian stroke case. 
 greeting an educator edited is left as it is. Sessions already started keep the prompt they started with.</li>
 </ul>
 <span class="anchor-alias" id="319--2026-12-11"></span><h2 id="319-2026-12-11">[3.1.9] — 2026-12-11</h2>
-<h3 id="fixed-4">Fixed</h3>
+<h3 id="fixed-5">Fixed</h3>
 <ul>
 <li><strong>A vital changed on the monitor now reaches the patient.</strong> The patient is told its current vitals so it can say
 how it feels, and it was told nothing: the patient record&#39;s vitals stayed empty for the whole session, and the
@@ -417,7 +438,7 @@ or 10 mmHg before anything was stored, so a deliberate small change was lost.</l
 </li>
 </ul>
 <span class="anchor-alias" id="318--2026-12-04"></span><h2 id="318-2026-12-04">[3.1.8] — 2026-12-04</h2>
-<h3 id="fixed-5">Fixed</h3>
+<h3 id="fixed-6">Fixed</h3>
 <ul>
 <li><strong><code>npm ci</code> failed on every Linux x64 machine</strong> (GitHub CI, the Docker image build, the prod server&#39;s deploy):
 <code>onnxruntime-node</code> 1.21.0 (kokoro-js → @huggingface/transformers) downloads a CUDA build at install time, and that
@@ -427,7 +448,7 @@ in <code>deploy/docker/Dockerfile</code>&#39;s builder stage. npm 12 will refuse
 durable form.</li>
 </ul>
 <span class="anchor-alias" id="317--2026-12-04"></span><h2 id="317-2026-12-04">[3.1.7] — 2026-12-04</h2>
-<h3 id="fixed-6">Fixed</h3>
+<h3 id="fixed-7">Fixed</h3>
 <ul>
 <li><strong>PRV-91: a vital alarm no longer stays on screen after the vital recovered.</strong> Every alarm latched until
 Acknowledge, so an SpO₂ that dipped and came back kept its banner and its sound.<ul>
@@ -447,7 +468,7 @@ pattern in place, with no history row and no subscriber event. A repeat fire of 
 pattern and data.</li>
 </ul>
 <span class="anchor-alias" id="316--2026-12-04"></span><h2 id="316-2026-12-04">[3.1.6] — 2026-12-04</h2>
-<h3 id="fixed-7">Fixed</h3>
+<h3 id="fixed-8">Fixed</h3>
 <ul>
 <li><strong>PRV-91: the patient no longer speaks the model&#39;s planning or an imagined learner turn.</strong> gpt-oss-120b at
 reasoning_effort &#39;low&#39;, behind an OpenAI-compatible gateway, sometimes sent several messages in one reply, joined
@@ -468,7 +489,7 @@ line break; if nothing survives, the patient asks to hear the question again, in
 <li>A clean reply comes back byte for byte, whatever the upstream&#39;s chunking.</li>
 </ul>
 <span class="anchor-alias" id="315--2026-11-14"></span><h2 id="315-2026-11-14">[3.1.5] — 2026-11-14</h2>
-<h3 id="changed-7">Changed</h3>
+<h3 id="changed-8">Changed</h3>
 <ul>
 <li><strong>OyonR re-vendored from Oyon 3.3.3 to 3.5.14</strong> (<code>npm run oyon:update</code>, now pinned to 3.5.14 in
 <code>scripts/update-oyonr.sh</code>). The vendored validator now checks raw-only envelopes, <code>raw_streams</code> and <code>raw_part</code>
@@ -507,7 +528,7 @@ up to 2 MB so one long window with its samples always fits (the general limit st
 </li>
 </ul>
 <span class="anchor-alias" id="314--2026-11-03"></span><h2 id="314-2026-11-03">[3.1.4] — 2026-11-03</h2>
-<h3 id="fixed-8">Fixed</h3>
+<h3 id="fixed-9">Fixed</h3>
 <ul>
 <li><strong>A gateway&#39;s error page no longer appears in the patient&#39;s chat bubble.</strong> When the AI model could not be reached,
 the server answered with a short JSON error (502), Cloudflare replaced it with its own HTML &quot;Bad gateway&quot; page, and
@@ -2052,7 +2073,7 @@ but does not answer.</li>
 flake quarantine, all in CI (see the beta.114–120 sections below).</li>
 </ul>
 <span class="anchor-alias" id="300-beta120--2026-09-23"></span><h2 id="300-beta120-2026-09-23">[3.0.0-beta.120] — 2026-09-23</h2>
-<h3 id="fixed-9">Fixed</h3>
+<h3 id="fixed-10">Fixed</h3>
 <ul>
 <li><strong>The fuzz job still failed on CI after beta.118, on the same four pathology paths.</strong> The
 requests were <code>GET</code>s on POST/PUT/DELETE-only routes: schemathesis&#39;s coverage phase probes every
@@ -2064,7 +2085,7 @@ Locally, gated: educator 13,202 of 13,202, student 13,306 of 13,306. The lasting
 from the plugin router for a known path with an unsupported method (not done).</li>
 </ul>
 <span class="anchor-alias" id="300-beta119--2026-09-23"></span><h2 id="300-beta119-2026-09-23">[3.0.0-beta.119] — 2026-09-23</h2>
-<h3 id="fixed-10">Fixed</h3>
+<h3 id="fixed-11">Fixed</h3>
 <ul>
 <li><strong>The CI monkey walk reported the plugin content proxy&#39;s designed 503.</strong> With no content
 installed (CI never runs <code>npm run setup:content</code>), opening PACS asks <code>/api/plugins/pacs/catalog</code>,
@@ -2074,7 +2095,7 @@ allowlist now make that one exception (<code>serverErrorAllowed</code> in <code>
 every other 5xx is still a finding. Seed 1790186927161, step 296, replayed clean locally.</li>
 </ul>
 <span class="anchor-alias" id="300-beta118--2026-09-23"></span><h2 id="300-beta118-2026-09-23">[3.0.0-beta.118] — 2026-09-23</h2>
-<h3 id="fixed-11">Fixed</h3>
+<h3 id="fixed-12">Fixed</h3>
 <ul>
 <li><strong>The fuzz job failed on its first CI run on four pathology routes</strong> (<code>/api/plugins/pathology/imports</code>,
 <code>/jobs/:id/cancel</code>, <code>/assets/:id</code>, <code>/assets/:id/calibration</code>). They answer 503
@@ -2102,7 +2123,7 @@ test is reported skipped. The block uses the <code>it</code>/hooks it is handed.
 must sit under <code>// QUARANTINED: YYYY-MM-DD</code> and, on the line directly above it,
 <code>// PROVA-DEFECT: &lt;url&gt;</code>; a quarantine older than 30 days, or dated in the future, fails.</li>
 </ul>
-<h3 id="fixed-12">Fixed</h3>
+<h3 id="fixed-13">Fixed</h3>
 <ul>
 <li><strong>A fresh database served its first requests in rollback-journal mode.</strong> <code>dbAdapter.js</code> is
 written for WAL, but only the audit chain&#39;s connection set it, lazily, on the first audited
@@ -2159,7 +2180,7 @@ educator, none of them server errors). <code>FUZZ_CHECKS=all</code> still measur
 JSON-object body on every POST/PUT/PATCH, for the fuzzer only, because the reference cannot say
 what a route&#39;s body is.</li>
 </ul>
-<h3 id="fixed-13">Fixed</h3>
+<h3 id="fixed-14">Fixed</h3>
 <ul>
 <li><strong>A bodiless POST was a 500 on ~40 routes.</strong> Express 5 leaves <code>req.body</code> undefined when no parser
 ran, and handlers destructure it. <code>server/server.js</code> now defaults it to <code>{}</code>, so the handler&#39;s own
@@ -2216,7 +2237,7 @@ is now <code>ROHY_PW_PROJECTS=all npx playwright test --list --reporter=./prova/
 <code>menu-emotion-analytics</code>, <code>menu-oyon-dashboard</code>, <code>menu-case-analytics</code>, <code>menu-setup</code>, and
 <code>room-course</code> on the room bar&#39;s Course button.</li>
 </ul>
-<h3 id="fixed-14">Fixed</h3>
+<h3 id="fixed-15">Fixed</h3>
 <ul>
 <li><strong>The PACS room re-opened its study on every render.</strong> The adapter handed the room a new
 <code>{ log }</code> object on each render; Radoyon memoises its logger on that object and keys its
@@ -2228,7 +2249,7 @@ logger (<code>eventLoggerFor</code> in <code>src/plugins/pacs/index.jsx</code>).
 <code>tests/client/plugins/pacs-room.test.jsx</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta113--2026-09-23"></span><h2 id="300-beta113-2026-09-23">[3.0.0-beta.113] — 2026-09-23</h2>
-<h3 id="changed-8">Changed</h3>
+<h3 id="changed-9">Changed</h3>
 <ul>
 <li><strong>Bedside is off by default.</strong> The immersive 3D room examines the patient too, duplicating the
 Examination room, so for now a case gets it only when an educator switches it on in the Rooms
@@ -2243,7 +2264,7 @@ the rooms it started with. Examination findings are still refused only when both
 case is hidden from students, so the learner&#39;s <code>GET /cases/:id</code> answered 404).</li>
 </ul>
 <span class="anchor-alias" id="300-beta112--2026-09-23"></span><h2 id="300-beta112-2026-09-23">[3.0.0-beta.112] — 2026-09-23</h2>
-<h3 id="fixed-15">Fixed</h3>
+<h3 id="fixed-16">Fixed</h3>
 <ul>
 <li><strong>The Rooms step&#39;s OFF switch was invisible.</strong> The admin light theme (<code>.rohy-admin-light</code> in
 <code>index.css</code>) repaints every <code>bg-neutral-*</code> and <code>bg-white</code> to the white card surface, so a
@@ -2293,7 +2314,7 @@ document, so the room cannot light in any client.</li>
 </li>
 </ul>
 <span class="anchor-alias" id="300-beta109--2026-09-23"></span><h2 id="300-beta109-2026-09-23">[3.0.0-beta.109] — 2026-09-23</h2>
-<h3 id="fixed-16">Fixed</h3>
+<h3 id="fixed-17">Fixed</h3>
 <ul>
 <li><strong>A case with a Pathology room had no pathologist on the phone.</strong> The STEMI case showed Pathology,
 and the phone listed only the laboratory and radiology: those two were the only specialists the
@@ -2318,7 +2339,7 @@ badge and Remove button read it rather than re-deriving it. The badge reads &quo
 &quot;On every case&quot;), in all eight languages.</li>
 </ul>
 <span class="anchor-alias" id="300-beta108--2026-09-23"></span><h2 id="300-beta108-2026-09-23">[3.0.0-beta.108] — 2026-09-23</h2>
-<h3 id="fixed-17">Fixed</h3>
+<h3 id="fixed-18">Fixed</h3>
 <ul>
 <li><strong>SQLITE_BUSY on the shared database handle.</strong> CI logs showed it failing the phone&#39;s
 <code>GET /sessions/:id/agents</code> (and it did so before the on-call work too), and it had cost case-code
@@ -2344,7 +2365,7 @@ raising the timeout would multiply the worst-case stall (6 attempts × timeout) 
 </li>
 </ul>
 <span class="anchor-alias" id="300-beta107--2026-09-23"></span><h2 id="300-beta107-2026-09-23">[3.0.0-beta.107] — 2026-09-23</h2>
-<h3 id="fixed-18">Fixed</h3>
+<h3 id="fixed-19">Fixed</h3>
 <ul>
 <li><strong><code>oncall-phone.spec.js</code> failed on CI&#39;s first run while the app was fine.</strong> On the GPU-less runner,
 the bedside&#39;s WebGL scene renders in software and starves the main thread, so Playwright&#39;s
@@ -2370,14 +2391,14 @@ bedside bug back makes it fail with <code>… z-30 … intercepts pointer events
 patterns match a real test.</p>
 </li>
 </ul>
-<h3 id="fixed-19">Fixed</h3>
+<h3 id="fixed-20">Fixed</h3>
 <ul>
 <li><code>prova/validate-catalog.mjs</code> failed on every catalogue (<code>doc.map is not a function</code>) against
 Prova 0.1.2, whose <code>parseCatalogYaml</code> now returns <code>{ header, features }</code>. It accepts both
 shapes.</li>
 </ul>
 <span class="anchor-alias" id="300-beta105--2026-09-23"></span><h2 id="300-beta105-2026-09-23">[3.0.0-beta.105] — 2026-09-23</h2>
-<h3 id="fixed-20">Fixed</h3>
+<h3 id="fixed-21">Fixed</h3>
 <ul>
 <li><strong>The phone could not be reached in the bedside room (beta.103).</strong> Moving the button into the
 shared top bar put it under the immersive bedside: that room is a full-bleed overlay (z-30) over
@@ -2392,7 +2413,7 @@ captured when it opened, which was detached by then. It now reads the button at 
 the e2e suite. Their accessible names are translated and include a live count.</li>
 </ul>
 <span class="anchor-alias" id="300-beta104--2026-09-22"></span><h2 id="300-beta104-2026-09-22">[3.0.0-beta.104] — 2026-09-22</h2>
-<h3 id="fixed-21">Fixed</h3>
+<h3 id="fixed-22">Fixed</h3>
 <p>Found reviewing beta.102–103.</p>
 <ul>
 <li><strong>A lab or radiology row on a soft-deleted template could not be repaired.</strong> Runtime hides such a
@@ -2414,7 +2435,7 @@ positive integer and throws <code>TypeError</code> otherwise; the boot sweep is 
 <code>attachStandingSpecialistsToAllCases()</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta103--2026-09-22"></span><h2 id="300-beta103-2026-09-22">[3.0.0-beta.103] — 2026-09-22</h2>
-<h3 id="fixed-22">Fixed</h3>
+<h3 id="fixed-23">Fixed</h3>
 <ul>
 <li><strong>The on-call phone covered the monitor.</strong> Its button floated at a fixed spot on the right
 edge and sat on the HR number, cut off by the screen edge. It now lives in the shared top bar
@@ -2427,7 +2448,7 @@ corners that collided when the column was narrow; at 1024px End &amp; Debrief co
 They are one wrapping row now.</li>
 </ul>
 <span class="anchor-alias" id="300-beta102--2026-09-22"></span><h2 id="300-beta102-2026-09-22">[3.0.0-beta.102] — 2026-09-22</h2>
-<h3 id="changed-9">Changed</h3>
+<h3 id="changed-10">Changed</h3>
 <ul>
 <li><p><strong>The on-call phone is on every case, and every case can ring the lab and radiology.</strong> The phone
 rendered nothing on a case with no specialist attached, and nothing attached one: specialists were
@@ -2452,14 +2473,14 @@ disabled both opens on the &quot;nobody on call&quot; contact list instead of th
 </ul>
 </li>
 </ul>
-<h3 id="fixed-23">Fixed</h3>
+<h3 id="fixed-24">Fixed</h3>
 <ul>
 <li>The attach retries briefly on <code>SQLITE_BUSY</code>, like <code>stampCaseCode</code> does. The audit chain writes on
 its own connection just before it, and without the retry every case created after the first
 lost its specialists.</li>
 </ul>
 <span class="anchor-alias" id="300-beta101--2026-09-19"></span><h2 id="300-beta101-2026-09-19">[3.0.0-beta.101] — 2026-09-19</h2>
-<h3 id="fixed-24">Fixed</h3>
+<h3 id="fixed-25">Fixed</h3>
 <ul>
 <li><p><strong>Seven cases were being cleared from the release gate by automation that does not cover them.</strong>
 <code>kind: manual</code> plus a <code>covers:</code> line does NOT keep the human requirement — Prova accepts the
@@ -2549,22 +2570,22 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong><code>turnaround_override</code> is ignored for default-catalogue labs</strong> (Prova PRV-7). Ordering the same <code>default_*</code> lab with <code>turnaround_override: 0</code> and with <code>5</code> yields an identical <code>available_at</code>, and the catalogue advertises a <code>turnaround_minutes</code> it never imposes. So &quot;Order instantly&quot; cannot be distinguished from an ordinary order, and an author&#39;s delayed-result setting is silently dropped. <code>CASE.LABS.03</code> is deliberately left un-automated for this reason — with everything already instant, any assertion would pass without testing the case.</li>
 </ul>
 <span class="anchor-alias" id="300-beta97--2026-09-19"></span><h2 id="300-beta97-2026-09-19">[3.0.0-beta.97] — 2026-09-19</h2>
-<h3 id="changed-10">Changed</h3>
+<h3 id="changed-11">Changed</h3>
 <ul>
 <li><strong>CI reads the Prova reporter with a read-only deploy key</strong> instead of a personal access token. <code>mohsaqr/prova</code> is private and a job&#39;s <code>GITHUB_TOKEN</code> is scoped to the repository it runs in, whoever owns the others — so something had to be granted. A deploy key is the least privilege that works: read on exactly one repository, where a PAT carries the whole account. The key is exported for the whole clone because <code>--filter=blob:none</code> makes a partial clone and <code>sparse-checkout</code> then fetches from the promisor remote; scoping ssh to the clone alone left that second fetch unauthenticated and it failed <em>after</em> the clone appeared to succeed.</li>
 </ul>
 <span class="anchor-alias" id="300-beta96--2026-09-19"></span><h2 id="300-beta96-2026-09-19">[3.0.0-beta.96] — 2026-09-19</h2>
-<h3 id="fixed-25">Fixed</h3>
+<h3 id="fixed-26">Fixed</h3>
 <ul>
 <li><strong>A bad <code>PROVA_GIT_TOKEN</code> turned CI red instead of skipping.</strong> The clone helper added in beta.95 ran under <code>set -e</code>, so a rejected credential failed the whole Playwright job — main went red over a token, while saying nothing about the software. A failed clone now degrades exactly like a missing token: it warns loudly on stderr and carries on without the reporter, which is the contract the job already had for forks and secret-less PRs. <code>GIT_TERMINAL_PROMPT=0</code> makes a rejected token fail fast rather than block on a terminal that is not there.</li>
 </ul>
 <span class="anchor-alias" id="300-beta95--2026-09-19"></span><h2 id="300-beta95-2026-09-19">[3.0.0-beta.95] — 2026-09-19</h2>
-<h3 id="fixed-26">Fixed</h3>
+<h3 id="fixed-27">Fixed</h3>
 <ul>
 <li><strong>CI ran the e2e suite and recorded nothing in Prova, silently.</strong> The <code>e2e</code> job is named &quot;Run Playwright and report to Prova&quot; and passes <code>PROVA_URL</code>/<code>PROVA_TOKEN</code>, but <code>playwright.config.js</code> adds the reporter only <code>if (fs.existsSync(&#39;../prova/reporters/playwright.mjs&#39;))</code> — and the job cloned the <code>dynajs</code> and <code>3D</code> siblings, never <code>prova</code>. The secrets reached a reporter that was never loaded, and a reporter that does not load cannot warn, so the failure was invisible: a green job, a clean log, and no build in Prova. <code>scripts/clone-prova.sh</code> now fetches the reporter (blobless sparse clone, one-shot auth header rather than a credential in the remote URL) and skips cleanly without <code>PROVA_GIT_TOKEN</code> so forks and secret-less PRs still run.</li>
 </ul>
 <span class="anchor-alias" id="300-beta94--2026-09-19"></span><h2 id="300-beta94-2026-09-19">[3.0.0-beta.94] — 2026-09-19</h2>
-<h3 id="changed-11">Changed</h3>
+<h3 id="changed-12">Changed</h3>
 <ul>
 <li><strong>The knowledge axis joins the Prova test battery.</strong> <code>prova/rohy-cases.yaml</code> gains four cases under <code>PERSONA.AGENTS</code>: three <code>automated</code> ones mapping the 17 new end-to-end checks by describe block, and one <code>manual</code> case — <em>&quot;An unbriefed colleague admits what it was not told instead of inventing it&quot;</em> — with no <code>covers:</code>, because the suite can prove the prompt SAYS the agent knows nothing while only a person can judge whether the model honours it rather than back-filling. Coverage moves from 125 to 142 of 161 checks mapped, with no pattern matching nothing.</li>
 </ul>
@@ -2578,7 +2599,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <ul>
 <li><strong>A settings screen for what an agent knows.</strong> The case-agent editor gains a block for <code>config.knowledge</code>: the scope, whether the expected diagnosis comes with it, and whether the agent is told what the learner has done. Choosing &quot;knows nothing&quot; clears the encounter-record toggle, because an agent told nothing about the patient and then handed the full list of everything ordered is a contradiction the learner cannot see. Thirteen new strings, translated into all nine locales.</li>
 </ul>
-<h3 id="fixed-27">Fixed</h3>
+<h3 id="fixed-28">Fixed</h3>
 <ul>
 <li>The save handler now <strong>accumulates</strong> into one <code>config_override</code> instead of assigning it per agent type. That was safe only while no agent could match two blocks; the knowledge block spans nearly every type, so a discussant now matches two and the second assignment would have silently dropped the first — taking <code>unlock_trigger</code> and <code>show_encounter_record</code> with it on every save.</li>
 </ul>
@@ -2594,7 +2615,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>A nurse who has just taken over.</strong> <code>handover</code> builds a shift handover server-side: who the patient is, why they presented, and the LAST RECORDED OBSERVATIONS read from <code>session_vitals</code> — live values the server read itself, not the browser&#39;s.</li>
 <li>For <code>none</code> and <code>handover</code> the route <strong>drops the client situation</strong> and assembles the block itself, reusing the specialist pattern. An agent that is supposed to know nothing cannot have that enforced by the learner&#39;s own browser.</li>
 </ul>
-<h3 id="fixed-28">Fixed</h3>
+<h3 id="fixed-29">Fixed</h3>
 <ul>
 <li><strong>The top rung of <code>context_filter</code> bundled the answer key.</strong> <code>full</code> was the only value that carried the configured results, and it also emitted <code>### Authoring Expectations</code> — the expected diagnosis, treatment plan and learning objectives. There was no &quot;knows the chart but not the answer&quot; rung, so the seeded consultant (<code>context_filter: &#39;full&#39;</code>) was handed the diagnosis it was meant to coach the learner towards, and its own prompt said so: <em>&quot;You have access to the patient&#39;s full record.&quot;</em> The answer key is now an explicit <code>answerKey</code> flag, off for every shipped persona.</li>
 <li><strong>A stored differential reached the family member.</strong> <code>formatLegacyClinicalRecords</code> emitted <code>### Differential Diagnosis</code> and <code>### Management Plan</code> unconditionally on the discussion path while the patient path filtered them out by a regex on section titles. The seeded relative sits at the history scope, so any case authored with a stored differential handed it to a relative. Both are now answer-key material, gated in one place for both callers.</li>
@@ -2612,7 +2633,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <h3 id="note-1">Note</h3>
 <p><code>config.knowledge</code> is backfilled onto seeded personas by a key-absent <code>json_patch</code> loop in <code>seedDefaultAgents</code>, which runs on every boot and never clobbers a stored value — so an upgraded install picks up the shipped defaults without a migration. An agent carrying neither <code>config.knowledge</code> nor a backfill keeps its exact previous behaviour: <code>normalizeKnowledge</code> maps the legacy <code>context_filter</code> column, and <code>full</code> still implies the answer key.</p>
 <span class="anchor-alias" id="300-beta90--2026-09-18"></span><h2 id="300-beta90-2026-09-18">[3.0.0-beta.90] — 2026-09-18</h2>
-<h3 id="fixed-29">Fixed</h3>
+<h3 id="fixed-30">Fixed</h3>
 <ul>
 <li><strong>Authored dos and don&#39;ts reached no server-built agent.</strong> <code>buildPersonaBlocks()</code> lived on the client assembly path, so when persona assembly moved to the server in beta.83 the nurse, consultant, relative and every on-call specialist silently stopped reading <code>config.dos</code> / <code>config.donts</code> — while the persona editor went on offering the controls for all of them. The seeded nurse has been carrying &quot;Speak up if an order seems unsafe&quot; unread ever since. The helper moves to <code>server/shared/personaBlocks.js</code> (the Docker image ships <code>server/</code>, not <code>src/</code>; the client re-exports it, as <code>roleAnchor</code> already did) and <code>buildAgentPersonaPrompt()</code> now emits it.</li>
 <li>A specialist&#39;s CASE BRIEF is passed to <code>buildAgentPersonaPrompt()</code> as its own argument rather than glued onto the authored prompt beforehand, so the order is anchor → persona → dos/donts → brief → situation. The brief stays the last word on what may be disclosed: an educator cannot author a &quot;do&quot; that argues with the disclosure gate and have the model read it afterwards.</li>
@@ -2620,7 +2641,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <h3 id="note-2">Note</h3>
 <p>This changes what existing agents say. Every seeded nurse, consultant and relative already stores three do&#39;s and three don&#39;ts that have never been read; they take effect on the next turn. All of them reinforce what those personas already say, and the on-call specialists were authored this session with the same fields in mind.</p>
 <span class="anchor-alias" id="300-beta89--2026-09-18"></span><h2 id="300-beta89-2026-09-18">[3.0.0-beta.89] — 2026-09-18</h2>
-<h3 id="fixed-30">Fixed</h3>
+<h3 id="fixed-31">Fixed</h3>
 <ul>
 <li><strong>The on-call phone was English-only in every other language.</strong> <code>src/locales/en/oncall.json</code> held the whole handset — contacts, thread, call screen, paging status — and the namespace was <code>{}</code> in de, es, it, fi, sv, fr and kk. All seven are now translated, and the <code>AWAITING_TRANSLATION</code> allowance in <code>tests/server/locales-integrity.test.js</code> is deleted rather than raised. <code>npm run i18n:check</code> never saw this: it is i18next-parser asserting that every <code>t()</code> call has an ENGLISH entry, so an empty namespace passes it.</li>
 <li>Spanish <code>can_be_paged</code> read &quot;Puede ser pagado&quot; — <em>can be paid</em>. &quot;Paged&quot; was read as &quot;paid&quot;. Now &quot;Se puede localizar&quot;, matching the phone&#39;s own Spanish vocabulary for paging.</li>
@@ -2630,7 +2651,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <h3 id="note-3">Note</h3>
 <p>These seven passes are machine translations, stamped <code>machine</code> in <code>src/locales/.status/</code>, and have not had native-clinician review. Each language&#39;s least-certain strings are the specialty titles, where every language has a real professional title longer than the contact row allows.</p>
 <span class="anchor-alias" id="300-beta88--2026-09-18"></span><h2 id="300-beta88-2026-09-18">[3.0.0-beta.88] — 2026-09-18</h2>
-<h3 id="fixed-31">Fixed</h3>
+<h3 id="fixed-32">Fixed</h3>
 <ul>
 <li><strong>Existing installs kept the old specialist personas.</strong> <code>seedDefaultAgents</code> is <code>INSERT ... WHERE NOT EXISTS</code> — it adds a seeded row but never updates one already present. So on upgrade the new laboratory specialist arrived while the pathologist, cardiologist and radiologist went on introducing themselves as &quot;the on-call consultant …&quot;, with no limit on discussing symptoms, on every install created since beta.83. Their <code>role_title</code> is spoken aloud by the ROLE anchor on every single turn. Migration <code>0062</code> rewrites the three, matching the FULL old prompt and old role_title so a persona an educator edited in place is left alone and a database that never saw beta.83 matches nothing. The server-composed brief was always correct — it is built per request — so only the stored persona was stale.</li>
 </ul>
@@ -2640,12 +2661,12 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>A settings screen for the disclosure gate</strong>, in the case editor&#39;s agent overrides: when the specialist will discuss findings (after the student has tried / whenever they ask / never), how many messages first, and whether a visit to the specialty&#39;s own room is required. The gate has existed since beta.84 with no UI at all — <code>grep -rn &quot;disclosure&quot; src/</code> returned nothing — so every case in the product ran on the shipped default and an educator had no way to change it.</li>
 <li>The two effort controls are disabled rather than hidden outside <code>after_effort</code>, so a trip through &quot;whenever they ask&quot; and back does not lose the stored numbers.</li>
 </ul>
-<h3 id="fixed-32">Fixed</h3>
+<h3 id="fixed-33">Fixed</h3>
 <ul>
 <li>The save rebuilds the disclosure block instead of spreading the stored one forward. A case authored before <code>requireInterpretation</code> was removed still carries it, and spreading it into the PUT would make the server refuse the whole save as <code>invalid_disclosure</code> — locking an educator out of a case they never mis-authored. Keys the panel does not edit (<code>voice</code>, <code>dos</code>, <code>donts</code>) still survive the round-trip, as the discussant block learned to do in v2.9.101.</li>
 </ul>
 <span class="anchor-alias" id="300-beta86--2026-09-18"></span><h2 id="300-beta86-2026-09-18">[3.0.0-beta.86] — 2026-09-18</h2>
-<h3 id="changed-12">Changed</h3>
+<h3 id="changed-13">Changed</h3>
 <ul>
 <li><strong>An on-call specialist is a room expert, not a consultant on the case.</strong> It has read one room&#39;s material — the slides, the tracing, the images, the analyser run — and it knows nothing else: not the patient, not their symptoms, not their history, not why they presented. It explains findings and teaches how to look; it never names a diagnosis. The seeded personas say so themselves, and none of them calls itself a consultant any more.</li>
 <li>The brief no longer carries a patient summary. It led with patient name, age, sex and <strong>chief complaint</strong>, which is a symptom — the withholding layer was handing over the very thing it exists to withhold. <code>caseSummary()</code> is gone; a brief is now the scope line (&quot;you have not seen the patient…&quot;), the findings for that domain, and the no-diagnosis rule.</li>
@@ -2657,7 +2678,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>A laboratory specialist</strong> (<code>laboratorian</code>), the fourth specialty: the person who ran and validated the case&#39;s tests. Reached from the lab room, briefed from <code>investigations.labs[]</code> — each resulted test against its reference interval, with the abnormal flag — and from nothing else; the authoring shortcuts (<code>preset</code>, <code>normal_samples</code>) stay private. It teaches how to read a result and raises pre-analytical explanations as questions.</li>
 <li>The specialty registry gained <code>rooms</code> (core room keys) alongside <code>pluginIds</code>, so a specialty whose room is not a plugin — the lab — is expressible, and <code>roomKeysOf()</code> / <code>specialtyTypeForRoom()</code> answer both &quot;whose room is this&quot; and the room-activity gate from one list. The phone&#39;s own room mapping was a second copy and now delegates to it.</li>
 </ul>
-<h3 id="fixed-33">Fixed</h3>
+<h3 id="fixed-34">Fixed</h3>
 <ul>
 <li>A seeded avatar filename that does not ship (<code>rb_business_female_04.glb</code>) would have 404&#39;d silently on the contact row and the 3D head. A test now stats every seeded specialist&#39;s avatar.</li>
 </ul>
@@ -2679,7 +2700,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li>A reply guard for specialists: a non-streaming reply has any sentence naming the case&#39;s expected or accepted diagnosis removed before it reaches the learner, and a reply that is nothing but the answer becomes a question back. Streaming replies are not guarded and say so in the log.</li>
 <li><code>POST /sessions/:id/agents/:type/conversation</code> accepts <code>channel</code> (chat or call) and <code>call_id</code>, rejecting anything else with 400 <code>invalid_channel</code> / <code>invalid_call_id</code>, and resolves <code>case_agent_id</code> server-side. GET returns both. The GET also orders by timestamp then id, so turns stored in the same second keep their order.</li>
 </ul>
-<h3 id="fixed-34">Fixed</h3>
+<h3 id="fixed-35">Fixed</h3>
 <ul>
 <li>A specialist was handed the answer through the back door. The browser&#39;s &quot;situation&quot; text is <code>buildDiscussionCaseContext(activeCase, &#39;full&#39;)</code> — the whole case, expected diagnosis and every report&#39;s interpretation included — and the proxy appended it to the specialist&#39;s prompt (37 KB per turn in a real conversation). For a specialist that text is now dropped, and logged; the brief&#39;s own summary frames the case.</li>
 </ul>
@@ -2689,33 +2710,33 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li>On-call specialists, the data layer. <code>server/shared/specialties.js</code> is the registry — pathologist, cardiologist and radiologist, each its own <code>agent_type</code>, with the domain whose case document it reads and its default disclosure gate. Adding a specialty later is one entry here plus one seeded template, not a feature. Three shipped personas are seeded in <code>server/db.js</code> with conduct-only prompts: ask what the learner has looked at, teach how to look, never state the diagnosis, and discuss only the findings the server&#39;s brief provides.</li>
 <li>Migration <code>0061_oncall_specialists.sql</code> (additive): <code>agent_conversations</code> gains <code>channel</code> (chat or call, enforced in code — SQLite cannot add a CHECK through ALTER), <code>call_id</code> and <code>case_agent_id</code>; <code>llm_request_log</code> gains <code>agent_type</code> and <code>case_agent_id</code>.</li>
 </ul>
-<h3 id="changed-13">Changed</h3>
+<h3 id="changed-14">Changed</h3>
 <ul>
 <li>A learner is no longer sent a team agent&#39;s authored prompt. <code>GET /sessions/:id/agents</code> and <code>GET /cases/:id/agents</code> withhold it for every type the browser does not assemble itself (patient and discussant), the same allow list the template library already used. The session route also returns <code>case_agent_id</code> and <code>agent_template_id</code>, and hides an agent whose template was soft-deleted so the list agrees with the proxy.</li>
 <li>&quot;Add default agents&quot; no longer attaches the specialists — they are a deliberate per-case choice. Attaching a second specialist of the same specialty is refused (409 <code>specialty_already_attached</code>), as is retyping an attached template into or out of a specialty (409 <code>specialty_retype_attached</code>), because agent state, conversations and chat tabs are keyed by agent type.</li>
 <li>Disclosure overrides are validated on write: 400 <code>invalid_disclosure</code>, <code>invalid_config_override</code> or <code>disclosure_not_applicable</code>.</li>
 </ul>
-<h3 id="fixed-35">Fixed</h3>
+<h3 id="fixed-36">Fixed</h3>
 <ul>
 <li><code>/proxy/llm</code> wrote no tenant to <code>llm_request_log</code>, so every row took the column default of 1. Requests now log the real tenant, plus the agent type and case agent they spoke as.</li>
 </ul>
 <span class="anchor-alias" id="300-beta82--2026-09-17"></span><h2 id="300-beta82-2026-09-17">[3.0.0-beta.82] — 2026-09-17</h2>
-<h3 id="fixed-36">Fixed</h3>
+<h3 id="fixed-37">Fixed</h3>
 <ul>
 <li>Learner reads of a case carried plugin answer keys that <code>learnerOmit</code> could not reach. <code>omitPath</code> walked dotted object paths only and returned early on an array, so the PACS document — <code>{version, worklist[]}</code> — kept every study&#39;s <code>rubric</code> and the full text of reports the author had marked <em>not released</em> in the payload sent to a student&#39;s browser; the room hid them client-side, devtools did not. Strip rules now accept an array step (<code>worklist[].rubric</code>), and a new <code>learnerOmitWhen</code> rule removes named fields when a condition on the same object holds (<code>report</code> fields when <code>released: false</code>, matching <code>readEntry</code>, where an absent flag means released). Both rules are declared in the manifest, parsed once by <code>parseDocumentPath</code>, and applied for every role below reviewer.</li>
 </ul>
 <span class="anchor-alias" id="300-beta81--2026-09-17"></span><h2 id="300-beta81-2026-09-17">[3.0.0-beta.81] — 2026-09-17</h2>
-<h3 id="fixed-37">Fixed</h3>
+<h3 id="fixed-38">Fixed</h3>
 <ul>
 <li><code>oyon-typing.spec.js</code> waited for the first typing-event upload and expected keystrokes in it. The event transport also flushes on a 2-second timer, so under CI&#39;s timing the episode&#39;s lone &quot;start&quot; event was uploaded by itself while onboarding dialogs were still being dismissed (CI failed on beta.80). The test now waits for the upload that contains the keystrokes.</li>
 </ul>
 <span class="anchor-alias" id="300-beta80--2026-09-17"></span><h2 id="300-beta80-2026-09-17">[3.0.0-beta.80] — 2026-09-17</h2>
-<h3 id="fixed-38">Fixed</h3>
+<h3 id="fixed-39">Fixed</h3>
 <ul>
 <li>The analytics journey test counted typing and voice state events per batch and treated a batch holding both kinds as an error. The event transport batches by time, not modality, so under CI&#39;s timing a message sent just before a voice turn shared a batch with it, and the voice count fell short (CI failed on beta.79). Events are now counted one by one, and every sent event must be stored with none refused by consent.</li>
 </ul>
 <span class="anchor-alias" id="300-beta79--2026-09-17"></span><h2 id="300-beta79-2026-09-17">[3.0.0-beta.79] — 2026-09-17</h2>
-<h3 id="changed-14">Changed</h3>
+<h3 id="changed-15">Changed</h3>
 <ul>
 <li>Regenerated the API and configuration reference for the terms-of-use routes (line numbers, and <code>ROHY_DISABLE_AUTH_RATE_LIMIT</code> now also read by <code>terms-routes.js</code>).</li>
 </ul>
@@ -2760,28 +2781,28 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>The first-time Oyon consent card from beta.73 is withdrawn</strong> (never deployed). Rohy shows no consent pop-ups: Oyon measurement is opt-in, turned on by the learner, and consent is carried by a terms-of-use agreement and by researchers&#39; own agreements. The decision and the plan are in <code>docs/design/oyon-licence-agreement.md</code>. A draft agreement, modelled on chatoyon+&#39;s, is in <code>docs/design/rohy-terms-of-use-draft.md</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta74--2026-09-17"></span><h2 id="300-beta74-2026-09-17">[3.0.0-beta.74] — 2026-09-17</h2>
-<h3 id="fixed-39">Fixed</h3>
+<h3 id="fixed-40">Fixed</h3>
 <ul>
 <li><strong>The browser tests&#39; built-in admin and student accounts answer the Oyon consent question in global setup.</strong> Since beta.73 an account that has never answered is asked with a modal card, which covered every screen those tests drive; the full Playwright run failed across the auth, multi-tab, tablet-layout and signal-analytics specs. The accounts now record &quot;no&quot;, which keeps their earlier behaviour (capture off). The Oyon specs still set their own consent. Full suite: 127 passed, 14 skipped.</li>
 </ul>
 <span class="anchor-alias" id="300-beta73--2026-09-17"></span><h2 id="300-beta73-2026-09-17">[3.0.0-beta.73] — 2026-09-17</h2>
-<h3 id="fixed-40">Fixed</h3>
+<h3 id="fixed-41">Fixed</h3>
 <ul>
 <li><strong>An account that has never answered the Oyon consent question is now asked.</strong> Found on production: an admin switched Oyon Voice on, talked to the patient, and nothing was captured. Capture needs the person&#39;s own consent, and the only place a never-answered person was asked is the welcome page. Admins never see it (they get the platform setup wizard), and the consent card asked only people who had already said yes. The card now also asks anyone who has never answered and has no welcome page coming, with first-time wording in all eight languages. That wording names the camera, since agreeing covers it, and drops the &quot;keeps your existing choice&quot; note. Declining is still an answer and is not re-asked; anyone who has not finished the welcome page is still asked there. Once they agree, capture starts on the same page (beta.70).</li>
 <li><code>tests/e2e/oyon-consent-first-ask.spec.js</code> proves it on a fresh admin with Voice on: the card appears and names the microphone, agreeing records the tenant&#39;s contract, a typed message is captured without a reload, and a reload does not bring the card back. Prova catalogue: <code>OYON.CONSENT.02</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta72--2026-09-17"></span><h2 id="300-beta72-2026-09-17">[3.0.0-beta.72] — 2026-09-17</h2>
-<h3 id="changed-15">Changed</h3>
+<h3 id="changed-16">Changed</h3>
 <ul>
 <li><code>oyon-analytics-journey.spec.js</code> now matches what real capture records. A session started from the chat is labelled with the learner&#39;s username (the chat sets <code>student_name</code> from it), and the fake microphone&#39;s tone guarantees Turn start and Turn end states but not Speech. With PRV-5 (beta.70) and PRV-6 (beta.71) fixed, all four journey tests pass.</li>
 </ul>
 <span class="anchor-alias" id="300-beta71--2026-09-17"></span><h2 id="300-beta71-2026-09-17">[3.0.0-beta.71] — 2026-09-17</h2>
-<h3 id="fixed-41">Fixed</h3>
+<h3 id="fixed-42">Fixed</h3>
 <ul>
 <li><strong>Every message is captured, not only the first on a page</strong> (Prova PRV-6). Sending a message finalizes Oyon&#39;s typing episode and removes the adapter&#39;s listeners, but the chat only attached the adapter on mount or a tab switch — so nothing started the next episode, and a whole session yielded typing analytics for one message. The chat now starts a new episode once a sent message has cleared the composer. It waits for the box to be empty because the adapter takes the box&#39;s length as its baseline; attaching earlier would read the next keystroke as deleting the whole previous message. Regression lock in <code>ChatInterface.behavior.test.jsx</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta70--2026-09-17"></span><h2 id="300-beta70-2026-09-17">[3.0.0-beta.70] — 2026-09-17</h2>
-<h3 id="fixed-42">Fixed</h3>
+<h3 id="fixed-43">Fixed</h3>
 <ul>
 <li><strong>Typing and voice capture start as soon as a learner accepts the consent prompt, without a reload</strong> (Prova PRV-5). The signal gate read the learner&#39;s consent once, when the page loaded, and nothing told it when the choice changed. Every new learner completes the welcome page (camera-only consent) and then accepts the prompt that names typing and voice, so no new learner&#39;s first session produced typing or voice data. Every surface that records a consent choice — the prompt, Settings → Oyon, the welcome page — now announces the change once it is saved (<code>OYON_CONSENT_CHANGED_EVENT</code>), and the gate reads consent again. Found by the new analytics journey test; regression lock in <code>useOyonSignalGate.test.jsx</code>.</li>
 </ul>
@@ -2792,20 +2813,20 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li>Prova catalogue: feature <code>ANALYTICS.SIGNALS</code>. Case <code>.01</code> is the journey (<code>kind: both</code>); case <code>.02</code> covers the seeded cohort-figures spec.</li>
 </ul>
 <span class="anchor-alias" id="300-beta68--2026-09-16"></span><h2 id="300-beta68-2026-09-16">[3.0.0-beta.68] — 2026-09-16</h2>
-<h3 id="changed-16">Changed</h3>
+<h3 id="changed-17">Changed</h3>
 <ul>
 <li><strong>Signal-analytics end-to-end data looks like real use.</strong> The seeded typing episodes and voice turns in <code>tests/e2e/oyon-signal-analytics.spec.js</code> had identical values per turn, which drew flat lines and identical bars. They now vary speed, pauses, pause locations, bursts, turn length, silences and pitch, and the writing-process message has an uneven rhythm with a typo fixed on the spot. Every asserted figure was recomputed by hand and the assertions stay pointed at the two honesty rules: the cohort speed (172) differs from the pooled one (150), so each learner counts once; the speaking share (56%) would read 55% if the unmeasurable turn leaked in.</li>
 <li>The spec now photographs the whole Text and Voice tabs and both network sources by growing the viewport to the dashboard&#39;s scroll height, and checks the Text tab at phone width for sideways overflow.</li>
 </ul>
 <span class="anchor-alias" id="300-beta67--2026-09-16"></span><h2 id="300-beta67-2026-09-16">[3.0.0-beta.67] — 2026-09-16</h2>
-<h3 id="fixed-43">Fixed</h3>
+<h3 id="fixed-44">Fixed</h3>
 <ul>
 <li><strong>Network pages show whole state names.</strong> A long state such as &quot;Patient speaking&quot; was cut to &quot;Patient spe…&quot; in its node and in the centrality chart. Nodes now break a two-word name onto two lines at the space that balances them, and shorten only a single word that still does not fit (the node&#39;s tooltip always has the full name). The centrality and state-frequency charts size their label column to the longest name, and the state-distribution legend no longer clips.</li>
 <li><strong>Centrality measure labels read &quot;In-strength&quot;, &quot;Out-strength&quot;, &quot;Closeness&quot;, &quot;Betweenness&quot;</strong> instead of &quot;Sna.m in strength&quot;. The beta-era regression lock tested the bare keys, but the charts pass namespaced ones (<code>courses:sna.m_in_strength</code>), which the translation shim did not resolve; it now looks up the bare key too, and a new regression lock tests the keys as the charts pass them.</li>
 <li>The centrality table&#39;s first column is headed &quot;State&quot; for state sources (Typing, Voice, emotions, rooms, gaze) instead of &quot;Verb&quot;.</li>
 </ul>
 <span class="anchor-alias" id="300-beta66--2026-09-16"></span><h2 id="300-beta66-2026-09-16">[3.0.0-beta.66] — 2026-09-16</h2>
-<h3 id="changed-17">Changed</h3>
+<h3 id="changed-18">Changed</h3>
 <ul>
 <li><strong>The Text and Voice tabs look like the rest of Learning Analytics.</strong> Their headline figures are the dashboard&#39;s own stat cards — icon, label, large value — in an even grid (four across for Text, five for Voice) instead of small grey boxes clustered at the left. Each card shows the median large with its unit, and the interquartile range plus a plain-words hint underneath (&quot;IQR 152–192 · active typing time&quot;). Sections are the dashboard&#39;s panels, the scope note carries an info icon, and tables share the Time-on-task table&#39;s spacing.</li>
 <li><strong>Less dead space.</strong> The pause histograms fill their panels and sit side by side on wide screens (keystroke pauses next to where learners pause; voice pauses next to the unmeasurable turns). The writing-process charts are a two-by-two grid; the four voice trend panels are shorter and sit two (or four) across.</li>
@@ -2814,7 +2835,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li>The tabs reflow to one column at phone width without pushing the page sideways.</li>
 </ul>
 <span class="anchor-alias" id="300-beta65--2026-09-16"></span><h2 id="300-beta65-2026-09-16">[3.0.0-beta.65] — 2026-09-16</h2>
-<h3 id="changed-18">Changed</h3>
+<h3 id="changed-19">Changed</h3>
 <ul>
 <li><strong>Text and Voice charts draw at their real size.</strong> Every chart on the Text and Voice tabs used a fixed drawing box stretched to the panel&#39;s width, so its labels grew with the screen — huge in the voice trend panels, tiny in narrow charts. They now measure the space they have and draw in real pixels, so axis and label text stays at 11 px on a phone and on a wide monitor.</li>
 <li><strong>Rounded axes with units.</strong> Value axes pick round steps and print only the decimals the step needs, with the unit on the tick: &quot;0% 50% 100%&quot; instead of &quot;0.0 50.0&quot;, &quot;160 Hz&quot;, &quot;0.5 s&quot;. The voice trend panels number their turns along the x axis; the turn-composition chart has a seconds axis and labels speech and pause spans inside the bar when they fit; silence after speaking has its own texture, so the two silences are not told apart by shade alone.</li>
@@ -2822,17 +2843,17 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li>What the charts show is unchanged: no gap is bridged, an unmeasurable turn stays hollow, residuals and retention caps are still disclosed.</li>
 </ul>
 <span class="anchor-alias" id="300-beta64--2026-09-16"></span><h2 id="300-beta64-2026-09-16">[3.0.0-beta.64] — 2026-09-16</h2>
-<h3 id="changed-19">Changed</h3>
+<h3 id="changed-20">Changed</h3>
 <ul>
 <li>The Learning Analytics dashboard&#39;s stat card, metric grid and panel now live in one shared module (<code>src/components/analytics/ui/DashboardCards.jsx</code>) instead of inside <code>TnaDashboardV2.jsx</code>, so other analytics views can draw with the same pieces. The landing cards and the stat cards were the same component twice and are now one. A panel can carry a one-line description under its title. No visual change to the existing tabs.</li>
 </ul>
 <span class="anchor-alias" id="300-beta63--2026-09-16"></span><h2 id="300-beta63-2026-09-16">[3.0.0-beta.63] — 2026-09-16</h2>
-<h3 id="fixed-44">Fixed</h3>
+<h3 id="fixed-45">Fixed</h3>
 <ul>
 <li>The static SQL-injection guard flagged the signal-events count query added in beta.57. The interpolated <code>whereSql</code> is built by <code>buildSignalWindowsWhere</code> from fixed fragments with every value bound as <code>?</code>, so the line is added to the guard&#39;s line-specific allowlist with that justification, as the guard prescribes.</li>
 </ul>
 <span class="anchor-alias" id="300-beta62--2026-09-16"></span><h2 id="300-beta62-2026-09-16">[3.0.0-beta.62] — 2026-09-16</h2>
-<h3 id="fixed-45">Fixed</h3>
+<h3 id="fixed-46">Fixed</h3>
 <ul>
 <li><strong>The voice consent card says what is actually kept.</strong> It said pitch, loudness and pauses were &quot;measured moment by moment&quot;, which implied a continuous recording of the voice over time. What is stored is a summary for each turn, and — since beta.57 — when within the turn the learner speaks or falls silent. The item now says exactly that, in all eight languages (en, de, es, fi, fr, it, kk, sv) and the pseudo-locale. The contract version is unchanged: the new wording describes less than the old one did, not more.</li>
 </ul>
@@ -2849,12 +2870,12 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>More cohort figures on the Text tab:</strong> where learners pause (mid-word, between words, sentences or paragraphs), the share of typed text kept in the message, and the share of bursts ended by revising — each learner counting once.</li>
 <li><code>typingChartMath.test.js</code>, ported from Oyon, including its check that the rebuilt bursts agree with the real aggregator on 200 seeded episodes; a browser test that stores a window produced by Oyon&#39;s own aggregator and checks the charts, the burst agreement and the stored pause threshold on screen.</li>
 </ul>
-<h3 id="fixed-46">Fixed</h3>
+<h3 id="fixed-47">Fixed</h3>
 <ul>
 <li><strong>Signal windows keep Oyon&#39;s <code>quality</code> block</strong> (migration 0059, <code>oyon_signal_windows.quality_json</code>). Ingest stored the typing measurements and dropped the block that says what they mean — the pause threshold and whether a per-edit series hit its retention cap. Windows stored earlier read back with <code>quality: null</code>, and the charts say they are using Oyon&#39;s default threshold.</li>
 </ul>
 <span class="anchor-alias" id="300-beta59--2026-09-16"></span><h2 id="300-beta59-2026-09-16">[3.0.0-beta.59] — 2026-09-16</h2>
-<h3 id="fixed-47">Fixed</h3>
+<h3 id="fixed-48">Fixed</h3>
 <ul>
 <li><strong>Long messages no longer lose their typing data.</strong> A typing window keeps one keystroke interval and one revision location per edit, about 107 bytes each, and the ingest refused any window over 20 KB — so every message longer than about 180 keystrokes was rejected, along with everything else in its batch. Typing windows now have their own 240 KB ceiling, and the client caps retained edits at 2000 per message (<code>TYPING_MAX_INTERVALS</code>), which holds the largest window at about 214 KB — under the server&#39;s 256 KB body limit. Past the cap Oyon flags the window truncated; its counts and rates still cover the whole message. Sizes were measured with Oyon&#39;s own aggregator, and a regression test posts the largest window the client can produce.</li>
 </ul>
@@ -2870,7 +2891,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>Oyon&#39;s typing and voice state log is stored</strong> (migration 0058, <code>oyon_signal_events</code>). Windows summarise a message or a turn; sequence analysis needs the states themselves, in order — insert, pause, delete, submit; speech, silence, pause. Oyon&#39;s capture already produced that log and Rohy discarded it. <code>useSignalCapture</code> now batches it (50 events or 2 s, flushed when capture stops) to <code>POST /api/addons/oyon/signal-events</code>, and educators read it from <code>GET /api/addons/oyon/signal-events</code>. This is the data the Network, Patterns, Process Map and Clusters tabs will use for typing and voice.</li>
 <li>The ingest applies the window rules per event: only the session owner writes, consent must be granted, and the accepted contract must name the modality (typing v2, voice v3) — anything else is dropped and counted. <code>detail</code> keeps only offset, length, edit kind and playback phase, so a client cannot store anything else, text included. Retried batches store nothing twice.</li>
 </ul>
-<h3 id="fixed-48">Fixed</h3>
+<h3 id="fixed-49">Fixed</h3>
 <ul>
 <li><strong>Each signal capture now has its own <code>capture_id</code>.</strong> Rohy started captures without one, and Oyon does not generate it. Windows did not need it; the event log does, because its position counter restarts at 0 on every capture — without an id, a second capture in a session would collide with the first and be dropped as a retry.</li>
 </ul>
@@ -2886,7 +2907,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>Oyon voice capture.</strong> When a learner who has accepted consent v3 speaks to the patient in voice mode, Oyon measures the turn — pitch, loudness, pauses, spectral shape and speech activity — and stores those measurements, never the recording. Three gates, none defaulted: the tenant&#39;s new <strong>Voice</strong> switch in Settings → Oyon (off by default), the learner&#39;s v3 contract, and a learner-initiated voice turn.</li>
 <li><code>tests/e2e/oyon-voice.spec.js</code>, under a new <code>chromium-voice</code> Playwright project with a fake microphone (plain headless Chromium refuses <code>getUserMedia</code>, measured). It asserts a v3 learner&#39;s turn is stored <strong>and that the speech detector actually ran</strong>, that nothing leaves for a third-party CDN, that no raw audio is sent, and that a v2 learner has nothing captured.</li>
 </ul>
-<h3 id="fixed-49">Fixed</h3>
+<h3 id="fixed-50">Fixed</h3>
 <ul>
 <li><strong>The Silero speech detector now runs.</strong> Voice stored windows from the start, but four separate defects kept the detector off, each silently — every window reported <code>vad_coverage: 0</code>, <code>speech_ratio: 0</code> and <code>poor_vad_coverage</code>, and nothing logged an error:<ol>
 <li>Rohy never set <code>vadEnabled: true</code>; unset, Oyon&#39;s worker runs DSP-only.</li>
@@ -2900,7 +2921,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <h3 id="notes-for-reviewers">Notes for reviewers</h3>
 <p>Rohy&#39;s speech recognition is the browser&#39;s <code>SpeechRecognition</code>, which captures internally and exposes no <code>MediaStream</code>, so there is no single microphone owner to share. Oyon opens its own measurement stream for the length of the learner&#39;s turn and releases it when listening stops. The turn starts inside the click handler, because Chrome suspends an <code>AudioContext</code> created outside a user gesture. Only the conversation with the <strong>patient</strong> is measured — the consent card says &quot;while you speak to the patient&quot; — so the debrief is deliberately not captured.</p>
 <span class="anchor-alias" id="300-beta54--2026-09-16"></span><h2 id="300-beta54-2026-09-16">[3.0.0-beta.54] — 2026-09-16</h2>
-<h3 id="fixed-50">Fixed</h3>
+<h3 id="fixed-51">Fixed</h3>
 <ul>
 <li><strong>Typing capture records on every device, not just the one where the learner consented.</strong> The session consent row took <code>accepted_version</code> from the request body, which the client filled from <code>localStorage</code>. A learner who accepted v2 on one machine and opened Rohy on another sent nothing, was recorded as v1, and had every typing window dropped as <code>consent_blocked</code> — while the client gate, which reads server preferences, kept capturing. Nothing on either side reported it. The server now reads the version from its own record (<code>user_preferences.onboarding_settings</code>), which follows the user and is written only by the surfaces that display each contract. This also stops a client from claiming a contract the learner never saw.</li>
 <li><strong>Turning voice on no longer stops typing.</strong> The client signal gate compared the learner&#39;s contract against the tenant&#39;s required version as a whole. Since that version is the newest any enabled modality needs, enabling voice raised it to v3 and closed the gate for every learner on v2 — although v2 names typing and the server would still accept it. The gate now passes through exactly the modalities the accepted contract names, mirroring the server.</li>
@@ -2913,7 +2934,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <h3 id="notes-for-reviewers-1">Notes for reviewers</h3>
 <p>Typing had been fully wired for months without producing a row, and every unit test of each piece passed throughout. The end-to-end spec is the first test that exercises the whole path — which is how the cross-device failure was found.</p>
 <span class="anchor-alias" id="300-beta53--2026-09-16"></span><h2 id="300-beta53-2026-09-16">[3.0.0-beta.53] — 2026-09-16</h2>
-<h3 id="fixed-51">Fixed</h3>
+<h3 id="fixed-52">Fixed</h3>
 <ul>
 <li><strong>Accepting Oyon consent v2 no longer authorizes microphone capture.</strong> The v2 card lists typing, interaction and discourse, but the server&#39;s v2 set also held <code>voice</code> and <code>ai_assist</code> — so a learner accepting it was, server-side, agreeing to audio capture from a card that never mentions audio. Latent only because the client forced voice off. Each modality now maps to the OLDEST contract that names it: typing, interaction and discourse need v2; voice and ai_assist need the new <strong><code>oyon-consent-v3</code></strong>, whose card names the microphone.</li>
 <li><strong>The student first-run card records the consent it shows.</strong> Its checkbox reads &quot;Allow camera-based emotion capture during my sessions&quot; and is pre-checked, but it recorded the tenant&#39;s ADVERTISED version. A student who clicked Start without unticking it was stored as consenting to keystroke dynamics — and, with voice on, to the microphone. It now records camera-only (v1) in both the server row and the local mirror. This also unblocks typing: a student who finishes first-run now holds v1, which is exactly the state the upgrade prompt exists to ask about.</li>
@@ -2928,18 +2949,18 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <h3 id="notes-for-reviewers-2">Notes for reviewers</h3>
 <p>None of these were caught by the existing 375 Oyon tests — each is now locked, and each lock was verified to fail against its reverted fix. The status sidecars mark the new translations <code>machine</code>, unreviewed.</p>
 <span class="anchor-alias" id="300-beta52--2026-09-16"></span><h2 id="300-beta52-2026-09-16">[3.0.0-beta.52] — 2026-09-16</h2>
-<h3 id="fixed-52">Fixed</h3>
+<h3 id="fixed-53">Fixed</h3>
 <ul>
 <li><strong>Regenerated the API reference</strong> after the beta.51 change to <code>server/routes/plugins-routes.js</code>. The drift is line numbers only (the rewritten 503 added twelve lines, moving three route citations), but <code>docs/reference/**</code> is generated and gated, so it has to move with the source.</li>
 </ul>
 <h3 id="notes-for-reviewers-3">Notes for reviewers</h3>
 <p>The repo rule is that touching <code>server/routes/*</code> means running the matching <code>docs:gen:*</code> and committing the regenerated reference <strong>in the same change</strong>. I split it across two, and the Docs workflow caught it — which is what that gate is for.</p>
 <span class="anchor-alias" id="300-beta51--2026-09-16"></span><h2 id="300-beta51-2026-09-16">[3.0.0-beta.51] — 2026-09-16</h2>
-<h3 id="fixed-53">Fixed</h3>
+<h3 id="fixed-54">Fixed</h3>
 <ul>
 <li><strong>The plugin CATALOGUE route now gives the same honest 503 as the content proxy (QA-0025, second call site).</strong> The beta.37 rewording landed on the content proxy and missed <code>GET /api/plugins/:id/catalog</code>, which kept the old sentence — <em>&quot;No remote origin is configured for plugin &#39;pacs&#39;. Set ROHY_PLUGIN_ORIGINS.&quot;</em> That is the route a plugin ROOM calls first, so it is the message an operator actually meets, and it sent them after a variable they did not need while the learner sat in an empty workstation.</li>
 </ul>
-<h3 id="changed-20">Changed</h3>
+<h3 id="changed-21">Changed</h3>
 <ul>
 <li><code>tests/e2e/plugin-rooms.spec.js</code> treats &quot;no plugin content installed&quot; as the legitimate deployment state it is. <code>server/plugin-content/</code> is gitignored and built by <code>npm run setup:content</code>, which neither CI nor the Dockerfile runs; the checks that need real content skip themselves, and the ones that hold either way (the message, the non-oracle, auth) always run.</li>
 </ul>
@@ -2947,14 +2968,14 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <p>The miss survived because the only test covering that message probed the content proxy. There is now a sibling lock on the catalogue route in <code>tests/server/plugin-starter-content.test.js</code>, verified to fail against the un-fixed server.</p>
 <p>Found by the new CI e2e job on its first real run — CI has no plugin content, so it exercised a path no local run does.</p>
 <span class="anchor-alias" id="300-beta50--2026-09-16"></span><h2 id="300-beta50-2026-09-16">[3.0.0-beta.50] — 2026-09-16</h2>
-<h3 id="fixed-54">Fixed</h3>
+<h3 id="fixed-55">Fixed</h3>
 <ul>
 <li><strong><code>playwright.smoke.config.js</code> is linted with node globals.</strong> <code>eslint.config.js</code> listed <code>playwright.config.js</code> by exact name in both of its node-globals blocks, so the new smoke config got browser globals only and every <code>process.env</code> read was a <code>no-undef</code> error — 4 errors, which failed the Lint job and skipped every job that needs it. Both entries are now the glob <code>playwright*.config.js</code>, so the next config is covered too.</li>
 </ul>
 <h3 id="notes-for-reviewers-5">Notes for reviewers</h3>
 <p>The failure was missed locally by reading the wrong line of ESLint&#39;s summary. <code>0 errors and 15 warnings potentially fixable with the --fix option</code> counts what <code>--fix</code> could repair; the real total is the line above it, <code>✖ 262 problems (4 errors, 258 warnings)</code>. Check the <code>✖</code> line, or just the exit code.</p>
 <span class="anchor-alias" id="300-beta49--2026-09-16"></span><h2 id="300-beta49-2026-09-16">[3.0.0-beta.49] — 2026-09-16</h2>
-<h3 id="fixed-55">Fixed</h3>
+<h3 id="fixed-56">Fixed</h3>
 <ul>
 <li><strong><code>test-results.smoke.junit.xml</code> is gitignored</strong>, alongside the e2e JUnit artifact it mirrors. Left tracked, a single smoke run would make <code>git status --porcelain</code> non-empty, and Prova&#39;s gate counts a result only when the build is clean — so running the deployed smoke would have quietly stopped the next e2e run from counting.</li>
 </ul>
@@ -3001,14 +3022,14 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <h3 id="notes-for-reviewers-9">Notes for reviewers</h3>
 <p>Both rules have had to be defended before — &quot;unadded tests still show&quot; has been filed as a bug twice and is invalid both times. They back <code>DEBRIEF.REVIEW.02</code>, <code>CASE.LABS.02</code> and <code>AUTHOR.VISIBILITY.01</code> in the Prova catalogue, which now name these test titles in their <code>covers:</code> patterns.</p>
 <span class="anchor-alias" id="300-beta44--2026-09-16"></span><h2 id="300-beta44-2026-09-16">[3.0.0-beta.44] — 2026-09-16</h2>
-<h3 id="changed-21">Changed</h3>
+<h3 id="changed-22">Changed</h3>
 <ul>
 <li><strong><code>WEBSITE-DOCS-PLAN.md</code> joins the local-only working notes in <code>.gitignore</code></strong>, alongside <code>HANDOFF.md</code>, <code>LEARNINGS.md</code>, <code>CHANGES.md</code> and <code>AGENT-NOTE-*.md</code>.</li>
 </ul>
 <h3 id="notes-for-reviewers-10">Notes for reviewers</h3>
 <p>Not housekeeping for its own sake: an untracked file makes <code>git status --porcelain</code> non-empty, so Prova&#39;s Playwright reporter records the build as <strong>dirty</strong> — and the release gate counts a result only when <code>b.dirty = 0</code>. A stray scratch file in the working tree would therefore have posted a full e2e run to Prova whose results counted for nothing.</p>
 <span class="anchor-alias" id="300-beta43--2026-09-16"></span><h2 id="300-beta43-2026-09-16">[3.0.0-beta.43] — 2026-09-16</h2>
-<h3 id="fixed-56">Fixed</h3>
+<h3 id="fixed-57">Fixed</h3>
 <ul>
 <li><strong>The generated config reference documents <code>EXTRA_CORS_ORIGINS</code>.</strong> <code>36e05c6</code> added the variable to <code>server/server.js</code> without regenerating <code>docs/reference/config/index.md</code>, so <code>npm run docs:check</code> has been failing on <code>main</code> since that commit (the drift also included a line-number shift for <code>ROHY_SHUTDOWN_GRACE_MS</code>). Regenerated.</li>
 </ul>
@@ -3040,28 +3061,28 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <p>The localisation check uses the pseudo-locale rather than string matching: <code>?pseudo=1</code> renders <code>en-XA</code>, which wraps every <em>translated</em> string in brackets with accents (<code>&quot;Sign In&quot;</code> → <code>&quot;[Šíğñ Íñ··]&quot;</code>), so any plain ASCII English still on screen is a string that never went through <code>t()</code>. &quot;Rohy&quot; is the legitimate exception — it is a brand name.</p>
 <p>Readiness is <code>/api/ready</code>, <strong>not</strong> <code>/api/health/ready</code>: sub-routers in <code>server/routes.js</code> declare their own full paths and mount bare on <code>/api</code>. Probing the wrong path returns a 404 that looks like a dead build.</p>
 <span class="anchor-alias" id="300-beta40--2026-09-16"></span><h2 id="300-beta40-2026-09-16">[3.0.0-beta.40] — 2026-09-16</h2>
-<h3 id="fixed-57">Fixed</h3>
+<h3 id="fixed-58">Fixed</h3>
 <ul>
 <li><strong><code>npm run test:e2e</code> can produce a working SPA again.</strong> <code>npm run build</code> is pinned to <code>--base=/rohy/</code> for the path-prefix deploy, but <code>playwright.config.js</code> serves the SPA from <code>/</code>. A bundle built with the <code>/rohy/</code> base and served at <code>/</code> 404s every asset, so <code>index.html</code> loaded, <code>#root</code> stayed empty, and every UI spec failed with &quot;element(s) not found&quot; — a failure that reads like a broken application rather than a wrong base path. <code>docs/DEPLOY.md</code> already states the rule for deployments (&quot;Do not mix&quot;); it applies to the test server too. Added <code>npm run build:e2e</code>, which builds with <code>--base=/</code>.</li>
 </ul>
 <h3 id="notes-for-reviewers-14">Notes for reviewers</h3>
 <p>Playwright was removed from CI in 2026-05-17 as flaky, so nothing caught this: the entire UI half of the e2e suite had been failing locally. With the correct base the suite is <strong>109 passed / 14 skipped / 0 failed</strong> in 1.4 min.</p>
 <span class="anchor-alias" id="300-beta39--2026-09-16"></span><h2 id="300-beta39-2026-09-16">[3.0.0-beta.39] — 2026-09-16</h2>
-<h3 id="fixed-58">Fixed</h3>
+<h3 id="fixed-59">Fixed</h3>
 <ul>
 <li><strong>The sign-in fields have an accessible name.</strong> The Username and Password <code>&lt;label&gt;</code> elements on the sign-in card were real and translated, but unassociated with their inputs: each label is a <em>sibling</em> of its input (the input lives inside the icon-positioning <code>div</code>), with no <code>htmlFor</code>/<code>id</code> pair and no wrapping. A sighted user saw &quot;Username&quot; above the box; a screen reader announced an unlabelled edit box. The placeholder does not rescue it — assistive tech may skip placeholder text, and it vanishes on the first keystroke.</li>
 </ul>
 <h3 id="notes-for-reviewers-15">Notes for reviewers</h3>
 <p>Found by a new accessibility check written for the Prova test battery. The regression lock lives in the <strong>client</strong> tier (<code>tests/client/auth-accessibility.test.jsx</code>, which resolves the name through <code>getByLabelText</code> exactly as a screen reader would) rather than in the matching e2e spec, because Playwright is not in CI — an e2e-only lock would guard nothing on a push. It was verified to fail against the un-fixed component.</p>
 <span class="anchor-alias" id="300-beta38--2026-09-10"></span><h2 id="300-beta38-2026-09-10">[3.0.0-beta.38] — 2026-09-10</h2>
-<h3 id="fixed-59">Fixed</h3>
+<h3 id="fixed-60">Fixed</h3>
 <ul>
 <li><strong>The two monitor keys added in beta.34 reach the pseudo-locale and the translation status sidecars.</strong> <code>pause_simulation</code> and <code>resume_simulation</code> were added to the eight shipping locales but not regenerated into <code>en-XA</code>, and the five sidecars under <code>src/locales/.status/</code> had no entry for them — so <code>locales-integrity</code> and the <code>i18n-xliff</code> bootstrap lock failed in CI (six failures) even though lint, <code>i18n:check</code>, <code>docs:check</code> and the build were all green. Regenerated with <code>npm run i18n:pseudo</code> and <code>npm run i18n:status -- --bootstrap &lt;lang&gt;</code>.</li>
 </ul>
 <h3 id="notes-for-reviewers-16">Notes for reviewers</h3>
 <p>Adding a key to <code>src/locales/en/</code> is not finished at <code>i18n:check</code>. Two further gates live in the SERVER vitest project and are easy to miss when running filtered suites: <code>locales-integrity.test.js</code> holds every locale including <code>en-XA</code> to key parity, and <code>i18n-xliff.test.js</code> requires a committed status entry per translated key. Run <code>npx vitest run --project=server locales-integrity i18n-xliff</code> after touching any catalogue.</p>
 <span class="anchor-alias" id="300-beta37--2026-09-10"></span><h2 id="300-beta37-2026-09-10">[3.0.0-beta.37] — 2026-09-10</h2>
-<h3 id="fixed-60">Fixed</h3>
+<h3 id="fixed-61">Fixed</h3>
 <ul>
 <li><strong>PACS no longer claims a study it can never serve (QA-0025).</strong> Reported by the external pilot against 3.0.0-beta9: &quot;PACS radiology and 12-lead ECG are not visible from the patient simulation room ... when opening a radiology exam the PACS room appears but the images attached to the ordered exam cannot be loaded&quot;. <code>ecg_12lead</code> is orderable from rohy&#39;s radiology catalogue with modality <code>Cardiac</code>, so ordering a 12-lead ECG counted as an imaging order: it opened the PACS room, which holds no DICOM for a trace and never will, and left a dead &quot;no images for this study&quot; row — while the ECG room that owns it stayed hidden, its gate reading an authored recording rather than an order. The ordered study still appears in the core Radiology room.</li>
 <li><strong>The empty-PACS 503 names the step an operator actually needs (QA-0025).</strong> It said only &quot;Set ROHY_PLUGIN_ORIGINS&quot;, sending operators after a variable they did not need while the learner sat in an empty workstation. Installing the bundled starter content (<code>npm run setup:content</code>, documented in INSTALL.md) is the ordinary route and is now named first.</li>
@@ -3070,23 +3091,23 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <p>The exclusion matches the study by NAME because no catalogue key survives onto an order row — <code>investigation_id</code> is a per-case <code>case_investigations.id</code>, and that table has no catalogue-key column — which is the same join <code>mergeOrderedStudies</code> already makes. A test pins the literal against the shipped catalogue so a rename in the data breaks the build rather than silently disabling the fix. Only studies another ROOM owns belong in the set: the other trace and procedure entries in the Cardiac group (Holter, event monitor, tilt table, EPS) have no room of their own, so PACS keeps listing them rather than making the order vanish from every surface.</p>
 <p>The visibility gating itself is by design (RPS-1 R20) and is unchanged. Two further causes of &quot;images will not load&quot; are not code and are untouched: the shipped PACS archive covers 30 of 74 orderable studies, and <code>server/plugin-content/</code> is gitignored and built by <code>npm run setup:content</code>, which the Dockerfile never runs — so a deployment that skipped that step answers 503 on every image, which the corrected message now explains. An educator&#39;s image attached to a radiology study is still deliberately withheld from plugins (see the header of <code>src/plugins/hostOrders.js</code>); reversing that is an answer-key decision.</p>
 <span class="anchor-alias" id="300-beta36--2026-09-10"></span><h2 id="300-beta36-2026-09-10">[3.0.0-beta.36] — 2026-09-10</h2>
-<h3 id="fixed-61">Fixed</h3>
+<h3 id="fixed-62">Fixed</h3>
 <ul>
 <li><strong>The Oyon pill no longer covers the bedside room&#39;s pan control (QA-0023).</strong> Reported by the external pilot against 3.0.0-beta9: &quot;the pan control in the 3D patient bedside room overlaps with the oyon pill so three over four commands of the pan tool (up, left, right) are not reachable; the pan tool is anchored and does not relocate when changing the size of the view&quot;. The immersive room centres a 74px camera-nudge wheel in a 90px top bar; the pill&#39;s historical viewport-top-centre spot sat on top of it at z-80, and the pill is the only host overlay that stacks above a plugin room. The room is a pinned package that owns its own chrome, so the host overlay is the piece that moves: below the bar and on the left edge, clear of the package&#39;s top-centre notices and above the band its side wheel occupies.</li>
 </ul>
-<h3 id="changed-22">Changed</h3>
+<h3 id="changed-23">Changed</h3>
 <ul>
 <li>The pill&#39;s placement moves out of <code>App.jsx</code> into <code>src/components/oyon/pillPlacement.js</code>, a pure function, so it can be tested without mounting the application shell. It keys off <code>presentation: &#39;overlay&#39;</code> rather than a plugin id, so the host still knows nothing about which plugins exist and an uninstalled one takes nothing with it.</li>
 </ul>
 <span class="anchor-alias" id="300-beta35--2026-09-10"></span><h2 id="300-beta35-2026-09-10">[3.0.0-beta.35] — 2026-09-10</h2>
-<h3 id="fixed-62">Fixed</h3>
+<h3 id="fixed-63">Fixed</h3>
 <ul>
 <li><strong>Typing dynamics can start at all (QA-0019).</strong> Reported by the external pilot against 2.9.140: &quot;the typing monitor does not start even if typing monitoring is enabled in Settings → Oyon → Signals → Typing dynamics&quot;. The setting was on; the consent RECORD was unusable. Settings → Oyon wrote <code>oyon_consent: true</code> with no <code>oyon_consent_version</code>, and every reader treats a missing version as v1, the camera-only contract — so <code>useOyonSignalGate</code> refused the widened signal scope, <code>useSignalCapture</code> never imported the capture chunk, the chat composer was never attached, and <code>oyon_signal_windows</code> stayed empty. Three coordinated fixes, none of which loosens the gate: the settings toggle records which contract was accepted, <code>needsConsentUpgrade</code> treats a versionless grant as the v1 grant it is rather than as &quot;never answered&quot; (which made the state permanent, since the re-consent prompt was the only repair path), and that prompt is now rendered on the case screen, where the learner actually is.</li>
 </ul>
 <h3 id="notes-for-reviewers-18">Notes for reviewers</h3>
 <p>The version the settings toggle records is the camera-only contract, deliberately, and never the tenant&#39;s current one. That checkbox says &quot;capture emotions during my simulation sessions ... with the camera pill&quot; and describes nothing else; typing rhythm, interaction and discourse are named only by the re-consent prompt, which exists so they are asked about rather than assumed. Recording the tenant&#39;s current version there would be consenting on the learner&#39;s behalf to a scope the control never showed — and it also made the written version depend on an async config fetch that has not necessarily landed when the box is clicked. The repair path is camera grant → prompt → widened grant → gate opens, and <code>oyonConsent.test.js</code> pins that sequence.</p>
 <span class="anchor-alias" id="300-beta34--2026-09-10"></span><h2 id="300-beta34-2026-09-10">[3.0.0-beta.34] — 2026-09-10</h2>
-<h3 id="fixed-63">Fixed</h3>
+<h3 id="fixed-64">Fixed</h3>
 <ul>
 <li><strong>Pause now means paused, and survives leaving the room (QA-0021).</strong> Reported by the external pilot against 2.9.140: &quot;when pausing a simulation in the patient monitor, if you open another room and then go back to the patient room, the simulation is not in pause anymore and the timer shows the exact time&quot;. Two defects behind one report. The monitor&#39;s pause button was a bare <code>useState</code> inside <code>PatientMonitor</code>, which <code>App.jsx</code> unmounts on every room switch, so pausing, stepping into Laboratory and coming back returned a running case; and it gated only the waveform draw, so the case clock counted real time straight through a pause. Pause is now a wall-clock anchor persisted per session (<code>rohy_session_pause</code>), the same pattern the scenario timeline already used: the clock subtracts every millisecond spent paused, the vitals jitter holds, and a running scenario trajectory freezes and resumes with the button. A trajectory the educator paused by hand is not restarted by it.</li>
 </ul>
@@ -3102,14 +3123,14 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>The ECG and pathology rooms speak all seven languages.</strong> <code>src/plugins/ecg/locales/</code> and <code>src/plugins/pathology/locales/</code> gain <code>de</code>, <code>es</code>, <code>fi</code>, <code>fr</code>, <code>it</code>, <code>sv</code> and <code>kk</code> (Cyrillic) — 5,453 strings, 779 keys per language. Translated by seven language agents, one per locale, from the glossary and rohy&#39;s own <code>common</code>/<code>examination</code>/<code>authoring_radiology</code> catalogues so shared terms (slide, report, accession, room names) match what the host already shows. Verified mechanically, never from the agents&#39; reports: key parity and sort order, ICU argument parity, brace balance, every plural rendered in-locale at 1/2/5, Kazakh carrying no <code>one</code> branch anywhere. <code>plugins:check</code> now checks 16 catalogues.</li>
 <li><code>tests/client/plugin-context-translator.test.js</code> also locks that a shipped non-English catalogue resolves through <code>ctx.t</code> once its language is loaded.</li>
 </ul>
-<h3 id="changed-23">Changed</h3>
+<h3 id="changed-24">Changed</h3>
 <ul>
 <li><code>plugin-locale-layering.test.js</code> used <code>kk</code> as its &quot;language no plugin ships&quot; fixture; that is now <code>en-XA</code>, which rohy generates and no plugin ever ships.</li>
 </ul>
 <h3 id="notes-for-reviewers-20">Notes for reviewers</h3>
 <p>Keys left byte-identical to English per locale are all units, interval names, file formats or genuine cognates (de 28, es 19, fi 13, fr 48, it 20, sv 25, kk 13). The agents independently flagged the same English-source defects, all upstream: Pathoyon <code>gross_and_slide_counts</code>, <code>slides_across_blocks</code> and <code>report_summary</code> lack a <code>one</code> plural branch (&quot;1 blocks&quot;); Cardoyon <code>import_max_error</code> writes &quot;uV&quot; for µV and <code>finding_strain_pattern</code> is labelled &quot;Lateral strain pattern&quot; under a territory-neutral key. The Kazakh glossary&#39;s &quot;Peak&quot; → «шыңы» is a drug-level term and was not applied to peaked T waves.</p>
 <span class="anchor-alias" id="300-beta32--2026-09-07"></span><h2 id="300-beta32-2026-09-07">[3.0.0-beta.32] — 2026-09-07</h2>
-<h3 id="changed-24">Changed</h3>
+<h3 id="changed-25">Changed</h3>
 <ul>
 <li><strong>Plugins now render the catalogues they ship.</strong> <code>createPluginContext</code> binds <code>ctx.t</code> to <code>[&lt;plugin namespace&gt;, &#39;common&#39;]</code>. Until now every plugin received rohy&#39;s bare default-namespace translator, while a shipped catalogue is loaded under the plugin&#39;s own namespace — so a package asking for a plain key (<code>slide_label</code>) looked up <code>common:slide_label</code>, missed, and rendered its inline English. The ~780 ECG and pathology keys were validated by <code>plugins:check</code> and reached by nothing. Prefixed keys a plugin keeps in <code>common</code> (<code>radoyon_*</code>) still resolve, second in line. Regression lock: <code>tests/client/plugin-context-translator.test.js</code>.</li>
 <li>Re-vendored <strong>cardoyon 0.5.2</strong> (<code>548d1d95</code>, was 0.3.0) and <strong>pathoyon 0.3.0</strong> (<code>278656ec</code>, was 0.2.0), the i18n-capable releases: both take <code>t(key, fallback[, values])</code> as an injected prop and ship plain ICU keys. The ECG adapter now passes <code>t</code> to the room and the author surface (it never had); the ECG plugin catalogue grows 334 → 360 keys. <code>vendor:check</code> is green for all five entries.</li>
@@ -3117,18 +3138,18 @@ truthful shape: a learner who comes back has a history the app itself put there.
 </ul>
 <p>The shipped catalogues are English only; translating ECG (360) and pathology (419) into the other eight locales is the next step.</p>
 <span class="anchor-alias" id="300-beta31--2026-09-06"></span><h2 id="300-beta31-2026-09-06">[3.0.0-beta.31] — 2026-09-06</h2>
-<h3 id="changed-25">Changed</h3>
+<h3 id="changed-26">Changed</h3>
 <ul>
 <li>Regenerated <code>docs/reference/config/index.md</code>. Line-number drift only, from the i18n script edits — <code>docs:check</code> compares the generated reference against what is committed, so it has to land in the same series.</li>
 </ul>
 <span class="anchor-alias" id="300-beta30--2026-09-06"></span><h2 id="300-beta30-2026-09-06">[3.0.0-beta.30] — 2026-09-06</h2>
-<h3 id="changed-26">Changed</h3>
+<h3 id="changed-27">Changed</h3>
 <ul>
 <li><strong>Every registry language is now held to full parity.</strong> <code>fr</code> and <code>kk</code> join <code>TRANSLATED</code> in <code>locales-integrity.test.js</code>, which grows from 381 to 499 tests. A language belongs there the moment its catalogue is complete; until then it is the one locale nothing checks.</li>
 <li><code>AWAITING_TRANSLATION</code> is introduced and left empty. English keys land before they are translated — the pass needs a live server — and seeding the English verbatim would satisfy the key-set check while defeating the &quot;no English leftovers&quot; locks that exist to catch exactly that. So the gap is declared, bounded and visible: a locale may be missing up to N keys of a named namespace and never more, and may never carry a key English lacks. The Oyon allowance opened at 383 and closed the same day.</li>
 <li><code>.status/</code> gains ~19,000 entries across seven languages, so every machine translation carries a <code>tgt</code> hash and is itself protected from silent overwrite.</li>
 </ul>
-<h3 id="fixed-64">Fixed</h3>
+<h3 id="fixed-65">Fixed</h3>
 <ul>
 <li><code>loadGlossary()</code> strips every <code>_</code>-prefixed key — correct, so <code>_comment</code> is not read as a language — which silently made <code>_unreviewed</code> invisible to the glossary checker. The &quot;glossary is a DRAFT&quot; banner had <strong>never</strong> printed, on precisely the two languages it exists for. Metadata inside a data file now has its own reader, <code>unreviewedGlossaries()</code>.</li>
 <li><code>kk/investigations.json#radiologist_credentials</code> was left as <code>&quot;MD, FRCR&quot;</code> under the &quot;keep abbreviations unchanged&quot; rule. It is a report signature line, not an international standard, and every other locale renders its own credential.</li>
@@ -3160,7 +3181,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li>Four <code>fr-FR-Chirp3-HD-*</code> Google voices. <strong>Kazakh is deliberately absent</strong>: Google publishes no <code>kk-KZ</code> voice in any family, so Kazakh speech comes from Piper. The coverage test gains a named <code>NO_GOOGLE_VOICE</code> exemption plus a ratchet that fails the day Google ships one — inventing a voice id would move the failure from CI to a learner&#39;s first spoken reply.</li>
 <li>Draft 24-term clinical glossaries for both, marked <code>_unreviewed</code>. <code>npm run i18n:translate</code> now <strong>refuses</strong> (exit 3) to translate into a language whose glossary is a draft, unless <code>--accept-draft-glossary</code> is passed.</li>
 </ul>
-<h3 id="changed-27">Changed</h3>
+<h3 id="changed-28">Changed</h3>
 <ul>
 <li><code>scenarioCategories.js</code> gains <code>LATER_LANGUAGE_ALIASES</code> with French and Kazakh spellings for all 10 categories. Needed because <code>foldSpelling()</code> does not transliterate: <code>&#39;Сепсис&#39;</code> shares no letters with the id <code>&#39;Sepsis&#39;</code>, so a scenario authored in Kazakh would not resolve on import without an explicit alias.</li>
 <li><code>voiceCatalogueAudit.test.js</code> derives its expected language list from the registry instead of hardcoding six, so it cannot go stale on the next language.</li>
@@ -3170,7 +3191,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <ul>
 <li><strong>The Oyon analytics module has its own <code>oyon</code> namespace</strong> — 407 keys, translated into German, Spanish, Finnish, Italian and Swedish. It had 22 <code>t()</code> calls and ~380 hardcoded strings; it now has 381.</li>
 </ul>
-<h3 id="changed-28">Changed</h3>
+<h3 id="changed-29">Changed</h3>
 <ul>
 <li>The 24 pre-existing <code>oyon_*</code> keys moved out of <code>app</code>, <code>common</code> and <code>first_run</code> into the new namespace, carrying their five translations <strong>and their review state</strong> — the <code>.status</code> entries were renamed with their <code>src</code>/<code>tgt</code> hashes intact, so nothing lost its provenance. Call sites outside the module (<code>TopBarControls.jsx</code>, <code>StudentFirstRun.jsx</code>) were updated with them.</li>
 <li>Every <code>count === 1</code> ternary in the module became an ICU plural. Picking between a singular and a plural key in JavaScript is wrong in Finnish and Swedish, which is the reason the repo mandates ICU for all messages.</li>
@@ -3182,7 +3203,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>Plugins can ship their own translations.</strong> Locale resolution is now three layers, deliberately layered rather than merged: rohy&#39;s <code>src/locales/&lt;lang&gt;/&lt;ns&gt;.json</code> wins, a plugin&#39;s <code>src/plugins/&lt;id&gt;/locales/&lt;lang&gt;.json</code> fills the gaps, and the inline <code>t(key, &#39;English&#39;)</code> in the package is the floor. A plugin therefore works on install without rohy translating anything, and rohy can still override any string — only its override goes through review and locking.</li>
 <li><code>npm run plugins:locales</code> (also inside <code>plugins:check</code>) validates plugin catalogues: ICU compiles, argument sets match English, <code>en.json</code> is required as the key set, and no two plugins ship the same string. It also reports keys a plugin duplicates from rohy&#39;s <code>common</code>/<code>app</code>, where one copy renders and the other silently drifts.</li>
 </ul>
-<h3 id="changed-29">Changed</h3>
+<h3 id="changed-30">Changed</h3>
 <ul>
 <li><code>mergeNamespace()</code> is deliberately NOT used for locales. It throws on any collision, which is right for verbs and object types — a silent overwrite there changes what analytics rows mean — and wrong here, where rohy shadowing a plugin is the intended act. Two <em>plugins</em> colliding still throws, because nothing decides which should win.</li>
 <li>Manifests declare only <code>locales.namespace</code>; embedding catalogues is refused with a message naming where they belong, since <code>manifests.generated.js</code> is imported by the server, which renders no strings.</li>
@@ -3196,7 +3217,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong><code>npm run i18n:lock</code></strong> claims hand-edited strings without an XLIFF round-trip — named ids or <code>--all-changed</code>, plus <code>--unlock</code>, <code>--dry-run</code>, <code>--state=</code>, <code>--reviewer=</code>.</li>
 <li><strong><code>npm run i18n:glossary</code></strong> checks clinical glossary adherence against catalogues <strong>on disk</strong>. <code>xliff-import</code> validated renderings on the way in, so anything written straight into <code>src/locales/</code> bypassed it — which is exactly the path a machine pass takes.</li>
 </ul>
-<h3 id="fixed-65">Fixed</h3>
+<h3 id="fixed-66">Fixed</h3>
 <ul>
 <li><strong><code>scripts/translate-locales.mjs</code> never read the status sidecar.</strong> When an English string changed it sent the key back to the LLM and overwrote the human&#39;s text, leaving <code>state</code> and <code>reviewer</code> intact so the file still claimed the string was approved. It now holds back <code>reviewed</code>/<code>approved</code>/<code>locked</code> keys and reports them; <code>--force-stale</code> opts into reviewed/approved but never <code>locked</code>.</li>
 <li>The pass also stamps its own writes into <code>.status/</code>, honours <code>--root</code>/<code>ROHY_LOCALES_ROOT</code> like every other script in the pipeline, and reads each catalogue once per language instead of once per key.</li>
@@ -3207,7 +3228,7 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <li><strong>Gaze maps over the actual screens.</strong> In Analytics → Gaze, each per-screen map draws its 3×3 grid over a toned-down miniature of that room, so a zone reads as the part of the screen it covers. All nine navigator rooms always get a panel; Settings, Analytics and Course panels appear when a session holds gaze windows from them. <code>src/components/oyon/gazeScreens.js</code> maps room stamps to pictures; <code>ZoneBubbleMap</code> takes a <code>screen</code> prop. Pictures live in <code>public/gaze-screens/</code>, exported from the website miniatures by <code>npm run website:gaze-screens</code> (<code>website/export-gaze-screens.mjs</code>).</li>
 </ul>
 <span class="anchor-alias" id="300-beta22--2026-09-05"></span><h2 id="300-beta22-2026-09-05">[3.0.0-beta.22] — 2026-09-05</h2>
-<h3 id="changed-30">Changed</h3>
+<h3 id="changed-31">Changed</h3>
 <ul>
 <li>Website documentation pages regenerated (<code>npm run website:build</code>): the Screenshots entry in every page&#39;s nav and footer, and the analytics note on screen-backed gaze maps.</li>
 </ul>
@@ -3216,35 +3237,35 @@ truthful shape: a learner who comes back has a history the app itself put there.
 <ul>
 <li><strong>Screenshots page</strong> (<code>website/screenshots.html</code>, &quot;Screenshots&quot; in every page&#39;s nav): 15 sections, 36 real screenshots of this release with captions, generated by <code>website/build-screenshots.mjs</code> from <code>website/assets/screenshots/shots.json</code>. <code>website/screenshot-shots.mjs</code> (<code>npm run website:shots</code>) photographs 96 scenes of a running dev server as the seeded admin, writes WebP plus a 480 px miniature per scene, hides the Diag pill and picks the richest Oyon session. <code>npm run website:build</code> now also builds the page.</li>
 </ul>
-<h3 id="changed-31">Changed</h3>
+<h3 id="changed-32">Changed</h3>
 <ul>
 <li>The front page and the rooms page show the current screens inside a browser-window frame; the room cards and the rooms page&#39;s &quot;On this page&quot; row carry tinted miniatures. The 12-lead ECG room is photographed for the first time.</li>
 <li>README, help page and link-preview pictures regenerated from the new screenshots under their old names; README captions follow.</li>
 </ul>
 <span class="anchor-alias" id="300-beta20--2026-09-05"></span><h2 id="300-beta20-2026-09-05">[3.0.0-beta.20] — 2026-09-05</h2>
-<h3 id="fixed-66">Fixed</h3>
+<h3 id="fixed-67">Fixed</h3>
 <ul>
 <li><code>scripts/build-starter-content.mjs</code> never copied PACS thumbnails into a starter bundle (a doubled <code>thumbs/</code> prefix, and a silent miss), so the imaging case editor showed a broken image on every card; the builder now copies them and fails loudly when the origin lacks one. <code>buildPacs</code>/<code>buildPathology</code> are exported and tested (<code>tests/server/build-starter-content.test.js</code>). The published content-v1 bundle still lacks the thumbnails; a content-v2 pack is needed.</li>
 </ul>
 <span class="anchor-alias" id="300-beta19--2026-09-05"></span><h2 id="300-beta19-2026-09-05">[3.0.0-beta.19] — 2026-09-05</h2>
-<h3 id="fixed-67">Fixed</h3>
+<h3 id="fixed-68">Fixed</h3>
 <ul>
 <li>The floating Diag pill (admin diagnostic-bar toggle) sat over the room navigator&#39;s Course tab; it now rests above the navigator. Regression lock in <code>DiagnosticBar.test.jsx</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta18--2026-09-05"></span><h2 id="300-beta18-2026-09-05">[3.0.0-beta.18] — 2026-09-05</h2>
-<h3 id="fixed-68">Fixed</h3>
+<h3 id="fixed-69">Fixed</h3>
 <ul>
 <li>The strict plugin logger (dev/test) rejected the host&#39;s own <code>PluginAuthor</code> and <code>PluginRoom</code> component stamps, so every plugin authoring surface crashed with &quot;Something went wrong in this view&quot;. <code>HOST_COMPONENTS</code> now pass the component gate; regression lock in <code>tests/client/plugins/plugin-logger.test.js</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta17--2026-09-05"></span><h2 id="300-beta17-2026-09-05">[3.0.0-beta.17] — 2026-09-05</h2>
-<h3 id="fixed-69">Fixed</h3>
+<h3 id="fixed-70">Fixed</h3>
 <ul>
 <li>The audit row for a rejected forgery (<code>learning_event_rejected</code>) is now
 written before the batch response is sent; it was fire-and-forget, and under
 load the audit chain&#39;s retry landed it after a reader had already looked.</li>
 </ul>
 <span class="anchor-alias" id="300-beta16--2026-09-05"></span><h2 id="300-beta16-2026-09-05">[3.0.0-beta.16] — 2026-09-05</h2>
-<h3 id="changed-32">Changed</h3>
+<h3 id="changed-33">Changed</h3>
 <ul>
 <li><code>docs/design/plugin-standard.md</code> → RPS-1 <strong>1.6</strong>: the v2 manifest anatomy,
 rules R33–R36 and the corrected allowlists, <code>ctx.log</code> in §6, attribution /
@@ -3270,7 +3291,7 @@ and the TNA dashboard label the same data with the same facets; the activity
 table gains room and plugin columns. <code>scripts/verify-timestamps.js</code> audits
 every time column.</li>
 </ul>
-<h3 id="fixed-70">Fixed</h3>
+<h3 id="fixed-71">Fixed</h3>
 <ul>
 <li>Chat turns were double-counted in moments and case insights when a session
 had both <code>interactions</code> and <code>learning_events</code> chat rows.</li>
@@ -3302,7 +3323,7 @@ versions: pacs 0.2.0, ecg 1.1.0, pathology 1.1.0.</li>
 <code>PERFORMED_PHYSICAL_EXAM</code> as a core verb, and logs through <code>ctx.log</code> with a
 <code>vitals</code> capability instead of the host singleton.</li>
 </ul>
-<h3 id="fixed-71">Fixed</h3>
+<h3 id="fixed-72">Fixed</h3>
 <ul>
 <li>Every PACS learning event was rejected at ingest (<code>verb=[object Object]</code>).</li>
 </ul>
@@ -3365,7 +3386,7 @@ keeps the row.</li>
 <li><code>server/lib/sessionReconcile.js</code>: per-session reconciliation of
 <code>learning_events</code> against <code>patient_record_events</code>.</li>
 </ul>
-<h3 id="fixed-72">Fixed</h3>
+<h3 id="fixed-73">Fixed</h3>
 <ul>
 <li>Three server-side order writers wrote rows with NULL severity/category, and
 radiology result reads were labelled as lab reads (<code>VIEWED_RESULT</code> is typed
@@ -3398,14 +3419,14 @@ content, tour, consent, capture helpers) with an undeclared-verb guard
 (throws in dev/test, <code>UNDECLARED_VERB</code> in production); <code>sessionEnded</code> no
 longer clears the session context, so debrief rows keep their session.</li>
 </ul>
-<h3 id="changed-33">Changed</h3>
+<h3 id="changed-34">Changed</h3>
 <ul>
 <li>Aggregates merge on the canonical verb; date bounds are normalised to the
 stored ISO shape (an un-normalised <code>start_date</code> skipped rows in a string
 sort); <code>buildEventFilter</code> accepts <code>room</code>; <code>tnaSequences</code> takes a <code>lens</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta9--2026-09-03"></span><h2 id="300-beta9-2026-09-03">[3.0.0-beta.9] — 2026-09-03</h2>
-<h3 id="fixed-73">Fixed</h3>
+<h3 id="fixed-74">Fixed</h3>
 <ul>
 <li><strong>Plugin delivery and content installation hardening.</strong> The private 3D-room
 credential is now a BuildKit secret rather than a URL/build argument, Git
@@ -3421,7 +3442,7 @@ language switch remounts translated Bedside chrome, callbacks and monitor
 labels.</li>
 </ul>
 <span class="anchor-alias" id="300-beta8--2026-09-03"></span><h2 id="300-beta8-2026-09-03">[3.0.0-beta.8] — 2026-09-03</h2>
-<h3 id="changed-34">Changed</h3>
+<h3 id="changed-35">Changed</h3>
 <ul>
 <li><strong>The default patient answers only what is asked</strong> (<code>server/db.js</code>
 <code>PATIENT_TEMPLATE_PROMPT</code>, migration <code>0054</code>). The shipped &quot;Default Patient&quot;
@@ -3450,7 +3471,7 @@ generator, which now shares the same shell template.</li>
 install links point at the rendered pages. Page titles use <code>Name · Rohy</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta6--2026-09-03"></span><h2 id="300-beta6-2026-09-03">[3.0.0-beta.6] — 2026-09-03</h2>
-<h3 id="changed-35">Changed</h3>
+<h3 id="changed-36">Changed</h3>
 <ul>
 <li><strong>Documentation style pass</strong> over the trainee, educator, admin, operator
 and product guides plus <code>INSTALL.md</code>, <code>DEPLOY.md</code>, <code>UPDATING.md</code> and the
@@ -3462,7 +3483,7 @@ headings changed text and none was referenced by an anchor. The
 <code>bin/rohy-update</code> emits; two <code>docs/index.md</code> frontmatter values are quoted.</li>
 </ul>
 <span class="anchor-alias" id="300-beta5--2026-09-03"></span><h2 id="300-beta5-2026-09-03">[3.0.0-beta.5] — 2026-09-03</h2>
-<h3 id="changed-36">Changed</h3>
+<h3 id="changed-37">Changed</h3>
 <ul>
 <li><strong>Public website rebuilt</strong> (<code>website/</code>): shared <code>site.css</code>/<code>site.js</code>, new
 <code>rooms.html</code> (every room with a screenshot, in navigator order),
@@ -3487,7 +3508,7 @@ case does not enable a plugin room still gets the article explaining why the
 tab is absent. New <code>help</code> catalogue keys in all six languages plus <code>en-XA</code>.</li>
 </ul>
 <span class="anchor-alias" id="300-beta3--2026-09-03"></span><h2 id="300-beta3-2026-09-03">[3.0.0-beta.3] — 2026-09-03</h2>
-<h3 id="fixed-74">Fixed</h3>
+<h3 id="fixed-75">Fixed</h3>
 <ul>
 <li><strong>Intermittent Cloudflare 502s on a healthy server</strong> (<code>server/config/keepAlive.js</code>).
 rohy.lacarm.com sits behind cloudflared, which pools idle origin sockets for
@@ -3538,7 +3559,7 @@ the Docker builder clones it beside rohy (<code>ROOM3D_GIT_URL</code> / <code>_R
 <code>components/voice/SubtitleBand</code> + <code>useSubtitleReveal</code>, additive props on
 <code>VoiceControl</code>, <code>AuscultationPanel</code>, <code>FindingDisplay</code>, <code>OrdersDrawer</code>.</li>
 </ul>
-<h3 id="changed-37">Changed</h3>
+<h3 id="changed-38">Changed</h3>
 <ul>
 <li>Trainee docs: &quot;The five rooms&quot; is now &quot;The six rooms&quot;.</li>
 <li><code>OrdersDrawer</code>: the backdrop is a sibling of the panel (click-outside and
@@ -3549,13 +3570,13 @@ closed panel is inert (its catalogue was in the tab order).</li>
 <li><code>AuscultationPanel</code> guards its one-shot auto-play with a ref (no double
 analytics row under StrictMode).</li>
 </ul>
-<h3 id="fixed-75">Fixed</h3>
+<h3 id="fixed-76">Fixed</h3>
 <ul>
 <li>(3D package) a WebGL context leaked per room visit; avatars of different
 heights are placed by their head bone so no head sits under the pillow.</li>
 </ul>
 <span class="anchor-alias" id="29148--2026-09-01"></span><h2 id="29148-2026-09-01">[2.9.148] — 2026-09-01</h2>
-<h3 id="fixed-76">Fixed</h3>
+<h3 id="fixed-77">Fixed</h3>
 <ul>
 <li><strong>Server tests that build their own database no longer race a 5s clock.</strong>
 <code>vitest.config.js</code> already raised <code>hookTimeout</code> to 90s because parallel
@@ -3568,7 +3589,7 @@ the full suite takes ~28 minutes. <code>testTimeout: 30_000</code> on the server
 project only; the client project keeps the 5s default.</li>
 </ul>
 <span class="anchor-alias" id="29147--2026-09-01"></span><h2 id="29147-2026-09-01">[2.9.147] — 2026-09-01</h2>
-<h3 id="changed-38">Changed</h3>
+<h3 id="changed-39">Changed</h3>
 <ul>
 <li><p><strong>The content archives are public; <code>setup:content</code> needs no credential.</strong>
 The repository was private because the licensing position was unsettled and
@@ -3613,7 +3634,7 @@ consumer, so the archive shipped anyway. An at-risk study now requires
 <code>provenance.pixelsReviewed</code> beside its licence (Radoyon 0.3.4).</p>
 </li>
 </ul>
-<h3 id="changed-39">Changed</h3>
+<h3 id="changed-40">Changed</h3>
 <ul>
 <li>Content archives repacked and republished; <code>scripts/content-sources.json</code>
 carries the new checksums, sizes and content versions. The imaging archive
@@ -3628,7 +3649,7 @@ categories removed — deliberately not the strings, since writing those down
 re-creates the disclosure the masking exists to undo.</li>
 </ul>
 <span class="anchor-alias" id="29145--2026-08-31"></span><h2 id="29145-2026-08-31">[2.9.145] — 2026-08-31</h2>
-<h3 id="fixed-77">Fixed</h3>
+<h3 id="fixed-78">Fixed</h3>
 <ul>
 <li>The room navigator wrapped onto three lines. The plugin rooms wrote
 sentences where the core rooms use one word — &quot;Interpret a calibrated
@@ -3659,7 +3680,7 @@ verifying an install most needs to distinguish. Counts and the content
 version only; the route is public so the deploy verify needs no
 credentials.</li>
 </ul>
-<h3 id="fixed-78">Fixed</h3>
+<h3 id="fixed-79">Fixed</h3>
 <ul>
 <li>The install documentation never told anyone to clone <code>dynajs</code> as a
 sibling, though <code>package.json</code> declares it <code>file:../dynajs</code>. Getting it
@@ -3668,7 +3689,7 @@ build breaks later somewhere unrelated. Now the first step in
 <code>README.md</code>, <code>docs/INSTALL.md</code> and <code>docs/operator/install.md</code>.</li>
 </ul>
 <span class="anchor-alias" id="29143--2026-08-31"></span><h2 id="29143-2026-08-31">[2.9.143] — 2026-08-31</h2>
-<h3 id="fixed-79">Fixed</h3>
+<h3 id="fixed-80">Fixed</h3>
 <ul>
 <li>The starter-content tests depended on content being installed on the
 machine. The bundles are gigabytes, generated by <code>npm run setup:content</code>
@@ -3688,7 +3709,7 @@ also answers the open question in the delivery plan about whether the
 Docker image should bake content in — it need not.</li>
 </ul>
 <span class="anchor-alias" id="29142--2026-08-31"></span><h2 id="29142-2026-08-31">[2.9.142] — 2026-08-31</h2>
-<h3 id="fixed-80">Fixed</h3>
+<h3 id="fixed-81">Fixed</h3>
 <ul>
 <li><code>validateEnv</code> threw <code>ReferenceError: fatal is not defined</code> whenever a
 deployment set <code>ROHY_PLUGIN_ORIGIN_TOKENS</code> — the branch pushed to an
@@ -3700,7 +3721,7 @@ malformed credential map is an error, the credential never appears in
 that error, and a well-formed or absent map is accepted.</li>
 </ul>
 <span class="anchor-alias" id="29141--2026-08-31"></span><h2 id="29141-2026-08-31">[2.9.141] — 2026-08-31</h2>
-<h3 id="changed-40">Changed</h3>
+<h3 id="changed-41">Changed</h3>
 <ul>
 <li>The installation documentation covers imaging content. <code>README.md</code>,
 <code>docs/INSTALL.md</code> and <code>docs/operator/install.md</code> now name
@@ -3718,7 +3739,7 @@ That distinction existed in the tags and in nobody&#39;s documentation.</li>
 air-gap tarballs do not yet carry content.</li>
 </ul>
 <span class="anchor-alias" id="29140--2026-08-31"></span><h2 id="29140-2026-08-31">[2.9.140] — 2026-08-31</h2>
-<h3 id="fixed-81">Fixed</h3>
+<h3 id="fixed-82">Fixed</h3>
 <ul>
 <li><strong>The slide bundler selected by id prefix rather than by licence.</strong> It
 kept assets whose id began <code>cardiac-</code>, which gave the right answer only
@@ -3815,14 +3836,14 @@ could follow it end to end and still find empty rooms.</li>
 per-deployment bearer tokens, the <code>types{}</code> block DICOM needs, and
 access logging that names which deployment is pulling.</li>
 </ul>
-<h3 id="fixed-82">Fixed</h3>
+<h3 id="fixed-83">Fixed</h3>
 <ul>
 <li>The config docs generator classified <code>*_TOKEN</code> as a secret but not
 <code>*_TOKENS</code>. A variable holding several credentials is no less secret
 than one holding a single credential.</li>
 </ul>
 <span class="anchor-alias" id="29136--2026-08-31"></span><h2 id="29136-2026-08-31">[2.9.136] — 2026-08-31</h2>
-<h3 id="changed-41">Changed</h3>
+<h3 id="changed-42">Changed</h3>
 <ul>
 <li>The PACS starter ships <strong>the whole redistributable archive</strong> — 48
 entries, 1.48 GB, 21 attribution notices — rather than a curated
@@ -3836,7 +3857,7 @@ stated: the built origin already ships only <code>redistributableEntries()</code
 so everything in its catalogue is shippable by construction.</li>
 </ul>
 <span class="anchor-alias" id="29135--2026-08-31"></span><h2 id="29135-2026-08-31">[2.9.135] — 2026-08-31</h2>
-<h3 id="changed-42">Changed</h3>
+<h3 id="changed-43">Changed</h3>
 <ul>
 <li>The PACS starter bundle is <strong>abnormal chest studies</strong>, selected by a
 predicate over the archive&#39;s own metadata rather than a hardcoded list
@@ -3876,7 +3897,7 @@ procedures, differential and management plan.</li>
 <li><code>npm run starter-content</code> builds the bundles from the sibling content
 origins. They are gitignored, not committed.</li>
 </ul>
-<h3 id="fixed-83">Fixed</h3>
+<h3 id="fixed-84">Fixed</h3>
 <ul>
 <li>Pathology slides can be <strong>displayable without being measurable</strong>. The
 catalogue refused any slide without measured optics — correctly, since
@@ -3886,7 +3907,7 @@ photomicrograph could not enter the library at all. Such slides now
 carry no optics and say so; the ruler and the counting frame are
 withheld rather than reporting a number derived from a guess.</li>
 </ul>
-<h3 id="changed-43">Changed</h3>
+<h3 id="changed-44">Changed</h3>
 <ul>
 <li>Vendored pathoyon 0.1.1 (<code>1a00bbe8</code>).</li>
 </ul>
@@ -3902,7 +3923,7 @@ cine cardiac MRI (a normal study and heart failure with infarct).
 Every one is CC0, CC BY or CC BY-SA and ships with its attribution;
 the content origin grows to 48 entries and 195 series.</li>
 </ul>
-<h3 id="fixed-84">Fixed</h3>
+<h3 id="fixed-85">Fixed</h3>
 <ul>
 <li><strong>Colour ultrasound and angiography display at all.</strong> The vendored
 viewer only ever called the grayscale reader, which raises on three
@@ -3923,12 +3944,12 @@ is grouped by slice level rather than by cardiac phase.</li>
 read as pixels — 0.27 of a pixel — which the browser drew as a pale
 grey wash at every zoom. Calipers carried the same fault.</li>
 </ul>
-<h3 id="changed-44">Changed</h3>
+<h3 id="changed-45">Changed</h3>
 <ul>
 <li>Vendored radoyon 0.3.3 (<code>e32735ac</code>) and cardoyon 0.2.2 (<code>91dd191f</code>).</li>
 </ul>
 <span class="anchor-alias" id="29132--2026-08-30"></span><h2 id="29132-2026-08-30">[2.9.132] — 2026-08-30</h2>
-<h3 id="fixed-85">Fixed</h3>
+<h3 id="fixed-86">Fixed</h3>
 <ul>
 <li>Release artifacts and CI checkouts pass the vendored-package stamp
 gate again (a Finder .DS_Store had been hashed into the ecg stamp);
@@ -3936,7 +3957,7 @@ the vendor tool now ignores OS junk. Local-only knowledge-base tests
 skip on CI instead of failing on missing sources.</li>
 </ul>
 <span class="anchor-alias" id="29131--2026-08-30"></span><h2 id="29131-2026-08-30">[2.9.131] — 2026-08-30</h2>
-<h3 id="fixed-86">Fixed</h3>
+<h3 id="fixed-87">Fixed</h3>
 <ul>
 <li><strong>The PACS room no longer crashes to the error boundary when switching
 studies while images are loading</strong> — a missing frame renders as loading
@@ -3954,27 +3975,27 @@ PACS&quot; link on the radiology report. Studies without archive backing
 say so honestly.</li>
 </ul>
 <span class="anchor-alias" id="29129--2026-08-30"></span><h2 id="29129-2026-08-30">[2.9.129] — 2026-08-30</h2>
-<h3 id="fixed-87">Fixed</h3>
+<h3 id="fixed-88">Fixed</h3>
 <ul>
 <li><strong>The ECG studio no longer demands a clinical-review sign-off</strong> to
 publish, and no longer duplicates the case&#39;s patient details (age,
 vitals, history) inside the plugin — the case owns the patient.</li>
 </ul>
 <span class="anchor-alias" id="29128--2026-08-30"></span><h2 id="29128-2026-08-30">[2.9.128] — 2026-08-30</h2>
-<h3 id="fixed-88">Fixed</h3>
+<h3 id="fixed-89">Fixed</h3>
 <ul>
 <li><strong>The ECG authoring studio can be saved, exited, and scrolled</strong> — the
 host&#39;s Done/Discard controls now reach the studio&#39;s header slot, and
 the studio scrolls inside the authoring overlay.</li>
 </ul>
 <span class="anchor-alias" id="29127--2026-08-30"></span><h2 id="29127-2026-08-30">[2.9.127] — 2026-08-30</h2>
-<h3 id="fixed-89">Fixed</h3>
+<h3 id="fixed-90">Fixed</h3>
 <ul>
 <li>A ~180 requests/minute <code>GET /api/patient-record</code> retry loop — the
 record-init effect no longer re-arms on every render.</li>
 </ul>
 <span class="anchor-alias" id="29126--2026-08-30"></span><h2 id="29126-2026-08-30">[2.9.126] — 2026-08-30</h2>
-<h3 id="fixed-90">Fixed</h3>
+<h3 id="fixed-91">Fixed</h3>
 <ul>
 <li><strong>Radiology imaging works end to end.</strong> The case editor lists rohy&#39;s
 full 74-study catalogue, relays the content origin&#39;s archive of real
@@ -3984,7 +4005,7 @@ says so instead of showing an empty catalogue. The series loader now
 accepts the origin&#39;s v2 indexes.</li>
 </ul>
 <span class="anchor-alias" id="29125--2026-08-30"></span><h2 id="29125-2026-08-30">[2.9.125] — 2026-08-30</h2>
-<h3 id="fixed-91">Fixed</h3>
+<h3 id="fixed-92">Fixed</h3>
 <ul>
 <li><strong>You can exit the ECG and PACS rooms again, and the ECG room
 scrolls.</strong> The workstation was viewport-sized inside a smaller pane,
@@ -3993,7 +4014,7 @@ height from the host, the tracing stays put, and the interpretation
 rail scrolls in its own pane.</li>
 </ul>
 <span class="anchor-alias" id="29124--2026-08-30"></span><h2 id="29124-2026-08-30">[2.9.124] — 2026-08-30</h2>
-<h3 id="fixed-92">Fixed</h3>
+<h3 id="fixed-93">Fixed</h3>
 <ul>
 <li><strong><code>POST /api/sessions</code> dedup responses carry the full create shape</strong>
 (id, case_id, user_id, student_name, tenant_id) plus the reuse note.</li>
@@ -4002,7 +4023,7 @@ rail scrolls in its own pane.</li>
 production.</li>
 </ul>
 <span class="anchor-alias" id="29123--2026-08-30"></span><h2 id="29123-2026-08-30">[2.9.123] — 2026-08-30</h2>
-<h3 id="changed-45">Changed</h3>
+<h3 id="changed-46">Changed</h3>
 <ul>
 <li><strong>Locale catalogues synced across all six languages</strong>: review-session
 strings, 148 new PACS workstation keys (740 machine translations,
@@ -4019,14 +4040,14 @@ rubric never reaches the learner&#39;s browser. Vendored and stamped like
 PACS and Pathology (<code>npm run vendor -- ecg</code> / <code>-- ecg-styles</code>).</li>
 </ul>
 <span class="anchor-alias" id="29121--2026-08-30"></span><h2 id="29121-2026-08-30">[2.9.121] — 2026-08-30</h2>
-<h3 id="changed-46">Changed</h3>
+<h3 id="changed-47">Changed</h3>
 <ul>
 <li><strong>PACS workstation lifted to Radoyon 0.3.1</strong>: hanging layouts, real
 radiographs, compressed pixel decode (RLE/JPEG), reader&#39;s report pane,
 and the new two-library case editor.</li>
 </ul>
 <span class="anchor-alias" id="29120--2026-08-30"></span><h2 id="29120-2026-08-30">[2.9.120] — 2026-08-30</h2>
-<h3 id="changed-47">Changed</h3>
+<h3 id="changed-48">Changed</h3>
 <ul>
 <li>Pathology package re-vendored at upstream&#39;s hardening commit
 (<code>befc00c4</code>); stamps verified.</li>
@@ -4038,13 +4059,13 @@ and the new two-library case editor.</li>
 namespace, six locales).</li>
 </ul>
 <span class="anchor-alias" id="29118--2026-08-30"></span><h2 id="29118-2026-08-30">[2.9.118] — 2026-08-30</h2>
-<h3 id="fixed-93">Fixed</h3>
+<h3 id="fixed-94">Fixed</h3>
 <ul>
 <li>Oyon capture widget reports loading/local-only/error states honestly;
 the vendored element no longer throws at load when webgazer is absent.</li>
 </ul>
 <span class="anchor-alias" id="29117--2026-08-30"></span><h2 id="29117-2026-08-30">[2.9.117] — 2026-08-30</h2>
-<h3 id="fixed-94">Fixed</h3>
+<h3 id="fixed-95">Fixed</h3>
 <ul>
 <li><strong>A rate-limited or 5xx token verify no longer logs you out</strong> — only
 401/403 are definitive; everything else retries.</li>
@@ -4052,7 +4073,7 @@ the vendored element no longer throws at load when webgazer is absent.</li>
 <li>Profile password change enforces the same policy as the server.</li>
 </ul>
 <span class="anchor-alias" id="29116--2026-08-30"></span><h2 id="29116-2026-08-30">[2.9.116] — 2026-08-30</h2>
-<h3 id="fixed-95">Fixed</h3>
+<h3 id="fixed-96">Fixed</h3>
 <ul>
 <li>Chat remembers the active agent tab; agent vs transport failures are
 distinguished in the banner.</li>
@@ -4061,14 +4082,14 @@ instead of silently dropped.</li>
 <li>Config panel shows the effective discussant override.</li>
 </ul>
 <span class="anchor-alias" id="29115--2026-08-30"></span><h2 id="29115-2026-08-30">[2.9.115] — 2026-08-30</h2>
-<h3 id="fixed-96">Fixed</h3>
+<h3 id="fixed-97">Fixed</h3>
 <ul>
 <li>TNA dashboard shows explicit empty states; the clusters spinner
 terminates when there is nothing to cluster.</li>
 <li>Patient-record context is memoised; storage registry dropped a dead key.</li>
 </ul>
 <span class="anchor-alias" id="29114--2026-08-30"></span><h2 id="29114-2026-08-30">[2.9.114] — 2026-08-30</h2>
-<h3 id="fixed-97">Fixed</h3>
+<h3 id="fixed-98">Fixed</h3>
 <ul>
 <li>Patient monitor renders only vitals that exist — no NaN traces.</li>
 <li>Orders drawer dropped its retired labs surface (1142→267 lines).</li>
@@ -4077,7 +4098,7 @@ terminates when there is nothing to cluster.</li>
 matched CSF tests into blood panels).</li>
 </ul>
 <span class="anchor-alias" id="29113--2026-08-30"></span><h2 id="29113-2026-08-30">[2.9.113] — 2026-08-30</h2>
-<h3 id="fixed-98">Fixed</h3>
+<h3 id="fixed-99">Fixed</h3>
 <ul>
 <li><strong>Identity timestamps are UTC ISO</strong> (migration 0052; automatic on boot,
 with the standard pre-migration backup).</li>
@@ -4093,19 +4114,19 @@ educator prompt internals.</li>
 crash shows a localized retryable fallback instead of a white screen,
 and a plugin crash is contained to its room.</li>
 </ul>
-<h3 id="fixed-99">Fixed</h3>
+<h3 id="fixed-100">Fixed</h3>
 <ul>
 <li>Room-change events are stamped synchronously, so analytics ordering
 survives a crashing room.</li>
 </ul>
 <span class="anchor-alias" id="29111--2026-08-30"></span><h2 id="29111-2026-08-30">[2.9.111] — 2026-08-30</h2>
-<h3 id="fixed-100">Fixed</h3>
+<h3 id="fixed-101">Fixed</h3>
 <ul>
 <li>Pale <code>-50</code> tint compatibility selectors no longer substring-match <code>-500</code>
 classes (24 selectors moved to whole-token <code>[class~=…]</code> matching).</li>
 </ul>
 <span class="anchor-alias" id="29110--2026-08-30"></span><h2 id="29110-2026-08-30">[2.9.110] — 2026-08-30</h2>
-<h3 id="fixed-101">Fixed</h3>
+<h3 id="fixed-102">Fixed</h3>
 <ul>
 <li><strong>Alarm logging and notification persistence work again for
 cookie-authenticated users</strong> — four dead pre-cookie token guards removed.</li>
@@ -4113,7 +4134,7 @@ cookie-authenticated users</strong> — four dead pre-cookie token guards remove
 backend persistence; &quot;be quieter&quot; is not &quot;stop recording&quot;.</li>
 </ul>
 <span class="anchor-alias" id="29109--2026-08-30"></span><h2 id="29109-2026-08-30">[2.9.109] — 2026-08-30</h2>
-<h3 id="fixed-102">Fixed</h3>
+<h3 id="fixed-103">Fixed</h3>
 <ul>
 <li><strong>A token refresh can no longer log you out.</strong> Every JWT now carries a
 unique <code>jti</code>, and a refresh that cannot record its server-side session
@@ -4122,7 +4143,7 @@ fails with 500 instead of silently revoking the caller&#39;s own token.</li>
 auth cookie (new <code>server/middleware/authTtl.js</code>).</li>
 </ul>
 <span class="anchor-alias" id="29108--2026-08-30"></span><h2 id="29108-2026-08-30">[2.9.108] — 2026-08-30</h2>
-<h3 id="changed-48">Changed</h3>
+<h3 id="changed-49">Changed</h3>
 <ul>
 <li><p><strong>The lab catalogue moved out of the repo root, and the Docker special case
 went with it.</strong> <code>Lab_database.json</code> and <code>heart.txt</code> sat at the root only
@@ -4143,7 +4164,7 @@ Verified from the new path: 222 tests across 33 groups, cardiac set merged.</p>
 <li><p><code>codecov.yml</code> → <code>.github/codecov.yml</code>, a location Codecov reads natively.</p>
 </li>
 </ul>
-<h3 id="fixed-103">Fixed</h3>
+<h3 id="fixed-104">Fixed</h3>
 <ul>
 <li><strong><code>POST /api/admin/seed/lab-tests</code> has never worked.</strong> It read
 <code>../../Lab_database.txt</code> — a file that has never existed in this repository —
@@ -4151,7 +4172,7 @@ and then <code>JSON.parse</code>d it, so the endpoint returned 404 on every call
 was written. It now reads the catalogue the rest of the platform uses.</li>
 </ul>
 <span class="anchor-alias" id="29107--2026-08-30"></span><h2 id="29107-2026-08-30">[2.9.107] — 2026-08-30</h2>
-<h3 id="changed-49">Changed</h3>
+<h3 id="changed-50">Changed</h3>
 <ul>
 <li><p><strong>The repository root is readable again.</strong> It carried four superseded planning
 documents, two setup scripts still branded with the pre-rename product name, an
@@ -4181,7 +4202,7 @@ the exact shape of a bug this project has already shipped twice.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="29106--2026-08-30"></span><h2 id="29106-2026-08-30">[2.9.106] — 2026-08-30</h2>
-<h3 id="changed-50">Changed</h3>
+<h3 id="changed-51">Changed</h3>
 <ul>
 <li><p><strong>README opens with what Rohy actually is.</strong> Rohy combines the diagnostic depth
 of virtual patients with the time pressure of educational escape rooms: the
@@ -4198,7 +4219,7 @@ is generated rather than looped.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="29105--2026-08-30"></span><h2 id="29105-2026-08-30">[2.9.105] — 2026-08-30</h2>
-<h3 id="changed-51">Changed</h3>
+<h3 id="changed-52">Changed</h3>
 <ul>
 <li><p><strong>README: every count removed, and a screenshot tour added.</strong> The counts had
 already drifted — it claimed <em>24 versioned migrations</em> against 51 on disk,
@@ -4213,7 +4234,7 @@ design rather than a caption of what is visible.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="29104--2026-08-30"></span><h2 id="29104-2026-08-30">[2.9.104] — 2026-08-30</h2>
-<h3 id="fixed-104">Fixed</h3>
+<h3 id="fixed-105">Fixed</h3>
 <ul>
 <li><p><strong>&quot;Last Active&quot; in the Users tab was stale by the viewer&#39;s UTC offset.</strong>
 <code>users.last_login</code> was written with <code>CURRENT_TIMESTAMP</code>, whose
@@ -4244,7 +4265,7 @@ byte-identical before and after, idempotent on re-run, and an unparseable row
 left exactly as it is rather than nulled.</p>
 </li>
 </ul>
-<h3 id="changed-52">Changed</h3>
+<h3 id="changed-53">Changed</h3>
 <ul>
 <li><strong>The time-contract test now scans <code>UPDATE</code>s.</strong> It checked `INSERT INTO<div class="table-wrap"><table> ( … )` column lists, and an UPDATE names no column list — so
 `UPDATE users SET last_login = CURRENT_TIMESTAMP` was invisible to it *by
@@ -4255,7 +4276,7 @@ writes remain and nothing renders them, and a rule that fires on those is
 noise that ends up disabled.</li>
 </ul>
 <span class="anchor-alias" id="29103--2026-08-30"></span><h2 id="29103-2026-08-30">[2.9.103] — 2026-08-30</h2>
-<h3 id="fixed-105">Fixed</h3>
+<h3 id="fixed-106">Fixed</h3>
 <ul>
 <li><p><strong>Selected medications were unreadable in the Treatments room.</strong> The row built
 its class name by interpolation — <code>`bg-${color}-900/30`</code> — and Tailwind&#39;s
@@ -4277,7 +4298,7 @@ utility returns. Reported against v2.9.82.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="29102--2026-08-30"></span><h2 id="29102-2026-08-30">[2.9.102] — 2026-08-30</h2>
-<h3 id="fixed-106">Fixed</h3>
+<h3 id="fixed-107">Fixed</h3>
 <ul>
 <li><p><strong>Course self-check headers rendered <code>Q{{I}} OF {{N}}</code>.</strong> rohy runs
 <code>i18next-icu</code> for <strong>all</strong> messages (Finnish and Swedish plurals need it), and
@@ -4294,7 +4315,7 @@ avoiding &quot;file(s)&quot; is what ICU was turned on for. Reported against v2.
 </li>
 </ul>
 <span class="anchor-alias" id="29101--2026-08-30"></span><h2 id="29101-2026-08-30">[2.9.101] — 2026-08-30</h2>
-<h3 id="fixed-107">Fixed</h3>
+<h3 id="fixed-108">Fixed</h3>
 <ul>
 <li><p><strong>The case summary showed learners <code>thighRight</code> and <code>upperBack</code>.</strong> Debriefing
 is where a learner reviews what they examined, and the one surface that
@@ -4309,7 +4330,7 @@ namespace, so the modal takes a second <code>tExam</code> hook, the same pattern
 </li>
 </ul>
 <span class="anchor-alias" id="29100--2026-08-30"></span><h2 id="29100-2026-08-30">[2.9.100] — 2026-08-30</h2>
-<h3 id="fixed-108">Fixed</h3>
+<h3 id="fixed-109">Fixed</h3>
 <ul>
 <li><strong>Centrality tabs in the Network view read &quot;Sna.m in strength&quot;.</strong> The LAILA
 i18n shim humanises any key it has no override for — strip a <code>ns:</code> prefix,
@@ -4320,7 +4341,7 @@ key. Seven measures now have explicit labels, the same way the <code>sna.layout_
 family already did. Reported against v2.9.82.</li>
 </ul>
 <span class="anchor-alias" id="2999--2026-08-30"></span><h2 id="2999-2026-08-30">[2.9.99] — 2026-08-30</h2>
-<h3 id="fixed-109">Fixed</h3>
+<h3 id="fixed-110">Fixed</h3>
 <ul>
 <li><p><strong>A saved per-case discussant override never displayed, and re-saving
 silently reverted it.</strong> <code>GET /cases/:id/agents</code> returns the merged
@@ -4420,7 +4441,7 @@ educator turns it on for the case (v2.9.98).</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2995--2026-08-29"></span><h2 id="2995-2026-08-29">[2.9.95] — 2026-08-29</h2>
-<h3 id="fixed-110">Fixed</h3>
+<h3 id="fixed-111">Fixed</h3>
 <ul>
 <li><p><strong><code>kb -- stale</code> reported &quot;0 of 7 open bugs&quot; while all seven were invisible to
 it.</strong> A bug that cites no file was skipped by a bare <code>continue</code>, so a set it
@@ -4476,7 +4497,7 @@ re-triage. It currently flags <strong>14 of 21</strong> open bugs.</p>
 <li><p>Documentation: <code>docs/integrator/knowledge-base.md</code>.</p>
 </li>
 </ul>
-<h3 id="fixed-111">Fixed</h3>
+<h3 id="fixed-112">Fixed</h3>
 <ul>
 <li>Three defects the tool found in itself while being built, each caught by a
 view rather than by a crash:<ul>
@@ -4499,7 +4520,7 @@ at 182 commits and told nobody anything. They are <code>repo:meta</code> now.</l
 </li>
 </ul>
 <span class="anchor-alias" id="2993--2026-08-29"></span><h2 id="2993-2026-08-29">[2.9.93] — 2026-08-29</h2>
-<h3 id="fixed-112">Fixed</h3>
+<h3 id="fixed-113">Fixed</h3>
 <ul>
 <li><p><strong>Two timestamp shapes lived in the same columns, and the ordering was wrong
 because of it.</strong> Anything a browser wrote arrived as
@@ -4551,7 +4572,7 @@ re-vendored; the package now pins the rule with its own source-scanning tests
 so the author sees the failure before the host does.</p>
 </li>
 </ul>
-<h3 id="changed-53">Changed</h3>
+<h3 id="changed-54">Changed</h3>
 <ul>
 <li><p><strong>The server owns the clock; the learner&#39;s device is recorded, not trusted.</strong>
 <code>/learning-events/batch</code> used to persist whatever the browser put in
@@ -4603,7 +4624,7 @@ two halves of plugin telemetry differ).</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2992--2026-08-29"></span><h2 id="2992-2026-08-29">[2.9.92] — 2026-08-29</h2>
-<h3 id="fixed-113">Fixed</h3>
+<h3 id="fixed-114">Fixed</h3>
 <ul>
 <li><strong>A race in the PACS room test, surfaced by re-vendoring.</strong> It waited for the
 series rail to appear and then read the logged analytics verbs <em>synchronously</em>.
@@ -4643,7 +4664,7 @@ stay green against stale code. rohy&#39;s copy is now current with radoyon
 </ul>
 </li>
 </ul>
-<h3 id="fixed-114">Fixed</h3>
+<h3 id="fixed-115">Fixed</h3>
 <ul>
 <li><strong>A conversion job could starve the server it runs on.</strong> libvips uses every
 core by default; measured on the 4-core target server, one <code>dzsave</code> took
@@ -4660,7 +4681,7 @@ the spawner read them. They are the operating system&#39;s, not knobs an operato
 sets; inherited names are now skipped unless <code>ROHY_</code>-prefixed.</li>
 </ul>
 <span class="anchor-alias" id="2990--2026-08-29"></span><h2 id="2990-2026-08-29">[2.9.90] — 2026-08-29</h2>
-<h3 id="fixed-115">Fixed</h3>
+<h3 id="fixed-116">Fixed</h3>
 <ul>
 <li><strong><code>npm run build</code> failed on <code>main</code>: the frozen plugin manifest was missing
 <code>pacs</code>.</strong> <code>server/shared/plugins/manifests.generated.js</code> is the snapshot the
@@ -4706,7 +4727,7 @@ multi-file formats yet).</li>
 rules that keep the host&#39;s <code>/library</code> and the bundle&#39;s prefixes from
 destroying each other, and why the two halves fail independently.</li>
 </ul>
-<h3 id="fixed-116">Fixed</h3>
+<h3 id="fixed-117">Fixed</h3>
 <ul>
 <li><strong>The end-to-end import test was order-dependent.</strong> Its cases shared one
 asset, so the re-import case reset the calibration the case before it had just
@@ -4757,7 +4778,7 @@ genuinely does not work without it.</li>
 </ul>
 </li>
 </ul>
-<h3 id="fixed-117">Fixed</h3>
+<h3 id="fixed-118">Fixed</h3>
 <ul>
 <li><strong>A deployment that imports slides but ships no content bundle had an
 invisible library.</strong> <code>GET /catalog</code> answered 503 the moment no content origin
@@ -4805,7 +4826,7 @@ the allowlist and the byte cap exist to mediate.</li>
 </ul>
 </li>
 </ul>
-<h3 id="fixed-118">Fixed</h3>
+<h3 id="fixed-119">Fixed</h3>
 <ul>
 <li><strong><code>tiling.regionShrink</code> shipped a value libvips rejects.</strong> The design note
 called the default <code>average</code>; libvips calls it <code>mean</code>, and <code>dzsave</code> exits 1
@@ -4923,7 +4944,7 @@ conformance rows, §14.2 narrowed. 28 tests.</li>
 </ul>
 </li>
 </ul>
-<h3 id="fixed-119">Fixed</h3>
+<h3 id="fixed-120">Fixed</h3>
 <ul>
 <li><strong>The API reference was silently omitting 7 endpoints.</strong> <code>gen-api.mjs</code> matched
 route registrations only on the literal identifier <code>router</code>, so a file
@@ -4981,7 +5002,7 @@ setting type and <code>ROHY_PLUGIN_ORIGINS</code> now share <code>normalizeOrigi
 refuse a userinfo segment in one place and accept it in the other.</li>
 </ul>
 <span class="anchor-alias" id="2983--2026-08-29"></span><h2 id="2983-2026-08-29">[2.9.83] — 2026-08-29</h2>
-<h3 id="fixed-120">Fixed</h3>
+<h3 id="fixed-121">Fixed</h3>
 <ul>
 <li><strong>The documented re-vendor command had become destructive.</strong> The README in
 <code>src/components/pathology/</code> told you to
@@ -4999,7 +5020,7 @@ discipline as <code>content-bundle.sh</code> refusing a bundle with no <code>.dz
 stale path is corrected in <code>docs/design/plugin-standard.md</code> too.</li>
 </ul>
 <span class="anchor-alias" id="2982--2026-08-29"></span><h2 id="2982-2026-08-29">[2.9.82] — 2026-08-29</h2>
-<h3 id="fixed-121">Fixed</h3>
+<h3 id="fixed-122">Fixed</h3>
 <ul>
 <li><strong>The pathology editor&#39;s slide library was empty on rohy.</strong> The editor asks
 an injected <code>assetService.list()</code> for its catalog; the standalone app
@@ -5015,7 +5036,7 @@ of <code>resolveRemoteRefs</code>), so the case never stores a host address.
 <code>/api/health/plugins</code> reports <code>has_catalog</code>.</li>
 </ul>
 <span class="anchor-alias" id="2981--2026-08-29"></span><h2 id="2981-2026-08-29">[2.9.81] — 2026-08-29</h2>
-<h3 id="fixed-122">Fixed</h3>
+<h3 id="fixed-123">Fixed</h3>
 <ul>
 <li><strong>Case wizard step strip truncated every label at desktop widths.</strong> With a
 twelfth step (Plugins, 2.9.73) the desktop-only equal-width row shrank each
@@ -5042,7 +5063,7 @@ in Pathoyon (<code>scripts/content-bundle.sh</code>) and the <code>KIND=plugin-c
 recipe in the deploy hub (<code>./deploy.sh pathoyoncontent</code>).</li>
 </ul>
 <span class="anchor-alias" id="2979--2026-08-29"></span><h2 id="2979-2026-08-29">[2.9.79] — 2026-08-29</h2>
-<h3 id="fixed-123">Fixed</h3>
+<h3 id="fixed-124">Fixed</h3>
 <ul>
 <li><p><strong>Re-vendored upstream: the pathology editor&#39;s publish lifecycle and slide
 scoring both worked against the author.</strong> Publish was offered on a draft and
@@ -5061,7 +5082,7 @@ card says so.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2978--2026-08-29"></span><h2 id="2978-2026-08-29">[2.9.78] — 2026-08-29</h2>
-<h3 id="fixed-124">Fixed</h3>
+<h3 id="fixed-125">Fixed</h3>
 <ul>
 <li><strong>A plugin&#39;s answer key no longer reaches a learner&#39;s browser.</strong> The
 pathology room rendered the package&#39;s learner projection, but <code>GET /cases</code>,
@@ -5082,7 +5103,7 @@ it now removes the key, as <em>Remove</em> does. The Plugins step index is deriv
 from <code>WIZARD_STEP_KEYS</code> rather than the literal 12.</li>
 </ul>
 <span class="anchor-alias" id="2977--2026-08-29"></span><h2 id="2977-2026-08-29">[2.9.77] — 2026-08-29</h2>
-<h3 id="fixed-125">Fixed</h3>
+<h3 id="fixed-126">Fixed</h3>
 <ul>
 <li><strong>Analytics &quot;Minutes&quot; tile showed the calendar span of the dataset, not
 time spent.</strong> It was <code>max(timestamp) − min(timestamp)</code> over every filtered
@@ -5132,7 +5153,7 @@ host&#39;s rule, and a package that knew rohy&#39;s mount could not be dropped i
 anything else. Vendored copy re-synced and byte-identical.</li>
 </ul>
 <span class="anchor-alias" id="2975--2026-08-29"></span><h2 id="2975-2026-08-29">[2.9.75] — 2026-08-29</h2>
-<h3 id="changed-54">Changed</h3>
+<h3 id="changed-55">Changed</h3>
 <ul>
 <li><p><strong>RPS-1 1.3 is implemented, and the spec says so.</strong> Status header moved to
 &quot;1.0–1.3 implemented (rohy v2.9.59–v2.9.74)&quot;; every <em>(1.3, proposed)</em> marker
@@ -5168,7 +5189,7 @@ the second header the surface exists to avoid. Discard is guarded once the
 draft is dirty: authored material is expensive to recreate.</p>
 </li>
 </ul>
-<h3 id="changed-55">Changed</h3>
+<h3 id="changed-56">Changed</h3>
 <ul>
 <li>The wizard&#39;s &quot;Save &amp; Finish&quot; test now targets the final step rather than
 naming Agents, and a sibling test asserts Next still appears on the step
@@ -5263,7 +5284,7 @@ about 1 KB, so the limit only bites on embedded images, which belong behind the
 remote proxy. Closing this needs an upload path (§14.2), which does not exist.</li>
 </ul>
 <span class="anchor-alias" id="2971--2026-08-29"></span><h2 id="2971-2026-08-29">[2.9.71] — 2026-08-29</h2>
-<h3 id="changed-56">Changed</h3>
+<h3 id="changed-57">Changed</h3>
 <ul>
 <li><strong>Pathology reads through the document contract (RPS-1 1.3, read side).</strong>
 The adapter no longer decides anything about a pathology case itself; it
@@ -5296,7 +5317,7 @@ manifest-driven server guard. Every new section is marked <em>(1.3, proposed)</e
 Implementation plan: <code>todo/pathology-authoring-plan.md</code>.</li>
 </ul>
 <span class="anchor-alias" id="2969--2026-08-28"></span><h2 id="2969-2026-08-28">[2.9.69] — 2026-08-28</h2>
-<h3 id="fixed-126">Fixed</h3>
+<h3 id="fixed-127">Fixed</h3>
 <ul>
 <li><strong>Pathology: re-vendored from the real upstream, and the record set
 straight.</strong> 2.9.68 said the package&#39;s upstream checkout was retired and the
@@ -5314,7 +5335,7 @@ and now walks subfolders and allows <code>react-dom</code>, matching upstream&#3
 <code>ALLOWED</code> list. README rewritten with the re-vendor procedure.</li>
 </ul>
 <span class="anchor-alias" id="2968--2026-08-28"></span><h2 id="2968-2026-08-28">[2.9.68] — 2026-08-28</h2>
-<h3 id="changed-57">Changed</h3>
+<h3 id="changed-58">Changed</h3>
 <ul>
 <li><strong>The pathology package is now a package, and the tree is its home.</strong>
 <code>PathologyScreen</code> used to call <code>useTranslation()</code> — a reach for a host React
@@ -5358,7 +5379,7 @@ Settings header — which has no top-bar menu at all — gets a Logout
 button beside &quot;Back to Simulation&quot;. The menu item stays.</li>
 </ul>
 <span class="anchor-alias" id="2965--2026-08-28"></span><h2 id="2965-2026-08-28">[2.9.65] — 2026-08-28</h2>
-<h3 id="fixed-127">Fixed</h3>
+<h3 id="fixed-128">Fixed</h3>
 <ul>
 <li><strong>An ended case kept &quot;living&quot; on the monitor</strong> (QA ISSUE-0015). After
 End &amp; Debrief → back to the patient room, the session clock, scenario
@@ -5373,7 +5394,7 @@ placeholder.</li>
 returns to the patient room; there was never a case list behind it.</li>
 </ul>
 <span class="anchor-alias" id="2964--2026-08-28"></span><h2 id="2964-2026-08-28">[2.9.64] — 2026-08-28</h2>
-<h3 id="fixed-128">Fixed</h3>
+<h3 id="fixed-129">Fixed</h3>
 <ul>
 <li><strong>First-run wizard: the Emotion-capture pill said &quot;Off&quot; while its checkbox
 was ticked</strong> (QA ISSUE-0014). The tenant&#39;s <code>oyon_settings</code> row is created
@@ -5387,7 +5408,7 @@ not loaded (<code>OYON_ENABLED</code> unset). Regression lock in
 <li><code>docs/reference/**</code> regenerated (line-number drift in <code>admin-routes.js</code>).</li>
 </ul>
 <span class="anchor-alias" id="2963--2026-08-28"></span><h2 id="2963-2026-08-28">[2.9.63] — 2026-08-28</h2>
-<h3 id="fixed-129">Fixed</h3>
+<h3 id="fixed-130">Fixed</h3>
 <ul>
 <li><strong>&quot;Detect models&quot; in the first-run wizard was unreadable</strong> (QA ISSUE-0017).
 The button carried <code>rohy-btn-secondary</code>, a light-theme class that paints a
@@ -5395,7 +5416,7 @@ white surface, under the dark-only wizard&#39;s grey text. It now uses the
 same plain dark classes as its sibling buttons.</li>
 </ul>
 <span class="anchor-alias" id="2962--2026-08-26"></span><h2 id="2962-2026-08-26">[2.9.62] — 2026-08-26</h2>
-<h3 id="fixed-130">Fixed</h3>
+<h3 id="fixed-131">Fixed</h3>
 <ul>
 <li><strong><code>npm ci</code> rejected the lockfile, so CI and Docs both failed at the install
 step.</strong> v2.9.59 added a real dependency (<code>openseadragon</code>, for the pathology
@@ -5460,7 +5481,7 @@ HTML-injection primitive handed out by a well-meaning image proxy.</li>
 query strings are not forwarded upstream and upstream <code>Set-Cookie</code> is not
 returned. The two sides share a path and nothing else.</li>
 </ul>
-<h3 id="changed-58">Changed</h3>
+<h3 id="changed-59">Changed</h3>
 <ul>
 <li>The plugin proxy is exempt from <code>generalLimiter</code> and carries its own limiter
 at 2000/min keyed by (tenant, user). <code>generalLimiter</code> is 600/min keyed by IP,
@@ -5497,7 +5518,7 @@ are gated by their own educator guard.</li>
 re-created analysable activity for someone who had asked to be forgotten,
 after the purge that would have collected it had already run.</li>
 </ul>
-<h3 id="fixed-131">Fixed</h3>
+<h3 id="fixed-132">Fixed</h3>
 <ul>
 <li><strong><code>learning_events.severity</code> and <code>.category</code> are actually written.</strong> Both
 columns exist, both carry <code>CHECK</code> constraints, and the client faithfully sent
@@ -5518,7 +5539,7 @@ surfaced as an infrastructure <code>db_error</code> and hidden the client bug.</
 It previously survived the round trip only through the lowercase notification
 severity, which is lossy: <code>ACTION</code> collapsed into <code>info</code> and came back <code>INFO</code>.</li>
 </ul>
-<h3 id="changed-59">Changed</h3>
+<h3 id="changed-60">Changed</h3>
 <ul>
 <li><code>POST /api/learning-events/batch</code> now caps a batch at 500 events
 (<code>batch_too_large</code>), matching BackendSurface&#39;s own queue cap, and runs behind
@@ -5558,7 +5579,7 @@ Pathology annotations, draft reports and diagnoses now survive leaving and
 re-entering the room; previously <code>onAnnotationsChange</code> was never wired at the
 mount site and every annotation was discarded on unmount.</li>
 </ul>
-<h3 id="fixed-132">Fixed</h3>
+<h3 id="fixed-133">Fixed</h3>
 <ul>
 <li><strong>Plugin verbs were accepted or rejected depending on which endpoint the
 client used.</strong> <code>POST /learning-events</code> validated against a hardcoded
@@ -5580,7 +5601,7 @@ gate themselves via <code>available(ctx)</code>; the navigator hides a declined 
 rather than opening onto an empty state.</li>
 </ul>
 <span class="anchor-alias" id="2958--2026-08-26"></span><h2 id="2958-2026-08-26">[2.9.58] — 2026-08-26</h2>
-<h3 id="fixed-133">Fixed</h3>
+<h3 id="fixed-134">Fixed</h3>
 <ul>
 <li><strong>A test server that died mid-run was invisible.</strong> <code>startTestServer</code> only
 watched the child until readiness; after that nothing did. When the process
@@ -5604,7 +5625,7 @@ five full local runs.</li>
 </li>
 </ul>
 <span class="anchor-alias" id="2957--2026-08-25"></span><h2 id="2957-2026-08-25">[2.9.57] — 2026-08-25</h2>
-<h3 id="fixed-134">Fixed</h3>
+<h3 id="fixed-135">Fixed</h3>
 <ul>
 <li><strong><code>package-lock.json</code> claimed rohy was MIT.</strong> rohy is licensed under the
 <strong>Carm Research License v1.4</strong> (&quot;all rights reserved&quot;), and <code>package.json</code>
@@ -5650,7 +5671,7 @@ is a broken-image icon, which is worse than the card alone. This adds the
 first tests to the vendored <code>src/components/lessons/**</code> module.</li>
 </ul>
 <span class="anchor-alias" id="2954--2026-08-25"></span><h2 id="2954-2026-08-25">[2.9.54] — 2026-08-25</h2>
-<h3 id="fixed-135">Fixed</h3>
+<h3 id="fixed-136">Fixed</h3>
 <ul>
 <li><strong>The Chat Log now names the speaker for <code>learning_events</code> rows</strong> (bug report
 2.9.37 #5). <code>speakerFor()</code> resolved a speaker for <code>interaction</code>, <code>agent</code> and
@@ -5670,7 +5691,7 @@ write to <code>agent_conversations</code> with an <code>agent_type</code>, never
 </li>
 </ul>
 <span class="anchor-alias" id="2953--2026-08-25"></span><h2 id="2953-2026-08-25">[2.9.53] — 2026-08-25</h2>
-<h3 id="fixed-136">Fixed</h3>
+<h3 id="fixed-137">Fixed</h3>
 <ul>
 <li><strong>The horn button on the Alarm System panel now silences a sounding alarm</strong>
 (bug report 2.9.37 #6). <code>routeNotification()</code> runs once at <code>notify()</code> time and
@@ -5712,7 +5733,7 @@ languages + pseudo-locale (registered as <code>machine</code> in the review
 sidecars). Server round-trip test + editor tests.</li>
 </ul>
 <span class="anchor-alias" id="2951--2026-08-16"></span><h2 id="2951-2026-08-16">[2.9.51] — 2026-08-16</h2>
-<h3 id="changed-60">Changed</h3>
+<h3 id="changed-61">Changed</h3>
 <ul>
 <li><strong>Kokoro TTS is loaded lazily and unloaded when idle.</strong> The ~330 MB
 Kokoro-82M model used to be warmed at boot and held resident for the
@@ -5733,7 +5754,7 @@ changes. <code>server/.env.example</code> documents both <code>TRANSFORMERS_CACH
 the new variable; the config reference is regenerated.</li>
 </ul>
 <span class="anchor-alias" id="2950--2026-08-16"></span><h2 id="2950-2026-08-16">[2.9.50] — 2026-08-16</h2>
-<h3 id="changed-61">Changed</h3>
+<h3 id="changed-62">Changed</h3>
 <ul>
 <li><strong>Release notes come from the CHANGELOG.</strong> The Release workflow now
 writes the tag&#39;s <code>## [x.y.z]</code> section above the install-path text
@@ -5742,7 +5763,7 @@ fences are never command-substituted; owner/repo/tag are substituted
 afterwards).</li>
 </ul>
 <span class="anchor-alias" id="2949--2026-08-16"></span><h2 id="2949-2026-08-16">[2.9.49] — 2026-08-16</h2>
-<h3 id="fixed-137">Fixed</h3>
+<h3 id="fixed-138">Fixed</h3>
 <p>Adversarial review (Codex, range v2.9.12 → v2.9.48; 12 findings, 9 fixed,
 1 rejected, 2 by decision — full report in <code>reports/</code>):</p>
 <ul>
@@ -5809,7 +5830,7 @@ corrections (Flumazenil carried fentanyl&#39;s; three nulls resolved). The
 medications mirror now links sublingual and rectal rows too.</li>
 </ul>
 <span class="anchor-alias" id="2947--2026-08-16"></span><h2 id="2947-2026-08-16">[2.9.47] — 2026-08-16</h2>
-<h3 id="fixed-138">Fixed</h3>
+<h3 id="fixed-139">Fixed</h3>
 <ul>
 <li><strong>Treatments library: &quot;Show deactivated&quot; read as a no-op.</strong> The
 checkbox only mixed deactivated rows, faintly styled, into the active
@@ -5869,7 +5890,7 @@ before). The Medications reference catalogue is unchanged.</li>
 language filter and flag badge in the list, <code>?language=</code> on
 <code>GET /scenarios</code>, round-tripped by export/import.</li>
 </ul>
-<h3 id="changed-62">Changed</h3>
+<h3 id="changed-63">Changed</h3>
 <ul>
 <li><strong>Scenario categories are a shared vocabulary</strong> with translated labels
 (<code>server/shared/scenarioCategories.js</code>) instead of free text with a
@@ -5887,7 +5908,7 @@ editor.</li>
 </li>
 </ul>
 <span class="anchor-alias" id="2943--2026-08-16"></span><h2 id="2943-2026-08-16">[2.9.43] — 2026-08-16</h2>
-<h3 id="changed-63">Changed</h3>
+<h3 id="changed-64">Changed</h3>
 <ul>
 <li><strong>&quot;Radiology&quot; is now &quot;Radiology &amp; diagnostics&quot;.</strong> The 12-lead ECG,
 Holter, echo and the other <em>Cardiac</em> studies were always orderable
@@ -5904,7 +5925,7 @@ data-drift test now locks the two together). Internal room key
 unchanged.</li>
 </ul>
 <span class="anchor-alias" id="2942--2026-08-16"></span><h2 id="2942-2026-08-16">[2.9.42] — 2026-08-16</h2>
-<h3 id="fixed-139">Fixed</h3>
+<h3 id="fixed-140">Fixed</h3>
 <ul>
 <li><strong>Importing a case whose gender is written in the UI language works.</strong>
 <code>resolvePatientGender()</code> now accepts every locale&#39;s own labels
@@ -5919,7 +5940,7 @@ the config so column and config agree. Version restore now re-derives
 through the resolver instead of <code>|| &#39;Male&#39;</code>.</li>
 </ul>
 <span class="anchor-alias" id="2941--2026-08-16"></span><h2 id="2941-2026-08-16">[2.9.41] — 2026-08-16</h2>
-<h3 id="fixed-140">Fixed</h3>
+<h3 id="fixed-141">Fixed</h3>
 <ul>
 <li><strong>The default course is now flagged, not named.</strong> Migration 0044 adds
 <code>cohorts.is_default</code> (backfilled from the seeded &quot;Basic course&quot;,
@@ -5932,7 +5953,7 @@ and Courses screens show it through the UI language (&quot;Corso base&quot;,
 own name.</li>
 </ul>
 <span class="anchor-alias" id="2940--2026-08-16"></span><h2 id="2940-2026-08-16">[2.9.40] — 2026-08-16</h2>
-<h3 id="fixed-141">Fixed</h3>
+<h3 id="fixed-142">Fixed</h3>
 <ul>
 <li><strong>One ECG rhythm vocabulary.</strong> The case editor, the scenario
 repository and the monitor engine each had their own rhythm strings —
@@ -5947,7 +5968,7 @@ save/import canonicalise on the way in and reject unknown values with
 point (case load, scenario frames, persisted vitals, settings import).</li>
 </ul>
 <span class="anchor-alias" id="2939--2026-08-16"></span><h2 id="2939-2026-08-16">[2.9.39] — 2026-08-16</h2>
-<h3 id="fixed-142">Fixed</h3>
+<h3 id="fixed-143">Fixed</h3>
 <ul>
 <li><strong>Posterior body-map hit-areas land on the limbs again.</strong> The
 coordinate editor drew the silhouette letterboxed inside a fixed
@@ -5966,7 +5987,7 @@ i18n at all (title, buttons, hints, toasts, region names, a raw
 the existing region/technique key maps.</li>
 </ul>
 <span class="anchor-alias" id="2938--2026-08-16"></span><h2 id="2938-2026-08-16">[2.9.38] — 2026-08-16</h2>
-<h3 id="fixed-143">Fixed</h3>
+<h3 id="fixed-144">Fixed</h3>
 <ul>
 <li><strong>Confirm dialogs no longer show an English &quot;Cancel&quot;/&quot;Confirm&quot; in
 other languages.</strong> <code>ToastContext</code> hardcoded the fallback labels and
@@ -5976,7 +5997,7 @@ notification-preferences reset also moved from <code>window.confirm</code> to
 the translated dialog.</li>
 </ul>
 <span class="anchor-alias" id="2937--2026-08-09"></span><h2 id="2937-2026-08-09">[2.9.37] — 2026-08-09</h2>
-<h3 id="fixed-144">Fixed</h3>
+<h3 id="fixed-145">Fixed</h3>
 <ul>
 <li><strong>Uploaded body-map images now survive image redeploys.</strong> They were
 written into the container layer (<code>public/uploads/</code>), which every
@@ -5988,7 +6009,7 @@ breaks writes). Additive for existing stacks — the volume starts
 empty, matching what a redeploy would have left anyway.</li>
 </ul>
 <span class="anchor-alias" id="2936--2026-08-09"></span><h2 id="2936-2026-08-09">[2.9.36] — 2026-08-09</h2>
-<h3 id="fixed-145">Fixed</h3>
+<h3 id="fixed-146">Fixed</h3>
 <ul>
 <li><strong>Empty lab catalogue — the last open item of the 2.9.15 tester
 report (#3) — closed with wire evidence.</strong> Reproduced against a live
@@ -6002,7 +6023,7 @@ moment that combination exists (&quot;Students will see NO lab tests…&quot;),
 in all six languages.</li>
 </ul>
 <span class="anchor-alias" id="2935--2026-08-09"></span><h2 id="2935-2026-08-09">[2.9.35] — 2026-08-09</h2>
-<h3 id="fixed-146">Fixed</h3>
+<h3 id="fixed-147">Fixed</h3>
 <p>Three defects surfaced by an adversarial (Codex) review of the
 v2.9.20–v2.9.34 series:</p>
 <ul>
@@ -6032,7 +6053,7 @@ orders on an ended session now return 409 <code>SESSION_ENDED</code>.</p>
 points toast and CI warning; per-order probing reveals only what the
 learner has already committed to).</p>
 <span class="anchor-alias" id="2934--2026-08-09"></span><h2 id="2934-2026-08-09">[2.9.34] — 2026-08-09</h2>
-<h3 id="fixed-147">Fixed</h3>
+<h3 id="fixed-148">Fixed</h3>
 <ul>
 <li><strong>The Playwright e2e suite runs again</strong> (it left CI on 2026-05-17 and
 quietly rotted: 20 of 88 tests failed on the current app for harness
@@ -6056,7 +6077,7 @@ from inter-spec state bleed on the shared server — the suite&#39;s known
 pre-existing weakness, documented for a dedicated isolation pass.</li>
 </ul>
 <span class="anchor-alias" id="2933--2026-08-08"></span><h2 id="2933-2026-08-08">[2.9.33] — 2026-08-08</h2>
-<h3 id="fixed-148">Fixed</h3>
+<h3 id="fixed-149">Fixed</h3>
 <ul>
 <li><strong>&quot;View full case summary&quot; was missing History, Initial vital signs,
 and Examination findings</strong> (tester bug report 2.9.15 #16). Three
@@ -6112,7 +6133,7 @@ renders the new section (six new i18n keys; en + pseudo shipped,
 de/es/it/fi/sv machine translations pending — English fallback until
 then).</li>
 </ul>
-<h3 id="fixed-149">Fixed</h3>
+<h3 id="fixed-150">Fixed</h3>
 <ul>
 <li><strong>Every treatment name in the case summary rendered blank</strong> — the
 renderer read <code>treatment_name</code> but the <code>treatment_orders</code> column is
@@ -6120,7 +6141,7 @@ renderer read <code>treatment_name</code> but the <code>treatment_orders</code> 
 i18n function on the same line).</li>
 </ul>
 <span class="anchor-alias" id="2929--2026-08-08"></span><h2 id="2929-2026-08-08">[2.9.29] — 2026-08-08</h2>
-<h3 id="fixed-150">Fixed</h3>
+<h3 id="fixed-151">Fixed</h3>
 <ul>
 <li><p><strong>Configured lab tests ignored the case&#39;s default wait time, and the
 catalogue disagreed with the worklist about pending times</strong> (tester
@@ -6144,7 +6165,7 @@ ever produced instant behavior, so nothing real is lost).</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2928--2026-08-08"></span><h2 id="2928-2026-08-08">[2.9.28] — 2026-08-08</h2>
-<h3 id="fixed-151">Fixed</h3>
+<h3 id="fixed-152">Fixed</h3>
 <ul>
 <li><p><strong>Students received the treatment answer key</strong> (tester bug report
 2.9.15 #7, plus #8 and #9). The available-treatments payload carried
@@ -6165,7 +6186,7 @@ arrive, the safety flag (contraindicated) wins.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2927--2026-08-08"></span><h2 id="2927-2026-08-08">[2.9.27] — 2026-08-08</h2>
-<h3 id="fixed-152">Fixed</h3>
+<h3 id="fixed-153">Fixed</h3>
 <ul>
 <li><p><strong>Selecting a scenario from Browse Repository dropped the teacher on
 the Story step</strong> (tester bug report 2.9.15 #2). The return step was a
@@ -6186,7 +6207,7 @@ image redeploys — a volume for <code>public/uploads</code> is a follow-up.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2926--2026-08-08"></span><h2 id="2926-2026-08-08">[2.9.26] — 2026-08-08</h2>
-<h3 id="fixed-153">Fixed</h3>
+<h3 id="fixed-154">Fixed</h3>
 <ul>
 <li><p><strong>Emotion-questionnaire answers were stored but invisible everywhere</strong>
 (tester bug report 2.9.15 #19). Both admin log feeds queried
@@ -6206,7 +6227,7 @@ shows patient / student / the agent&#39;s role (e.g. consultant).</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2925--2026-08-08"></span><h2 id="2925-2026-08-08">[2.9.25] — 2026-08-08</h2>
-<h3 id="fixed-154">Fixed</h3>
+<h3 id="fixed-155">Fixed</h3>
 <ul>
 <li><strong>Lesson-editor image/video/file uploads always failed with &quot;Something
 went wrong&quot;</strong> (tester bug report 2.9.15 #12). The vendored lessons
@@ -6219,7 +6240,7 @@ under <code>/rohy/</code>), and the server&#39;s actual error message reaches th
 toast. Seven regression tests lock the wire shape.</li>
 </ul>
 <span class="anchor-alias" id="2924--2026-08-08"></span><h2 id="2924-2026-08-08">[2.9.24] — 2026-08-08</h2>
-<h3 id="fixed-155">Fixed</h3>
+<h3 id="fixed-156">Fixed</h3>
 <ul>
 <li><strong>&quot;Brunette — middle-aged&quot; and &quot;Brunette — elderly&quot; were the same 3D
 head</strong> (tester bug report 2.9.15 #1). <code>brunette-t.glb</code> is a
@@ -6234,7 +6255,7 @@ missing-elderly-head gap. Four manifest-integrity regression tests
 now lock bucket/label consistency.</li>
 </ul>
 <span class="anchor-alias" id="2923--2026-08-08"></span><h2 id="2923-2026-08-08">[2.9.23] — 2026-08-08</h2>
-<h3 id="fixed-156">Fixed</h3>
+<h3 id="fixed-157">Fixed</h3>
 <ul>
 <li><strong>The monitor&#39;s &quot;Alarm&quot; bell and &quot;Monitor settings&quot; gear opened the
 exact same window for students</strong> (tester bug report 2.9.15 #17).
@@ -6243,7 +6264,7 @@ duplicate of the bell; it is now rendered for admins only, where it
 opens on the rhythm tab. A source-contract test locks the rule.</li>
 </ul>
 <span class="anchor-alias" id="2922--2026-08-08"></span><h2 id="2922-2026-08-08">[2.9.22] — 2026-08-08</h2>
-<h3 id="fixed-157">Fixed</h3>
+<h3 id="fixed-158">Fixed</h3>
 <ul>
 <li><strong>Enabled AI agents showed &quot;Not Available&quot; during simulation — no Call
 button, dead composer</strong> (tester bug report 2.9.15 #11). The
@@ -6256,7 +6277,7 @@ shape the server never produced, masking this) now matches the real
 wire format.</li>
 </ul>
 <span class="anchor-alias" id="2921--2026-08-08"></span><h2 id="2921-2026-08-08">[2.9.21] — 2026-08-08</h2>
-<h3 id="fixed-158">Fixed</h3>
+<h3 id="fixed-159">Fixed</h3>
 <ul>
 <li><p><strong>The session clock reset to 0 on every room switch, and the vital-sign
 scenario replayed from the beginning</strong> (tester bug report 2.9.15 #14).
@@ -6279,7 +6300,7 @@ restored on mount — only genuinely new breaches sound.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2920--2026-08-08"></span><h2 id="2920-2026-08-08">[2.9.20] — 2026-08-08</h2>
-<h3 id="fixed-159">Fixed</h3>
+<h3 id="fixed-160">Fixed</h3>
 <ul>
 <li><p><strong>Logins collapsed after 4 idle hours — and a laptop sleeping through
 the refresh window got logged out mid-case.</strong> The login lifetime was
@@ -6301,7 +6322,7 @@ in 2.9.21.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2919--2026-08-07"></span><h2 id="2919-2026-08-07">[2.9.19] — 2026-08-07</h2>
-<h3 id="fixed-160">Fixed</h3>
+<h3 id="fixed-161">Fixed</h3>
 <ul>
 <li><p><strong>Paging an agent did nothing visible, and the agent never arrived.</strong>
 <code>agents</code> is fetched once per session and never written again;
@@ -6336,7 +6357,7 @@ renders and nothing has to converge — the two mechanisms most likely
 to strand a learner are simply not involved.</p>
 </li>
 </ul>
-<h3 id="changed-64">Changed</h3>
+<h3 id="changed-65">Changed</h3>
 <ul>
 <li><p><strong>Agent arrival is instant by default.</strong> Every seeded persona ships
 <code>response_time 0/0</code>, and migration <code>0042</code> zeroes existing rows plus the
@@ -6377,7 +6398,7 @@ confirmed to fail against the pre-fix code.</p>
 </li>
 </ul>
 <span class="anchor-alias" id="2918--2026-08-06"></span><h2 id="2918-2026-08-06">[2.9.18] — 2026-08-06</h2>
-<h3 id="fixed-161">Fixed</h3>
+<h3 id="fixed-162">Fixed</h3>
 <ul>
 <li><p><strong><code>docker compose up</code> no longer fails on the compose file itself.</strong>
 Since v2.9.12 the file set</p>
@@ -6405,7 +6426,7 @@ production without a known origin. An unset hostname now reaches that
 guard and the container refuses to start, naming both ways to fix it.</p>
 </li>
 </ul>
-<h3 id="changed-65">Changed</h3>
+<h3 id="changed-66">Changed</h3>
 <ul>
 <li><strong>Documented the compose project name.</strong> With no <code>name:</code> in the file,
 Compose derives the project from its directory — <code>deploy/docker/</code> — so
@@ -6429,7 +6450,7 @@ detector was a human typing <code>docker compose up</code>; this is that detecto
 Verified to fail against the v2.9.12 file.</li>
 </ul>
 <span class="anchor-alias" id="2917--2026-08-06"></span><h2 id="2917-2026-08-06">[2.9.17] — 2026-08-06</h2>
-<h3 id="fixed-162">Fixed</h3>
+<h3 id="fixed-163">Fixed</h3>
 <ul>
 <li><strong>The patient room no longer clips the monitor on an iPad in portrait.</strong>
 The chat column and the monitor column carried 350px and 600px minimum
@@ -6478,7 +6499,7 @@ not merely ugly) and writing a screenshot per room per viewport to
 rest of the Playwright suite it is not in CI.</li>
 </ul>
 <span class="anchor-alias" id="2916--2026-08-06"></span><h2 id="2916-2026-08-06">[2.9.16] — 2026-08-06</h2>
-<h3 id="fixed-163">Fixed</h3>
+<h3 id="fixed-164">Fixed</h3>
 <ul>
 <li><strong>The Voice settings tab no longer claims the default voice is a
 fallback.</strong> It said the per-language default plays &quot;when a configured
@@ -6490,7 +6511,7 @@ cloud voice to be replaced got silence instead. The tab now states the
 real rule — a default speaks only for a character with no voice
 configured at all — and points at the case editor and persona editor.</li>
 </ul>
-<h3 id="changed-66">Changed</h3>
+<h3 id="changed-67">Changed</h3>
 <ul>
 <li><strong>The case wizard&#39;s second step is now labelled &quot;Avatar &amp; Voice&quot;</strong>
 (was &quot;Avatar&quot;) in all six languages. The patient&#39;s voice picker has
@@ -6505,7 +6526,7 @@ and a persona-template voice both reported tier <code>override</code>, which lef
 reading the database.</li>
 </ul>
 <span class="anchor-alias" id="2915--2026-07-31"></span><h2 id="2915-2026-07-31">[2.9.15] — 2026-07-31</h2>
-<h3 id="fixed-164">Fixed</h3>
+<h3 id="fixed-165">Fixed</h3>
 <ul>
 <li><p><strong>Saving a case no longer fails when the interface is not in English.</strong>
 Creating or updating a case returned a server error in German, Spanish,
@@ -6552,7 +6573,7 @@ run. A second test drives a real server in all five languages and locks the
 rejection behaviour for both create and update.</li>
 </ul>
 <span class="anchor-alias" id="2914--2026-07-31"></span><h2 id="2914-2026-07-31">[2.9.14] — 2026-07-31</h2>
-<h3 id="changed-67">Changed</h3>
+<h3 id="changed-68">Changed</h3>
 <ul>
 <li><p><strong>rohy is now licensed under the Carm Research License v1.4</strong>, replacing MIT
 and bringing it in line with the rest of the Carm ecosystem (Oyon, ChatOyon,
@@ -6590,7 +6611,7 @@ pinned to a tag rather than a branch, and the Docker image genuinely
 carries <code>LICENSE</code>, <code>NOTICE.md</code> and <code>licenses/</code>.</p>
 </li>
 </ul>
-<h3 id="fixed-165">Fixed</h3>
+<h3 id="fixed-166">Fixed</h3>
 <ul>
 <li><strong>The container image no longer ships without its license.</strong>
 <code>deploy/docker/Dockerfile</code> labelled images <code>MIT</code> and copied no license file
@@ -6626,14 +6647,14 @@ recorded anywhere in the repository or its history. It is listed as unresolved
 rather than omitted, because an unknown license is a risk to a redistributor
 and an empty row is more honest than an invented one.</p>
 <span class="anchor-alias" id="2913--2026-07-31"></span><h2 id="2913-2026-07-31">[2.9.13] — 2026-07-31</h2>
-<h3 id="fixed-166">Fixed</h3>
+<h3 id="fixed-167">Fixed</h3>
 <ul>
 <li><strong>The dark strip below the Oyon dashboard is gone.</strong> The panel stopped short
 of the bottom of the window, leaving a dead band of empty space. It now fills
 the room properly.</li>
 </ul>
 <span class="anchor-alias" id="2912--2026-07-30"></span><h2 id="2912-2026-07-30">[2.9.12] — 2026-07-30</h2>
-<h3 id="fixed-167">Fixed</h3>
+<h3 id="fixed-168">Fixed</h3>
 <ul>
 <li><strong>The container image builds again.</strong> The v2.9.11 image build failed outright:
 the Oyon asset verifier added in &quot;build: harden Oyon asset installation&quot; runs
@@ -6643,7 +6664,7 @@ tarball was unaffected. Operators should use v2.9.12; the v2.9.11 release has
 no container image.</li>
 </ul>
 <span class="anchor-alias" id="2911--2026-07-30"></span><h2 id="2911-2026-07-30">[2.9.11] — 2026-07-30</h2>
-<h3 id="fixed-168">Fixed</h3>
+<h3 id="fixed-169">Fixed</h3>
 <ul>
 <li><strong>The Oyon dashboard no longer goes blank after a page refresh.</strong> It used to
 render on the way in and then show &quot;No stored windows yet&quot; on reload. The
@@ -6669,7 +6690,7 @@ bursts, revisions and whether a message was sent or abandoned — never the
 words themselves. Consented learners only.</li>
 <li>Interaction signals (pointer, scroll, focus, idle) record alongside it.</li>
 </ul>
-<h3 id="fixed-169">Fixed</h3>
+<h3 id="fixed-170">Fixed</h3>
 <ul>
 <li>Signal capture no longer depends on the camera being switched on. Consent for a
 session is registered once and shared, so a tenant running Oyon without the
@@ -6681,7 +6702,7 @@ camera gets typing analytics instead of silence.</li>
 <li>The plumbing that carries the new Oyon signals to the server, loaded only when
 a tenant has enabled them and the learner has consented.</li>
 </ul>
-<h3 id="changed-68">Changed</h3>
+<h3 id="changed-69">Changed</h3>
 <ul>
 <li>The Oyon signal engine is loaded on demand, keeping it out of the main
 application bundle: startup is unchanged for everyone.</li>
@@ -6701,7 +6722,7 @@ be changed later under Settings → Oyon.</li>
 <li>The consent version a learner actually saw is recorded when they answer, so a
 future change of scope asks again rather than assuming.</li>
 </ul>
-<h3 id="changed-69">Changed</h3>
+<h3 id="changed-70">Changed</h3>
 <ul>
 <li>Learners who declined are not asked again, and learners who have never
 answered continue to see the first-run consent card rather than this prompt.</li>
@@ -6720,7 +6741,7 @@ signals are unaffected and continue to work under the original consent.</li>
 AI-assistance under Settings → Oyon → Signals. They stay dormant until a
 learner accepts the new consent, whatever the switches say.</li>
 </ul>
-<h3 id="changed-70">Changed</h3>
+<h3 id="changed-71">Changed</h3>
 <ul>
 <li>Tenants still using the original default consent version are moved to the new
 one. An administrator who set a custom consent version keeps it.</li>
@@ -6746,7 +6767,7 @@ this closes that gap, so the settings now reflect what actually runs.</li>
 estimates about the <strong>learner</strong> — never clinical measurements, and unrelated to
 the simulated patient&#39;s vital signs.</li>
 </ul>
-<h3 id="changed-71">Changed</h3>
+<h3 id="changed-72">Changed</h3>
 <ul>
 <li>Body posture is <strong>off by default</strong>. Its pose model is not bundled with rohy, so
 switching it on makes the browser download the model from an external CDN,
@@ -6769,13 +6790,13 @@ per-role tenant setting — and all authorisation stays on the server.</li>
 rate, respiration, illumination, capture quality) are now passed through to
 the dashboards, so the new signals can be displayed as they start arriving.</li>
 </ul>
-<h3 id="changed-72">Changed</h3>
+<h3 id="changed-73">Changed</h3>
 <ul>
 <li>The German, Spanish, Italian, Finnish and Swedish strings for the new
 dashboard are provisional and awaiting native review.</li>
 </ul>
 <span class="anchor-alias" id="293--2026-07-30"></span><h2 id="293-2026-07-30">[2.9.3] — 2026-07-30</h2>
-<h3 id="fixed-170">Fixed</h3>
+<h3 id="fixed-171">Fixed</h3>
 <ul>
 <li>Regenerated the <code>en-XA</code> pseudo-locale for <code>authoring_config</code>, which had been
 stale since the 2.7.x registration/approval-queue work: 25 keys existed in
@@ -6794,7 +6815,7 @@ discourse, ai-assist), plus six nullable columns on <code>oyon_emotion_records</
 the blocks that ride on the emotion window. New <code>GET /addons/oyon/ signal-windows</code> sits behind the existing Oyon read policy (role + per-role
 tenant flag, tenant scoping, redaction) and reports which modalities hold data.</li>
 </ul>
-<h3 id="fixed-171">Fixed</h3>
+<h3 id="fixed-172">Fixed</h3>
 <ul>
 <li><strong>Oyon 3 window blocks were discarded on ingest.</strong> Every <code>*_window_share</code>
 setting defaults on, so <code>facial</code>, <code>posture</code>, <code>heart_rate</code>, <code>respiration</code>,
@@ -6809,7 +6830,7 @@ about v1 discarding <code>gaze</code> and <code>engagement</code>, repeated for 
 that bound NULL into a NOT NULL column, so the insert threw and the entire
 batch was rejected — losing the emotion windows travelling with it.</li>
 </ul>
-<h3 id="changed-73">Changed</h3>
+<h3 id="changed-74">Changed</h3>
 <ul>
 <li>Ingest now splits on Oyon&#39;s own <code>isModalityOnlyEvent</code> seam, so emotion windows
 keep their existing path unchanged. <code>inserted</code> / <code>skipped</code> still count emotion
@@ -6819,7 +6840,7 @@ response shapes are untouched — the new rows live in a separate table that
 legacy SQL cannot address.</li>
 </ul>
 <span class="anchor-alias" id="291--2026-07-30"></span><h2 id="291-2026-07-30">[2.9.1] — 2026-07-30</h2>
-<h3 id="fixed-172">Fixed</h3>
+<h3 id="fixed-173">Fixed</h3>
 <ul>
 <li>Regenerated <code>docs/reference/cli/index.md</code>, which had drifted since 2.9.0: the
 release added <code>scripts/verify-oyon-install.mjs</code> and the <code>verify:oyon</code> script
@@ -6828,7 +6849,7 @@ release added <code>scripts/verify-oyon-install.mjs</code> and the <code>verify:
 release branches, so nothing caught it.</li>
 </ul>
 <span class="anchor-alias" id="290--2026-07-29"></span><h2 id="290-2026-07-29">[2.9.0] — 2026-07-29</h2>
-<h3 id="changed-74">Changed</h3>
+<h3 id="changed-75">Changed</h3>
 <ul>
 <li>Upgraded the isolated 2.9 release line from vendored Oyon 2.2.0 to the
 immutable Oyon 3.3.2 release, retaining Rohy&#39;s existing capture, consent,
@@ -6870,7 +6891,7 @@ password hashes.</li>
 affect signals can inform the AI patient&#39;s in-character response without
 exposing raw camera data or claiming to measure emotion.</li>
 </ul>
-<h3 id="changed-75">Changed</h3>
+<h3 id="changed-76">Changed</h3>
 <ul>
 <li>Redesigned LLM settings, consolidated top-bar controls, expanded course and
 case browsing, immutable case languages and codes, and plain-text response
@@ -6882,7 +6903,7 @@ installations retain their prior open behavior until configured.</li>
 MediaPipe assets are packaged and probed across Docker, air-gap, and
 published-image installation paths.</li>
 </ul>
-<h3 id="fixed-173">Fixed</h3>
+<h3 id="fixed-174">Fixed</h3>
 <ul>
 <li>Corrected course co-teacher visibility, availability-window updates,
 join-code normalisation, course case-move authorization, affect-setting error
@@ -6905,7 +6926,7 @@ order administration atomic.</li>
 peer administrators through direct API calls.</li>
 </ul>
 <span class="anchor-alias" id="2714--2026-07-15"></span><h2 id="2714-2026-07-15">[2.7.14] — 2026-07-15</h2>
-<h3 id="changed-76">Changed</h3>
+<h3 id="changed-77">Changed</h3>
 <ul>
 <li>Regenerated the <code>docs/reference/**</code> reference from source now that the new
 registration/approval routes and migration 0038 have landed (adds the
@@ -6925,14 +6946,14 @@ skips queue, closed-admits-invite, lockout east of UTC, suspended login).
 Shared <code>tests/utils/authHttp.js</code> helper for HTTP + DB seeding.</li>
 </ul>
 <span class="anchor-alias" id="2712--2026-07-15"></span><h2 id="2712-2026-07-15">[2.7.12] — 2026-07-15</h2>
-<h3 id="fixed-174">Fixed</h3>
+<h3 id="fixed-175">Fixed</h3>
 <ul>
 <li>The affect-settings load/update handlers now log the error before returning
 500 — the failure was previously swallowed, leaving a 500 with no trace. Also
 dropped an unused <code>getAllProviderStatus</code> import from the proxy routes.</li>
 </ul>
 <span class="anchor-alias" id="2711--2026-07-15"></span><h2 id="2711-2026-07-15">[2.7.11] — 2026-07-15</h2>
-<h3 id="fixed-175">Fixed</h3>
+<h3 id="fixed-176">Fixed</h3>
 <ul>
 <li><strong>Course-administration defects (audit).</strong> A co-teacher now sees the courses
 they co-teach in <code>GET /cohorts</code> — the list filtered on <code>owner_user_id</code> alone,
@@ -6956,7 +6977,7 @@ never a user row) and an admin approves or rejects from the Users workspace; on
 approval the hash moves into the new <code>users</code> row untouched, so the applicant
 signs in with the password they chose. A valid invite skips the queue.</li>
 </ul>
-<h3 id="fixed-176">Fixed</h3>
+<h3 id="fixed-177">Fixed</h3>
 <ul>
 <li><strong>Auth-entry hardening (audit).</strong> Account lockout compared a SQLite UTC
 timestamp parsed as local time, so on a server east of UTC the lock was always
@@ -6966,7 +6987,7 @@ minting a token that immediately stops working. A valid invite now opens a
 <code>closed</code> door (closed governs strangers, not admin-issued invitees).</li>
 </ul>
 <span class="anchor-alias" id="279--2026-07-15"></span><h2 id="279-2026-07-15">[2.7.9] — 2026-07-15</h2>
-<h3 id="fixed-177">Fixed</h3>
+<h3 id="fixed-178">Fixed</h3>
 <ul>
 <li><strong>Session-running IDOR and tenant escapes (audit).</strong> <code>GET /sessions/:id/lab-results</code> now requires session ownership — it previously
 carried <code>authenticateToken</code> and nothing else, so any logged-in student could
@@ -6982,7 +7003,7 @@ and the client-supplied turnaround override is clamped, so <code>Infinity</code>
 longer permanently brick an investigation.</li>
 </ul>
 <span class="anchor-alias" id="278--2026-07-15"></span><h2 id="278-2026-07-15">[2.7.8] — 2026-07-15</h2>
-<h3 id="fixed-178">Fixed</h3>
+<h3 id="fixed-179">Fixed</h3>
 <ul>
 <li><strong>ESLint is back to zero errors.</strong> Cleared 12 pre-existing errors that were
 blocking a clean lint gate: unused imports/props in <code>App.jsx</code>,
@@ -7009,7 +7030,7 @@ with two deliveries — a link and something you can read down the phone — so 
 is now reachable in <em>every</em> mode that permits registration, not only invite-only.
 Left collapsed behind a one-line prompt otherwise, and marked optional when it is.</li>
 </ul>
-<h3 id="fixed-179">Fixed</h3>
+<h3 id="fixed-180">Fixed</h3>
 <ul>
 <li><strong>The register form no longer accepts passwords the server rejects.</strong> It asked for six
 characters; the server demanded eight with an uppercase letter, a lowercase letter and
@@ -7033,7 +7054,7 @@ on the front door.</li>
 <li>Invites are revocable (people who already joined keep their accounts), and every
 redemption is recorded. The code itself never reaches the audit log.</li>
 </ul>
-<h3 id="fixed-180">Fixed</h3>
+<h3 id="fixed-181">Fixed</h3>
 <ul>
 <li><strong>Invite links would have 404&#39;d in production.</strong> Only <code>/</code> ever served the app,
 so any path-based link died at the web server — invisible in development, where
@@ -7060,7 +7081,7 @@ domains. Accounts an administrator creates are never restricted.</li>
 screen no longer shows a dead &quot;Create Account&quot; link; it shows who to ask, using
 the text you set.</li>
 </ul>
-<h3 id="changed-77">Changed</h3>
+<h3 id="changed-78">Changed</h3>
 <ul>
 <li><strong>A brand-new install is now closed by default.</strong> Previously any freshly
 deployed instance was open to whoever found the URL. <strong>Existing installs are
@@ -7091,7 +7112,7 @@ where the server would accept it.</li>
 <span class="anchor-alias" id="272--2026-07-14"></span><h2 id="272-2026-07-14">[2.7.2] — 2026-07-14</h2>
 <p>Ports the two fixes released as 2.5.2 on the 2.5.x line (see below); both bugs
 were present here too.</p>
-<h3 id="fixed-181">Fixed</h3>
+<h3 id="fixed-182">Fixed</h3>
 <ul>
 <li><strong>A fresh install can reach an admin again.</strong> Production refuses to seed the
 well-known <code>admin</code>/<code>admin123</code> account and <code>/auth/register</code> forced every signup
@@ -7128,7 +7149,7 @@ Choices are saved to your account, so they follow you across devices.</li>
 users start in (previously always English). Each user&#39;s own choice still
 wins.</li>
 </ul>
-<h3 id="fixed-182">Fixed</h3>
+<h3 id="fixed-183">Fixed</h3>
 <ul>
 <li>Your &quot;talk to the patient&quot; preference now survives a page reload instead
 of resetting to off every time.</li>
@@ -7146,7 +7167,7 @@ freshness thresholds), and restricted to local AI providers unless
 explicitly widened. Nothing is routed without your capture consent.</li>
 </ul>
 <span class="anchor-alias" id="256--2026-07-19"></span><h2 id="256-2026-07-19"><a href="https://github.com/mohsaqr/rohySimulator/releases/tag/v2.5.6">2.5.6</a> — 2026-07-19</h2>
-<h3 id="fixed-183">Fixed</h3>
+<h3 id="fixed-184">Fixed</h3>
 <ul>
 <li><strong>Release verification now checks the real MediaPipe model path.</strong> The
 published image correctly ships
@@ -7156,7 +7177,7 @@ published-image gate now mirrors the complete fresh-install asset list, and
 a regression test keeps both workflows aligned.</li>
 </ul>
 <span class="anchor-alias" id="255--2026-07-19"></span><h2 id="255-2026-07-19"><a href="https://github.com/mohsaqr/rohySimulator/releases/tag/v2.5.5">2.5.5</a> — 2026-07-19</h2>
-<h3 id="fixed-184">Fixed</h3>
+<h3 id="fixed-185">Fixed</h3>
 <ul>
 <li><strong>Published-image release verification now reaches the Oyon probes.</strong> The
 verifier booted the production container without its required
@@ -7167,7 +7188,7 @@ fresh-install Docker gate, with a regression assertion covering the boot
 contract.</li>
 </ul>
 <span class="anchor-alias" id="254--2026-07-19"></span><h2 id="254-2026-07-19"><a href="https://github.com/mohsaqr/rohySimulator/releases/tag/v2.5.4">2.5.4</a> — 2026-07-19</h2>
-<h3 id="fixed-185">Fixed</h3>
+<h3 id="fixed-186">Fixed</h3>
 <ul>
 <li><strong>Oyon emotion capture now starts on fresh installs.</strong> The browser-side
 ONNX Runtime selects <code>ort-wasm-simd-threaded.asyncify.{mjs,wasm}</code> for the
@@ -7180,7 +7201,7 @@ both asyncify files as required assets, preventing the same 404 regression
 from reaching another release.</li>
 </ul>
 <span class="anchor-alias" id="252--2026-07-14"></span><h2 id="252-2026-07-14">[2.5.2] — 2026-07-14</h2>
-<h3 id="fixed-186">Fixed</h3>
+<h3 id="fixed-187">Fixed</h3>
 <ul>
 <li><strong>A fresh install can reach an admin again.</strong> In <code>NODE_ENV=production</code> the
 seeder refuses to create the well-known <code>admin</code>/<code>admin123</code> account, and
@@ -7227,7 +7248,7 @@ often each area is used; reference catalogues (Body Map, Lab Database,
 Medications) live under Libraries near the bottom.</li>
 </ul>
 <span class="anchor-alias" id="2310--2026-05-17"></span><h2 id="2310-2026-05-17">[2.3.10] — 2026-05-17</h2>
-<h3 id="changed-78">Changed</h3>
+<h3 id="changed-79">Changed</h3>
 <ul>
 <li><strong>Removed the Playwright E2E job from CI.</strong> It is a pre-existing
 brittle/flaky UI harness (many specs maintainer-marked
@@ -7242,7 +7263,7 @@ locally via <code>npm run test:e2e</code>; CI now gates on lint + build + Vitest
 </ul>
 <span class="anchor-alias" id="239--2026-05-17"></span><h2 id="239-2026-05-17">[2.3.9] — 2026-05-17</h2>
 <p>Patch release. Kokoro is the default everywhere on a clean install.</p>
-<h3 id="changed-79">Changed</h3>
+<h3 id="changed-80">Changed</h3>
 <ul>
 <li><strong><code>audit-voices.sh</code> now defaults to <code>kokoro</code></strong>, matching the
 clean-install <code>tts_provider</code> the server already seeds
@@ -7255,7 +7276,7 @@ audits the engine it actually runs — kokoro — with no special-casing.</li>
 </ul>
 <span class="anchor-alias" id="238--2026-05-17"></span><h2 id="238-2026-05-17">[2.3.8] — 2026-05-17</h2>
 <p>Patch release. Last pre-existing CI audit failure.</p>
-<h3 id="fixed-187">Fixed</h3>
+<h3 id="fixed-188">Fixed</h3>
 <ul>
 <li><strong><code>audit-voices.sh</code> failed in CI</strong> because it asserted HTTP 200 from
 <code>/api/tts</code> for piper (no binary/voices) and google/openai (no API
@@ -7266,7 +7287,7 @@ Not a regression — asserting an unconfigured provider works was wrong.</li>
 </ul>
 <span class="anchor-alias" id="237--2026-05-17"></span><h2 id="237-2026-05-17">[2.3.7] — 2026-05-17</h2>
 <p>Patch release. Pre-existing CI failures (red on main before this branch).</p>
-<h3 id="fixed-188">Fixed</h3>
+<h3 id="fixed-189">Fixed</h3>
 <ul>
 <li><strong><code>JWT_SECRET</code> killed in-process server tests.</strong> <code>server/middleware/ auth.js</code> <code>process.exit(1)</code>s at import if <code>JWT_SECRET</code> is unset; CI has
 no <code>server/.env</code>, so any test importing an auth-touching module
@@ -7292,7 +7313,7 @@ the 16.5.2026 bug fixes; needs a dedicated stabilization effort.</li>
 </ul>
 <span class="anchor-alias" id="236--2026-05-17"></span><h2 id="236-2026-05-17">[2.3.6] — 2026-05-17</h2>
 <p>Patch release. Regenerated API reference (docs drift gate).</p>
-<h3 id="fixed-189">Fixed</h3>
+<h3 id="fixed-190">Fixed</h3>
 <ul>
 <li><strong>Generated reference was stale vs source.</strong> The Bug 5/6 changes to
 <code>server/routes/orders-routes.js</code> (tenant_id on order rows, turnaround
@@ -7303,7 +7324,7 @@ Docs workflow&#39;s drift gate passes.</li>
 </ul>
 <span class="anchor-alias" id="235--2026-05-17"></span><h2 id="235-2026-05-17">[2.3.5] — 2026-05-17</h2>
 <p>Patch release. The actual fix for red CI — npm-version lockfile skew.</p>
-<h3 id="fixed-190">Fixed</h3>
+<h3 id="fixed-191">Fixed</h3>
 <ul>
 <li><strong><code>package-lock.json</code> was generated by npm 11 (local Node 25); CI,
 server and Docker run npm 10 (Node 22).</strong> An npm-11 lock omits part of
@@ -7319,7 +7340,7 @@ npm 10, not a newer npm.</li>
 <span class="anchor-alias" id="234--2026-05-17"></span><h2 id="234-2026-05-17">[2.3.4] — 2026-05-17</h2>
 <p>Patch release. Fixes red CI / broken clean installs (root cause of the
 2.3.1–2.3.3 deploy pain).</p>
-<h3 id="fixed-191">Fixed</h3>
+<h3 id="fixed-192">Fixed</h3>
 <ul>
 <li><strong><code>package-lock.json</code> was structurally out of sync with
 <code>package.json</code></strong> since the docs/teacher-cohorts stages. Any <code>npm ci</code>
@@ -7334,7 +7355,7 @@ papering over this; they remain as defence-in-depth.</li>
 </ul>
 <span class="anchor-alias" id="233--2026-05-17"></span><h2 id="233-2026-05-17">[2.3.3] — 2026-05-17</h2>
 <p>Patch release. Operator update path made consistent with install paths.</p>
-<h3 id="fixed-192">Fixed</h3>
+<h3 id="fixed-193">Fixed</h3>
 <ul>
 <li><strong><code>bin/rohy-update</code> used <code>npm ci</code></strong> while every fresh-install path
 (<code>deploy/docker/Dockerfile</code>, <code>deploy/bootstrap.sh</code>,
@@ -7347,7 +7368,7 @@ install would fail (and could trigger a needless rollback). All three
 </ul>
 <span class="anchor-alias" id="232--2026-05-17"></span><h2 id="232-2026-05-17">[2.3.2] — 2026-05-17</h2>
 <p>Patch release. Docs site reachable behind the prefix-stripping reverse proxy.</p>
-<h3 id="fixed-193">Fixed</h3>
+<h3 id="fixed-194">Fixed</h3>
 <ul>
 <li><strong>In-app Help article links 404&#39;d in production.</strong> The VitePress docs
 were mounted only at <code>/rohy/docs</code>, but the deploy reverse proxy strips
@@ -7358,7 +7379,7 @@ Help links resolve regardless of front-proxy prefix handling.</li>
 </ul>
 <span class="anchor-alias" id="231--2026-05-17"></span><h2 id="231-2026-05-17">[2.3.1] — 2026-05-17</h2>
 <p>Patch release. Release-packaging fixes so a clean deploy actually works.</p>
-<h3 id="fixed-194">Fixed</h3>
+<h3 id="fixed-195">Fixed</h3>
 <ul>
 <li><strong><code>npm ci</code> failed on clean installs.</strong> <code>package-lock.json</code> was out of
 sync with <code>package.json</code> (the docs/VitePress devDependency closure was
@@ -7384,7 +7405,7 @@ operator → integrator → security) with local search, served at
 <code>/rohy/docs/</code>, plus an in-app <strong>Help &amp; Support</strong> drawer (role-filtered
 articles, parsed release notes, redacted diagnostics bundle).</li>
 </ul>
-<h3 id="fixed-195">Fixed</h3>
+<h3 id="fixed-196">Fixed</h3>
 <ul>
 <li><strong>Investigations.</strong> Default labs no longer hardcode a 30-minute
 turnaround; lab/radiology order rows now persist <code>tenant_id</code> so
@@ -7433,7 +7454,7 @@ version from <code>package.json</code> so <code>npm version</code> is the only p
 release number lives. Mounted once at the entry point
 (<code>src/main.jsx</code>) alongside <code>&lt;App /&gt;</code>.</li>
 </ul>
-<h3 id="changed-80">Changed</h3>
+<h3 id="changed-81">Changed</h3>
 <ul>
 <li><strong><code>AgentService.sendAgentMessage</code> payload.</strong> No longer forwards
 <code>provider</code>, <code>model</code>, <code>api_key</code>, or <code>endpoint</code> from the client.
@@ -7488,7 +7509,7 @@ hostable anywhere, no build step.</li>
 <code>migrations/MANIFEST.md</code> to decide whether a migration is additive
 (auto-apply) or destructive (refuse without <code>--allow-destructive</code>).</li>
 </ul>
-<h3 id="changed-81">Changed</h3>
+<h3 id="changed-82">Changed</h3>
 <ul>
 <li><strong>Enterprise prompt stability across case switches</strong> (this release):
 cross-case LLM role bleed eliminated via three defence-in-depth
@@ -7510,7 +7531,7 @@ systems are retired.</li>
 voice the client asks for; admins pick gender-appropriate voices in
 Settings → Voice or the case editor.</li>
 </ul>
-<h3 id="fixed-196">Fixed</h3>
+<h3 id="fixed-197">Fixed</h3>
 <ul>
 <li><strong>Cross-case prompt assembly</strong> (<code>patientTemplate</code> retaining the prior
 case&#39;s value during the case-switch async window).</li>
