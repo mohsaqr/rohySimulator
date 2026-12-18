@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.17] — 2026-12-18
+
+### Changed
+- **The Rohy Additional Permission gains clause (g), lawful and ethical use.** All use of Rohy, especially the
+  collection and analysis of camera, gaze, affect and physiological data, requires the consent of the persons
+  concerned, the required permissions, respect for ethics and privacy, and compliance with applicable law. The
+  plain-language licence page says the same, and the licence contract test pins the new clause.
+
 ## [3.1.16] — 2026-12-18
 
 ### Changed

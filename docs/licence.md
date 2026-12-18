@@ -63,6 +63,11 @@ The following need a prior written licence or permission from the licensor:
 
 ## Other conditions
 
+- **Consent, permissions, ethics and privacy.** Every use of Rohy, and
+  especially the collection and analysis of camera, gaze, affect and
+  physiological data, needs the consent of the people concerned, the
+  required permissions, respect for ethics and privacy, and compliance with
+  applicable law.
 - The general licence does not allow Rohy, its code or its documentation to
   be used to train or evaluate machine-learning models without written
   permission.

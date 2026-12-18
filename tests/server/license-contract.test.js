@@ -132,6 +132,7 @@ describe('license contract', () => {
                 '**(d) Commercial use.**',
                 '**(e) Integration.**',
                 '**(f) Distribution and branding.**',
+                '**(g) Lawful and ethical use.**',
             ]);
         });
 
