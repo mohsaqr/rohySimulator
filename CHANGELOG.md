@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.19] — 2026-12-18
+
+### Changed
+- **The website holds everything the saqr.me Rohy pages hold.** The About page states the approved credit
+  (conceptualized and developed by Mohammed Saqr, co-developed by Sonsoles López-Pernas), the home page links the
+  two saqr.me blog posts on Rohy, and the documentation landing page is written in the same register as the rest
+  of the site.
+
 ## [3.1.18] — 2026-12-18
 
 ### Changed

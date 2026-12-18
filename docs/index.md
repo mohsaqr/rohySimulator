@@ -1,12 +1,12 @@
 ---
 layout: home
-title: "Rohy: AI Virtual Patient Simulation for Medical Education"
+title: "Rohy: Virtual Patient Simulator for the Learning and Study of Clinical Reasoning"
 titleTemplate: false
-description: "Documentation for Rohy, an AI virtual patient platform for clinical simulation and medical education. Learners take a history, examine, order tests, treat a patient whose vitals change, and debrief; educators author cases and read learning analytics."
+description: "Documentation for Rohy, a virtual patient simulator for the learning and study of clinical reasoning: history taking, examination, investigation, management under deterioration and reflection after the case, with case authoring, courses and learning analytics."
 hero:
   name: Rohy
-  text: AI virtual patient simulation for medical education
-  tagline: "Learners talk to an AI patient, examine, order labs and imaging, treat a patient whose vitals change in real time, and debrief their clinical reasoning. Pick the guide that matches your role."
+  text: Virtual patient simulator for the learning and study of clinical reasoning
+  tagline: "Guides for learners, educators, administrators, operators and developers, and the reference generated from the code."
   actions:
     - theme: brand
       text: Product features
@@ -25,10 +25,10 @@ features:
     details: A scientific feature description of Rohy's modules, technologies, evidence streams and platform architecture.
     link: /product/
   - title: Trainee
-    details: "Run a virtual-patient case: history, examination, investigations, treatment, vitals, voice mode and debrief."
+    details: "A virtual patient case: history, examination, investigations, treatment, vital signs, voice and reflection after the case."
     link: /trainee/
   - title: Educator
-    details: Build a class, author cases with the wizard, design scenarios, and read the reporting & TNA analytics.
+    details: Courses, case authoring, scenario design, reporting and transition-network analytics.
     link: /educator/
   - title: Administrator
     details: "Configure the platform safely: users & roles, settings, catalogue editors, multi-tenant operations."
@@ -44,17 +44,19 @@ features:
     link: /security/
 ---
 
-Rohy is a self-hosted clinical simulation platform for medical, nursing and
-health-professions education. A learner meets an AI patient by text or by
-voice, takes a history, examines, orders laboratory tests and imaging,
-reads an ECG or a pathology slide when the case includes one, treats the
-patient while a live monitor responds, and finishes with a debrief. Educators
-author the cases, assign them to classes, and read process analytics of how
-each learner reasoned through the encounter. The interface and the AI patient
-work in eight languages.
+Rohy is a virtual patient simulator for the learning and study of clinical
+reasoning, installed on the institution's own server. The history is taken
+from a patient simulated by a language model, by text or by speech; the
+patient is examined, investigations are requested and interpreted, and
+treatment is given while the condition of the patient evolves according to a
+scenario. The case is followed by a reflection guided by a discussant.
+Cases are authored by educators and organised into courses, and every action
+is recorded for learning analytics. The interface is provided in eight
+languages.
 
-This documentation is organised by **who you are and what you are trying to
-do**. Start from the card that matches your role.
+The documentation is organised by role. The guides for learners, educators,
+administrators, operators and developers are listed below, followed by the
+reference generated from the code.
 
 ## New here?
 
