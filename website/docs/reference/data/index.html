@@ -79,24 +79,23 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Reference</span>
         <h1>Data model reference</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#cross-cutting-conventions">Cross-cutting conventions</a>
             <a href="#migration-policy">Migration policy</a>
             <a href="#tables-by-concern">Tables by concern</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group">
                     <summary>Rohy product architecture</summary>
@@ -263,7 +262,8 @@
                     <a href="../../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <blockquote>
 <p><strong>Generated file — do not edit by hand.</strong> Produced by <code>scripts/docs-gen/gen-data.mjs</code> from <code>server/db.js</code>, <code>migrations/0001_initial.sql</code> (the bootstrap schema) and all <code>migrations/*.sql</code>. Regenerate with <code>npm run docs:gen:data</code>.</p>
 </blockquote>
@@ -738,8 +738,7 @@
 <p><code>case_questionnaire_responses</code>, <code>cohort_surveys</code>, <code>learning_events_rejected</code>, <code>lesson_progress</code>, <code>lesson_sections</code>, <code>lessons</code>, <code>pathology_read_assessments</code>, <code>plugin_assets</code>, <code>plugin_content_reads</code>, <code>plugin_jobs</code>, <code>plugin_session_documents</code>, <code>plugin_settings</code>, <code>registration_invite_uses</code>, <code>registration_invites</code>, <code>registration_requests</code>, <code>survey_answers</code>, <code>survey_questions</code>, <code>survey_responses</code>, <code>surveys</code>, <code>terms_acceptances</code></p>
 <hr>
 <p><em>Regenerate: <code>npm run docs:gen:data</code></em></p>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -799,6 +798,11 @@
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

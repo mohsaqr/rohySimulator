@@ -79,13 +79,12 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Operator</span>
         <h1>Observability</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#ndjson-structured-log">NDJSON structured log</a>
             <a href="#log-levels">Log levels</a>
             <a href="#slow-query-log">Slow-query log</a>
@@ -94,12 +93,12 @@
             <a href="#related">Related</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group">
                     <summary>Rohy product architecture</summary>
@@ -266,7 +265,8 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>What Rohy emits at runtime: the NDJSON access log, slow-query
 warnings, request-id correlation, and the env knobs that control it.</p>
 <aside class="callout callout-tip">
@@ -383,8 +383,7 @@ without parsing logs:</p>
 <li><a href="retention.html">Retention &amp; purges</a>: how the log tables age out (the audit log never does)</li>
 <li><a href="incidents.html">Incident playbooks</a>: using request-id and slow-query during a latency incident</li>
 </ul>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -444,6 +443,11 @@ without parsing logs:</p>
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

@@ -79,13 +79,12 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Product</span>
         <h1>Platform technologies and operations</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#frontend-and-runtime-architecture">Frontend and runtime architecture</a>
             <a href="#backend-routing-and-middleware">Backend routing and middleware</a>
             <a href="#persistence-snapshots-and-migrations">Persistence, snapshots and migrations</a>
@@ -97,12 +96,12 @@
             <a href="#platform-tradeoffs">Platform tradeoffs</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group" open>
                     <summary>Rohy product architecture</summary>
@@ -269,7 +268,8 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>Rohy&#39;s platform layer is the engineering foundation that makes the clinical simulation usable in real institutions. It connects the React application, Node and Express backend, SQLite persistence, provider routing, Oyon browser inference, deployment tooling, migration policy, observability, security and data lifecycle. These are not background details. They determine whether the simulator can be trusted, maintained, audited and studied.</p>
 <p>The platform is designed for self-hosted clinical-education settings. A site may run in local development, on a classroom machine, under systemd, in Docker, from a published image or in an air-gapped environment. The architecture therefore favours explicit configuration, local-first options, controlled updates and strong operational evidence over hidden managed-service assumptions.</p>
 <h2 id="frontend-and-runtime-architecture">Frontend and runtime architecture</h2>
@@ -304,8 +304,7 @@
 <p>Rohy makes explicit tradeoffs. SQLite keeps deployment simple and serves a single writer. Operator-driven updates preserve institutional control and leave every upgrade to the operator&#39;s timing. Browser-side Oyon protects the raw-media boundary but requires browser support and consent. Local LLM and TTS support improves privacy and resilience but may require model setup. Central redaction improves auditability but requires discipline when new fields are added. Path-prefix deployment supports hubs but requires build and proxy alignment.</p>
 <p>These choices are coherent for the target setting: self-hosted clinical education, simulation research, institutional governance and local operational control. The platform layer is scientifically important because it protects the validity of the data. If identity is unstable, tenant scope leaks, cases mutate mid-session, exports lack provenance or raw sensor data crosses the wrong boundary, the research trace is compromised. Operations are therefore part of Rohy&#39;s scientific apparatus.</p>
 <p>Related guides include <a href="../integrator/architecture.html">Architecture seams</a>, <a href="../integrator/providers.html">Adding a TTS / LLM provider</a>, <a href="../integrator/embedding.html">Embedding the avatar kit</a>, <a href="../operator/install.html">Installing Rohy</a>, <a href="../operator/deploy.html">Deploying Rohy to production</a>, <a href="../operator/migrations.html">Migrations runbook</a>, <a href="../operator/update-strategy.html">Update strategy</a>, <a href="../operator/observability.html">Observability</a>, <a href="../security/hardening.html">Hardening checklist</a>, <a href="../security/rbac.html">RBAC and auth model</a>, <a href="../security/redaction.html">Redaction and PII</a>, <a href="../security/oyon-ai-act.html">Oyon and EU AI Act</a>, and <a href="../operator/retention.html">Retention and purges</a>.</p>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -365,6 +364,11 @@
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

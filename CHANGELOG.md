@@ -11,6 +11,26 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.21] — 2026-12-19
+
+### Changed
+- **Every page of the website has one layout, saqr.me's article page.** A title block at the left (eyebrow,
+  title, lead and the sections of the page as plain links) is followed by one reading column with figures and
+  their captions inside it. The centred heroes, card grids, alternating picture rows and pill buttons are gone.
+  The documentation's sidebar becomes a "Contents of the documentation" block that folds out at the top of the
+  column.
+- **All pages are generated from one template.** The overview (`website/home/overview.md`, the approved text of
+  the saqr.me Rohy page), the rooms, what's new and about pages are now Markdown in `website/articles/` and
+  `website/home/`, rendered through `shell()` in `build-docs.mjs`. `build-home.mjs` keeps its own structured data
+  (SoftwareApplication, FAQPage) through a new `ld` argument of `shell()`. `sync-chrome.mjs` and the hand-written
+  `home/body.html` are removed; the screenshot lightbox is part of every page's end.
+
+### Fixed
+- **Catalogue sizes on the website.** The laboratory has 201 tests in 33 groups (222 entries across
+  `lab_database.json` and `lab_cardiac_tests.txt`), not 196 in 32. Radiology has 74 studies. Treatments are
+  described with their counts: 185 medications in 204 drug and route combinations, 16 intravenous fluids, 13 forms
+  of oxygen therapy and 31 nursing interventions (`server/data/treatment_effects.json`).
+
 ## [3.1.20] — 2026-12-18
 
 ### Changed

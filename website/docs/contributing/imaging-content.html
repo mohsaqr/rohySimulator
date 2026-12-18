@@ -79,13 +79,12 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Contributing</span>
         <h1>How imaging and slides reach a deployment</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#the-rule-the-whole-thing-rests-on">The rule the whole thing rests on</a>
             <a href="#1-find-it-and-check-the-licence-yourself">1. Find it, and check the licence yourself</a>
             <a href="#2-ingest-it-with-a-named-reviewer">2. Ingest it, with a named reviewer</a>
@@ -96,12 +95,12 @@
             <a href="#why-selection-is-never-by-name">Why selection is never by name</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group">
                     <summary>Rohy product architecture</summary>
@@ -268,7 +267,8 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>The pipeline from &quot;someone found an open dataset&quot; to &quot;a learner in another
 country opens the study&quot;. Follow it for every asset; the gates in it are the
 reason the archive can be shipped at all.</p>
@@ -393,8 +393,7 @@ bundlers now ask the licence, and both name what they exclude.</p>
 <p>Three slides in the pathology library still cannot ship: they carry a sha256, a
 stain and a calibration, and nothing about who may use them. That is precisely
 the failure this document exists to prevent, preserved as an example of it.</p>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -454,6 +453,11 @@ the failure this document exists to prevent, preserved as an example of it.</p>
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

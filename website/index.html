@@ -79,424 +79,82 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Virtual patient simulator · CRETIC project · Version 3.1</span>
-        <h1>A virtual patient simulator for the learning and study of <span class="accent">clinical reasoning.</span></h1>
-        <p class="sub">
-            Rohy is a virtual patient simulator, that is, an interactive simulation of a clinical
-            encounter in which the learner assumes the role of the clinician responsible for the
-            patient. It is designed for the learning and the study of clinical reasoning: the
-            process by which information is gathered, hypotheses are formed and tested, evidence is
-            interpreted and decisions on management are made. Each encounter is recorded as it
-            unfolds, which allows the same session to serve as a learning activity, as a source of
-            formative feedback for the educator, and as data for research.
-        </p>
-        <div class="cta-row">
-            <a class="btn btn-primary" href="features.html">Features <span class="arrow">→</span></a>
-            <a class="btn btn-ghost" href="modules.html">Modules</a>
-            <a class="btn btn-ghost" href="components.html">Components</a>
-            <a class="btn btn-ghost" href="docs/INSTALL.html">Install Rohy</a>
-        </div>
-        <figure class="hero-shot">
-            <div class="mock-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b>Rohy</b> · Patient</span></div>
-            <img src="assets/screenshots/patient-room.webp" alt="The Patient room in Rohy: the animated patient above the conversation, and a live monitor with ECG, plethysmography and respiration traces, heart rate 110, oxygen saturation 94%, blood pressure 160/95 and respiratory rate 22.">
-            <figcaption>The simulated encounter. The conversation with the patient takes place beside a monitor on which the vital signs are continuously updated, so that history taking and the observation of clinical status proceed together.</figcaption>
-        </figure>
-        <div class="capabilities" aria-label="Capabilities">
-            <span class="item">Conversational virtual patients</span>
-            <span class="item">Scenarios and deterioration</span>
-            <span class="item">Clinical roles with controlled knowledge</span>
-            <span class="item">Laboratory and imaging</span>
-            <span class="item">ECG, PACS and pathology</span>
-            <span class="item">Structured reflection</span>
-            <span class="item">Courses and questionnaires</span>
-            <span class="item">Process analytics</span>
-            <span class="item">Consent-based sensing</span>
-            <span class="item">Eight languages</span>
-        </div>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <h1>Rohy: a virtual patient simulator for the learning and study of clinical reasoning</h1>
+        <p class="sub">History taking, examination, investigation, management under deterioration and reflection, practised in simulated clinical encounters and recorded for formative feedback and research.</p>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#rationale">Rationale</a>
-            <a href="#encounter">The encounter</a>
-            <a href="#rooms">Rooms</a>
-            <a href="#teaching">Teaching</a>
-            <a href="#research">Research</a>
+            <a href="#the-simulated-encounter">The simulated encounter</a>
+            <a href="#use-in-teaching">Use in teaching</a>
+            <a href="#use-in-research">Use in research</a>
             <a href="#availability">Availability</a>
-            <a href="#faq">Questions</a>
-            <a href="#author">Authors</a>
+            <a href="#questions">Questions</a>
+            <a href="#further-reading">Further reading</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── CRETIC research context ───────────────────────────────── -->
-<section class="cretic" id="cretic">
+<section class="page-body">
     <div class="wrap">
-        <div class="cretic-card reveal">
-            <div class="cretic-icon">
-                <img src="assets/cretic-icon.png" alt="CRETIC project emblem: a red heart with an inscribed ECG trace.">
-            </div>
-            <div class="cretic-body">
-                <span class="eyebrow">Research context</span>
-                <h2>Rohy is developed within the CRETIC project.</h2>
-                <p>
-                    <strong>CRETIC: Optimizing Clinical Reasoning in Time-Critical Scenarios, a
-                    Data-Driven Multimodal Approach</strong> is a project of the Research Council of
-                    Finland in which simulated clinical emergencies are used to study and to support
-                    the clinical reasoning of healthcare students and trainees. The research agenda
-                    of the project shaped the simulator, which can nevertheless be used in any
-                    simulation curriculum.
-                </p>
-                <p class="cretic-pi">
-                    Project led by
-                    <a href="https://uefconnect.uef.fi/en/sonsoles.lopez-pernas" target="_blank" rel="noopener">Sonsoles López-Pernas</a>
-                    · School of Computing, University of Eastern Finland.
-                </p>
-                <span class="cretic-meta">Funded by the Research Council of Finland</span>
-            </div>
-        </div>
-    </div>
-</section>
+        <article class="md-body article-body">
+<p>Rohy is a virtual patient simulator, that is, an interactive simulation of a clinical encounter in which the learner assumes the role of the clinician responsible for the patient. The simulator is designed for the learning and the study of clinical reasoning: the process by which information is gathered, hypotheses are formed and tested, evidence is interpreted and decisions on management are made. Each encounter is recorded as it unfolds, which allows the same session to serve as a learning activity for the learner, as a source of formative feedback for the educator, and as data for research on how clinical reasoning develops.</p>
+<p>Rohy is developed within the <a href="https://uefconnect.uef.fi/en/cretic-optimizing-clinical-reasoning-in-time-critical-scenarios-a-data-driven-multimodal-approach/">CRETIC project</a> (Optimizing Clinical Reasoning in Time-Critical Scenarios: A Data-Driven Multimodal Approach), led by <a href="https://sonsoles.me">Sonsoles López-Pernas</a> and funded by the Research Council of Finland. A detailed account of the simulator is provided on the <a href="features.html">features page</a>, its modules are described on the <a href="modules.html">modules page</a>, and the components on which they are built on the <a href="components.html">components page</a>.</p>
+<figure class="shot"><img src="assets/patient-room.jpg" alt="Rohy patient room with a virtual patient, the conversation and a vital-signs monitor" loading="lazy"><figcaption><strong>The simulated encounter.</strong> The conversation with the patient takes place beside a monitor on which the vital signs are continuously updated, so that history taking and the observation of clinical status proceed together.</figcaption></figure>
 
-<!-- ── Rationale ─────────────────────────────────────────────── -->
-<section id="rationale" class="band">
-    <div class="wrap">
-        <div class="single reveal">
-            <span class="eyebrow accent">Rationale</span>
-            <h2>Clinical reasoning is acquired through practice with patients.</h2>
-            <p class="lead">
-                Exposure to acute and time-critical presentations is limited, unevenly distributed
-                between learners and impossible to schedule, and errors in such situations carry
-                risk to patients. Simulation allows these presentations to be encountered
-                deliberately, repeatedly and safely.
-            </p>
-            <p>
-                In many virtual patient formats the dialogue is restricted to predefined questions
-                and the relevant findings are presented in advance, so that the task is reduced to
-                the recognition of a diagnosis. In Rohy the patient is simulated by a language model
-                and responds in open conversation, and no finding is provided before it is sought.
-                The diagnosis therefore has to be constructed from evidence gathered by the learner,
-                and the completeness, order and timing of that process become part of what is
-                practised and of what can subsequently be reviewed.
-            </p>
-        </div>
-    </div>
-</section>
+<h2 id="rationale">Rationale</h2>
+<p>Clinical reasoning is acquired largely through practice with patients. Exposure to acute and time-critical presentations, however, is limited, unevenly distributed between learners and impossible to schedule, and errors in such situations carry risk to patients. Simulation allows these presentations to be encountered deliberately, repeatedly and safely. In many virtual patient formats the dialogue is restricted to predefined questions and the relevant findings are presented in advance. In Rohy the patient is simulated by a language model and responds in open conversation, and no finding is provided before it is sought, so that the diagnosis has to be constructed from evidence gathered by the learner.</p>
+<h2 id="the-simulated-encounter">The simulated encounter</h2>
+<p>A case begins with a patient whose history must be elicited through conversation; the patient responds in lay language and without knowledge of the diagnosis. The patient is examined, investigations are selected and requested, and their results are interpreted from primary material such as electrocardiograms, radiological images and histopathology slides. Management is ordered and takes effect over time. The patient&#39;s condition follows a scenario, that is, a predefined course that is altered by the management given, so that untreated patients deteriorate and decisions must be prioritised under time pressure. Nurses, consultants, relatives and on-call specialists can be included, which enables handover, consultation and escalation of care to be practised as part of the same case.</p>
+<figure class="shot"><img src="assets/ecg-workstation.jpg" alt="Rohy twelve-lead electrocardiogram interpretation workstation" loading="lazy"><figcaption><strong>Interpretation from primary material.</strong> A twelve-lead electrocardiogram is provided for reading with calipers, rather than accompanied by its report.</figcaption></figure>
 
-<!-- ── The simulated encounter ───────────────────────────────── -->
-<section id="encounter">
-    <div class="wrap">
-        <div class="pillar reveal">
-            <div class="pillar-text">
-                <span class="eyebrow accent">The simulated encounter</span>
-                <h2>From history taking to management under deterioration.</h2>
-                <p>
-                    A case begins with a patient whose history must be elicited through
-                    conversation; the patient responds in lay language and without knowledge of the
-                    diagnosis. The patient is examined, investigations are selected and requested,
-                    and their results are interpreted from primary material such as
-                    electrocardiograms, radiological images and histopathology slides.
-                </p>
-                <p>
-                    The patient's condition follows a scenario, that is, a predefined course that is
-                    altered by the management given. Untreated patients deteriorate, and decisions
-                    must be prioritised under time pressure. Nurses, consultants, relatives and
-                    on-call specialists can be included, which enables handover, consultation and
-                    escalation of care to be practised within the same case. The encounter is
-                    followed by structured reflection, commonly termed debriefing, which is based on
-                    the record of what was asked, examined, ordered and given.
-                </p>
-                <p><a href="modules.html#scenarios-and-clinical-deterioration" style="color: var(--cyan); font-weight: 600;">Scenarios and deterioration →</a></p>
-            </div>
-            <figure class="pillar-shot">
-                <div class="mock-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b>Rohy</b> · Simulator controls · Scenarios</span></div>
-                <img src="assets/screenshots/sim-scenarios.webp" alt="Rohy simulator controls with the scenario of an acute chest pain case: keyframes at 0, 10 and 20 minutes labelled initial presentation, worsening with premature ventricular contractions, and deterioration, beside the live monitor.">
-                <figcaption>A scenario during a running case. The course of the patient's condition is defined by keyframes, and can be moved, paused or replaced by the instructor while the case runs.</figcaption>
-            </figure>
-        </div>
-    </div>
-</section>
+<p>The encounter is followed by structured reflection on the case, commonly termed debriefing. The reflection is guided by a discussant to whom the complete record of the session is provided, which allows omissions and the order of decisions to be examined alongside the final diagnosis.</p>
+<figure class="shot"><img src="assets/debrief.jpg" alt="Rohy reflective discussion after a simulated case" loading="lazy"><figcaption><strong>Reflection on the case.</strong> The discussion is based on the record of what was asked, examined, ordered and given, and when.</figcaption></figure>
 
-<!-- ── The rooms ─────────────────────────────────────────────── -->
-<section id="rooms" class="band">
-    <div class="wrap">
-        <div class="section-head reveal">
-            <span class="eyebrow accent">The clinical rooms</span>
-            <h2>Each part of clinical work is represented by its own room.</h2>
-            <p>
-                The encounter is organised into rooms for the patient, the examination, the
-                laboratory, radiology and the consultant, with additional rooms for the bedside,
-                electrocardiography, pathology and PACS when a case requires them. The case continues
-                while the learner moves between rooms: results become available, treatments take
-                effect and the patient's condition evolves. Every action is recorded with the room in
-                which it took place.
-                <a href="rooms.html" style="color: var(--cyan); font-weight: 600;">Each room in detail →</a>
-            </p>
-        </div>
-        <div class="cards reveal">
-            <a class="card" href="rooms.html#patient">
-                <span class="mini"><img src="assets/screenshots/mini/patient-room.webp" alt="" loading="lazy" width="480" height="300"></span>
-                <span class="card-index">01 · Patient</span>
-                <h3>History taking and observation</h3>
-                <p>The patient is interviewed by text or speech beside the live monitor, from which treatments are also ordered and given.</p>
-                <span class="card-link">Patient room →</span>
-            </a>
-            <a class="card" href="rooms.html#room-3d">
-                <span class="mini"><img src="assets/screenshots/mini/room-3d.webp" alt="" loading="lazy" width="480" height="300"></span>
-                <span class="card-index">02 · Bedside</span>
-                <h3>The patient at the bedside</h3>
-                <p>A three-dimensional bedside view of the same patient, in which the conversation and the findings are shared with the patient room.</p>
-                <span class="card-link">Bedside →</span>
-            </a>
-            <a class="card" href="rooms.html#examination">
-                <span class="mini"><img src="assets/screenshots/mini/examination-finding.webp" alt="" loading="lazy" width="480" height="300"></span>
-                <span class="card-index">03 · Examination</span>
-                <h3>Physical examination</h3>
-                <p>Inspection, palpation, percussion and auscultation by body region, with case-specific findings and heart and lung sounds.</p>
-                <span class="card-link">Examination room →</span>
-            </a>
-            <a class="card" href="rooms.html#laboratory">
-                <span class="mini"><img src="assets/screenshots/mini/laboratory-results.webp" alt="" loading="lazy" width="480" height="300"></span>
-                <span class="card-index">04 · Laboratory</span>
-                <h3>Selection and interpretation of tests</h3>
-                <p>196 tests in 32 groups, with reference ranges and turnaround times, so that results must be awaited and acted upon.</p>
-                <span class="card-link">Laboratory →</span>
-            </a>
-            <a class="card" href="rooms.html#radiology">
-                <span class="mini"><img src="assets/screenshots/mini/radiology-report.webp" alt="" loading="lazy" width="480" height="300"></span>
-                <span class="card-index">05 · Radiology</span>
-                <h3>Requesting imaging</h3>
-                <p>Imaging studies are requested, awaited and returned with reports written by the case author.</p>
-                <span class="card-link">Radiology →</span>
-            </a>
-            <a class="card" href="rooms.html#ecg">
-                <span class="mini"><img src="assets/screenshots/mini/ecg-room.webp" alt="" loading="lazy" width="480" height="300"></span>
-                <span class="card-index">06 · 12-lead ECG</span>
-                <h3>Reading the electrocardiogram</h3>
-                <p>A twelve-lead recording on calibrated paper, measured with calipers and interpreted in a structured sequence.</p>
-                <span class="card-link">ECG workstation →</span>
-            </a>
-            <a class="card" href="rooms.html#pathology">
-                <span class="mini"><img src="assets/screenshots/mini/pathology-slide.webp" alt="" loading="lazy" width="480" height="300"></span>
-                <span class="card-index">07 · Pathology</span>
-                <h3>Examining tissue</h3>
-                <p>Whole-slide images and gross specimens with magnification, calibrated measurement and annotation.</p>
-                <span class="card-link">Pathology →</span>
-            </a>
-            <a class="card" href="rooms.html#pacs">
-                <span class="mini"><img src="assets/screenshots/mini/pacs-study.webp" alt="" loading="lazy" width="480" height="300"></span>
-                <span class="card-index">08 · PACS</span>
-                <h3>Reading images</h3>
-                <p>DICOM studies with series navigation, windowing and measurement, separated from the ordering of the study.</p>
-                <span class="card-link">PACS →</span>
-            </a>
-            <a class="card" href="rooms.html#consultant">
-                <span class="mini"><img src="assets/screenshots/mini/debrief.webp" alt="" loading="lazy" width="480" height="300"></span>
-                <span class="card-index">09 · Consultant</span>
-                <h3>Consultation and reflection</h3>
-                <p>A consultant is available during the case, and the reflection after the case is guided on the basis of the session record.</p>
-                <span class="card-link">Consultant and reflection →</span>
-            </a>
-        </div>
-    </div>
-</section>
+<h2 id="use-in-teaching">Use in teaching</h2>
+<p>Cases are written by educators with a structured editor, which enables each case to be aligned with the intended learning outcomes of a curriculum. Cases can be organised into courses for cohorts of learners, combined with pre- and post-tests, and followed by materials released only after the case has been attempted, so that the encounter precedes instruction. Cases can be delivered in the language of the learners, and the interface is provided in eight languages. Individual sessions and cohort reports are made available to educators for formative feedback, and cases can be exchanged between institutions.</p>
+<h2 id="use-in-research">Use in research</h2>
+<p>Every action taken during a session is recorded with its time and context. Sessions can therefore be analysed as sequences of reasoning steps rather than as final answers alone, which enables the study of how clinical reasoning unfolds, how it differs between learners and groups, and how it changes with instruction. Optional camera-based measures of attention and affect are never collected automatically: they are enabled only after the learner has given explicit consent, capture begins only when the learner starts it, and the learner can stop it, withdraw consent and delete the recorded data at any time. Their use in research requires ethical approval and the permission of the participants. Camera images are processed in the learner&#39;s browser and are neither stored nor transmitted.</p>
+<figure class="shot"><img src="assets/tna-clusters.jpg" alt="Rohy learning analytics with transition networks and clusters of learners" loading="lazy"><figcaption><strong>Process analysis of clinical reasoning.</strong> Transition networks and clusters of learners describe how groups of learners move through a case.</figcaption></figure>
 
-<!-- ── Teaching ──────────────────────────────────────────────── -->
-<section id="teaching">
-    <div class="wrap">
-        <div class="pillar reverse reveal">
-            <div class="pillar-text">
-                <span class="eyebrow accent">Use in teaching</span>
-                <h2>Cases are aligned with the curriculum and precede instruction.</h2>
-                <p>
-                    Cases are written by educators with a structured editor, which enables each case
-                    to be aligned with the intended learning outcomes of a curriculum. Cases are
-                    organised into courses for cohorts of learners, combined with pre- and post-tests,
-                    and followed by materials that are released only after the case has been
-                    attempted, so that the encounter precedes instruction.
-                </p>
-                <p>
-                    Each case is conducted in its own language, and the interface is provided in
-                    eight languages. Individual sessions and cohort reports are made available to
-                    educators for formative feedback, and cases are exchanged between institutions as
-                    packages.
-                </p>
-                <p><a href="modules.html#the-case-editor" style="color: var(--cyan); font-weight: 600;">The case editor and courses →</a></p>
-            </div>
-            <figure class="pillar-shot">
-                <div class="mock-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b>Rohy</b> · Settings · Cases</span></div>
-                <img src="assets/screenshots/settings-cases.webp" alt="Rohy case management: cases in English, German, Spanish and Italian grouped by course, each with a case code and controls to load, edit, duplicate and export.">
-                <figcaption>Case management. Cases in several languages are grouped by course and identified by a short code.</figcaption>
-            </figure>
-        </div>
-    </div>
-</section>
+<h2 id="availability">Availability</h2>
+<p>Rohy is installed on the institution&#39;s own server or on a single computer, so that all learner data remain under institutional control. Installation is described in the <a href="docs/INSTALL.html">installation guide</a>. Rohy is provided free of charge for research, teaching, personal learning and non-profit use under the <a href="docs/license.html">Carm Research License</a> and the <a href="docs/license.html">Rohy Additional Permission</a>. A written licence is required for commercial use, integration into another product and rebranding; enquiries are addressed to <a href="mailto:saqr@saqr.me">saqr@saqr.me</a>. All use of Rohy, especially the collection and analysis of camera, gaze, affect and physiological data, requires the consent of the persons concerned, the required permissions, respect for ethics and privacy, and compliance with applicable law.</p>
+<p>Rohy is primarily conceptualized and developed by Mohammed Saqr, Professor of Computer Science at the University of Eastern Finland, and co-developed by <a href="https://sonsoles.me">Sonsoles López-Pernas</a>, Academy Fellow at the University of Eastern Finland.</p>
 
-<!-- ── Research ──────────────────────────────────────────────── -->
-<section id="research" class="band">
-    <div class="wrap">
-        <div class="pillar reveal">
-            <div class="pillar-text">
-                <span class="eyebrow accent">Use in research</span>
-                <h2>Sessions are analysed as sequences of reasoning steps.</h2>
-                <p>
-                    Every action taken during a session is recorded with its time and context.
-                    Sessions can therefore be analysed as sequences of reasoning steps rather than as
-                    final answers alone, which enables the study of how clinical reasoning unfolds,
-                    how it differs between learners and groups, and how it changes with instruction.
-                    Transition networks, process maps, frequent patterns and clusters of learners are
-                    provided for this purpose.
-                </p>
-                <p>
-                    Camera-based measures of attention and affect are optional and are never
-                    collected automatically. They are enabled only after the learner has given
-                    explicit consent, capture begins only when the learner starts it, and the learner
-                    can stop it, withdraw consent and delete the recorded data at any time. Their use
-                    in research requires ethical approval and the permission of the participants.
-                    Camera images are processed in the learner's browser and are neither stored nor
-                    transmitted.
-                </p>
-                <p><a href="components.html" style="color: var(--cyan); font-weight: 600;">Analytics and sensing →</a></p>
-            </div>
-            <figure class="pillar-shot">
-                <div class="mock-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b>Rohy</b> · Analytics · Clusters</span></div>
-                <img src="assets/screenshots/analytics-clusters.webp" alt="Rohy analytics, Clusters view: three clusters of sessions, each with its sequence statistics and a transition network of clinical states.">
-                <figcaption>Process analysis. Transition networks and clusters of learners describe the different courses taken through a case.</figcaption>
-            </figure>
-        </div>
-    </div>
-</section>
-
-<!-- ── Availability ──────────────────────────────────────────── -->
-<section id="availability">
-    <div class="wrap">
-        <div class="single reveal">
-            <span class="eyebrow accent">Availability</span>
-            <h2>Rohy is installed on the institution's own server.</h2>
-            <p class="lead">
-                Rohy is installed on an institutional server or on a single computer, so that all
-                learner data remain under institutional control. Language models are run locally or
-                drawn from hosted providers, and speech is synthesised by local or cloud voices.
-            </p>
-            <p>
-                A published Docker image permits installation within minutes; single-machine, Linux
-                server and offline installations are also documented. Rohy is provided free of charge
-                for research, teaching, personal learning and non-profit use under the Carm Research
-                License v1.5 and the Rohy Additional Permission. A written licence is required for
-                commercial use, integration into another product and rebranding. All use of Rohy,
-                especially the collection and analysis of camera, gaze, affect and physiological data,
-                requires the consent of the persons concerned, the required permissions, respect for
-                ethics and privacy, and compliance with applicable law.
-            </p>
-        </div>
-        <div class="reveal">
-            <div class="install-grid">
-                <div class="install-card recommended">
-                    <span class="tag-rec">QUICK START</span>
-                    <h4>Published Docker image</h4>
-                    <p>The image <code>ghcr.io/mohsaqr/rohy:latest</code> is started with Docker Compose after a short configuration file has been written.</p>
-                    <div class="code-block"><span class="cmd">curl -fsSLO https://raw.githubusercontent.com/mohsaqr/rohySimulator/main/deploy/docker/compose.image.yml</span>
-<span class="cmd">curl -fsSLO https://raw.githubusercontent.com/mohsaqr/rohySimulator/main/deploy/docker/Caddyfile</span>
-<span class="comment"># write .env as the quick start describes</span>
-<span class="cmd">docker compose -f compose.image.yml up -d</span></div>
-                </div>
-                <div class="install-card">
-                    <h4>Linux server</h4>
-                    <p>A production installation with a system service, a web server and certificates.</p>
-                    <div class="code-block"><span class="cmd">sudo deploy/bootstrap.sh --frontend-url=https://host/rohy</span></div>
-                </div>
-                <div class="install-card">
-                    <h4>Single computer</h4>
-                    <p>An installation for a classroom or a single workstation.</p>
-                    <div class="code-block"><span class="cmd">bash deploy/local-install.sh</span></div>
-                </div>
-                <div class="install-card">
-                    <h4>Offline sites</h4>
-                    <p>A verified bundle for sites without internet access.</p>
-                    <div class="code-block"><span class="cmd">bash deploy/bundle-airgap.sh</span></div>
-                </div>
-            </div>
-            <p class="install-link">
-                <a href="docs/INSTALL.html">Installation guide</a>
-                ·
-                <a href="docs/UPDATING.html">Updating</a>
-                ·
-                <a href="docs/license.html">Licence</a>
-                ·
-                <a href="docs/licence.html">The licence in plain language</a>
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- ── FAQ ───────────────────────────────────────────────────── -->
-<section id="faq" class="band">
-    <div class="wrap">
-        <div class="single reveal">
-            <span class="eyebrow accent">Questions</span>
-            <h2>Frequently asked questions.</h2>
-            <details class="faq-item" open>
-                <summary>What is Rohy?</summary>
-                <p>Rohy is a virtual patient simulator for clinical education and research. A virtual patient, simulated by a language model, is interviewed by text or speech, examined, investigated and managed while the patient's condition follows a scenario that is altered by the management given. The case is followed by structured reflection, and every action is recorded for learning analytics.</p>
-            </details>
-            <details class="faq-item">
-                <summary>For whom is Rohy intended?</summary>
-                <p>Rohy is intended for medical, nursing and other health-professions students and trainees who practise clinical reasoning; for educators who author cases and organise courses; and for researchers who study how clinical reasoning unfolds, using the session record and transition network analysis.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Under which terms is Rohy available?</summary>
-                <p>Rohy is provided free of charge for research, teaching, personal learning and non-profit use under the Carm Research License v1.5 and the Rohy Additional Permission. Non-commercial hosting and the addition of cases, scenarios, content and modules require no notice; modification of the core code requires prior notification by email to saqr@saqr.me. A written licence is required for commercial use, integration into another product and rebranding. All use requires the consent of the persons concerned, the required permissions, respect for ethics and privacy, and compliance with applicable law.</p>
-            </details>
-            <details class="faq-item">
-                <summary>How is Rohy installed?</summary>
-                <p>The quickest installation uses the published Docker image, ghcr.io/mohsaqr/rohy:latest, with Docker Compose. Installation on a single computer, on a Linux server and at sites without internet access is described in the installation guide.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Which language models and voices are supported?</summary>
-                <p>Language models are run locally through LM Studio and Ollama or drawn from OpenAI, Anthropic, OpenRouter, Groq, Together AI, Azure OpenAI and other OpenAI-compatible services, and a different model can be set for the platform, the session or an individual role. Speech is synthesised by local voices (Kokoro and Piper) or by Google and OpenAI.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Which languages are supported?</summary>
-                <p>The interface is provided in English, German, Spanish, Italian, Finnish, Swedish, French and Kazakh. Each case is conducted in its own language, which determines the language of the patient, of the other roles and of speech recognition.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Are camera data collected automatically?</summary>
-                <p>No. Camera-based measures of attention and affect are optional and are enabled only after the learner has given explicit consent; capture begins only when the learner starts it, and the learner can stop it, withdraw consent and delete the recorded data at any time. Camera images are processed in the browser and are neither stored nor transmitted. Use in research requires ethical approval and the permission of the participants.</p>
-            </details>
-        </div>
-    </div>
-</section>
-
-<!-- ── Authors ───────────────────────────────────────────────── -->
-<section class="author" id="author">
-    <div class="wrap">
-        <div class="author-card author-card-compact reveal">
-            <a class="author-photo" href="about.html">
-                <img src="assets/author.jpg" alt="Portrait of Mohammed Saqr.">
-            </a>
-            <div>
-                <span class="eyebrow accent">Authors</span>
-                <h2>Designed by a physician and computer scientist.</h2>
-                <p class="author-body">
-                    Rohy is primarily conceptualized and developed by <strong>Mohammed Saqr</strong>,
-                    Professor of Computer Science at the University of Eastern Finland and a trained
-                    neurologist, and co-developed by
-                    <a href="https://sonsoles.me" target="_blank" rel="noopener">Sonsoles López-Pernas</a>,
-                    Academy Fellow at the University of Eastern Finland.
-                </p>
-                <div class="cta-row" style="justify-content: flex-start; margin: 8px 0 0;">
-                    <a class="btn btn-primary" href="about.html">About the author <span class="arrow">→</span></a>
-                    <a class="btn btn-ghost" href="https://www.saqr.me" target="_blank" rel="noopener">saqr.me</a>
-                </div>
-                <p class="author-body" style="margin-top: 16px;">
-                    Further reading:
-                    <a href="https://saqr.me/blog/2026/rohy-virtual-patient-simulator/" target="_blank" rel="noopener">Rohy, a virtual patient simulator</a>
-                    and
-                    <a href="https://saqr.me/blog/2026/rohy-high-fidelity-simulation-multimodal-analytics/" target="_blank" rel="noopener">high-fidelity simulation and multimodal analytics</a>.
-                </p>
-            </div>
-        </div>
+<h2 id="questions">Questions</h2>
+<details class="faq-item">
+    <summary>What is Rohy?</summary>
+    <p>Rohy is a virtual patient simulator for clinical education and research. A virtual patient, simulated by a language model, is interviewed by text or speech, examined, investigated and managed while the patient's condition follows a scenario that is altered by the management given. The case is followed by structured reflection, and every action is recorded for learning analytics.</p>
+</details>
+<details class="faq-item">
+    <summary>For whom is Rohy intended?</summary>
+    <p>Rohy is intended for medical, nursing and other health-professions students and trainees who practise clinical reasoning; for educators who author cases and organise courses; and for researchers who study how clinical reasoning unfolds, using the session record and transition network analysis.</p>
+</details>
+<details class="faq-item">
+    <summary>Under which terms is Rohy available?</summary>
+    <p>Rohy is provided free of charge for research, teaching, personal learning and non-profit use under the Carm Research License v1.5 and the Rohy Additional Permission. Non-commercial hosting and the addition of cases, scenarios, content and modules require no notice; modification of the core code requires prior notification by email to saqr@saqr.me. A written licence is required for commercial use, integration into another product and rebranding. All use requires the consent of the persons concerned, the required permissions, respect for ethics and privacy, and compliance with applicable law.</p>
+</details>
+<details class="faq-item">
+    <summary>How is Rohy installed?</summary>
+    <p>The quickest installation uses the published Docker image, ghcr.io/mohsaqr/rohy:latest, with Docker Compose. Installation on a single computer, on a Linux server and at sites without internet access is described in the installation guide.</p>
+</details>
+<details class="faq-item">
+    <summary>Which language models and voices are supported?</summary>
+    <p>Language models are run locally through LM Studio and Ollama or drawn from OpenAI, Anthropic, OpenRouter, Groq, Together AI, Azure OpenAI and other OpenAI-compatible services, and a different model can be set for the platform, the session or an individual role. Speech is synthesised by local voices (Kokoro and Piper) or by Google and OpenAI.</p>
+</details>
+<details class="faq-item">
+    <summary>Which languages are supported?</summary>
+    <p>The interface is provided in English, German, Spanish, Italian, Finnish, Swedish, French and Kazakh. Each case is conducted in its own language, which determines the language of the patient, of the other roles and of speech recognition.</p>
+</details>
+<details class="faq-item">
+    <summary>Are camera data collected automatically?</summary>
+    <p>No. Camera-based measures of attention and affect are optional and are enabled only after the learner has given explicit consent; capture begins only when the learner starts it, and the learner can stop it, withdraw consent and delete the recorded data at any time. Camera images are processed in the browser and are neither stored nor transmitted. Use in research requires ethical approval and the permission of the participants.</p>
+</details>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="features.html">Features</a> · <a href="modules.html">Modules</a> · <a href="components.html">Components</a> · <a href="https://github.com/mohsaqr/rohySimulator">Source code on GitHub</a> · <a href="docs/index.html">Documentation</a> · <a href="https://saqr.me/blog/2026/rohy-virtual-patient-simulator/">Blog: Rohy, a virtual patient simulator</a> · <a href="https://saqr.me/blog/2026/rohy-high-fidelity-simulation-multimodal-analytics/">Blog: high-fidelity simulation and multimodal analytics</a></p>
+        </article>
     </div>
 </section>
 
@@ -555,14 +213,12 @@
 </footer>
 <!-- /chrome:footer -->
 
-<!-- ── Lightbox ──────────────────────────────────────────────── -->
+<!-- chrome:end -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
     <img id="lightbox-img" alt="">
     <div class="lightbox-hint">Click outside or press Esc to close</div>
 </div>
-
-<!-- chrome:end -->
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

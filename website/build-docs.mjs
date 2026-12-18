@@ -191,6 +191,11 @@ export function headLinks(rel) {
 // The end of every page: saqr.me's search dialog and menu script, then Rohy's script.
 export function pageEndHtml(rel) {
     return `<!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 ${SAQRME_SEARCH}
 <script src="/assets/site.js" defer></script>
 <script src="${rel}site.js"></script>
@@ -275,35 +280,33 @@ ${SAQRME_FOOTER}
 // [{ name, path }]; the page itself is appended.
 export function shell({
     depth, path, title, description, ogImage = DEFAULT_OG_IMAGE, ogImageAlt, ogType = 'article',
-    trail = [], current, eyebrow, headline, lead, subnav = '', sidebar = '', body, bodyClass = 'md-body',
+    trail = [], current, eyebrow, headline, lead, subnav = '', sidebar = '', body, bodyClass = 'md-body', ld: pageLd,
 }) {
     if (!path) throw new Error(`shell(): page "${title}" has no path, so it has no canonical URL`);
     const rel = relPrefix(depth);
-    const ld = [
+    // `ld` replaces the page's structured data (the home page supplies its own graph).
+    const ld = pageLd ?? [
         webPageLd({ path, title, description }),
         breadcrumbLd([{ name: SITE_NAME, path: 'index.html' }, ...trail, { name: textOf(headline), path }]),
     ];
+    // One layout for every page, saqr.me's article page: a title block at the left, then one
+    // reading column. The documentation's contents fold out at the top of that column.
     const subnavHtml = subnav
-        ? `\n        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        ? `\n        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
 ${subnav}
         </nav>`
         : '';
     const leadHtml = lead ? `\n        <p class="sub">${lead}</p>` : '';
-    const main = sidebar
-        ? `<section class="tight">
-    <div class="wrap">
-        <div class="docs-layout">
+    const toc = sidebar
+        ? `            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
 ${sidebar}
-            <article class="${bodyClass}">
-${body.trimEnd()}
-            </article>
-        </div>
-    </div>
-</section>`
-        : `<section class="tight">
+            </details>\n`
+        : '';
+    const main = `<section class="page-body">
     <div class="wrap">
-        <article class="${bodyClass}">
+${toc}        <article class="${bodyClass}">
 ${body.trimEnd()}
         </article>
     </div>
@@ -325,15 +328,13 @@ ${navHtml(rel, current)}
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">${escapeHtml(eyebrow)}</span>
         <h1>${headline}</h1>${leadHtml}${subnavHtml}
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
 ${main}
 
 </main>

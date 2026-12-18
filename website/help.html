@@ -79,14 +79,13 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Help</span>
         <h1>The Rohy <span class="accent">reference.</span></h1>
         <p class="sub">This page is generated from the repository README. It records what the platform is made of and how it is installed, configured, tested and licensed, with every figure taken from the source it describes.</p>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#quick-start">Quick start</a>
             <a href="#about-rohy">About Rohy</a>
             <a href="#what-rohy-brings-together">What Rohy brings together</a>
@@ -100,10 +99,9 @@
             <a href="#author-and-licence">Author and licence</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
         <article class="md-body">
 <p><strong>Rohy is a self-hosted AI virtual patient simulator for clinical education.</strong> Learners talk to AI patients by text or voice, take a history, examine, order and read labs and imaging, interpret ECGs and pathology slides, give treatment and watch a live monitor respond; educators author the cases and review every step afterwards.</p>
@@ -446,6 +444,11 @@ npm run test:basepath
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

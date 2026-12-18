@@ -79,25 +79,24 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Security</span>
         <h1>Oyon &amp; EU AI Act</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#browser-only-inference">Browser-only inference</a>
             <a href="#only-aggregated-windows-leave-the-device">Only aggregated windows leave the device</a>
             <a href="#consent-model">Consent model</a>
             <a href="#eu-ai-act-article-5-posture">EU AI Act Article 5 posture</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group">
                     <summary>Rohy product architecture</summary>
@@ -264,7 +263,8 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>Oyon is the vendored, <strong>browser-only</strong> facial-expression analytics add-on
 mounted at <code>/api/addons/oyon/*</code>. This page states its privacy and EU AI Act
 posture. It describes what the system is designed and built to do; it is
@@ -347,8 +347,7 @@ for grading or any automated decision about a learner.</p>
 any other value, the Oyon routes return a structured 503 stub
 (<code>OYON_DISABLED</code>) instead of a live router, and the Settings tab shows a
 disabled panel.</p>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -408,6 +407,11 @@ disabled panel.</p>
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

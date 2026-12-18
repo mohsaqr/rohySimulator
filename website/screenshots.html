@@ -79,14 +79,13 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Screenshots</span>
         <h1>Rohy, <span class="accent">screen by screen.</span></h1>
         <p class="sub">These 36 screenshots follow one simulated encounter with a chest pain case, from signing in to the reflection after the case, and then the tools used by educators and researchers. They were taken on 2026-09-05 from Rohy 3.0.0-beta.17; the interface of the current release differs in detail. A picture is enlarged by selecting it.</p>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#signing-in">Signing in</a>
             <a href="#patient">Patient room</a>
             <a href="#simulator">Simulator controls</a>
@@ -104,10 +103,9 @@
             <a href="#setup">Setup and ending</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
         <article class="gallery">
         <section class="gallery-section" id="signing-in">
@@ -158,7 +156,7 @@
         </section>
         <section class="gallery-section" id="orders">
             <h2>Ordering and administering treatment</h2>
-            <p>Treatments are ordered from a catalogue of medications, intravenous fluids, oxygen and nursing interventions, each with a dose, a route and the physiological effects that follow administration. Ordering and administering are separate steps, so that the full sequence of decision, order, administration and observation of the response is practised.</p>
+            <p>Treatments are ordered from a catalogue of 185 medications, 16 intravenous fluids, 13 forms of oxygen therapy and 31 nursing interventions, each with a dose, a route and the physiological effects that follow administration. Ordering and administering are separate steps, so that the full sequence of decision, order, administration and observation of the response is practised.</p>
             <div class="gallery-grid">
             <figure class="shot gallery-shot">
                 <img src="assets/screenshots/orders-treatments.webp" alt="The Order Entry drawer open over the Patient room with Treatments, Records and Memory tabs; under Treatments, category tabs for Medications, IV Fluids, Oxygen and Nursing, a medication search box, entries for intravenous and oral acetaminophen with dose limits and routes, and an empty active-orders panel." loading="lazy" width="1440" height="900">
@@ -186,7 +184,7 @@
         </section>
         <section class="gallery-section" id="labs">
             <h2>Laboratory and radiology</h2>
-            <p>Laboratory investigations are selected from a catalogue of 196 tests in 32 groups, and imaging from a catalogue of studies. Each result becomes available after its own turnaround time and is reported with reference ranges and flags. Because results take time, decisions must be taken while evidence is outstanding, and the investigations requested, their timing and the reading of their results are recorded.</p>
+            <p>Laboratory investigations are selected from a catalogue of 201 tests in 33 groups, and imaging from a catalogue of 74 studies. Each result becomes available after its own turnaround time and is reported with reference ranges and flags. Because results take time, decisions must be taken while evidence is outstanding, and the investigations requested, their timing and the reading of their results are recorded.</p>
             <div class="gallery-grid">
             <figure class="shot gallery-shot">
                 <img src="assets/screenshots/laboratory-results.webp" alt="The Laboratory Investigations room: a test catalogue of 201 tests on the left, a hospital-style report in the centre showing serum potassium 4.60 mEq/L against a reference range of 3.5 to 5 flagged Normal, and a worklist on the right with potassium ready and troponin I, hemoglobin, white cell count and platelet count pending." loading="lazy" width="1440" height="900">
@@ -404,6 +402,11 @@
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">
@@ -413,12 +416,6 @@
   <p class="search-hint muted" id="search-hint">Type to search. Use ↑ ↓ and Enter.</p>
 </dialog>
 <script src="/assets/site.js" defer></script>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
-    <img id="lightbox-img" alt="">
-    <div class="lightbox-hint">Click outside or press Esc to close</div>
-</div>
-
 <script src="site.js"></script>
 <!-- /chrome:end -->
 </body>

@@ -79,13 +79,12 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Product</span>
         <h1>Dynamics analytics, evidence and logs</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#event-traces-and-clinical-context">Event traces and clinical context</a>
             <a href="#sequence-analytics">Sequence analytics</a>
             <a href="#n-grams-and-motifs">N-grams and motifs</a>
@@ -100,12 +99,12 @@
             <a href="#responsible-use">Responsible use</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group" open>
                     <summary>Rohy product architecture</summary>
@@ -272,7 +271,8 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>Rohy analytics reconstruct the dynamics of a clinical simulation: what changed, when it changed, what the learner did in response, and how patterns unfolded across time. The analytics layer covers event sequences, n-grams and repeated motifs, temporal timelines, room movement, activity frequencies, transition and network structures, course-level progress, learner and session drill-downs, Oyon emotion and gaze summaries, heatmaps, chat records, audit logs, usage logs, exports and operational evidence. Transition Network Analysis is one method inside that layer.</p>
 <p>The methodological purpose is to study clinical reasoning as process. In Rohy, a learner gathers information, changes rooms, orders tests, waits, reviews reports, treats, monitors, consults, reacts to alarms and reflects in debrief. The meaning of an action depends on its timing and context. Ordering a test before examination, after examination or after physiological deterioration are analytically different events even when the order name is identical. Rohy analytics preserve those differences by linking events to the session, learner, case, course, room, patient state and time.</p>
 <h2 id="event-traces-and-clinical-context">Event traces and clinical context</h2>
@@ -328,8 +328,7 @@
 <h2 id="responsible-use">Responsible use</h2>
 <p>The responsible analytics model is human-centred. Begin with the authored case and teaching objective. Inspect the timeline and sequence. Consider the clinical state and available information. Use network, n-gram, frequency and heatmap views as complementary lenses. Treat Oyon as aggregate contextual signal. Review logs for provenance and operational context. Bring the evidence into debrief and research interpretation with explicit attention to uncertainty, data quality and educational purpose.</p>
 <p>Related guides include <a href="../educator/reporting.html">Reporting and analytics</a>, <a href="../educator/tna.html">TNA analytics</a>, <a href="../educator/oyon-analytics.html">Oyon emotion analytics</a>, <a href="../admin/system-logs.html">System logs</a>, <a href="../security/rbac.html">RBAC and auth model</a>, and <a href="../security/redaction.html">Redaction and PII</a>.</p>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -389,6 +388,11 @@
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

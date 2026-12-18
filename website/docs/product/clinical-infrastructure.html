@@ -79,13 +79,12 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Product</span>
         <h1>Clinical simulation infrastructure</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#the-room-workspace">The room workspace</a>
             <a href="#monitor-physiology-and-time">Monitor physiology and time</a>
             <a href="#alarm-infrastructure">Alarm infrastructure</a>
@@ -97,12 +96,12 @@
             <a href="#why-the-distinctions-matter">Why the distinctions matter</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group" open>
                     <summary>Rohy product architecture</summary>
@@ -269,7 +268,8 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>Rohy&#39;s clinical infrastructure is the runtime environment that turns an authored case into an encounter. It is the part of the platform the learner experiences directly: the patient room, the examination surface, the investigation worklists, the monitor, treatments, records, alarms and debrief. The infrastructure makes clinical reasoning observable. It gives learners tools, delays, signals and consequences, then records how they move through them.</p>
 <p>Rohy presents an AI virtual patient the learner can talk to by text or by voice. An animated three-dimensional avatar lip-syncs the patient&#39;s spoken replies, blinks and holds eye contact, and the patient answers from the case&#39;s own history and personality, speaking in lay language, rating pain on a zero-to-ten scale and staying within what a real patient would know. Around the patient sits a small care team the learner can also address: a bedside nurse who is present, a senior consultant who is on-call and can be paged, and a family member who holds collateral history. An on-call phone also reaches specialists (a pathologist, a cardiologist, a radiologist and a laboratory specialist), each briefed only with the findings of its own room.</p>
 <p>Examination happens on a body map. The learner opens an anterior or posterior view, chooses a region and then chooses how to examine it: inspection, palpation, percussion, auscultation or a named special test. The platform then reveals the finding the case author prepared for that combination, playing real heart and lung sounds for auscultation. Examined and abnormal regions are marked on the figure, findings can be exported, and free-text notes travel with the session.</p>
@@ -306,8 +306,7 @@
 <h2 id="why-the-distinctions-matter">Why the distinctions matter</h2>
 <p>The clinical infrastructure is built around small, educationally decisive distinctions. Ordering stands apart from viewing, viewing from understanding, acknowledging from treating, navigating from ending, asking from examining, and a treatment order from an administered intervention. These boundaries make the learner&#39;s path interpretable. They also make the system scientifically useful, because the platform can connect behaviour, timing, room context, physiological state and debrief evidence without flattening them into a single undifferentiated activity log.</p>
 <p>Related guides include <a href="../trainee/rooms.html">The rooms</a>, <a href="../trainee/examination.html">Physical examination</a>, <a href="../trainee/investigations.html">Ordering labs and imaging</a>, <a href="../trainee/treatments.html">Treatments and medications</a>, <a href="../trainee/vitals.html">Vitals and alarms</a>, <a href="../trainee/debrief.html">Debrief</a>, and <a href="analytics.html">Analytics, evidence and research traces</a>.</p>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -367,6 +366,11 @@
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

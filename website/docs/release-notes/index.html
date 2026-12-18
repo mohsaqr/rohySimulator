@@ -79,18 +79,17 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Release-notes</span>
         <h1>Release notes</h1>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group">
                     <summary>Rohy product architecture</summary>
@@ -257,15 +256,15 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>This page is bound to the repository <code>CHANGELOG.md</code>. Stage 4 (P4) adds an
 in-app &quot;what&#39;s new&quot; surface that reads the same source, and Stage 7 wires
 the build to keep this page in sync with each release.</p>
 <blockquote>
 <p>Bound to <code>CHANGELOG.md</code> in <strong>Stage 7</strong>; in-app surface in <strong>Stage 4 (P4)</strong>.</p>
 </blockquote>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -325,6 +324,11 @@ the build to keep this page in sync with each release.</p>
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

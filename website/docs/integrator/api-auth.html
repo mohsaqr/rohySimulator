@@ -79,13 +79,12 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Integrator</span>
         <h1>API authentication</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#two-token-transports">Two token transports</a>
             <a href="#csrf-cookie-auth-path-only">CSRF (cookie-auth path only)</a>
             <a href="#server-side-revocation-active_sessions">Server-side revocation (active_sessions)</a>
@@ -93,12 +92,12 @@
             <a href="#worked-example-login-then-an-authenticated-call">Worked example: login then an authenticated call</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group">
                     <summary>Rohy product architecture</summary>
@@ -265,7 +264,8 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>Every <code>/api/*</code> endpoint except the public health probes and the
 login/register pair requires an authenticated request. This page is the
 contract for getting and using a token. Endpoint shapes are in the generated
@@ -374,8 +374,7 @@ credentials. The <code>rohy_auth</code> cookie is HttpOnly by design — a brows
 client never reads it; it only ever reads <code>rohy_csrf</code> to populate the
 <code>X-CSRF-Token</code> header.</p>
 </aside>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -435,6 +434,11 @@ client never reads it; it only ever reads <code>rohy_csrf</code> to populate the
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

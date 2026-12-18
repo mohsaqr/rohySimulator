@@ -79,14 +79,13 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Modules</span>
         <h1>The modules of <span class="accent">the simulator.</span></h1>
         <p class="sub">Scenarios and clinical deterioration, the patient monitor and treatment, laboratory, radiology and PACS, electrocardiography, pathology, the case editor, courses and user management.</p>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#scenarios-and-clinical-deterioration">Scenarios and clinical deterioration</a>
             <a href="#the-live-patient-monitor-and-treatment">The live patient monitor and treatment</a>
             <a href="#laboratory">Laboratory</a>
@@ -98,10 +97,9 @@
             <a href="#classes-and-user-management">Classes and user management</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
         <article class="md-body article-body">
 <p>Rohy is composed of modules, each of which represents one part of clinical work or of its teaching. The clinical modules (the scenario engine, the patient monitor, treatment, laboratory, radiology, electrocardiography and pathology) constitute the simulated encounter. The educational modules (the case editor, courses and questionnaires, classes and user management) allow encounters to be authored, sequenced within a curriculum and delivered to cohorts of learners. The components on which these modules are built, namely speech, embodied avatars, gaze and affect sensing, and learning analytics, are described on the <a href="components.html">components page</a>.</p>
@@ -118,9 +116,9 @@
 
 <h2 id="the-live-patient-monitor-and-treatment">The live patient monitor and treatment</h2>
 <p>The monitor provides the continuous observation of the patient that is available at the bedside: heart rate with an electrocardiographic trace, blood pressure, oxygen saturation, respiratory rate, temperature and end-tidal carbon dioxide. The displayed rhythm, including sinus rhythm, atrial fibrillation, ventricular rhythms and asystole, is generated from the current rate and the rhythm set by the scenario. When a value crosses its limit an alarm is raised and remains active for as long as the value is abnormal. Alarms can be acknowledged or silenced, but silencing does not change the patient&#39;s condition. The times at which alarms are raised and acknowledged are recorded, which allows the recognition of, and response to, deterioration to be reviewed after the case.</p>
-<p>Treatments are ordered with a dose, a route and a frequency, and are then administered and, where appropriate, stopped. Orders are checked against the patient: possible contraindications are reported with their reason, and high-alert medications are flagged for verification of dose and route, while the decision to proceed is left to the learner. The contribution of each active treatment to the vital signs is displayed beside the monitor, which allows the effect of a single drug to be distinguished from that of the others and from the underlying course of the scenario.</p>
+<p>Treatments are ordered from a catalogue of 185 medications, available in 204 combinations of drug and route, together with 16 intravenous fluids, 13 forms of oxygen therapy and 31 nursing interventions. Each treatment is ordered with a dose, a route and a frequency, and is then administered and, where appropriate, stopped. Orders are checked against the patient: possible contraindications are reported with their reason, and high-alert medications are flagged for verification of dose and route, while the decision to proceed is left to the learner. The contribution of each active treatment to the vital signs is displayed beside the monitor, which allows the effect of a single drug to be distinguished from that of the others and from the underlying course of the scenario.</p>
 <h2 id="laboratory">Laboratory</h2>
-<p>The laboratory module reproduces the ordering and reporting of laboratory investigations. A catalogue of 196 tests in 32 groups is provided, ranging from haematology, biochemistry, blood gases and cardiac markers to endocrine, toxicology, drug levels, cerebrospinal fluid and other body fluids, with reference ranges specific to sex where these differ. The results of each case are set by its author, and tests for which no result has been authored return values within the reference range.</p>
+<p>The laboratory module reproduces the ordering and reporting of laboratory investigations. A catalogue of 201 tests in 33 groups is provided, ranging from haematology, biochemistry, blood gases and cardiac markers to endocrine, toxicology, drug levels, cerebrospinal fluid and other body fluids, with reference ranges specific to sex where these differ. The results of each case are set by its author, and tests for which no result has been authored return values within the reference range.</p>
 <figure class="shot"><img src="assets/laboratory.jpg" alt="Rohy laboratory module with test catalogue, report and worklist" loading="lazy"><figcaption><strong>The laboratory.</strong> Investigations are selected from the catalogue, and results are returned as reports after the turnaround time of each test.</figcaption></figure>
 
 <p>Each test is assigned a turnaround time, so that results become available while the case continues and must be awaited, sought and acted upon as in clinical practice. Orders are tracked as pending, ready and viewed, and the opening of a result is recorded. The selection of investigations, their timing and whether the results were read are therefore part of the session record. Immediate results can be enabled for a case when the time dimension is not the object of teaching.</p>
@@ -208,6 +206,11 @@
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

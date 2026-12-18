@@ -79,13 +79,12 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Security</span>
         <h1>RBAC &amp; auth model</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#the-rank-model">The rank model</a>
             <a href="#middleware-enforcement">Middleware enforcement</a>
             <a href="#requiresametenant">requireSameTenant</a>
@@ -94,12 +93,12 @@
             <a href="#verifying-rbac-posture">Verifying RBAC posture</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group">
                     <summary>Rohy product architecture</summary>
@@ -266,7 +265,8 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>How Rohy authenticates a request, what a role can do, and how access is
 revoked. Everything here is enforced in <code>server/middleware/auth.js</code>.</p>
 <h2 id="the-rank-model">The rank model</h2>
@@ -408,8 +408,7 @@ headers cross-site. A failed CSRF check rejects before the handler runs.</p>
 routes with and without tokens, and asserts the rank gates hold. Run it as
 part of the deploy verification described in the
 <a href="hardening.html">Hardening checklist</a>.</p>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -469,6 +468,11 @@ part of the deploy verification described in the
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

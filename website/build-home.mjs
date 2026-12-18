@@ -1,9 +1,9 @@
-// Generates website/index.html from home/body.html and the questions below.
+// Generates website/index.html from home/overview.md and the questions below.
 //
 //   node website/build-home.mjs            (run from anywhere)
 //
-// The header, the footer and the search metadata come from build-docs.mjs, so
-// the home page carries the same navigation as every other page. The FAQ is
+// The page goes through the same shell as every other page (build-docs.mjs), so it has
+// the same layout, header and footer; only its structured data is its own. The FAQ is
 // written once here and rendered both as the visible questions and as the
 // FAQPage structured data, so the two cannot disagree.
 
@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
     BASE_URL, DEFAULT_OG_IMAGE, LICENSE_NAME, SITE_NAME, absoluteUrl, canonicalUrl, escapeHtml,
-    footerHtml, headLinks, navHtml, pageEndHtml, seoHead, webPageLd,
+    renderBody, shell, subnavHtml, webPageLd,
 } from './build-docs.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -59,10 +59,11 @@ const FAQ = [
         + 'participants.'],
 ];
 
-const faqHtml = FAQ.map(([q, a], i) => `            <details class="faq-item"${i === 0 ? ' open' : ''}>
-                <summary>${escapeHtml(q)}</summary>
-                <p>${escapeHtml(a)}</p>
-            </details>`).join('\n');
+const faqHtml = `<h2 id="questions">Questions</h2>
+${FAQ.map(([q, a]) => `<details class="faq-item">
+    <summary>${escapeHtml(q)}</summary>
+    <p>${escapeHtml(a)}</p>
+</details>`).join('\n')}`;
 
 const author = {
     '@type': 'Person', '@id': `${canonicalUrl('about.html')}#author`, name: 'Mohammed Saqr',
@@ -99,39 +100,29 @@ const ld = [
         mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 
-const body = readFileSync(join(HERE, 'home', 'body.html'), 'utf8').replace('@@FAQ@@', faqHtml);
-const html = `<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${escapeHtml(TITLE)}</title>
-${seoHead({ path: 'index.html', title: TITLE, description: DESCRIPTION, ld })}
+const overview = renderBody(readFileSync(join(HERE, 'home', 'overview.md'), 'utf8'), {
+    rewriteHref: (h) => h, rewriteImgSrc: (src) => src, dropFirstH1: true,
+});
+// "Further reading" stays last, after the questions.
+const [main, further = ''] = overview.body.split(/(?=<h2 id="further-reading">)/);
+const sections = [...overview.sections.filter((x) => x.id !== 'further-reading'), { id: 'questions', label: 'Questions' },
+    ...overview.sections.filter((x) => x.id === 'further-reading')];
+const html = shell({
+    depth: 0,
+    path: 'index.html',
+    title: TITLE,
+    description: DESCRIPTION,
+    ogType: 'website',
+    current: 'overview',
+    eyebrow: 'Virtual patient simulator · CRETIC project · Version 3.1',
+    headline: 'Rohy: a virtual patient simulator for the learning and study of clinical reasoning',
+    lead: 'History taking, examination, investigation, management under deterioration and reflection, '
+        + 'practised in simulated clinical encounters and recorded for formative feedback and research.',
+    subnav: subnavHtml(sections),
+    body: `${main}\n${faqHtml}\n${further}`,
+    bodyClass: 'md-body article-body',
+    ld,
+});
 
-${headLinks('')}
-</head>
-<body>
-
-${navHtml('', 'overview')}
-
-<main>
-
-${body.trim()}
-
-</main>
-
-${footerHtml('')}
-
-<!-- ── Lightbox ──────────────────────────────────────────────── -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
-    <img id="lightbox-img" alt="">
-    <div class="lightbox-hint">Click outside or press Esc to close</div>
-</div>
-
-${pageEndHtml('')}
-</body>
-</html>
-`;
 writeFileSync(join(HERE, 'index.html'), html, 'utf8');
-console.log(`index.html written: ${FAQ.length} questions`);
+console.log(`index.html written: ${FAQ.length} questions, ${sections.length} sections`);

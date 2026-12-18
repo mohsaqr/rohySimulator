@@ -79,24 +79,22 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Components</span>
         <h1>The components on which <span class="accent">the modules are built.</span></h1>
         <p class="sub">Spoken interaction, embodied avatars, consent-based gaze and affect sensing, and learning analytics.</p>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#spoken-interaction">Spoken interaction</a>
             <a href="#embodied-avatars">Embodied avatars</a>
             <a href="#gaze-and-affect-sensing">Gaze and affect sensing</a>
             <a href="#learning-analytics">Learning analytics</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
         <article class="md-body article-body">
 <p>The modules of Rohy, described on the <a href="modules.html">modules page</a>, are built on a small number of shared components. Speech and embodied avatars provide the communicative channel through which the patient and the other clinical roles are encountered. Gaze and affect sensing provide an optional record of the learner&#39;s attention and emotional state during the case, collected only with the learner&#39;s consent and only when started by the learner. Learning analytics transform the record of a session into representations of the reasoning process that can be reviewed by educators and studied by researchers. Each component is used across all modules, so that, for example, the gaze of a learner can be related to the monitor, the ECG or the patient within the same session.</p>
@@ -186,6 +184,11 @@
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">

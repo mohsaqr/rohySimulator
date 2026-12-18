@@ -79,13 +79,12 @@
 
 <main>
 
-<!-- ── Hero ──────────────────────────────────────────────────── -->
-<section class="hero compact" id="top">
-    <div class="wrap hero-inner">
+<header class="page-head" id="top">
+    <div class="wrap">
         <span class="eyebrow accent">Product</span>
         <h1>Users, courses and management</h1>
-        <nav class="subnav" aria-label="On this page">
-            <span class="subnav-label">On this page</span>
+        <nav class="onpage" aria-label="On this page">
+            <span class="onpage-label">On this page</span>
             <a href="#identity-and-roles">Identity and roles</a>
             <a href="#tenants-as-institutional-boundaries">Tenants as institutional boundaries</a>
             <a href="#courses-classes-and-enrollment">Courses, classes and enrollment</a>
@@ -95,12 +94,12 @@
             <a href="#governance-and-scientific-value">Governance and scientific value</a>
         </nav>
     </div>
-</section>
+</header>
 
-<!-- ── Rendered Markdown ─────────────────────────────────────── -->
-<section class="tight">
+<section class="page-body">
     <div class="wrap">
-        <div class="docs-layout">
+            <details class="docs-toc">
+                <summary>Contents of the documentation</summary>
             <nav class="docs-sidebar" aria-label="Documentation">
                 <details class="docs-group" open>
                     <summary>Rohy product architecture</summary>
@@ -267,7 +266,8 @@
                     <a href="../UPDATING.html">Updating rohy</a>
                 </details>
             </nav>
-            <article class="md-body">
+            </details>
+        <article class="md-body">
 <p>Rohy&#39;s management layer is what turns a simulation engine into a teaching platform. It defines who the learners are, who can teach, who can administer, which courses exist, which students belong to them, which cases are assigned, what students can access and how activity becomes interpretable at class level. Without this layer, Rohy would still run cases, but it would not reliably support institutional teaching.</p>
 <p>Management is also part of the research apparatus. A learning trace is only meaningful when the learner identity, course membership, assignment context and access rules are known. A transition network from an undefined population is weak evidence. A completion grid without enrollment context is only a table. Rohy therefore treats users, roles, tenants, courses and access policy as core product capabilities.</p>
 <h2 id="identity-and-roles">Identity and roles</h2>
@@ -296,8 +296,7 @@
 <p>The management layer protects trust. Role checks prevent over-granting. Tenant boundaries protect organisations. Join-code rotation protects enrollment. Student access policy protects curricular design. Soft deletion and purge workflows support lifecycle governance. Audit logs and export records support accountability.</p>
 <p>For research, the same layer protects interpretation. It tells the researcher which learners belonged to which class, which cases were assigned, which attempts reached debrief and which data were exported. It makes it possible to compare learners under a shared assignment, with unrelated activity kept apart. In that sense, management is the structure that makes educational data meaningful.</p>
 <p>Related guides include <a href="../admin/users-roles.html">Users and roles</a>, <a href="../admin/multi-tenant.html">Multi-tenant operations</a>, <a href="../educator/cohorts.html">Classes and join codes</a>, <a href="../educator/assigning-cases.html">Assigning cases</a>, <a href="../educator/classroom-policy.html">Classroom policy</a>, <a href="../educator/reporting.html">Reporting and analytics</a>, and <a href="analytics.html">Analytics, evidence and research traces</a>.</p>
-            </article>
-        </div>
+        </article>
     </div>
 </section>
 
@@ -357,6 +356,11 @@
 <!-- /chrome:footer -->
 
 <!-- chrome:end -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-hint">Click outside or press Esc to close</div>
+</div>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">
