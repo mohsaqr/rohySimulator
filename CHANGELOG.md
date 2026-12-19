@@ -11,6 +11,13 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.28] — 2026-12-19
+
+### Added
+- **Google Analytics on the website and its documentation**, through saqr.me's own loader (`/assets/analytics.js`,
+  property G-J5QY9QMC46), in `website/site-shell.mjs` and the website-mode VitePress head. The loader counts only
+  on the live saqr.me address, so the preview and the app's built-in documentation are not counted.
+
 ## [3.1.27] — 2026-12-19
 
 ### Added

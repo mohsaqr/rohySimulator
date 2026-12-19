@@ -153,6 +153,7 @@ export function shell({
     <title>${escapeHtml(title)}</title>
 ${seoHead({ path, title, description, ogImage, ogImageAlt, ogType, ld: graph })}
     <link rel="stylesheet" href="/assets/tokens.css">
+    <script src="/assets/analytics.js" async></script>
     <link rel="stylesheet" href="${versioned('theme/saqrme-chrome.css')}">
     <link rel="stylesheet" href="${versioned('site.css')}">
 </head>

@@ -174,6 +174,8 @@ const config = defineConfig({
     ...(SITE ? [
       ['script', {}, "document.documentElement.classList.add('rohy-site')"],
       ['link', { rel: 'stylesheet', href: '/assets/tokens.css' }],
+      // saqr.me's Google Analytics loader; it counts only on the live saqr.me address.
+      ['script', { src: '/assets/analytics.js', async: '' }],
       ['link', { rel: 'stylesheet', href: websiteAsset('theme/saqrme-chrome.css') }],
       ['link', { rel: 'stylesheet', href: websiteAsset('site.css') }],
     ] : [['meta', { name: 'color-scheme', content: 'light dark' }]]),
