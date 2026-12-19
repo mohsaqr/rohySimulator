@@ -11,6 +11,13 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.30] — 2026-12-19
+
+### Changed
+- **Privacy page rewritten** (`website/articles/privacy.md`): the website is presented for information about
+  research and does not use, collect, sell, trade or share visitors' data by itself; statistics of visits come from
+  Google Analytics, whose processing is referred to Google's own policies.
+
 ## [3.1.29] — 2026-12-19
 
 ### Added
