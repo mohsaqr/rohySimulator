@@ -446,7 +446,7 @@ const config = defineConfig({
         'with the Rohy Additional Permission (<a href="' + base + (SITE ? 'licence.html' : 'licence') + '">what this means</a>) · ' +
         '© Mohammed Saqr',
     },
-    docFooter: { prev: true, next: true },
+    docFooter: { prev: 'Previous page', next: 'Next page' },
     editLink: {
       pattern:
         `${REPO_URL}/edit/main/docs/:path`,

@@ -28,4 +28,5 @@ export function projectNav(current) {
 export const projectFooter = `<div class="footer-bottom">
     <p>Rohy is intended for clinical education and research. It must not be used for patient care.</p>
     <a href="/rohy/docs/licence.html">${LICENSE_NAME} with the Rohy Additional Permission</a>
+    <a href="/rohy/privacy.html">Privacy and cookies</a>
 </div>`;

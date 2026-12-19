@@ -533,6 +533,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://saqr.me/rohy/privacy.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://saqr.me/rohy/rooms.html</loc>
     <priority>0.8</priority>
   </url>

@@ -57,6 +57,7 @@ body.rohy-article, .rohy-site body {
     color: var(--muted);
 }
 .footer-bottom p { margin: 0 0 var(--s-1); }
+.footer-bottom a + a { margin-left: var(--s-4); }
 .footer-bottom a, .prose a, .skip {
     color: var(--accent);
     text-decoration: underline;

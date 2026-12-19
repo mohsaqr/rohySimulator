@@ -11,6 +11,18 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.29] — 2026-12-19
+
+### Added
+- **Privacy and cookies page** (`website/privacy.html`, from `website/articles/privacy.md`), linked in the footer of
+  every website and documentation page: no personal data are collected or stored by the website itself; visits are
+  counted with Google Analytics under Google's privacy policy; installations of Rohy are not reached by the website.
+
+### Fixed
+- The documentation's previous/next links were labelled "true" (`docFooter` took booleans where VitePress expects
+  label text); they now read "Previous page" and "Next page".
+- The two footer links ran together; they are now spaced.
+
 ## [3.1.28] — 2026-12-19
 
 ### Added
