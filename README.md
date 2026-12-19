@@ -1,14 +1,14 @@
-# Rohy: AI virtual patient simulator for clinical education
+# Rohy: a virtual patient simulator for clinical reasoning
 
-**Rohy is a self-hosted AI virtual patient simulator for clinical education.** Learners talk to AI patients by text or voice, take a history, examine, order and read labs and imaging, interpret ECGs and pathology slides, give treatment and watch a live monitor respond; educators author the cases and review every step afterwards.
+**Rohy is a virtual patient simulator for the learning and study of clinical reasoning.** A patient simulated by a language model is interviewed by text or speech, examined, investigated and treated, while the patient's condition follows a scenario that is altered by the management given. The case is followed by structured reflection, and every action is recorded for formative feedback and research. Rohy is installed on an institution's own server.
 
 [Quick start](#quick-start) · [Installation guide](docs/INSTALL.md) · [Documentation](docs/index.md) · [Product guide](docs/product/index.md) · [Releases](https://github.com/mohsaqr/rohySimulator/releases)
 
-**What it is for**
+**Intended users**
 
-- **Learners** in medicine and the other health professions practise clinical encounters end to end: history, examination, investigations, treatment, communication with a nurse, consultant or relative, and a debrief.
-- **Educators** author cases and scenarios, organize courses, cohorts and lessons, and review what each learner did, in order and in context.
-- **Researchers** study clinical reasoning with learning analytics: action sequences, transition networks, patterns and clusters, with optional in-browser emotion and gaze estimates.
+- **Learners** in medicine and the other health professions practise the complete encounter: history, examination, investigation, treatment, communication with a nurse, a consultant or a relative, and reflection after the case.
+- **Educators** author cases and scenarios, organise courses, classes and lessons, and review the actions of each learner in order and in context.
+- **Researchers** study clinical reasoning through the session record: sequences of actions, transition networks, recurring patterns and clusters of learners, with optional measures of gaze and affect estimated in the browser.
 
 ## Quick start
 
@@ -34,87 +34,85 @@ Other paths (a single machine without Docker, Linux with systemd, building from 
 
 ## About Rohy
 
-Rohy is an AI-enabled virtual patient simulation platform. It combines conversational virtual patients, physiologically dynamic monitoring, structured examination, laboratory and imaging workflows, therapeutic interventions, multi-agent clinical interactions, post-case debriefing, and learning analytics within a single environment. The emphasis throughout is on preserving the sequence and context of learner actions.
+Rohy combines a conversational virtual patient, a physiological monitor, structured examination, laboratory and imaging investigations, treatment, further simulated clinical roles, reflection after the case and learning analytics in one environment. The sequence and context of the learner's actions are preserved throughout.
 
-A case unfolds as a continuous encounter: the learner takes a history, examines the patient, orders and interprets investigations, administers treatment, monitors the response, and communicates with other clinical roles. Session records connect these actions to their timing, room, case and learner context, supporting review of how the encounter developed.
+A case proceeds as a continuous encounter: a history is taken, the patient is examined, investigations are ordered and interpreted, treatment is given, the response is monitored, and other clinical roles are consulted. Each action is recorded with its time, room, case and learner, so that the course of the encounter can be reviewed.
 
 [CI status](https://github.com/mohsaqr/rohySimulator/actions/workflows/ci.yml)
 
-## What Rohy brings together
+## Scope of the simulator
 
-| Area | What it supports |
+| Area | Provision |
 |---|---|
-| Virtual patients | Text and voice conversations, animated avatars, and case-specific patient personas. |
-| Monitoring and scenarios | Evolving vital signs, ECG rhythms, alarms, scenario events, and physiological responses to interventions. |
-| Structured examination | Anatomical region and technique selection, examination findings, and an examination log. |
-| Investigations | Laboratory and imaging catalogues, ordering, turnaround times, worklists, and result interpretation. |
-| Therapeutic interventions | Medications, fluids, oxygen and nursing actions, with configured effects over time. |
-| Clinical interactions | Patient, nurse, consultant and relative roles with distinct personas, plus a separate debrief discussant. |
-| Cardiology and ECG | Live cardiac rhythm monitoring and a dedicated twelve-lead ECG workstation with calibrated traces, filters, calipers, interval measurements and structured interpretation. |
-| PACS imaging | A DICOM reading workstation with study and series navigation, slice scrolling, cine playback, windowing, measurements and reporting. |
-| Pathology | Whole-slide microscopy and gross specimen photography, with magnification, calibrated measurements, annotations, bookmarked fields and reports. |
-| Bedside interaction | A three-dimensional patient room alongside the conversation and clinical workspaces. |
-| Multimodal and emotion sensing | Optional browser-side facial-expression estimates, valence/arousal and gaze signals, aligned with clinical activity for analysis. |
-| Debrief | Encounter records and a dedicated discussant for reflection after the case. |
-| Learning analytics | Action sequences, transition networks, recurring patterns, clustering, and comparisons across sessions and learners. |
+| Virtual patients | Conversation by text or speech, animated avatars, and patients defined per case. |
+| Monitoring and scenarios | Vital signs that change over time, cardiac rhythms, alarms, scenario events and physiological responses to treatment. |
+| Structured examination | Selection of a body region and a technique, examination findings and an examination log. |
+| Investigations | Laboratory and imaging catalogues, ordering, turnaround times, worklists and reports. |
+| Treatment | Medications, fluids, oxygen and nursing interventions, with effects that develop and decay over time. |
+| Clinical roles | Patient, nurse, consultant and relative, each defined separately, and a discussant for the reflection after the case. |
+| Electrocardiography | Continuous rhythm monitoring and a twelve-lead ECG workstation with calibrated traces, filters, calipers, interval measurement and structured interpretation. |
+| Radiology (PACS) | A DICOM reading workstation with navigation of studies and series, slice scrolling, cine playback, windowing, measurement and reporting. |
+| Pathology | Whole-slide microscopy and photographs of gross specimens, with magnification, calibrated measurement, annotation, bookmarked fields and reports. |
+| Bedside | A three-dimensional patient room beside the conversation and the clinical rooms. |
+| Sensing | Optional estimates of facial expression, valence, arousal and gaze, computed in the browser with consent and aligned with clinical activity for analysis. |
+| Reflection | The record of the encounter and a discussant for reflection after the case. |
+| Learning analytics | Sequences of actions, transition networks, recurring patterns, clustering and comparison across sessions and learners. |
 
-Educators can author cases and scenarios, organize courses, cohorts and lessons, and review learner activity. Administrators manage users, roles, tenant settings and provider configuration.
+Educators author cases and scenarios, organise courses, classes and lessons, and review the activity of learners. Administrators manage users, roles, institutional settings and the configuration of providers.
 
-Conversation can use hosted or local LLM endpoints. Speech supports Kokoro, Piper, Google and OpenAI providers. The interface supports English, Italian, Finnish, Swedish, German, Spanish, French and Kazakh; case language is configured independently of interface language.
+Conversation uses hosted or local language models. Speech is synthesised by Kokoro, Piper, Google or OpenAI. The interface is provided in English, Italian, Finnish, Swedish, German, Spanish, French and Kazakh; the language of each case is set independently of the interface language.
 
-## Cardiology, imaging and pathology
+## Electrocardiography, radiology and pathology
 
-**Cardiology and ECG.** Cardiac scenarios combine evolving vital signs, live rhythm waveforms, alarms and treatment responses with a dedicated **twelve-lead ECG interpretation workstation**. Learners can examine calibrated recordings, adjust paper speed and gain, select filters, focus individual leads, and use calipers to measure intervals, amplitudes and rate. The workstation supports systematic interpretation, lead-linked notes and corrected QT calculations. Educators can supply generated signals, uploaded recordings or scanned ECG sheets; the tools available follow the recording format. Measurements and interpretations remain part of the encounter record. See the [ECG guide](docs/trainee/ecg.md).
+**Electrocardiography.** Cardiac scenarios combine changing vital signs, continuous rhythm waveforms, alarms and responses to treatment with a **twelve-lead ECG interpretation workstation**. Calibrated recordings are examined with adjustable paper speed and gain, selectable filters and individual leads, and intervals, amplitudes and rate are measured with calipers. Systematic interpretation, notes linked to leads and the corrected QT interval are supported. Educators supply generated signals, uploaded recordings or scanned ECG sheets, and the available tools follow the format of the recording. Measurements and interpretations form part of the record of the encounter. See the [ECG guide](docs/trainee/ecg.md).
 
-**PACS and radiology.** Investigation ordering and report review connect to a **picture archiving and communication system (PACS) reading workstation**. Learners explore DICOM studies and series, scroll through image stacks, use cine playback, adjust window width and level, and take distance and region measurements. Findings and impression fields support reporting, while recorded viewing activity preserves which series and images the learner explored. This makes image interpretation part of the clinical workflow, alongside the order, its turnaround and the subsequent decision. See the [PACS guide](docs/trainee/imaging-reading-room.md).
+**Radiology.** The ordering of investigations and the review of reports are connected to a **picture archiving and communication system (PACS) reading workstation**. DICOM studies and series are explored by scrolling through image stacks and by cine playback, window width and level are adjusted, and distances and regions are measured. Findings and an impression are reported, and the series and images viewed are recorded. Image interpretation is thereby placed within the clinical sequence of order, turnaround and subsequent decision. See the [PACS guide](docs/trainee/imaging-reading-room.md).
 
-**Pathology.** A dedicated **digital pathology workstation** brings whole-slide microscopy and gross specimen photography into the case. Learners navigate tissue at different magnifications, use calibrated scales and measurements, annotate findings, bookmark fields and prepare a report. Educators select the slides and specimen material that support the clinical problem. See the [pathology guide](docs/trainee/pathology.md).
+**Pathology.** A **digital pathology workstation** presents whole-slide microscopy and photographs of gross specimens within the case. Tissue is examined at different magnifications, measured on calibrated scales and annotated, fields are bookmarked and a report is prepared. The slides and specimens are selected by the educator to suit the clinical problem. See the [pathology guide](docs/trainee/pathology.md).
 
-These workspaces share the case, learner and session context. Their availability follows the authored material and deployment configuration, and their activity contributes to debrief and learning analytics.
+These rooms share the context of the case, the learner and the session. They are available when the case and the installation provide the material, and their activity contributes to the reflection after the case and to learning analytics.
 
-## Multimodal interaction, emotion sensing and analytics
+## Sensing and learning analytics
 
-Rohy's multimodal environment combines **text, speech, animated patient avatars, clinical waveforms, images and interaction traces**. AI patients and other clinical roles participate in the same encounter, while the learner's actions are recorded with their timing and context.
+**Sensing is optional and requires consent.** Camera images are processed in the learner's browser to estimate facial expression, valence, arousal and the area of the screen being looked at. Capture is enabled by the installation and the course, begins only after the learner has given consent and started it, and can be stopped and deleted by the learner. Only aggregate measurements over short windows are sent to the server; camera images are neither stored nor transmitted. Each estimate is accompanied by indicators of confidence and capture quality.
 
-**Oyon adds optional emotion and gaze sensing.** Camera frames are processed in the learner's browser to estimate facial expressions, expression probabilities, valence, arousal and gaze areas of interest. Capture follows deployment settings and explicit learner consent; the sensing pipeline sends aggregate windows rather than camera frames to Rohy. Confidence and capture-quality indicators accompany the estimates.
+**Learning analytics** relate these measures to movement between rooms, conversation, the review of investigations, treatment, alarms and changes in the scenario. Maps of gaze and affect, timelines of valence and arousal, sequences of actions, recurring patterns, transition networks and clusters of learners give complementary views of an encounter. Questions such as how gaze changes around a deterioration, or whether the review of investigations precedes treatment, can thereby be examined. The estimates are contextual evidence for interpretation and do not establish the inner emotional state of the learner.
 
-**Multimodal learning analytics** connect these signals with room navigation, conversations, investigation review, treatment, alarms and scenario changes. Emotion and gaze heatmaps, valence/arousal timelines, action sequences, recurring patterns, transition networks and learner clusters offer complementary views of an encounter. Educators and researchers can examine, for example, how gaze and expression estimates change around deterioration or how investigation review precedes treatment. The estimates provide contextual evidence for interpretation; they do not establish a learner's inner emotional state.
-
-When enabled, face-position and gaze signals also support avatar eye contact and attention shifts, including glances toward the monitor during alarms. See [learning analytics](docs/product/analytics.md), [Oyon analytics](docs/educator/oyon-analytics.md), the [Oyon project](OyonR/README.md), and [Oyon governance](docs/security/oyon-ai-act.md).
+When sensing is enabled, the position of the learner's face also directs the eye contact of the avatar. See [learning analytics](docs/product/analytics.md), [Oyon analytics](docs/educator/oyon-analytics.md), the [Oyon project](OyonR/README.md) and [Oyon governance](docs/security/oyon-ai-act.md).
 
 ## A look inside
 
 ![Patient interview and live monitor](docs/images/screens/patient-room.jpg)
 
-The patient room brings the conversation, live monitor, treatment controls and session navigation together.
+The patient room: the conversation, the monitor, the treatment controls and the navigation between rooms.
 
 ![Laboratory ordering and reports](docs/images/screens/laboratory.jpg)
 
-Investigation workspaces connect ordering and turnaround with reports and the learner's worklist.
+The laboratory: ordering, turnaround, reports and the learner's worklist.
 
 ![Twelve-lead ECG interpretation workstation](docs/images/screens/ecg-workstation.jpg)
 
-The ECG workstation supports calibrated tracing review, measurements and systematic interpretation.
+The ECG workstation: calibrated traces, measurement and systematic interpretation.
 
 ![PACS imaging workstation](docs/images/screens/radiology-pacs.jpg)
 
-The PACS workspace brings image review and measurement into the patient encounter.
+The PACS workstation: image review and measurement within the encounter.
 
 ![Digital pathology slide viewer](docs/images/screens/pathology-slide.jpg)
 
-The pathology workspace supports tissue exploration, annotation and reporting.
+The pathology workstation: examination of tissue, annotation and reporting.
 
 ![Emotion and affect analytics](docs/images/screens/affect-analytics.jpg)
 
-Oyon expression and affect summaries can be reviewed alongside the clinical timeline.
+Summaries of expression and affect, reviewed alongside the clinical timeline.
 
 ![Gaze analytics](docs/images/screens/gaze-analytics.jpg)
 
-Gaze views connect estimated attention areas to the rooms and screens used during the case.
+Gaze, related to the rooms and screens used during the case.
 
 ![Transition networks and learner clusters](docs/images/screens/tna-clusters.jpg)
 
-Learning analytics retain the structure of action sequences for reviewing workflows across encounters.
+Transition networks and clusters of learners, derived from the sequences of actions across encounters.
 
 More views: [screenshot gallery](website/screenshots.html) and [room guide](docs/trainee/rooms.md).
 
@@ -231,8 +229,8 @@ The [documentation home](docs/index.md) organizes the full guides by role. The a
 
 ## Author and licence
 
-Created by [Mohammed Saqr](https://www.saqr.me).
+Rohy is primarily conceptualised and developed by [Mohammed Saqr](https://www.saqr.me), and co-developed by Sonsoles López-Pernas, at the University of Eastern Finland.
 
-Rohy is distributed under the [Carm Research License v1.5](LICENSE) together with the [Rohy Additional Permission](LICENSE-ROHY). For non-commercial use, hosting Rohy and adding cases, content or modules is free and needs no notice. Changing the core code is also free, but email [saqr@saqr.me](mailto:saqr@saqr.me) before others use the modified version. Commercial use, use inside another product, rebranding and distributing modified copies need written permission. Third-party components are listed in [NOTICE.md](NOTICE.md), with their licence texts under [`licenses/`](licenses/) and [`OyonR/licenses/`](OyonR/licenses/).
+Rohy is distributed under the [Carm Research License v1.5](LICENSE) together with the [Rohy Additional Permission](LICENSE-ROHY). For non-commercial use, hosting and the addition of cases, content and modules are free and require no notice. Modification of the core code is also free, provided that notice is sent by email to [saqr@saqr.me](mailto:saqr@saqr.me) before the modified version is used by others. Commercial use, use within another product, rebranding and distribution of modified copies require written permission. Third-party components are listed in [NOTICE.md](NOTICE.md), with their licence texts under [`licenses/`](licenses/) and [`OyonR/licenses/`](OyonR/licenses/).
 
 For licensing and institutional enquiries: [saqr@saqr.me](mailto:saqr@saqr.me).

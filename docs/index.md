@@ -31,13 +31,13 @@ features:
     details: Courses, case authoring, scenario design, reporting and transition-network analytics.
     link: /educator/
   - title: Administrator
-    details: "Configure the platform safely: users & roles, settings, catalogue editors, multi-tenant operations."
+    details: "Users and roles, settings, catalogue editors and the operation of several institutions on one server."
     link: /admin/
   - title: Operator / DevOps
-    details: Install, deploy, update and recover Rohy in production. Backups, migrations, retention, observability.
+    details: Installation, deployment, updating and recovery, with backups, migrations, retention and monitoring.
     link: /operator/
   - title: Integrator / Developer
-    details: Call the API, embed the avatar kit, add providers, and extend the platform.
+    details: The API, the embedding of the avatar kit, the addition of providers and the development of modules.
     link: /integrator/
   - title: Security & Compliance
     details: RBAC, audit chain, redaction & PII, retention, Oyon on-device emotion capture and EU AI Act posture.
@@ -60,7 +60,7 @@ reference generated from the code.
 
 ## New here?
 
-- **Trainees:** [Getting started](/trainee/getting-started): your first case in 10 minutes.
+- **Trainees:** [Getting started](/trainee/getting-started): the first case, in about ten minutes.
 - **Educators:** [Classes & join codes](/educator/cohorts): set up a cohort and invite students.
 - **Operators:** [Install](/operator/install) → [Deploy](/operator/deploy) → [Update](/operator/updating).
 - **Administrators:** [First-week checklist](/admin/first-week) for a fresh install.

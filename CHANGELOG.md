@@ -11,6 +11,15 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.23] — 2026-12-19
+
+### Changed
+- **README and the documentation home in the scientific register.** The README's opening, "About Rohy", the
+  scope table, the electrocardiography, radiology and pathology section, the sensing and analytics section, the
+  picture captions and "Author and licence" are rewritten as impersonal descriptive prose; installation steps keep
+  their instructions. The credit names Sonsoles López-Pernas as co-developer. Four card descriptions on the
+  documentation home lose "you" and "the platform".
+
 ## [3.1.22] — 2026-12-19
 
 ### Fixed
