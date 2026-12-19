@@ -11,6 +11,7 @@
 //    /rohy/docs/ behind the deploy hub or at / in local preview.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 
@@ -23,6 +24,12 @@ const base = process.env.DOCS_BASE || '/rohy/docs/';
 // in the bar, and the operator manuals that the app build leaves out. Without
 // the variable nothing below changes the documentation the app serves.
 const SITE = process.env.ROHY_SITE_BUILD === '1';
+// A website stylesheet's address carries a hash of its content, so browsers
+// holding an earlier copy fetch the new one when it changes.
+const websiteAsset = (file) => {
+  const bytes = fs.readFileSync(fileURLToPath(new URL(`../../website/${file}`, import.meta.url)));
+  return `/rohy/${file}?v=${createHash('sha256').update(bytes).digest('hex').slice(0, 10)}`;
+};
 const OPERATOR_MANUALS = ['INSTALL.md', 'DEPLOY.md', 'UPDATING.md', 'UPDATE-STRATEGY.md', 'ADMIN_FIRST_RUN.md'];
 const KNOWN_TAGS = new Set(('a abbr b br code del details div em h1 h2 h3 h4 h5 h6 hr i img kbd li ol p pre s '
   + 'small span strong sub summary sup table tbody td th thead tr u ul video source picture figure figcaption '
@@ -167,8 +174,8 @@ const config = defineConfig({
     ...(SITE ? [
       ['script', {}, "document.documentElement.classList.add('rohy-site')"],
       ['link', { rel: 'stylesheet', href: '/assets/tokens.css' }],
-      ['link', { rel: 'stylesheet', href: '/rohy/theme/saqrme-chrome.css' }],
-      ['link', { rel: 'stylesheet', href: '/rohy/site.css' }],
+      ['link', { rel: 'stylesheet', href: websiteAsset('theme/saqrme-chrome.css') }],
+      ['link', { rel: 'stylesheet', href: websiteAsset('site.css') }],
     ] : [['meta', { name: 'color-scheme', content: 'light dark' }]]),
     ['meta', { name: 'keywords', content: 'virtual patient, clinical simulation, medical education, AI patient, simulated patient, clinical reasoning, debrief, learning analytics, OSCE practice, nursing education' }],
     ['meta', { property: 'og:site_name', content: 'Rohy' }],

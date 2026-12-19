@@ -48,7 +48,8 @@ for (const page of pages) {
         const url = decode(raw);
         if (/^([a-z][a-z0-9+.-]*:|\/\/|#$)/i.test(url)) continue;
         if (url.startsWith('/') && !url.startsWith('/rohy/')) continue;
-        const [path, fragment] = url.split('#');
+        const [address, fragment] = url.split('#');
+        const path = address.split('?')[0];
         let target = page;
         if (path) {
             target = path.startsWith('/rohy/')

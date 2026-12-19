@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.26] — 2026-12-19
+
+### Fixed
+- **Pages lost their layout in a browser that had visited the site before.** The new page markup was styled with
+  a cached copy of the old `site.css`. The website's stylesheets and script are now addressed with a hash of their
+  content (`site.css?v=…`), in the website's own pages (`versioned()` in `website/site-shell.mjs`) and in the
+  VitePress documentation's head, so a changed file is fetched anew. `check-links.mjs` ignores the query.
+
 ## [3.1.25] — 2026-12-19
 
 ### Fixed

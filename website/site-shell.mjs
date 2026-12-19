@@ -7,6 +7,7 @@
 // from docs/ in its website mode (ROHY_SITE_BUILD=1, docs/.vitepress/), with the
 // same saqr.me header, footer, type and colours.
 
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,12 @@ import { projectFooter, projectNav } from './navigation.mjs';
 export { LICENSE_NAME } from './navigation.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+
+// The site's own stylesheets and script are addressed with a hash of their
+// content, so a browser holding an earlier copy fetches the new one as soon as
+// it changes, instead of applying old rules to new markup.
+export const versioned = (file) => `${file}?v=${createHash('sha256')
+    .update(readFileSync(join(HERE, file))).digest('hex').slice(0, 10)}`;
 
 // ── Site identity, shared by every page and by build-sitemap.mjs ─────
 
@@ -146,8 +153,8 @@ export function shell({
     <title>${escapeHtml(title)}</title>
 ${seoHead({ path, title, description, ogImage, ogImageAlt, ogType, ld: graph })}
     <link rel="stylesheet" href="/assets/tokens.css">
-    <link rel="stylesheet" href="theme/saqrme-chrome.css">
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="${versioned('theme/saqrme-chrome.css')}">
+    <link rel="stylesheet" href="${versioned('site.css')}">
 </head>
 <body class="rohy-article">
 <a class="skip" href="#top">Skip to content</a>
@@ -170,7 +177,7 @@ ${SAQRME_FOOTER}
 </dialog>
 ${SAQRME_SEARCH}
 <script src="/assets/site.js" defer></script>
-<script src="site.js" defer></script>
+<script src="${versioned('site.js')}" defer></script>
 </body>
 </html>
 `;
