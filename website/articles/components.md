@@ -4,7 +4,7 @@ key: components
 title: "Rohy Components: Speech, Embodied Avatars, Gaze and Affect Sensing, and Learning Analytics"
 description: "The components on which the Rohy virtual patient simulator is built: spoken interaction, embodied avatars, consent-based gaze and affect sensing in the browser, and learning analytics of clinical reasoning."
 eyebrow: "Components"
-headline: "The components on which <span class="accent">the modules are built.</span>"
+headline: "Components of Rohy"
 lead: "Spoken interaction, embodied avatars, consent-based gaze and affect sensing, and learning analytics."
 ---
 

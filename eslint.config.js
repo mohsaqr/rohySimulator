@@ -20,6 +20,9 @@ export default defineConfig([
     'tmp/**',
     'audit/**',
     'frontend/**',
+    // The website's documentation is built by VitePress (website mode); its
+    // output carries minified JavaScript bundles.
+    'website/docs/**',
     'OyonR/**',
     // Byte-identical vendored copy of ~/Documents/Github/Pathoyon/rohy-pathology/src
     // (INTEGRATION.md "Copy the package"). Same posture as OyonR: lint is

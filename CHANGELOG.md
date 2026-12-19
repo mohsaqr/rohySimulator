@@ -11,6 +11,26 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.24] — 2026-12-19
+
+### Changed
+- **The website's documentation is built by VitePress.** `npm run website:build` runs `vitepress build docs`
+  with `ROHY_SITE_BUILD=1`, which builds the same documentation into `website/docs/` with saqr.me's header,
+  footer, type and colours (`docs/.vitepress/theme/`): a navigation column, an outline of the page, previous and
+  next links, local search and a phone layout. The bar carries the website's pages and a Documentation menu.
+  Website mode also publishes the operator manuals (INSTALL, DEPLOY, UPDATING and others) with the operator
+  guides' navigation, shows their shell placeholders as text, sends links to files outside the documentation to
+  GitHub, gives headings their GitHub ids as well, and gives every page its own description and title. The
+  documentation the app serves is built as before; without the variable the config and theme change nothing.
+- `website/build-docs.mjs` becomes `website/site-shell.mjs`, the page shell shared by the overview, articles,
+  screenshots and help pages; its hand-written documentation renderer is removed. `website/check-links.mjs`
+  checks every address in the built site, documentation included. `website/docs/` is build output and is no
+  longer tracked.
+- **Plain titles and text in the register.** Page headlines become plain titles (Features of Rohy, Modules of
+  Rohy, …). What's new is rewritten as a short account of Rohy 3.1 by the users concerned and an outline of the
+  versions; the About page's design section is rewritten. Links go to the documentation's licence page and to
+  the changelog on GitHub.
+
 ## [3.1.23] — 2026-12-19
 
 ### Changed

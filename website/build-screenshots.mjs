@@ -13,7 +13,7 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { escapeHtml, shell, subnavHtml } from './build-docs.mjs';
+import { escapeHtml, shell, subnavHtml } from './site-shell.mjs';
 import { LANGUAGES } from '../server/shared/languages.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -239,7 +239,7 @@ const html = shell({
     ogImage: `assets/screenshots/${(manifest.shots.find((s) => s.name === 'patient-room') ?? {}).file ?? 'patient-room.png'}`,
     current: 'screenshots',
     eyebrow: 'Screenshots',
-    headline: 'Rohy, <span class="accent">screen by screen.</span>',
+    headline: 'Screenshots of Rohy',
     lead: `These ${count} screenshots follow one simulated encounter with a chest pain case, from signing in `
         + `to the reflection after the case, and then the tools used by educators and researchers. They were `
         + `taken on ${taken} from Rohy ${SHOT_RELEASE}; the interface of the current release differs in detail. `

@@ -4,7 +4,7 @@ key: features
 title: "Rohy Features: Simulation-Based Learning of Clinical Reasoning"
 description: "How Rohy supports the learning of clinical reasoning: history taking, communication, prioritisation under deterioration, interpretation of diagnostic evidence, reflection, learning design and research on clinical learning."
 eyebrow: "Features"
-headline: "Simulation-based learning of <span class="accent">clinical reasoning.</span>"
+headline: "Features of Rohy"
 lead: "How the simulator supports history taking, communication, prioritisation, interpretation, reflection, learning design and research."
 ---
 
@@ -60,4 +60,4 @@ Optional camera-based measures of attention and affect can be added for research
 
 ## Availability and licence
 
-Rohy is provided free of charge for research, teaching, personal learning and non-profit use under the [Carm Research License](docs/license.html) and the [Rohy Additional Permission](docs/license.html). Installation is described in the [installation guide](docs/INSTALL.html). All use of Rohy, especially the collection and analysis of camera, gaze, affect and physiological data, requires the consent of the persons concerned, the required permissions, respect for ethics and privacy, and compliance with applicable law.
+Rohy is provided free of charge for research, teaching, personal learning and non-profit use under the [Carm Research License](docs/licence.html) and the [Rohy Additional Permission](docs/licence.html). Installation is described in the [installation guide](docs/INSTALL.html). All use of Rohy, especially the collection and analysis of camera, gaze, affect and physiological data, requires the consent of the persons concerned, the required permissions, respect for ethics and privacy, and compliance with applicable law.

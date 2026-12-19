@@ -6,15 +6,15 @@
 // help.html. Edit README.md and re-run; help.html itself is generated and is
 // overwritten on every run.
 //
-// The page shell, the Markdown pipeline and the slug function come from
-// build-docs.mjs, so the header nav, the footer and every heading id on this
-// page match the rendered documentation. Run build-docs.mjs first: a README
-// link into docs/ becomes a link to the rendered page when that page exists.
+// The page shell and the Markdown pipeline come from site-shell.mjs, so the
+// header and the footer match the other pages. Run after the documentation
+// build (VitePress, website mode): a README link into docs/ becomes a link to
+// the rendered page when that page exists.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderBody, shell, subnavHtml } from './build-docs.mjs';
+import { renderBody, shell, subnavHtml } from './site-shell.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..');
@@ -65,9 +65,9 @@ const html = shell({
     description,
     current: 'help',
     eyebrow: 'Help',
-    headline: 'The Rohy <span class="accent">reference.</span>',
+    headline: 'Rohy reference',
     lead: 'This page is generated from the repository README. It records what the '
-        + 'platform is made of and how it is installed, configured, tested and '
+        + 'simulator comprises and how it is installed, configured, tested and '
         + 'licensed, with every figure taken from the source it describes.',
     subnav: subnavHtml(sections),
     body,

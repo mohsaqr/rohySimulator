@@ -2,7 +2,7 @@
 //
 //   node website/build-home.mjs            (run from anywhere)
 //
-// The page goes through the same shell as every other page (build-docs.mjs), so it has
+// The page goes through the same shell as every other page (site-shell.mjs), so it has
 // the same layout, header and footer; only its structured data is its own. The FAQ is
 // written once here and rendered both as the visible questions and as the
 // FAQPage structured data, so the two cannot disagree.
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import {
     BASE_URL, DEFAULT_OG_IMAGE, LICENSE_NAME, SITE_NAME, absoluteUrl, canonicalUrl, escapeHtml,
     renderBody, shell, subnavHtml, webPageLd,
-} from './build-docs.mjs';
+} from './site-shell.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const TITLE = 'Rohy: virtual patient simulator for clinical reasoning education and research';
@@ -86,7 +86,7 @@ const ld = [
         softwareVersion: '3.1', url: BASE_URL,
         downloadUrl: 'https://github.com/mohsaqr/rohySimulator/releases',
         installUrl: canonicalUrl('docs/INSTALL.html'),
-        license: canonicalUrl('docs/license.html'),
+        license: canonicalUrl('docs/licence.html'),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         screenshot: ['assets/patient-room.jpg', 'assets/screenshots/sim-scenarios.webp',
             'assets/screenshots/analytics-clusters.webp', 'assets/screenshots/ecg-room.webp',

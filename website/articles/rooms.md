@@ -4,7 +4,7 @@ key: rooms
 title: "Clinical simulation rooms: patient, exam, labs, ECG, PACS · Rohy"
 description: "The rooms of the Rohy virtual patient simulator: Patient, 3D Bedside, Examination, Laboratory, Radiology, 12-lead ECG, Pathology, PACS and the Consultant debrief."
 eyebrow: "The clinical workspace"
-headline: "Each part of clinical work is represented by its own room."
+headline: "Rooms of Rohy"
 lead: "The simulated encounter is organised into rooms for the patient, the examination, the laboratory, radiology and the consultant, with additional rooms for the bedside, electrocardiography, pathology and PACS when a case requires them. The rooms of each case are chosen by its author. The case continues while the learner moves between rooms: results become available during the history, treatments take effect in the background and the patient's condition evolves. Clinical work requires attention to be distributed across several sources of information, and the room in which each action is taken is recorded, so that this distribution can be examined after the case."
 image: assets/screenshots/patient-room.webp
 ---

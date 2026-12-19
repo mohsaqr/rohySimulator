@@ -53,15 +53,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://saqr.me/rohy/docs/changelog.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://saqr.me/rohy/docs/contributing/imaging-content.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://saqr.me/rohy/docs/contributing/</loc>
     <priority>0.5</priority>
   </url>
   <url>
@@ -174,10 +166,6 @@
   </url>
   <url>
     <loc>https://saqr.me/rohy/docs/licence.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://saqr.me/rohy/docs/license.html</loc>
     <priority>0.5</priority>
   </url>
   <url>

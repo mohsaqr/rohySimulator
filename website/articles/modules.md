@@ -4,7 +4,7 @@ key: modules
 title: "Rohy Modules: Scenarios, Patient Monitor, Laboratory, Imaging, ECG, Case Authoring and Courses"
 description: "The modules of the Rohy virtual patient simulator: scenario timelines and clinical deterioration, the live patient monitor and treatment, laboratory, radiology and PACS, twelve-lead ECG, pathology, the case editor, courses and user management."
 eyebrow: "Modules"
-headline: "The modules of <span class="accent">the simulator.</span>"
+headline: "Modules of Rohy"
 lead: "Scenarios and clinical deterioration, the patient monitor and treatment, laboratory, radiology and PACS, electrocardiography, pathology, the case editor, courses and user management."
 ---
 

@@ -684,70 +684,6 @@ body.no-scroll { overflow: hidden; }
     .md-body h2 { margin-top: 52px; }
 }
 
-/* ── Rendered documentation (website/docs/**, generated) ───── */
-.docs-layout {
-    display: grid;
-    grid-template-columns: 264px minmax(0, 1fr);
-    gap: 48px;
-    align-items: start;
-}
-.docs-sidebar {
-    position: sticky;
-    top: 84px;
-    max-height: calc(100vh - 108px);
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding-right: 8px;
-    border-right: 1px solid var(--border);
-}
-.docs-group { border-bottom: 1px solid var(--border); }
-.docs-group:last-child { border-bottom: 0; }
-.docs-group > summary {
-    cursor: pointer;
-    list-style: none;
-    padding: 12px 6px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-}
-.docs-group > summary::-webkit-details-marker { display: none; }
-.docs-group > summary::before {
-    content: '+';
-    display: inline-block;
-    width: 14px;
-    color: var(--text-dimmer);
-    font-weight: 700;
-}
-.docs-group[open] > summary::before { content: '−'; }
-.docs-group[open] > summary { color: var(--text); }
-.docs-sidebar a {
-    display: block;
-    padding: 6px 6px 6px 20px;
-    font-size: 14px;
-    line-height: 1.45;
-    color: var(--text-dim);
-    border-left: 2px solid transparent;
-    overflow-wrap: anywhere;
-}
-.docs-sidebar a:hover { color: var(--text); }
-.docs-sidebar a[aria-current="page"] {
-    color: var(--cyan);
-    border-left-color: var(--cyan);
-    background: rgba(0, 114, 178, 0.06);
-}
-@media (max-width: 980px) {
-    .docs-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .docs-sidebar {
-        position: static;
-        max-height: none;
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 12px;
-    }
-}
-
 /* The header carries eight items. Below the tablet breakpoint the row
    scrolls sideways inside the header, so the page itself stays put. */
 @media (max-width: 860px) {
@@ -798,30 +734,6 @@ body.no-scroll { overflow: hidden; }
     color: var(--text);
     margin-bottom: 8px;
 }
-
-/* ── Documentation home, the sidebar tree as cards ─────────── */
-.docs-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
-    margin-top: 40px;
-}
-.docs-card {
-    padding: 20px 22px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--bg-elev);
-    min-width: 0;
-}
-.docs-card h3 { margin-bottom: 12px; color: var(--text); }
-.docs-card-links { display: flex; flex-direction: column; gap: 6px; }
-.docs-card-links a {
-    font-size: 15px;
-    color: var(--text-dim);
-    text-decoration: none;
-    overflow-wrap: anywhere;
-}
-.docs-card-links a:hover { color: var(--cyan); }
 
 /* ── Showcase gallery (showcase.html) ─────────────────────────── */
 .gallery-section { margin: 0 0 56px; }
@@ -952,14 +864,3 @@ a:hover .mini::after, a:focus-visible .mini::after { opacity: 0; }
 .md-body figure.shot.portrait { float: right; width: 240px; margin: 4px 0 20px 28px; }
 @media (max-width: 640px) { .md-body figure.shot.portrait { float: none; width: 200px; margin: 0 0 20px; } }
 .md-body .faq-item { margin-bottom: 10px; }
-.docs-toc {
-    max-width: 860px; margin: 0 0 32px;
-    border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev);
-}
-.docs-toc > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--text); }
-.docs-toc[open] > summary { border-bottom: 1px solid var(--border); }
-.docs-toc .docs-sidebar {
-    position: static; max-height: none; overflow: visible; border-right: 0;
-    padding: 4px 16px 12px; columns: 2 280px; column-gap: 32px;
-}
-.docs-toc .docs-group { break-inside: avoid; }

@@ -7,13 +7,13 @@
 // file, title, description, navigation key, eyebrow, headline and lead. The
 // body is Markdown with raw <figure> blocks for screenshots; pictures are
 // referenced relative to website/ and must exist. The page shell and the
-// Markdown pipeline come from build-docs.mjs, so the header, the footer and
+// Markdown pipeline come from site-shell.mjs, so the header, the footer and
 // the search metadata match every other page.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderBody, shell, splitFrontmatter, subnavHtml } from './build-docs.mjs';
+import { renderBody, shell, splitFrontmatter, subnavHtml } from './site-shell.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SRC = join(HERE, 'articles');

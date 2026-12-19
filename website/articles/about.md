@@ -3,8 +3,8 @@ out: about.html
 key: about
 title: "Mohammed Saqr, author of the Rohy virtual patient simulator"
 description: "Mohammed Saqr, Professor of Computer Science at the University of Eastern Finland and a trained neurologist, designed and built Rohy. Background, research and contact."
-eyebrow: "About the author"
-headline: "Designed by a physician and computer scientist."
+eyebrow: "About"
+headline: "About the author"
 lead: "Rohy is primarily conceptualized and developed by Mohammed Saqr, Professor of Computer Science at the University of Eastern Finland and a trained neurologist, and co-developed by Sonsoles López-Pernas, Academy Fellow at the University of Eastern Finland. The simulator joins two perspectives: the clinical encounters that a learner should experience, and the evidence of reasoning that research on clinical learning requires."
 image: assets/author.jpg
 ---
@@ -17,21 +17,21 @@ image: assets/author.jpg
 
 <strong>Mohammed Saqr</strong> is a Professor of Computer Science at the University of Eastern Finland, where he leads research in learning analytics. He studied, trained and practised medicine at the Faculty of Medicine, University of Alexandria, and specialised in Neurology at the university's teaching hospital. He taught clinical reasoning to medical students and residents, and has researched medicine, medical education, learning analytics and problem-based learning extensively.
 
-### Why Rohy looks the way it does
+### The design of the simulator
 
-The clinical surfaces reflect what a clinician wants a trainee to encounter: a symptom-led interview with a patient who volunteers only what a patient would know, alarm-bounded vitals that keep deteriorating until they are treated, a family member who carries the history when the patient is unable to, a consultant page that takes time to answer, and reading rooms for DICOM, pathology and ECG that keep measurement separate from display.
+The design of Rohy draws on clinical practice and on learning analytics. From clinical practice come the elements of an encounter that a trainee is expected to meet: a patient who discloses only what a patient would know, and only when asked; vital signs that continue to deteriorate until the cause is treated; a relative who provides the history when the patient cannot; a consultant whose answer takes time; and instruments for reading radiological images, pathology slides and electrocardiograms in which measurement is kept separate from adjustments of the display.
 
-The analytics surfaces are what a learning-analytics researcher expects to find: verb-coded events stamped with room and vitals, real-time clustering, sequence and process mining, transition networks, and affect and gaze recorded as aggregates with explicit uncertainty and privacy boundaries.
+From learning analytics comes the record of the session. Each action is recorded with its time, its room and the state of the patient, so that the course of clinical reasoning can be examined by sequence analysis, transition networks and clustering. Measures of gaze and affect are recorded only with consent, as aggregates, and with their uncertainty stated.
 
 ### Research context
 
-Rohy supports <strong>CRETIC: Optimizing Clinical Reasoning in Time-Critical Scenarios</strong>, a Research Council of Finland project led by <a href="https://uefconnect.uef.fi/en/sonsoles.lopez-pernas" target="_blank" rel="noopener">Sonsoles López-Pernas</a> at the School of Computing, University of Eastern Finland. The platform serves that research agenda and works in any simulation context.
+Rohy is developed within the CRETIC project (Optimizing Clinical Reasoning in Time-Critical Scenarios), funded by the Research Council of Finland and led by <a href="https://uefconnect.uef.fi/en/sonsoles.lopez-pernas" target="_blank" rel="noopener">Sonsoles López-Pernas</a> at the School of Computing, University of Eastern Finland. Its use is not restricted to the project, and it can be employed in any setting of clinical simulation.
 
 ### Licence and contact
 
-Rohy is distributed under the <a href="docs/license.html">Carm Research License v1.5 with the Rohy Additional Permission</a>. For non-commercial use, hosting Rohy for anyone, writing and sharing cases and other content, and building modules on the plugin interfaces are free and need no notice or approval. Modifying the core code is free as well: before the modified version reaches others, email <a href="mailto:saqr@saqr.me">saqr@saqr.me</a> the name of the person or institution and a summary of the changes.
+Rohy is distributed under the <a href="docs/licence.html">Carm Research License v1.5 with the Rohy Additional Permission</a>. For non-commercial use, hosting, the writing and sharing of cases and other content, and the development of modules on the plugin interfaces are free and require no notice. Modification of the core code is also free, provided that the name of the person or institution and a summary of the changes are sent to <a href="mailto:saqr@saqr.me">saqr@saqr.me</a> before the modified version is made available to others.
 
-Research and teaching by academic and non-profit institutions stay within the free grant whatever their funding source. Commercial use, use of Rohy or its code inside another product or service, distribution of modified copies and rebranding need prior written permission. Outputs generated from an institution's own data, such as case exports, analytics and reports, remain the institution's own. Licensing and institutional inquiries go to <a href="mailto:saqr@saqr.me">saqr@saqr.me</a>.
+Research and teaching by academic and non-profit institutions remain within the free grant whatever their source of funding. Commercial use, use of Rohy or its code within another product or service, distribution of modified copies and rebranding require prior written permission. Outputs generated from an institution's own data, such as case exports, analytics and reports, remain the property of the institution. Enquiries about licensing and institutional use are addressed to <a href="mailto:saqr@saqr.me">saqr@saqr.me</a>.
 
 ## Profiles and links
 

@@ -1,0 +1,60 @@
+/* saqr.me's look for the website build only: every rule is under html.rohy-site,
+   a class the website build sets in the page head (../config.mjs). */
+html.rohy-site {
+    --vp-font-family-base: var(--font-sans, "Geist Variable", system-ui, sans-serif);
+    --vp-c-bg: var(--bg, #f6f4ef);
+    --vp-c-bg-alt: var(--surface-2, #eeeae0);
+    --vp-c-bg-elv: var(--surface, #fff);
+    --vp-c-bg-soft: var(--surface-2, #eeeae0);
+    --vp-c-text-1: var(--fg, #14161a);
+    --vp-c-text-2: var(--muted, #5a6068);
+    --vp-c-text-3: #7a7f86;
+    --vp-c-divider: var(--line, #dcd7ca);
+    --vp-c-gutter: var(--line, #dcd7ca);
+    --vp-c-border: var(--line, #dcd7ca);
+    --vp-c-brand-1: var(--accent, #0072b2);
+    --vp-c-brand-2: #005a8c;
+    --vp-c-brand-3: var(--accent, #0072b2);
+    --vp-c-brand-soft: rgb(0 114 178 / .1);
+    --vp-nav-bg-color: var(--vp-c-bg);
+    --vp-sidebar-bg-color: var(--vp-c-bg);
+    --vp-code-block-bg: var(--surface, #fff);
+    --vp-layout-top-height: 72px;
+    --vp-layout-max-width: 1440px;
+}
+/* saqr.me's header sits above the documentation's own bar, fixed with it on wide screens. */
+html.rohy-site .saqr-top .site-header { margin: 0; }
+@media (min-width: 960px) {
+    html.rohy-site .saqr-top { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 72px; }
+    html.rohy-site .saqr-top .site-header { position: static; height: 72px; }
+}
+@media (max-width: 959px) {
+    html.rohy-site { --vp-layout-top-height: 0px; }
+}
+html.rohy-site .VPNavBar .title { font-weight: 600; }
+html.rohy-site .VPNavBar.has-sidebar .content-body,
+html.rohy-site .VPNavBar:not(.home) { background: var(--vp-c-bg); }
+html.rohy-site .vp-doc h1, html.rohy-site .vp-doc h2, html.rohy-site .vp-doc h3 { letter-spacing: -0.01em; }
+html.rohy-site .vp-doc h1 { font-weight: 600; }
+html.rohy-site .vp-doc h2 { font-weight: 600; border-top-color: var(--vp-c-divider); }
+html.rohy-site .vp-doc a { text-underline-offset: 2px; }
+html.rohy-site .saqr-bottom { position: relative; z-index: 1; }
+
+/* The website's pages in the documentation's bar, styled as VitePress's own menu. */
+html.rohy-site .rohy-site-links { display: flex; align-items: center; margin-right: 8px; }
+html.rohy-site .rohy-site-links a {
+    padding: 0 12px; line-height: var(--vp-nav-height); font-size: 14px; font-weight: 500;
+    color: var(--vp-c-text-1); text-decoration: none; white-space: nowrap;
+}
+html.rohy-site .rohy-site-links a:hover { color: var(--vp-c-brand-1); }
+@media (max-width: 1279px) { html.rohy-site .rohy-site-links { display: none; } }
+html.rohy-site .rohy-site-links-screen { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid var(--vp-c-divider); margin-bottom: 12px; }
+html.rohy-site .rohy-site-links-screen a { padding: 10px 0; font-weight: 500; color: var(--vp-c-text-1); text-decoration: none; }
+
+/* saqr.me's header aligned with the documentation's bar on wide screens. */
+@media (min-width: 960px) {
+    html.rohy-site .saqr-top .site-header { padding-left: 32px; padding-right: 32px; }
+}
+html.rohy-site .rohy-site-links { margin-left: 24px; }
+/* saqr.me's search button searches saqr.me; on documentation pages the bar's search is the one. */
+html.rohy-site .saqr-top .search-btn { display: none; }

@@ -15,11 +15,102 @@ import { defineConfig } from 'vitepress';
 
 const base = process.env.DOCS_BASE || '/rohy/docs/';
 
+// The website build (npm run website:build) sets ROHY_SITE_BUILD=1. The same
+// documentation is then built into website/docs/ for the Rohy website, which is
+// served inside saqr.me at /rohy/: plain .html addresses for a static host,
+// saqr.me's header, footer, type and colours (theme/), the website's own menu
+// in the bar, and the operator manuals that the app build leaves out. Without
+// the variable nothing below changes the documentation the app serves.
+const SITE = process.env.ROHY_SITE_BUILD === '1';
+const OPERATOR_MANUALS = ['INSTALL.md', 'DEPLOY.md', 'UPDATING.md', 'UPDATE-STRATEGY.md', 'ADMIN_FIRST_RUN.md'];
+const KNOWN_TAGS = new Set(('a abbr b br code del details div em h1 h2 h3 h4 h5 h6 hr i img kbd li ol p pre s '
+  + 'small span strong sub summary sup table tbody td th thead tr u ul video source picture figure figcaption '
+  + 'iframe audio blockquote section nav aside header footer main dl dt dd mark q cite time var samp').split(' '));
+// The operator manuals write shell placeholders such as <hostname> and {{ }} in
+// commands; the Vue compiler reads them as components. In the website build they
+// are shown as text.
+function escapePlaceholders(md) {
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  md.core.ruler.push('rohy_escape_placeholders', (state) => {
+    const fix = (tok) => {
+      if (tok.type !== 'html_inline' && tok.type !== 'html_block') return;
+      const m = tok.content.match(/^<\/?([A-Za-z][\w-]*)/);
+      if (m && KNOWN_TAGS.has(m[1].toLowerCase())) return;
+      if (/^<!--/.test(tok.content)) return;
+      tok.type = tok.type === 'html_block' ? 'html_block' : 'text';
+      tok.content = tok.type === 'text' ? tok.content : `<p>${esc(tok.content)}</p>`;
+    };
+    for (const tok of state.tokens) {
+      fix(tok);
+      for (const child of tok.children || []) fix(child);
+    }
+  });
+  // The documentation's home is an ordinary page in the website build: a title,
+  // the introduction, and the guides by role as a list (the app build shows the
+  // same entries as VitePress's banner and cards).
+  md.core.ruler.after('block', 'rohy_docs_home', (state) => {
+    if (state.env.relativePath !== 'index.md' || state.env.rohyInner) return;
+    const features = state.env.frontmatter?.features || [];
+    // Parsed with a marked copy of the page's env, so this rule does not run again on it.
+    const inner = { ...state.env, rohyInner: true };
+    const head = md.parse('# Rohy documentation\n', inner);
+    const roles = md.parse(['## Guides by role', '',
+      ...features.map((f) => `- **[${f.title}](${f.link})**: ${f.details}`), ''].join('\n'), inner);
+    // The page's own inline pass runs after this rule; emptied, the inserted
+    // inline tokens are filled once by it rather than twice.
+    for (const t of [...head, ...roles]) if (t.type === 'inline') t.children = [];
+    const firstH2 = state.tokens.findIndex((t) => t.type === 'heading_open' && t.tag === 'h2');
+    const at = firstH2 === -1 ? state.tokens.length : firstH2;
+    state.tokens.splice(at, 0, ...roles);
+    state.tokens.unshift(...head);
+  });
+  md.core.ruler.push('rohy_github_ids', (state) => {
+    const toks = state.tokens;
+    toks.forEach((tok, i) => {
+      if (tok.type !== 'heading_open') return;
+      const id = tok.attrGet('id');
+      const inline = toks[i + 1];
+      if (!id || !inline || inline.type !== 'inline') return;
+      const gh = githubSlug(inline.content.replace(/`/g, ''));
+      if (!gh || gh === id) return;
+      const alias = new state.Token('html_inline', '', 0);
+      alias.content = `<span id="${gh}" class="anchor-alias"></span>`;
+      inline.children = [alias, ...(inline.children || [])];
+    });
+  });
+  // A link from a manual to a file outside the published documentation (the
+  // repository's source, OyonR, the audits) points to that file on GitHub.
+  md.core.ruler.push('rohy_outside_links', (state) => {
+    const from = path.posix.dirname(state.env.relativePath || 'index.md');
+    for (const tok of state.tokens) {
+      for (const child of tok.children || []) {
+        if (child.type !== 'link_open') continue;
+        const href = child.attrGet('href') || '';
+        if (/^([a-z]+:|#|\/)/i.test(href)) continue;
+        const [file, hash] = href.split('#');
+        const target = path.posix.normalize(path.posix.join('docs', from, file));
+        const asset = /\.[a-z0-9]+$/i.test(file) && !/\.(md|html)$/i.test(file);
+        const outside = asset || !target.startsWith('docs/') || /^docs\/(audits|design)\//.test(target);
+        if (outside) child.attrSet('href', `${REPO_URL}/blob/main/${target}${hash ? `#${hash}` : ''}`);
+      }
+    }
+  });
+}
+// In the website build the documentation's sections sit under one
+// Documentation menu; the website's own pages are placed before it in the bar
+// by theme/SiteChrome.vue (VitePress would prefix them with the docs' base).
+const siteNav = (docsNav) => (SITE ? [{ text: 'Documentation', items: docsNav }] : docsNav);
+// The manuals at the docs root link to one another's sections by the ids
+// GitHub gives headings, the guides by VitePress's: in the website build a
+// heading whose GitHub id differs carries that id as well.
+const githubSlug = (text) => text.trim().toLowerCase()
+  .replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+
 // The public address of the docs, used for the sitemap, canonical links and
 // Open Graph tags. The build's `base` (/rohy/docs/) is what the app's Help
 // drawer links to; the deploy hub strips /rohy/ and the server also answers
 // /docs, so search engines see one canonical address, not two copies.
-const SITE_URL = 'https://rohy.lacarm.com/docs/';
+const SITE_URL = SITE ? 'https://saqr.me/rohy/docs/' : 'https://rohy.lacarm.com/docs/';
 const SITE_TITLE = 'Rohy: AI Virtual Patient Simulation for Medical Education';
 const SITE_DESCRIPTION =
   'Documentation for Rohy, an AI virtual patient platform for clinical ' +
@@ -33,15 +124,19 @@ const OG_IMAGE_SRC = 'images/screens/patient-room.jpg';
 const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_SRC}`;
 const REPO_URL = 'https://github.com/mohsaqr/rohySimulator';
 
-export default defineConfig({
+const config = defineConfig({
   base,
   lang: 'en-US',
   title: 'Rohy Docs',
   titleTemplate: ':title | Rohy virtual patient simulation',
   description: SITE_DESCRIPTION,
-  cleanUrls: true,
+  cleanUrls: !SITE,
+  ...(SITE ? { outDir: '../website/docs', appearance: false } : {}),
+  vite: { define: { __ROHY_SITE__: JSON.stringify(SITE) } },
+  markdown: SITE ? { config: escapePlaceholders } : {},
   lastUpdated: true,
-  sitemap: {
+  // The website build's sitemap is written for the whole site by website/build-sitemap.mjs.
+  sitemap: SITE ? undefined : {
     hostname: SITE_URL,
     // Internal engineering records (design notes, the upper-case integration
     // notes at the docs root) are built so GitHub links resolve, but they are
@@ -54,11 +149,7 @@ export default defineConfig({
   // authoritative source in-repo and on GitHub; Stage 3 (G4) reconciles them
   // into VitePress-safe runbook pages. Excluded from the build until then.
   srcExclude: [
-    'INSTALL.md',
-    'DEPLOY.md',
-    'UPDATING.md',
-    'UPDATE-STRATEGY.md',
-    'ADMIN_FIRST_RUN.md',
+    ...(SITE ? [] : OPERATOR_MANUALS),
     'DOCUMENTATION-PLAN.md',
     'DOCUMENTATION-AUDIT.md',
     'DOCUMENTATION-QA.md',
@@ -78,9 +169,13 @@ export default defineConfig({
   // Dead-link enforcement ON (Stage 7). All sections are authored and the
   // link graph was swept clean in Stage 6; a broken intra-doc link now
   // fails the build (and the docs CI / `npm run docs:check`).
-  ignoreDeadLinks: false,
+  ignoreDeadLinks: SITE ? 'localhostLinks' : false,
   head: [
-    ['meta', { name: 'color-scheme', content: 'light dark' }],
+    ...(SITE ? [
+      ['script', {}, "document.documentElement.classList.add('rohy-site')"],
+      ['link', { rel: 'stylesheet', href: '/assets/tokens.css' }],
+      ['link', { rel: 'stylesheet', href: '/rohy/theme/saqrme-chrome.css' }],
+    ] : [['meta', { name: 'color-scheme', content: 'light dark' }]]),
     ['meta', { name: 'keywords', content: 'virtual patient, clinical simulation, medical education, AI patient, simulated patient, clinical reasoning, debrief, learning analytics, OSCE practice, nursing education' }],
     ['meta', { property: 'og:site_name', content: 'Rohy' }],
     ['meta', { property: 'og:type', content: 'website' }],
@@ -90,12 +185,44 @@ export default defineConfig({
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: OG_IMAGE_URL }],
   ],
+  // Website build: every page needs its own search description and a title no
+  // other page shares. A page without a frontmatter description takes its first
+  // paragraph; the title names the part of the documentation it belongs to.
+  transformPageData(pageData, { siteConfig }) {
+    if (!SITE) return;
+    if (pageData.relativePath === 'index.md') pageData.frontmatter.layout = 'doc';
+    const PART = {
+      trainee: 'Learner guide', educator: 'Educator guide', admin: 'Administrator guide',
+      operator: 'Operator guide', integrator: 'Developer guide', security: 'Security',
+      reference: 'Reference', product: 'Product', tutorials: 'Tutorial', contributing: 'Contributing',
+      'release-notes': 'Release notes', design: 'Design record',
+    };
+    const rel = pageData.relativePath;
+    const top = rel.includes('/') ? rel.split('/')[0] : null;
+    const part = top ? PART[top] : (/^[A-Z]/.test(rel) ? 'Operator manual' : null);
+    const name = pageData.title;
+    if (part && name && rel !== 'index.md') pageData.title = `${name} · ${part}`;
+    if (!pageData.frontmatter.description) {
+      const src = fs.readFileSync(path.join(siteConfig.srcDir, rel), 'utf8').replace(/^---[\s\S]*?---\s*/, '');
+      const para = src.split(/\n\s*\n/).map((b) => b.trim())
+        .find((b) => b && !/^(#|>|```|\||<|-{3,}|-\s|\*\s|\d+\.\s|!\[|:::)/.test(b));
+      if (para) {
+        const text = para.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+          .replace(/[`*_]/g, '').replace(/\s+/g, ' ').trim();
+        // A short opening ("3 endpoints. …") is shared by many pages: lead with the page's name.
+        // The operator manuals at the root repeat the operator guides' openings.
+        const lead = text.length < 110 || part === 'Operator manual';
+        const full = lead && name ? `${name}: ${text}` : text;
+        pageData.description = full.length > 160 ? `${full.slice(0, 157).replace(/\s+\S*$/, '')}…` : full;
+      }
+    }
+  },
   // Per-page canonical URL and Open Graph title/description/url, built from
   // each page's own title and frontmatter `description`.
   transformHead({ pageData }) {
     const rel = pageData.relativePath
       .replace(/(^|\/)index\.md$/, '$1')
-      .replace(/\.md$/, '');
+      .replace(/\.md$/, SITE ? '.html' : '');
     const url = `${SITE_URL}${rel}`;
     const isHome = pageData.frontmatter.layout === 'home';
     const title = isHome || !pageData.title
@@ -117,12 +244,12 @@ export default defineConfig({
     fs.copyFileSync(path.join(srcDir, OG_IMAGE_SRC), target);
   },
   themeConfig: {
-    siteTitle: 'Rohy Docs',
+    siteTitle: SITE ? 'Rohy' : 'Rohy Docs',
     outline: { level: [2, 3], label: 'On this page' },
     search: {
       provider: 'local',
     },
-    nav: [
+    nav: siteNav([
       { text: 'Product', link: '/product/' },
       { text: 'Trainee', link: '/trainee/' },
       { text: 'Educator', link: '/educator/' },
@@ -143,7 +270,7 @@ export default defineConfig({
       { text: 'Security', link: '/security/' },
       { text: 'Release notes', link: '/release-notes/' },
       { text: 'Licence', link: '/licence' },
-    ],
+    ]),
     sidebar: {
       '/product/': [
         {
@@ -313,7 +440,7 @@ export default defineConfig({
         'medical advice and must not be used for real patient care.',
       copyright:
         'Free for non-commercial use under the Carm Research License v1.5 ' +
-        'with the Rohy Additional Permission (<a href="' + base + 'licence">what this means</a>) · ' +
+        'with the Rohy Additional Permission (<a href="' + base + (SITE ? 'licence.html' : 'licence') + '">what this means</a>) · ' +
         '© Mohammed Saqr',
     },
     docFooter: { prev: true, next: true },
@@ -324,3 +451,13 @@ export default defineConfig({
     },
   },
 });
+
+// Website build: the operator manuals at the docs root are shown with the
+// operator guides' navigation (the app build does not publish them).
+if (SITE) {
+  for (const manual of OPERATOR_MANUALS) {
+    config.themeConfig.sidebar[`/${manual.replace(/\.md$/, '')}`] = config.themeConfig.sidebar['/operator/'];
+  }
+}
+
+export default config;

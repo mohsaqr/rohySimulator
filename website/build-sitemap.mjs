@@ -18,7 +18,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASE_URL, LICENSE_NAME, canonicalUrl } from './build-docs.mjs';
+import { BASE_URL, LICENSE_NAME, canonicalUrl } from './site-shell.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -38,7 +38,11 @@ const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'")
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const pick = (html, re) => { const m = html.match(re); return m ? decode(m[1].trim()) : ''; };
 
-const pages = walk(HERE).map((path) => {
+// The documentation is built by VitePress (docs/.vitepress, website mode). Its
+// error page and the internal engineering records it builds for GitHub links
+// are not part of the site's index.
+const INTERNAL = /^docs\/(404\.html$|design\/|OYON|DOCUMENTATION)/;
+const pages = walk(HERE).filter((path) => !INTERNAL.test(path)).map((path) => {
     const html = readFileSync(join(HERE, path), 'utf8');
     return {
         path,
@@ -58,6 +62,9 @@ for (const p of pages) {
     else if (p.canonical !== canonicalUrl(p.path)) {
         problems.push(`${p.path}: canonical ${p.canonical} differs from ${canonicalUrl(p.path)}`);
     }
+    // VitePress pages carry their own head and footer; the JSON-LD and footer
+    // licence checks apply to the pages the website's own builders write.
+    if (p.path.startsWith('docs/')) continue;
     if (!p.hasLd) problems.push(`${p.path}: no JSON-LD`);
     const named = [...p.footer.matchAll(/Carm Research License v[\d.]+/g)].map((m) => m[0]);
     if (!named.length || named.some((n) => n !== LICENSE_NAME)) {
