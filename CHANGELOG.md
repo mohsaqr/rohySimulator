@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.27] — 2026-12-19
+
+### Added
+- **Collaboration page** (`website/collaboration.html`, from `website/articles/collaboration.md`): collaboration on
+  clinical reasoning research, learning analytics, development of the simulator, teaching and joint funding
+  applications is welcomed, with contact addresses for Mohammed Saqr and Sonsoles López-Pernas. The page is in
+  the Rohy menu on every website and documentation page and is linked from the overview.
+
 ## [3.1.26] — 2026-12-19
 
 ### Fixed

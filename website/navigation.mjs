@@ -13,6 +13,7 @@ const pages = [
     ['screenshots', 'Screenshots', 'screenshots.html'],
     ['docs', 'Docs', 'docs/'],
     ['install', 'Install', 'docs/INSTALL.html'],
+    ['collaboration', 'Collaboration', 'collaboration.html'],
     ['about', 'About', 'about.html'],
 ];
 

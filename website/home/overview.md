@@ -34,4 +34,6 @@ Each action is recorded with its time and context. For example, the time at whic
 
 Rohy is primarily conceptualized and developed by [Mohammed Saqr](about.html) and co-developed by [Sonsoles López-Pernas](https://uefconnect.uef.fi/en/sonsoles.lopez-pernas) at the University of Eastern Finland. Development is part of the [CRETIC project](https://uefconnect.uef.fi/en/cretic-optimizing-clinical-reasoning-in-time-critical-scenarios-a-data-driven-multimodal-approach/), led by Sonsoles López-Pernas and funded by the Research Council of Finland.
 
+[Collaboration](collaboration.html) on research, development, teaching and joint funding applications is warmly welcomed.
+
 Rohy can be [installed](docs/INSTALL.html) on an institutional server or a single computer. The [project reference](help.html) describes configuration and testing. The [source code](https://github.com/mohsaqr/rohySimulator) and [changes in Rohy 3.1](whats-new.html) are also available.
