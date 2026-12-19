@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Help and reference · Rohy virtual patient simulator</title>
     <meta name="description" content="Help for Rohy, the AI virtual patient simulator: requirements, installation, the clinical rooms, features, architecture, configuration, testing and licence.">
-    <meta name="theme-color" content="#09090b">
     <link rel="canonical" href="https://saqr.me/rohy/help.html">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -22,16 +21,12 @@
     <meta name="twitter:description" content="Help for Rohy, the AI virtual patient simulator: requirements, installation, the clinical rooms, features, architecture, configuration, testing and licence.">
     <meta name="twitter:image" content="https://saqr.me/rohy/assets/patient-room.jpg">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://saqr.me/rohy/help.html#webpage","url":"https://saqr.me/rohy/help.html","name":"Help and reference · Rohy virtual patient simulator","description":"Help for Rohy, the AI virtual patient simulator: requirements, installation, the clinical rooms, features, architecture, configuration, testing and licence.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://saqr.me/rohy/#website","name":"Rohy","url":"https://saqr.me/rohy/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://saqr.me/rohy/"},{"@type":"ListItem","position":2,"name":"Rohy reference","item":"https://saqr.me/rohy/help.html"}]}]}</script>
-
-    <!-- chrome:head -->
     <link rel="stylesheet" href="/assets/tokens.css">
     <link rel="stylesheet" href="theme/saqrme-chrome.css">
     <link rel="stylesheet" href="site.css">
-    <!-- /chrome:head -->
 </head>
-<body>
-
-<!-- chrome:header -->
+<body class="rohy-article">
+<a class="skip" href="#top">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/">Mohammed Saqr</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
@@ -58,60 +53,21 @@
     </ul>
   </nav>
 </header>
-<div class="rohy-bar">
-    <div class="wrap rohy-bar-inner">
-        <a class="rohy-bar-brand" href="index.html">Rohy</a>
-        <nav class="rohy-bar-links" aria-label="Rohy">
-            <a href="index.html">Overview</a>
-            <a href="features.html">Features</a>
-            <a href="modules.html">Modules</a>
-            <a href="components.html">Components</a>
-            <a href="rooms.html" class="optional">Rooms</a>
-            <a href="screenshots.html">Screenshots</a>
-            <a href="docs/index.html">Docs</a>
-            <a href="docs/INSTALL.html" class="optional">Install</a>
-            <a href="about.html">About</a>
-            <a class="rohy-bar-out" href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub ↗</a>
-        </nav>
-    </div>
-</div>
-<!-- /chrome:header -->
-
-<main>
-
-<header class="page-head" id="top">
-    <div class="wrap">
-        <span class="eyebrow accent">Help</span>
-        <h1>Rohy reference</h1>
-        <p class="sub">This page is generated from the repository README. It records what the simulator comprises and how it is installed, configured, tested and licensed, with every figure taken from the source it describes.</p>
-        <nav class="onpage" aria-label="On this page">
-            <span class="onpage-label">On this page</span>
-            <a href="#quick-start">Quick start</a>
-            <a href="#about-rohy">About Rohy</a>
-            <a href="#scope-of-the-simulator">Scope of the simulator</a>
-            <a href="#electrocardiography-radiology-and-pathology">Electrocardiography, radiology and pathology</a>
-            <a href="#sensing-and-learning-analytics">Sensing and learning analytics</a>
-            <a href="#a-look-inside">A look inside</a>
-            <a href="#getting-started-locally">Getting started locally</a>
-            <a href="#other-installation-paths">Other installation paths</a>
-            <a href="#development-and-testing">Development and testing</a>
-            <a href="#documentation">Documentation</a>
-            <a href="#author-and-licence">Author and licence</a>
-        </nav>
-    </div>
-</header>
-
-<section class="page-body">
-    <div class="wrap">
-        <article class="md-body">
-<p><strong>Rohy is a virtual patient simulator for the learning and study of clinical reasoning.</strong> A patient simulated by a language model is interviewed by text or speech, examined, investigated and treated, while the patient&#39;s condition follows a scenario that is altered by the management given. The case is followed by structured reflection, and every action is recorded for formative feedback and research. Rohy is installed on an institution&#39;s own server.</p>
-<p><a href="#quick-start">Quick start</a> · <a href="docs/INSTALL.html">Installation guide</a> · <a href="docs/index.html">Documentation</a> · <a href="docs/product/index.html">Product guide</a> · <a href="https://github.com/mohsaqr/rohySimulator/releases">Releases</a></p>
-<p><strong>Intended users</strong></p>
-<ul>
-<li><strong>Learners</strong> in medicine and the other health professions practise the complete encounter: history, examination, investigation, treatment, communication with a nurse, a consultant or a relative, and reflection after the case.</li>
-<li><strong>Educators</strong> author cases and scenarios, organise courses, classes and lessons, and review the actions of each learner in order and in context.</li>
-<li><strong>Researchers</strong> study clinical reasoning through the session record: sequences of actions, transition networks, recurring patterns and clusters of learners, with optional measures of gaze and affect estimated in the browser.</li>
-</ul>
+<nav class="rohy-nav" aria-label="Rohy"><div class="rohy-wrap"><a href="/rohy/">Rohy</a>
+<a href="/rohy/features.html">Features</a>
+<a href="/rohy/modules.html">Modules</a>
+<a href="/rohy/components.html">Components</a>
+<a href="/rohy/rooms.html">Rooms</a>
+<a href="/rohy/screenshots.html">Screenshots</a>
+<a href="/rohy/docs/">Docs</a>
+<a href="/rohy/docs/INSTALL.html">Install</a>
+<a href="/rohy/about.html">About</a></div></nav>
+<main class="rohy-wrap" id="top">
+    <article class="prose">
+        <header>
+            <h1>Rohy reference</h1>
+            <p class="lede">The project reference covers installation, teaching materials, clinical modules and testing. Instructions are drawn from the repository README.</p>
+        </header>
 <h2 id="quick-start">Quick start</h2>
 <p>Run the published image with Docker (Compose v2), no clone or build. In an empty folder:</p>
 <pre><code class="language-bash">curl -fsSLO https://raw.githubusercontent.com/mohsaqr/rohySimulator/main/deploy/docker/compose.image.yml
@@ -207,22 +163,14 @@ grep ROHY_ADMIN_PASSWORD .env        # your first admin password
 <p><strong>Learning analytics</strong> relate these measures to movement between rooms, conversation, the review of investigations, treatment, alarms and changes in the scenario. Maps of gaze and affect, timelines of valence and arousal, sequences of actions, recurring patterns, transition networks and clusters of learners give complementary views of an encounter. Questions such as how gaze changes around a deterioration, or whether the review of investigations precedes treatment, can thereby be examined. The estimates are contextual evidence for interpretation and do not establish the inner emotional state of the learner.</p>
 <p>When sensing is enabled, the position of the learner&#39;s face also directs the eye contact of the avatar. See <a href="docs/product/analytics.html">learning analytics</a>, <a href="docs/educator/oyon-analytics.html">Oyon analytics</a>, the <a href="https://github.com/mohsaqr/rohySimulator/blob/main/OyonR/README.md">Oyon project</a> and <a href="docs/security/oyon-ai-act.html">Oyon governance</a>.</p>
 <h2 id="a-look-inside">A look inside</h2>
-<p><img src="assets/patient-room.jpg" alt="Patient interview and live monitor"></p>
-<p>The patient room: the conversation, the monitor, the treatment controls and the navigation between rooms.</p>
-<p><img src="assets/laboratory.jpg" alt="Laboratory ordering and reports"></p>
-<p>The laboratory: ordering, turnaround, reports and the learner&#39;s worklist.</p>
-<p><img src="assets/ecg-workstation.jpg" alt="Twelve-lead ECG interpretation workstation"></p>
-<p>The ECG workstation: calibrated traces, measurement and systematic interpretation.</p>
-<p><img src="assets/radiology-pacs.jpg" alt="PACS imaging workstation"></p>
-<p>The PACS workstation: image review and measurement within the encounter.</p>
-<p><img src="assets/pathology-slide.jpg" alt="Digital pathology slide viewer"></p>
-<p>The pathology workstation: examination of tissue, annotation and reporting.</p>
-<p><img src="assets/affect-analytics.jpg" alt="Emotion and affect analytics"></p>
-<p>Summaries of expression and affect, reviewed alongside the clinical timeline.</p>
-<p><img src="assets/gaze-analytics.jpg" alt="Gaze analytics"></p>
-<p>Gaze, related to the rooms and screens used during the case.</p>
-<p><img src="assets/tna-clusters.jpg" alt="Transition networks and learner clusters"></p>
-<p>Transition networks and clusters of learners, derived from the sequences of actions across encounters.</p>
+<figure class="shot"><img src="assets/patient-room.jpg" alt="Patient interview and live monitor"><figcaption>The patient room: the conversation, the monitor, the treatment controls and the navigation between rooms.</figcaption></figure>
+<figure class="shot"><img src="assets/laboratory.jpg" alt="Laboratory ordering and reports"><figcaption>The laboratory: ordering, turnaround, reports and the learner&#39;s worklist.</figcaption></figure>
+<figure class="shot"><img src="assets/ecg-workstation.jpg" alt="Twelve-lead ECG interpretation workstation"><figcaption>The ECG workstation: calibrated traces, measurement and systematic interpretation.</figcaption></figure>
+<figure class="shot"><img src="assets/radiology-pacs.jpg" alt="PACS imaging workstation"><figcaption>The PACS workstation: image review and measurement within the encounter.</figcaption></figure>
+<figure class="shot"><img src="assets/pathology-slide.jpg" alt="Digital pathology slide viewer"><figcaption>The pathology workstation: examination of tissue, annotation and reporting.</figcaption></figure>
+<figure class="shot"><img src="assets/affect-analytics.jpg" alt="Emotion and affect analytics"><figcaption>Summaries of expression and affect, reviewed alongside the clinical timeline.</figcaption></figure>
+<figure class="shot"><img src="assets/gaze-analytics.jpg" alt="Gaze analytics"><figcaption>Gaze, related to the rooms and screens used during the case.</figcaption></figure>
+<figure class="shot"><img src="assets/tna-clusters.jpg" alt="Transition networks and learner clusters"><figcaption>Transition networks and clusters of learners, derived from the sequences of actions across encounters.</figcaption></figure>
 <p>More views: <a href="screenshots.html">screenshot gallery</a> and <a href="docs/trainee/rooms.html">room guide</a>.</p>
 <h2 id="getting-started-locally">Getting started locally</h2>
 <p>Use Node.js <strong>22.x</strong>, npm, Git, Bash, <code>curl</code>, and a SHA-256 utility (<code>sha256sum</code> or <code>shasum</code>). Dependency installation downloads the Oyon model files and needs network access. If native dependency binaries are unavailable for your system, installation also requires Python 3 and C++ build tools.</p>
@@ -359,11 +307,11 @@ npm run test:basepath
 </tr>
 <tr>
 <td>Educators</td>
-<td><a href="docs/product/case-authoring.html">Case authoring</a>, <a href="https://github.com/mohsaqr/rohySimulator/blob/main/docs/educator/">educator guides</a>, and <a href="docs/product/analytics.html">learning analytics</a>.</td>
+<td><a href="docs/product/case-authoring.html">Case authoring</a>, <a href="docs/educator/">educator guides</a>, and <a href="docs/product/analytics.html">learning analytics</a>.</td>
 </tr>
 <tr>
 <td>Administrators</td>
-<td><a href="docs/ADMIN_FIRST_RUN.html">First administrator session</a> and <a href="https://github.com/mohsaqr/rohySimulator/blob/main/docs/admin/">administration guides</a>.</td>
+<td><a href="docs/ADMIN_FIRST_RUN.html">First administrator session</a> and <a href="docs/admin/">administration guides</a>.</td>
 </tr>
 <tr>
 <td>Operators</td>
@@ -371,83 +319,32 @@ npm run test:basepath
 </tr>
 <tr>
 <td>Developers and integrators</td>
-<td><a href="https://github.com/mohsaqr/rohySimulator/blob/main/docs/integrator/">Integration guides</a> and <a href="https://github.com/mohsaqr/rohySimulator/blob/main/docs/reference/api/">API reference</a>.</td>
+<td><a href="docs/integrator/">Integration guides</a> and <a href="docs/reference/api/">API reference</a>.</td>
 </tr>
 <tr>
 <td>Governance and data handling</td>
-<td><a href="https://github.com/mohsaqr/rohySimulator/blob/main/docs/security/">Security documentation</a>.</td>
+<td><a href="docs/security/">Security documentation</a>.</td>
 </tr>
 </tbody></table></div>
-<p>The <a href="docs/index.html">documentation home</a> organizes the full guides by role. The application also links to relevant articles through Help &amp; Support. The public website sources are in <a href="README.md"><code>website/</code></a>.</p>
+<p>The <a href="docs/index.html">documentation home</a> organizes the full guides by role. The application also links to relevant articles through Help &amp; Support. The public website sources are in <a href="https://github.com/mohsaqr/rohySimulator/blob/main/website/README.md"><code>website/</code></a>.</p>
 <h2 id="author-and-licence">Author and licence</h2>
 <p>Rohy is primarily conceptualised and developed by <a href="https://www.saqr.me">Mohammed Saqr</a>, and co-developed by Sonsoles López-Pernas, at the University of Eastern Finland.</p>
 <p>Rohy is distributed under the <a href="https://github.com/mohsaqr/rohySimulator/blob/main/LICENSE">Carm Research License v1.5</a> together with the <a href="https://github.com/mohsaqr/rohySimulator/blob/main/LICENSE-ROHY">Rohy Additional Permission</a>. For non-commercial use, hosting and the addition of cases, content and modules are free and require no notice. Modification of the core code is also free, provided that notice is sent by email to <a href="mailto:saqr@saqr.me">saqr@saqr.me</a> before the modified version is used by others. Commercial use, use within another product, rebranding and distribution of modified copies require written permission. Third-party components are listed in <a href="https://github.com/mohsaqr/rohySimulator/blob/main/NOTICE.md">NOTICE.md</a>, with their licence texts under <a href="https://github.com/mohsaqr/rohySimulator/blob/main/licenses/"><code>licenses/</code></a> and <a href="https://github.com/mohsaqr/rohySimulator/blob/main/OyonR/licenses/"><code>OyonR/licenses/</code></a>.</p>
 <p>For licensing and institutional enquiries: <a href="mailto:saqr@saqr.me">saqr@saqr.me</a>.</p>
-        </article>
-    </div>
-</section>
-
+    </article>
+    <div class="footer-bottom">
+    <p>Rohy is intended for clinical education and research. It must not be used for patient care.</p>
+    <a href="/rohy/docs/licence.html">Carm Research License v1.5 with the Rohy Additional Permission</a>
+</div>
 </main>
-
-<!-- chrome:footer -->
-<footer class="rohy-footer">
-    <div class="wrap">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a class="rohy-footer-brand" href="index.html">Rohy</a>
-                <p>
-                    A virtual patient simulator for the learning and study of clinical reasoning.
-                    Conceptualized and developed by Mohammed Saqr and co-developed by Sonsoles
-                    López-Pernas, University of Eastern Finland.
-                </p>
-            </div>
-            <div class="footer-col">
-                <h4>Pages</h4>
-                <a href="index.html">Overview</a>
-                <a href="features.html">Features</a>
-                <a href="modules.html">Modules</a>
-                <a href="components.html">Components</a>
-                <a href="rooms.html">Rooms</a>
-                <a href="screenshots.html">Screenshots</a>
-                <a href="whats-new.html">What's new</a>
-                <a href="help.html">Reference</a>
-                <a href="about.html">About</a>
-            </div>
-            <div class="footer-col">
-                <h4>Project</h4>
-                <a href="https://github.com/mohsaqr/rohySimulator" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://github.com/mohsaqr/rohySimulator/blob/main/README.md" target="_blank" rel="noopener">README</a>
-                <a href="https://github.com/mohsaqr/rohySimulator/releases" target="_blank" rel="noopener">Releases</a>
-                <a href="docs/licence.html">License</a>
-            </div>
-            <div class="footer-col">
-                <h4>Docs</h4>
-                <a href="docs/index.html">Docs home</a>
-                <a href="docs/INSTALL.html">Install</a>
-                <a href="docs/DEPLOY.html">Deploy</a>
-                <a href="docs/UPDATING.html">Updating</a>
-                <a href="docs/trainee/index.html">Trainee guides</a>
-                <a href="docs/reference/index.html">Reference</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="docs/licence.html">Carm Research License v1.5 with the Rohy Additional Permission</a></span>
-            <span>Free for non-commercial use, including hosting, cases, content and modules. Commercial use, use inside another product and rebranding need written permission.</span>
-        </div>
-    </div>
-</footer>
 <footer class="site-footer">
   <nav class="footer-links" aria-label="Footer"><a href="/publications/">Publications</a><a href="/software/">Software</a><a href="/blog/">Blog</a><a href="/cv/">CV</a><a href="/get-in-touch/">Contact</a><a href="/sitemap-visual/">Sitemap</a><a href="https://orcid.org/0000-0001-5881-3109">ORCID</a><a href="https://scholar.google.com/citations?user=U-O6R7YAAAAJ">Google Scholar</a><a href="/feed.xml">RSS</a></nav>
   <p class="copy">© Mohammed Saqr · University of Eastern Finland</p>
 </footer>
-<!-- /chrome:footer -->
-
-<!-- chrome:end -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
-    <img id="lightbox-img" alt="">
-    <div class="lightbox-hint">Click outside or press Esc to close</div>
-</div>
+<dialog id="lightbox" aria-label="Enlarged figure">
+    <button type="button" aria-label="Close figure">×</button>
+    <img alt="">
+</dialog>
 <dialog id="search" aria-label="Search the site">
   <form method="dialog" class="search-box">
     <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">
@@ -457,7 +354,6 @@ npm run test:basepath
   <p class="search-hint muted" id="search-hint">Type to search. Use ↑ ↓ and Enter.</p>
 </dialog>
 <script src="/assets/site.js" defer></script>
-<script src="site.js"></script>
-<!-- /chrome:end -->
+<script src="site.js" defer></script>
 </body>
 </html>

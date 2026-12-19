@@ -11,6 +11,17 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.25] — 2026-12-19
+
+### Fixed
+- The website and its documentation share one Rohy navigation bar. The
+  documentation retains VitePress search, guide navigation, page outlines
+  and previous and next links. The application build keeps its default theme.
+- The overview, articles, screenshots and reference use one left-aligned
+  reading column with inline figures. Captions, guide introductions and
+  descriptions of clinical reasoning were revised for teaching and research.
+- The website link check now rejects links to files excluded from deployment.
+
 ## [3.1.24] — 2026-12-19
 
 ### Changed

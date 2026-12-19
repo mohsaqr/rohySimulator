@@ -11,6 +11,7 @@
 //    /rohy/docs/ behind the deploy hub or at / in local preview.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 
 const base = process.env.DOCS_BASE || '/rohy/docs/';
@@ -26,10 +27,25 @@ const OPERATOR_MANUALS = ['INSTALL.md', 'DEPLOY.md', 'UPDATING.md', 'UPDATE-STRA
 const KNOWN_TAGS = new Set(('a abbr b br code del details div em h1 h2 h3 h4 h5 h6 hr i img kbd li ol p pre s '
   + 'small span strong sub summary sup table tbody td th thead tr u ul video source picture figure figcaption '
   + 'iframe audio blockquote section nav aside header footer main dl dt dd mark q cite time var samp').split(' '));
-// The operator manuals write shell placeholders such as <hostname> and {{ }} in
-// commands; the Vue compiler reads them as components. In the website build they
-// are shown as text.
-function escapePlaceholders(md) {
+function websiteMarkdown(md) {
+  // Public guide introductions live with the website copy. Select the source
+  // before parsing so the page, its metadata and local search agree. Other
+  // pages, including generated references, use the app's Markdown directly.
+  const guides = fileURLToPath(new URL('../../website/home/guides/', import.meta.url));
+  const render = md.render.bind(md);
+  md.render = (source, env) => {
+    if (env?.relativePath) {
+      const file = path.join(guides, env.relativePath);
+      if (fs.existsSync(file)) {
+        env.includes?.push(file);
+        source = fs.readFileSync(file, 'utf8');
+        env.frontmatter = { ...env.frontmatter, editLink: false, lastUpdated: false };
+      }
+    }
+    return render(source, env);
+  };
+
+  // Render the operator manuals' shell placeholders literally.
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   md.core.ruler.push('rohy_escape_placeholders', (state) => {
     const fix = (tok) => {
@@ -44,25 +60,6 @@ function escapePlaceholders(md) {
       fix(tok);
       for (const child of tok.children || []) fix(child);
     }
-  });
-  // The documentation's home is an ordinary page in the website build: a title,
-  // the introduction, and the guides by role as a list (the app build shows the
-  // same entries as VitePress's banner and cards).
-  md.core.ruler.after('block', 'rohy_docs_home', (state) => {
-    if (state.env.relativePath !== 'index.md' || state.env.rohyInner) return;
-    const features = state.env.frontmatter?.features || [];
-    // Parsed with a marked copy of the page's env, so this rule does not run again on it.
-    const inner = { ...state.env, rohyInner: true };
-    const head = md.parse('# Rohy documentation\n', inner);
-    const roles = md.parse(['## Guides by role', '',
-      ...features.map((f) => `- **[${f.title}](${f.link})**: ${f.details}`), ''].join('\n'), inner);
-    // The page's own inline pass runs after this rule; emptied, the inserted
-    // inline tokens are filled once by it rather than twice.
-    for (const t of [...head, ...roles]) if (t.type === 'inline') t.children = [];
-    const firstH2 = state.tokens.findIndex((t) => t.type === 'heading_open' && t.tag === 'h2');
-    const at = firstH2 === -1 ? state.tokens.length : firstH2;
-    state.tokens.splice(at, 0, ...roles);
-    state.tokens.unshift(...head);
   });
   md.core.ruler.push('rohy_github_ids', (state) => {
     const toks = state.tokens;
@@ -96,10 +93,6 @@ function escapePlaceholders(md) {
     }
   });
 }
-// In the website build the documentation's sections sit under one
-// Documentation menu; the website's own pages are placed before it in the bar
-// by theme/SiteChrome.vue (VitePress would prefix them with the docs' base).
-const siteNav = (docsNav) => (SITE ? [{ text: 'Documentation', items: docsNav }] : docsNav);
 // The manuals at the docs root link to one another's sections by the ids
 // GitHub gives headings, the guides by VitePress's: in the website build a
 // heading whose GitHub id differs carries that id as well.
@@ -133,7 +126,7 @@ const config = defineConfig({
   cleanUrls: !SITE,
   ...(SITE ? { outDir: '../website/docs', appearance: false } : {}),
   vite: { define: { __ROHY_SITE__: JSON.stringify(SITE) } },
-  markdown: SITE ? { config: escapePlaceholders } : {},
+  markdown: SITE ? { config: websiteMarkdown } : {},
   lastUpdated: true,
   // The website build's sitemap is written for the whole site by website/build-sitemap.mjs.
   sitemap: SITE ? undefined : {
@@ -175,6 +168,7 @@ const config = defineConfig({
       ['script', {}, "document.documentElement.classList.add('rohy-site')"],
       ['link', { rel: 'stylesheet', href: '/assets/tokens.css' }],
       ['link', { rel: 'stylesheet', href: '/rohy/theme/saqrme-chrome.css' }],
+      ['link', { rel: 'stylesheet', href: '/rohy/site.css' }],
     ] : [['meta', { name: 'color-scheme', content: 'light dark' }]]),
     ['meta', { name: 'keywords', content: 'virtual patient, clinical simulation, medical education, AI patient, simulated patient, clinical reasoning, debrief, learning analytics, OSCE practice, nursing education' }],
     ['meta', { property: 'og:site_name', content: 'Rohy' }],
@@ -190,7 +184,7 @@ const config = defineConfig({
   // paragraph; the title names the part of the documentation it belongs to.
   transformPageData(pageData, { siteConfig }) {
     if (!SITE) return;
-    if (pageData.relativePath === 'index.md') pageData.frontmatter.layout = 'doc';
+    pageData.frontmatter.navbar = false;
     const PART = {
       trainee: 'Learner guide', educator: 'Educator guide', admin: 'Administrator guide',
       operator: 'Operator guide', integrator: 'Developer guide', security: 'Security',
@@ -249,7 +243,7 @@ const config = defineConfig({
     search: {
       provider: 'local',
     },
-    nav: siteNav([
+    nav: [
       { text: 'Product', link: '/product/' },
       { text: 'Trainee', link: '/trainee/' },
       { text: 'Educator', link: '/educator/' },
@@ -270,7 +264,7 @@ const config = defineConfig({
       { text: 'Security', link: '/security/' },
       { text: 'Release notes', link: '/release-notes/' },
       { text: 'Licence', link: '/licence' },
-    ]),
+    ],
     sidebar: {
       '/product/': [
         {
@@ -455,6 +449,17 @@ const config = defineConfig({
 // Website build: the operator manuals at the docs root are shown with the
 // operator guides' navigation (the app build does not publish them).
 if (SITE) {
+  // The project bar replaces the VitePress top bar. Keep the guide directory
+  // in the sidebar, including on pages without a section of their own.
+  const theme = config.themeConfig;
+  theme.sidebar['/'] = [{
+    text: 'Documentation',
+    items: theme.nav.map(({ text, link }) => ({ text, link: link || '/reference/' })),
+  }];
+  theme.sidebarMenuLabel = 'Guides';
+  theme.sidebar['/product/'][0].text = 'Clinical simulation';
+  delete theme.nav;
+  delete theme.footer;
   for (const manual of OPERATOR_MANUALS) {
     config.themeConfig.sidebar[`/${manual.replace(/\.md$/, '')}`] = config.themeConfig.sidebar['/operator/'];
   }

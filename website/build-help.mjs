@@ -14,7 +14,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderBody, shell, subnavHtml } from './site-shell.mjs';
+import { renderBody, shell } from './site-shell.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..');
@@ -28,10 +28,11 @@ const BLOB = 'https://github.com/mohsaqr/rohySimulator/blob/main/';
 // blob link, and an absolute URL is left alone.
 function rewriteHref(href) {
     if (/^(https?:|mailto:|#|\/\/)/.test(href)) return href;
-    if (href.startsWith('website/')) return href.slice('website/'.length);
+    if (href.startsWith('website/') && !href.endsWith('.md')) return href.slice('website/'.length);
     const clean = href.replace(/^\.\//, '');
     const [path, frag] = clean.split('#');
     const hash = frag === undefined ? '' : `#${frag}`;
+    if (path.startsWith('docs/') && path.endsWith('/')) return path + hash;
     if (path.startsWith('docs/') && path.endsWith('.md')) {
         const rendered = `docs/${path.slice('docs/'.length).replace(/\.md$/, '.html')}`;
         if (existsSync(join(HERE, rendered))) return `${rendered}${hash}`;
@@ -50,7 +51,12 @@ function rewriteImgSrc(src) {
 }
 
 const escapedTokens = [];
-const { body, sections } = renderBody(readFileSync(README, 'utf8'), {
+// Start at the installation instructions. The README preamble, project links
+// and intended audiences are covered by the website overview.
+const readme = readFileSync(README, 'utf8');
+const start = readme.search(/^## Quick start$/m);
+if (start < 0) throw new Error('README.md is missing the Quick start section');
+const { body, sections } = renderBody(readme.slice(start), {
     rewriteHref, rewriteImgSrc, escapedTokens,
 });
 
@@ -58,23 +64,19 @@ const description = 'Help for Rohy, the AI virtual patient simulator: requiremen
     + 'the clinical rooms, features, architecture, configuration, testing and licence.';
 
 const html = shell({
-    depth: 0,
     path: 'help.html',
     ogType: 'website',
     title: 'Help and reference · Rohy virtual patient simulator',
     description,
     current: 'help',
-    eyebrow: 'Help',
     headline: 'Rohy reference',
-    lead: 'This page is generated from the repository README. It records what the '
-        + 'simulator comprises and how it is installed, configured, tested and '
-        + 'licensed, with every figure taken from the source it describes.',
-    subnav: subnavHtml(sections),
-    body,
+    lead: 'The project reference covers installation, teaching materials, clinical modules and testing. Instructions are drawn from the repository README.',
+    body: body.replace(/<p>(<img [^>]+>)<\/p>\s*<p>([^<]+)<\/p>/g,
+        '<figure class="shot">$1<figcaption>$2</figcaption></figure>'),
 });
 
 writeFileSync(OUT, html, 'utf8');
 if (escapedTokens.length) {
     console.log(`escaped in README.md: ${[...new Set(escapedTokens)].sort().join(' ')}`);
 }
-console.log(`help.html written: ${sections.length} sections, ${html.length} bytes`);
+console.log(`help.html written: ${sections} sections, ${html.length} bytes`);

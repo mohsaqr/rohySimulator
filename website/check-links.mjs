@@ -25,6 +25,8 @@ function walk(dir, out = []) {
     return out;
 }
 
+// Source files can exist locally while being excluded from the preview.
+const unpublished = /(^|\/)(?:home\/|articles\/|README\.md$|[^/]*\.mjs$|\.DS_Store$)/;
 const idCache = new Map();
 function idsOf(file) {
     if (!idCache.has(file)) {
@@ -56,6 +58,11 @@ for (const page of pages) {
         }
         checked += 1;
         const where = relative(HERE, page);
+        const local = relative(HERE, target).replaceAll('\\', '/');
+        if (local.startsWith('../') || unpublished.test(local)) {
+            broken.push(`${where} -> ${url} (outside the published site)`);
+            continue;
+        }
         if (!existsSync(target)) { broken.push(`${where} -> ${url}`); continue; }
         if (fragment && target.endsWith('.html') && !idsOf(target).has(decodeURIComponent(fragment))) {
             broken.push(`${where} -> ${url} (no id "${fragment}")`);

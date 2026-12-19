@@ -11,11 +11,10 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
-import { CARM_LICENSE_VERSION } from '../scripts/licenses.manifest.mjs';
+import { projectFooter, projectNav } from './navigation.mjs';
+export { LICENSE_NAME } from './navigation.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const REPO = 'https://github.com/mohsaqr/rohySimulator';
-const BLOB = `${REPO}/blob/main/`;
 
 // ── Site identity, shared by every page and by build-sitemap.mjs ─────
 
@@ -31,10 +30,6 @@ if (!BASE_URL.endsWith('/')) throw new Error(`ROHY_SITE_URL must end with "/": $
 export const SITE_NAME = 'Rohy';
 export const DEFAULT_OG_IMAGE = 'assets/patient-room.jpg';
 export const DEFAULT_OG_IMAGE_ALT = 'The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.';
-export { CARM_LICENSE_VERSION };
-export const LICENSE_NAME = `Carm Research License v${CARM_LICENSE_VERSION}`;
-export const LICENSE_SUMMARY = 'Free for non-commercial use, including hosting, cases, content and modules. '
-    + 'Commercial use, use inside another product and rebranding need written permission.';
 
 // A page path relative to website/ ("docs/trainee/rooms.html") to its public
 // address. An index.html is addressed by its directory.
@@ -59,16 +54,15 @@ export function breadcrumbLd(trail) {
 // canonical, Open Graph, Twitter card, favicon and the JSON-LD graph.
 export function seoHead({
     path, title, description, ogImage = DEFAULT_OG_IMAGE, ogImageAlt = DEFAULT_OG_IMAGE_ALT,
-    ogType = 'website', rel = '', ld = [],
+    ogType = 'website', ld = [],
 }) {
     const url = canonicalUrl(path);
     const image = absoluteUrl(ogImage);
     const graph = { '@context': 'https://schema.org', '@graph': ld };
     return [
         `    <meta name="description" content="${escapeHtml(description)}">`,
-        '    <meta name="theme-color" content="#09090b">',
         `    <link rel="canonical" href="${url}">`,
-        `    <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml">`,
+        `    <link rel="icon" href="favicon.svg" type="image/svg+xml">`,
         '',
         `    <meta property="og:site_name" content="${SITE_NAME}">`,
         `    <meta property="og:title" content="${escapeHtml(title)}">`,
@@ -105,9 +99,7 @@ export const escapeHtml = (s) => s
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-// Strip inline markup and entities from a heading, then slugify. The same
-// slug is written onto the heading id and into the subnav href, so the two can
-// never disagree.
+// Stable heading ids for links into articles.
 export const slugify = (html) => html
     .replace(/<[^>]+>/g, '')
     .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
@@ -128,34 +120,6 @@ export const githubSlug = (html) => html
     .trim()
     .replace(/\s/g, '-');
 
-export const relPrefix = (depth) => (depth === 0 ? '' : '../'.repeat(depth));
-
-const textOf = (html) => html.replace(/<[^>]+>/g, '')
-    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
-
-// ── The page shell, shared by every generator ────────────────────────
-
-const NAV = [
-    { href: 'index.html', label: 'Overview', key: 'overview' },
-    { href: 'features.html', label: 'Features', key: 'features' },
-    { href: 'modules.html', label: 'Modules', key: 'modules' },
-    { href: 'components.html', label: 'Components', key: 'components' },
-    { href: 'rooms.html', label: 'Rooms', key: 'rooms', cls: 'optional' },
-    { href: 'screenshots.html', label: 'Screenshots', key: 'screenshots' },
-    { href: 'docs/index.html', label: 'Docs', key: 'docs' },
-    { href: 'docs/INSTALL.html', label: 'Install', key: 'install', cls: 'optional' },
-    { href: 'about.html', label: 'About', key: 'about' },
-];
-
-const FOOTER_DOCS = [
-    { href: 'docs/index.html', label: 'Docs home' },
-    { href: 'docs/INSTALL.html', label: 'Install' },
-    { href: 'docs/DEPLOY.html', label: 'Deploy' },
-    { href: 'docs/UPDATING.html', label: 'Updating' },
-    { href: 'docs/trainee/index.html', label: 'Trainee guides' },
-    { href: 'docs/reference/index.html', label: 'Reference' },
-];
-
 // The frame of saqr.me (theme/sync-saqrme.mjs copies it): the site is served inside saqr.me,
 // so every page opens with saqr.me's own header, menu and search, and closes with its footer.
 const THEME = join(HERE, 'theme');
@@ -164,174 +128,49 @@ const SAQRME_HEADER = saqrme('saqrme-header.html');
 const SAQRME_SEARCH = saqrme('saqrme-search.html');
 const SAQRME_FOOTER = saqrme('saqrme-footer.html');
 
-// Stylesheets: saqr.me's tokens (colours, type, the Geist font) from its own /assets/, the
-// header and footer rules copied from saqr.me, then Rohy's page styles.
-export function headLinks(rel) {
-    return `    <!-- chrome:head -->
-    <link rel="stylesheet" href="/assets/tokens.css">
-    <link rel="stylesheet" href="${rel}theme/saqrme-chrome.css">
-    <link rel="stylesheet" href="${rel}site.css">
-    <!-- /chrome:head -->`;
-}
-
-// The end of every page: saqr.me's search dialog and menu script, then Rohy's script.
-export function pageEndHtml(rel) {
-    return `<!-- chrome:end -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
-    <img id="lightbox-img" alt="">
-    <div class="lightbox-hint">Click outside or press Esc to close</div>
-</div>
-${SAQRME_SEARCH}
-<script src="/assets/site.js" defer></script>
-<script src="${rel}site.js"></script>
-<!-- /chrome:end -->`;
-}
-
-export function navHtml(rel, current) {
-    const items = NAV.map((n) => {
-        const cls = n.cls ? ` class="${n.cls}"` : '';
-        const cur = n.key === current ? ' aria-current="page"' : '';
-        return `            <a href="${rel}${n.href}"${cls}${cur}>${n.label}</a>`;
-    }).join('\n');
-    return `<!-- chrome:header -->
-${SAQRME_HEADER}
-<div class="rohy-bar">
-    <div class="wrap rohy-bar-inner">
-        <a class="rohy-bar-brand" href="${rel}index.html">Rohy</a>
-        <nav class="rohy-bar-links" aria-label="Rohy">
-${items}
-            <a class="rohy-bar-out" href="${REPO}" target="_blank" rel="noopener">GitHub ↗</a>
-        </nav>
-    </div>
-</div>
-<!-- /chrome:header -->`;
-}
-
-export function footerHtml(rel) {
-    const docs = FOOTER_DOCS
-        .map((d) => `                <a href="${rel}${d.href}">${d.label}</a>`)
-        .join('\n');
-    return `<!-- chrome:footer -->
-<footer class="rohy-footer">
-    <div class="wrap">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a class="rohy-footer-brand" href="${rel}index.html">Rohy</a>
-                <p>
-                    A virtual patient simulator for the learning and study of clinical reasoning.
-                    Conceptualized and developed by Mohammed Saqr and co-developed by Sonsoles
-                    López-Pernas, University of Eastern Finland.
-                </p>
-            </div>
-            <div class="footer-col">
-                <h4>Pages</h4>
-                <a href="${rel}index.html">Overview</a>
-                <a href="${rel}features.html">Features</a>
-                <a href="${rel}modules.html">Modules</a>
-                <a href="${rel}components.html">Components</a>
-                <a href="${rel}rooms.html">Rooms</a>
-                <a href="${rel}screenshots.html">Screenshots</a>
-                <a href="${rel}whats-new.html">What's new</a>
-                <a href="${rel}help.html">Reference</a>
-                <a href="${rel}about.html">About</a>
-            </div>
-            <div class="footer-col">
-                <h4>Project</h4>
-                <a href="${REPO}" target="_blank" rel="noopener">GitHub</a>
-                <a href="${BLOB}README.md" target="_blank" rel="noopener">README</a>
-                <a href="${REPO}/releases" target="_blank" rel="noopener">Releases</a>
-                <a href="${rel}docs/licence.html">License</a>
-            </div>
-            <div class="footer-col">
-                <h4>Docs</h4>
-${docs}
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© 2026 Mohammed Saqr · <a href="${rel}docs/licence.html">${LICENSE_NAME} with the Rohy Additional Permission</a></span>
-            <span>${LICENSE_SUMMARY}</span>
-        </div>
-    </div>
-</footer>
-${SAQRME_FOOTER}
-<!-- /chrome:footer -->`;
-}
-
-// One template for every generated page. `depth` is how many directories the
-// output file sits below website/, which fixes every relative path on the page.
-//
-// `path` is the output file relative to website/ and fixes the canonical URL.
-// `trail` is the breadcrumb between the site root and this page, as
-// [{ name, path }]; the page itself is appended.
+// All non-documentation pages live at the project root and share one article.
 export function shell({
-    depth, path, title, description, ogImage = DEFAULT_OG_IMAGE, ogImageAlt, ogType = 'article',
-    trail = [], current, eyebrow, headline, lead, subnav = '', sidebar = '', body, bodyClass = 'md-body', ld: pageLd,
+    path, title, description, ogImage = DEFAULT_OG_IMAGE, ogImageAlt, ogType = 'article',
+    current, headline, lead, body, ld,
 }) {
     if (!path) throw new Error(`shell(): page "${title}" has no path, so it has no canonical URL`);
-    const rel = relPrefix(depth);
-    // `ld` replaces the page's structured data (the home page supplies its own graph).
-    const ld = pageLd ?? [
+    const graph = ld ?? [
         webPageLd({ path, title, description }),
-        breadcrumbLd([{ name: SITE_NAME, path: 'index.html' }, ...trail, { name: textOf(headline), path }]),
+        breadcrumbLd([{ name: SITE_NAME, path: 'index.html' }, { name: headline, path }]),
     ];
-    // One layout for every page, saqr.me's article page: a title block at the left, then one
-    // reading column. The documentation's contents fold out at the top of that column.
-    const subnavHtml = subnav
-        ? `\n        <nav class="onpage" aria-label="On this page">
-            <span class="onpage-label">On this page</span>
-${subnav}
-        </nav>`
-        : '';
-    const leadHtml = lead ? `\n        <p class="sub">${lead}</p>` : '';
-    const article = `        <article class="${bodyClass}">
-${body.trimEnd()}
-        </article>`;
-    const main = sidebar
-        ? `<section class="page-body">
-    <div class="wrap docs-grid">
-${sidebar}
-        <div class="docs-main">
-${article}
-        </div>
-    </div>
-</section>`
-        : `<section class="page-body">
-    <div class="wrap">
-${article}
-    </div>
-</section>`;
-
     return `<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(title)}</title>
-${seoHead({ path, title, description, ogImage, ogImageAlt, ogType, rel, ld })}
-
-${headLinks(rel)}
+${seoHead({ path, title, description, ogImage, ogImageAlt, ogType, ld: graph })}
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="theme/saqrme-chrome.css">
+    <link rel="stylesheet" href="site.css">
 </head>
-<body>
-
-${navHtml(rel, current)}
-
-<main>
-
-<header class="page-head" id="top">
-    <div class="wrap">
-        <span class="eyebrow accent">${escapeHtml(eyebrow)}</span>
-        <h1>${headline}</h1>${leadHtml}${subnavHtml}
-    </div>
-</header>
-
-${main}
-
+<body class="rohy-article">
+<a class="skip" href="#top">Skip to content</a>
+${SAQRME_HEADER}
+${projectNav(current)}
+<main class="rohy-wrap" id="top">
+    <article class="prose">
+        <header>
+            <h1>${escapeHtml(headline)}</h1>
+            <p class="lede">${escapeHtml(lead)}</p>
+        </header>
+${body.trim()}
+    </article>
+    ${projectFooter}
 </main>
-
-${footerHtml(rel)}
-
-${pageEndHtml(rel)}
+${SAQRME_FOOTER}
+<dialog id="lightbox" aria-label="Enlarged figure">
+    <button type="button" aria-label="Close figure">×</button>
+    <img alt="">
+</dialog>
+${SAQRME_SEARCH}
+<script src="/assets/site.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
 `;
@@ -339,7 +178,7 @@ ${pageEndHtml(rel)}
 
 // ── Markdown pipeline ────────────────────────────────────────────────
 
-// YAML frontmatter, read far enough to find a `title:` and nothing more.
+// Separate the page metadata from the article text.
 export function splitFrontmatter(src) {
     if (!/^---\r?\n/.test(src)) return { front: '', body: src };
     const end = src.indexOf('\n---', 4);
@@ -351,7 +190,7 @@ export function splitFrontmatter(src) {
 
 const KNOWN_TAGS = new Set(('a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hgroup hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript object ol optgroup option output p param picture pre progress q rp rt ruby s samp script section select slot small source span strong style sub summary sup table tbody td template textarea tfoot th thead time title tr track u ul var video wbr').split(' '));
 
-// The operator manuals write shell placeholders such as <snapshot-name> in
+// Markdown may contain shell placeholders such as <snapshot-name> in
 // running prose. A browser drops them as unknown elements, so they are escaped
 // and the list is reported per file.
 //
@@ -385,74 +224,18 @@ export function escapeUnknownTags(html, seen) {
     );
 }
 
-const CALLOUT_KINDS = new Set(['tip', 'info', 'warning', 'danger', 'details']);
-const DEFAULT_TITLE = { tip: 'Tip', info: 'Note', warning: 'Warning', danger: 'Important' };
-
-// VitePress containers become callouts and disclosure blocks. The inner
-// Markdown is converted on its own and parked behind a placeholder, so the
-// outer conversion cannot fold the HTML back into a paragraph.
-export function extractContainers(src, blocks) {
-    const lines = src.split('\n');
-    const out = [];
-    for (let i = 0; i < lines.length; i += 1) {
-        const open = lines[i].match(/^:::[ \t]*([A-Za-z]+)[ \t]*(.*)$/);
-        if (!open || !CALLOUT_KINDS.has(open[1].toLowerCase())) { out.push(lines[i]); continue; }
-        const kind = open[1].toLowerCase();
-        const title = open[2].trim();
-        const inner = [];
-        let j = i + 1;
-        for (; j < lines.length && lines[j].trim() !== ':::'; j += 1) inner.push(lines[j]);
-        const id = `xcontainerplaceholder${blocks.length}x`;
-        blocks.push({ kind, title, markdown: inner.join('\n') });
-        out.push('', id, '');
-        i = j;
-    }
-    return out.join('\n');
-}
-
-function renderContainer(block, convertInner) {
-    const inner = convertInner(block.markdown).trim();
-    if (block.kind === 'details') {
-        const summary = escapeHtml(block.title || 'Details');
-        return `<details class="callout callout-details"><summary>${summary}</summary>\n${inner}\n</details>`;
-    }
-    const title = block.title || DEFAULT_TITLE[block.kind];
-    return `<aside class="callout callout-${block.kind}">\n<p class="callout-title">${escapeHtml(title)}</p>\n${inner}\n</aside>`;
-}
-
-// Converts one Markdown document into the body HTML plus the H2 list the
-// "On this page" row is built from.
-export function renderBody(markdown, { rewriteHref, rewriteImgSrc, dropFirstH1 = true, escapedTokens = [] }) {
-    const blocks = [];
-    const src = extractContainers(markdown, blocks);
-
-    const convert = (md) => {
-        let html = decodeEntitiesInCode(
-            escapeUnknownTags(marked.parse(md, { async: false }), escapedTokens),
-        );
-        html = html
-            .replace(/<img\s+src="([^"]*)"/g, (_, s) => `<img src="${escapeHtml(rewriteImgSrc(s))}"`)
-            .replace(/<a\s+href="([^"]*)"/g, (_, h) => `<a href="${escapeHtml(rewriteHref(h))}"`);
-        return html;
-    };
-
-    let body = convert(src);
-
-    for (let i = 0; i < blocks.length; i += 1) {
-        const id = `xcontainerplaceholder${i}x`;
-        body = body.replace(new RegExp(`<p>${id}</p>`, 'g'), renderContainer(blocks[i], convert));
-    }
-
-    let h1 = '';
-    body = body.replace(/^<h1[^>]*>([\s\S]*?)<\/h1>\s*/, (whole, inner) => {
-        h1 = textOf(inner);
-        return dropFirstH1 ? '' : whole;
-    });
+// VitePress handles its own containers and operator manuals.
+export function renderBody(markdown, { rewriteHref, rewriteImgSrc, escapedTokens = [] }) {
+    let body = decodeEntitiesInCode(
+        escapeUnknownTags(marked.parse(markdown, { async: false }), escapedTokens),
+    ).replace(/<img\s+src="([^"]*)"/g, (_, src) => `<img src="${escapeHtml(rewriteImgSrc(src))}"`)
+        .replace(/<a\s+href="([^"]*)"/g, (_, href) => `<a href="${escapeHtml(rewriteHref(href))}"`)
+        .replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '');
 
     // Ids on every heading level a link may target, deduplicated in document
     // order, with the GitHub spelling added as an alias when it differs.
     const used = new Map();
-    const sections = [];
+    let sections = 0;
     body = body.replace(/<h([234])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
         let id = slugify(inner) || 'section';
         const n = used.get(id) || 0;
@@ -462,18 +245,12 @@ export function renderBody(markdown, { rewriteHref, rewriteImgSrc, dropFirstH1 =
         const alias = alt && alt !== id && !used.has(alt)
             ? `<span class="anchor-alias" id="${alt}"></span>` : '';
         if (alias) used.set(alt, 1);
-        if (level === '2') sections.push({ id, label: textOf(inner) });
+        if (level === '2') sections++;
         return `${alias}<h${level} id="${id}">${inner}</h${level}>`;
     });
 
     body = body.replace(/<table>/g, '<div class="table-wrap"><table>')
         .replace(/<\/table>/g, '</table></div>');
 
-    return { body, sections, h1 };
-}
-
-export function subnavHtml(sections) {
-    return sections
-        .map((s) => `            <a href="#${s.id}">${escapeHtml(s.label)}</a>`)
-        .join('\n');
+    return { body, sections };
 }
