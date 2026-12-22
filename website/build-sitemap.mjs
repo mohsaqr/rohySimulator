@@ -42,7 +42,10 @@ const pick = (html, re) => { const m = html.match(re); return m ? decode(m[1].tr
 // error page and the internal engineering records it builds for GitHub links
 // are not part of the site's index.
 const INTERNAL = /^docs\/(404\.html$|design\/|OYON|DOCUMENTATION)/;
-const pages = walk(HERE).filter((path) => !INTERNAL.test(path)).map((path) => {
+// The addresses /rohy/features/, /rohy/modules/ and /rohy/components/ of the
+// pages this site replaced on saqr.me: each forwards to its page here.
+const FORWARD = /^(features|modules|components)\/index\.html$/;
+const pages = walk(HERE).filter((path) => !INTERNAL.test(path) && !FORWARD.test(path)).map((path) => {
     const html = readFileSync(join(HERE, path), 'utf8');
     return {
         path,

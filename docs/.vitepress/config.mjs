@@ -46,7 +46,7 @@ function websiteMarkdown(md) {
       if (fs.existsSync(file)) {
         env.includes?.push(file);
         source = fs.readFileSync(file, 'utf8');
-        env.frontmatter = { ...env.frontmatter, editLink: false, lastUpdated: false };
+        env.frontmatter = { ...env.frontmatter, lastUpdated: false };
       }
     }
     return render(source, env);
@@ -440,18 +440,16 @@ const config = defineConfig({
     footer: {
       message:
         'Rohy is a medical-education simulation tool. It does not provide ' +
-        'medical advice and must not be used for real patient care.',
+        'medical advice and must not be used for real patient care. ' +
+        'All algorithms used in Rohy and its components have known limitations and must not be ' +
+        'taken as medical-grade or research-grade accurate instruments: ' +
+        '<a href="' + base + (SITE ? 'licence.html' : 'licence') + '">read the licence</a>.',
       copyright:
         'Free for non-commercial use under the Carm Research License v1.5 ' +
         'with the Rohy Additional Permission (<a href="' + base + (SITE ? 'licence.html' : 'licence') + '">what this means</a>) · ' +
         '© Mohammed Saqr',
     },
     docFooter: { prev: 'Previous page', next: 'Next page' },
-    editLink: {
-      pattern:
-        `${REPO_URL}/edit/main/docs/:path`,
-      text: 'Edit this page',
-    },
   },
 });
 

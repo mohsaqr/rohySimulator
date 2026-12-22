@@ -37,6 +37,18 @@ Rohy:
   progression, or grade derived from emotion capture (see
   [Oyon &amp; EU AI Act](/security/oyon-ai-act)).
 
+## Known limitations of the algorithms
+
+All algorithms used in Rohy and its components have known limitations. This
+includes the simulated physiology, the language-model characters, speech
+recognition, gaze and affect estimation, and the learning analytics. They
+must not be taken as medical-grade or research-grade accurate instruments.
+
+The [licence](/licence) provides Rohy "as is", without warranty of accuracy
+or fitness for a particular purpose. Users are solely responsible for
+validating all results independently before publication, clinical or medical
+use, or any other consequential decision.
+
 ## No real patient data
 
 ::: danger

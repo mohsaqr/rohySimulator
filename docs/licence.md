@@ -71,6 +71,13 @@ The following need a prior written licence or permission from the licensor:
 - The general licence does not allow Rohy, its code or its documentation to
   be used to train or evaluate machine-learning models without written
   permission.
+- **Known limitations of the algorithms.** All algorithms used in Rohy and
+  its components have known limitations. They must not be taken as
+  medical-grade or research-grade accurate instruments. The licence provides
+  the software "as is", without warranty of accuracy or fitness for a
+  particular purpose, and makes you responsible for validating all results
+  independently before publication, clinical or medical use, or any other
+  consequential decision.
 - Rohy is a medical-education tool. It provides no medical advice and is not
   for patient care. See the [Medical-training disclaimer](/security/disclaimer).
 - Third-party components bundled with Rohy keep their own licences.

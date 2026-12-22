@@ -11,6 +11,18 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.31] — 2026-12-22
+
+### Added
+- **Notice on the limits of the algorithms** in the footer of every website and documentation page, on the licence
+  page and in the medical-training disclaimer: all algorithms used in Rohy and its components have known limitations
+  and must not be taken as medical-grade or research-grade accurate instruments.
+- `/rohy/features/`, `/rohy/modules/` and `/rohy/components/` forward to the website's pages (saqr.me addresses it
+  replaces).
+
+### Removed
+- The "Edit this page" link, from the website and from the application's documentation.
+
 ## [3.1.30] — 2026-12-19
 
 ### Changed
