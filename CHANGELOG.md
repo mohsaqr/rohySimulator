@@ -11,6 +11,15 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.33] — 2026-12-22
+
+### Fixed
+- The published-image install check (`install-from-scratch.yml`) asks which content is installed as the administrator:
+  in production `/api/health/plugins` tells an anonymous caller only which plugins answer, so the check always failed.
+
+### Removed
+- The `website-pages` workflow (GitHub Pages): the website is served at saqr.me/rohy/.
+
 ## [3.1.32] — 2026-12-22
 
 ### Changed

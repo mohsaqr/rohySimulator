@@ -402,16 +402,26 @@ jobs:
             exit 1
           fi
           echo "provisioned admin logged in"
+          # In production /api/health/plugins names the installed content to an
+          # administrator only (server/lib/probeDetailAccess.js), so the content
+          # steps below send this session's token.
+          token=$(jq -r '.token // empty' /tmp/login.json)
+          if [ -z "$token" ]; then
+            echo "admin login returned no token"
+            exit 1
+          fi
+          echo "::add-mask::$token"
+          echo "ROHY_CI_ADMIN_TOKEN=$token" >> "$GITHUB_ENV"
 
       # The documented Docker content command, with the 35 MB pathology
       # archive only (the PACS archive is ~740 MB).
       - name: setup:content runs inside the container
         run: |
           docker compose -f compose.image.yml exec -T rohy npm run setup:content -- --only pathology
-          version=$(curl -fsSk https://localhost/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
+          version=$(curl -fsSk -H "Authorization: Bearer $ROHY_CI_ADMIN_TOKEN" https://localhost/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
           if [ -z "$version" ]; then
             echo "pathology content is not reported as installed"
-            curl -sk https://localhost/rohy/api/health/plugins
+            curl -sk -H "Authorization: Bearer $ROHY_CI_ADMIN_TOKEN" https://localhost/rohy/api/health/plugins
             exit 1
           fi
           echo "pathology content installed: $version"
@@ -427,7 +437,7 @@ jobs:
             exit 0
           fi
           docker compose -f compose.image.yml up -d --force-recreate --wait --wait-timeout 240 rohy
-          version=$(curl -fsSk https://localhost/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
+          version=$(curl -fsSk -H "Authorization: Bearer $ROHY_CI_ADMIN_TOKEN" https://localhost/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
           if [ -z "$version" ]; then
             echo "pathology content was lost when the container was replaced"
             exit 1
