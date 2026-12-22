@@ -61,6 +61,10 @@ li.has-sub.align-right > .submenu { left: auto; right: 0; }
 .kind { color: var(--t-ink, var(--muted)); }
 .site-header { background: color-mix(in oklab, var(--bg) 80%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid color-mix(in oklab, var(--line) 70%, transparent); }
 .brand { font-weight: 650; font-size: 1.05rem; letter-spacing: -0.02em; }
+.brand-lg { font-size: var(--step-2); line-height: 1.2; }
+@media (min-width: 981px) and (max-width: 1080px) {
+  .brand-lg { font-size: var(--step-1); }
+}
 .menu-top { font-size: 0.9rem; font-weight: 500; }
 .menu-top:hover, .menu-top[aria-current], .menu-top[data-active], li.has-sub.open > .menu-top { border-bottom-color: var(--accent); }
 .submenu { border-radius: var(--r-md); box-shadow: var(--shadow-lg); background: var(--surface); }

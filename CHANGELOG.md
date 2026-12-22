@@ -11,6 +11,13 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.32] — 2026-12-22
+
+### Changed
+- saqr.me's header copied again (`website/theme/`): the name is larger, as on the rest of saqr.me. The new stylesheet
+  address also replaces one whose 404 Cloudflare had cached while the site was first copied to saqr.me/rohy/.
+- `website/README.md`: how the site is copied to saqr.me/rohy/ (`theme/` is needed; assets before pages).
+
 ## [3.1.31] — 2026-12-22
 
 ### Added

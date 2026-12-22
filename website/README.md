@@ -34,6 +34,12 @@ assets at `/assets/`. Exclude `*.mjs`, `README.md`, `home/`, `articles/`
 and `.DS_Store`. Check the navigation, guide sidebar, local search and figure
 viewer on desktop and phone layouts.
 
+For saqr.me, copy the built directory to `/srv/www/saqr.me/rohy/` with the same
+exclusions. Keep `theme/`: the pages load `theme/saqrme-chrome.css`. Copy the
+assets first and the HTML second, so that no page asks for a file that is not
+there yet; Cloudflare caches a 404 for four hours. saqr.me's own Publish never
+touches this folder (`OTHER_APPS` in saqrme-next `src/legacy.js`).
+
 ## Editing text and figures
 
 Use descriptive titles, define terms on first use and explain the educational
