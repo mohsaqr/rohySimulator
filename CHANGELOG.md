@@ -11,6 +11,21 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.34] — 2026-12-25
+
+### Fixed
+- **Installation guide** (`docs/INSTALL.md`, `docs/operator/install.md`), checked by installing from a fresh clone:
+  the source tarballs up to v3.1.3 hold no built web application, so the guide points to the Docker bundle or to
+  building a bundle; release files are fetched with `gh release download`; the target host needs `--user`, the
+  uploads folder and a completed nginx site; the air-gapped Docker path saves and loads `caddy:2-alpine`; the tech
+  test has about 35 checks.
+- **First sign-in** (`docs/ADMIN_FIRST_RUN.md`, `docs/admin/first-week.md`): the Platform setup wizard, voice mode
+  off by default, each voice owning its engine, ten seeded personas.
+- **Operator quick start**: `scripts/seed.js` adds no users or cases; Rohy is started once before the acute-case
+  seeder. `docs/operator/index.md` names `sweep-retention.js`.
+- **`server/.env.example`**: `OYON_ENABLED=1` (without it Oyon answers 503), and commented database, bind,
+  administrator, TLS and content variables.
+
 ## [3.1.33] — 2026-12-22
 
 ### Fixed

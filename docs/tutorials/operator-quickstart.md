@@ -15,7 +15,7 @@ like *additive migration* and *snapshot* are in the
 ## Prerequisites
 
 - **Node.js 22.x** (npm 10.x is bundled).
-- **curl** + network for the post-install Oyon model download (~93 MB).
+- **git**, and **curl** + network for the post-install Oyon model download (~93 MB).
 - A modern browser.
 
 Full prerequisite matrix and OS notes:
@@ -38,7 +38,8 @@ npm install
 ```
 
 `npm install` also runs `postinstall`, which fetches the Oyon emotion
-models (~93 MB). If it ran without network, fetch them later with:
+models (~93 MB). Without network it stops with an error; run `npm install`
+again once the network is there. To fetch only the models:
 
 ```bash
 npm run setup:oyon
@@ -74,6 +75,10 @@ The server runs migrations and seeders automatically on boot, so the
 database is created, schema-applied and populated the first time it starts.
 Full local-dev notes: [Install → Local development](/operator/install#local-development).
 
+Sign in as `admin`: the **Platform setup** wizard opens, and its **AI engine**
+step connects the LLM. Until that is done the patients cannot talk. The PACS and
+Pathology rooms stay empty until you run `npm run setup:content` (776 MB).
+
 ## 4. (Optional) Run migrations and seeders by hand
 
 The server does both on boot, so you do not normally need this. To run them
@@ -83,17 +88,24 @@ process:
 ```bash
 node scripts/migrate.js --dry-run    # prove pending migrations parse, zero writes
 node scripts/migrate.js              # apply pending migrations
-node scripts/seed.js                 # idempotent one-off seed
+node scripts/seed.js                 # idempotent one-off seed of the catalogues and settings
 ```
 
 `node scripts/seed.js` is idempotent — every seeder is guarded, so running
-it twice does not duplicate rows. To also seed the six acute scenarios:
+it twice does not duplicate rows. It adds no users or cases: the server
+creates those on its first start.
+
+To also seed the six acute scenarios, start rohy once first. The shipped cases
+are added only to an empty case list, so running this on a new database leaves
+them out. The script always writes to `server/database.sqlite` and ignores
+`ROHY_DB`:
 
 ```bash
 node server/scripts/seed-acute-cases.cjs
 ```
 
-See the [acute-cases walkthrough](/tutorials/walkthrough-acute-cases) for
+Running it again resets those six cases to their shipped text. See the
+[acute-cases walkthrough](/tutorials/walkthrough-acute-cases) for
 what those cases contain. Migration dry-run, additive-vs-destructive policy
 and the `ROHY_DB` override: [Migrations runbook](/operator/migrations).
 

@@ -4,6 +4,11 @@ This is the order to bring a fresh Rohy install into service. Steps 1–3 are
 required before anyone can run a useful session; the rest harden and
 populate the platform for a class.
 
+On the first admin sign-in the **Platform setup** wizard opens and covers the
+AI engine, default language, default case, voice, emotion capture and access.
+You can leave it with **Finish later** and reopen it from the top-bar menu →
+**Platform setup**. The steps below reach the same settings, and more.
+
 Work top to bottom. Each step says where it lives in the app and what
 "done" looks like.
 
@@ -15,8 +20,9 @@ Open **Settings → Platform → AI / LLM** (the **LLM Configuration** panel).
    offers `lmstudio`, `ollama`, `openai`, `anthropic`, `openrouter`, `groq`,
    `together`, `azure` and `custom` (any OpenAI-compatible endpoint).
 2. Set the **Model** for that provider.
-3. Set **Base URL** only if the provider needs one (LM Studio uses
-   `http://localhost:1234/v1`; leave blank for Anthropic and OpenAI).
+3. Check the **Base URL**. It is filled in for each known provider (LM Studio
+   uses `http://localhost:1234/v1`); type your own for `azure` and `custom`.
+   In Docker, `localhost` means the container, not your machine.
 4. Paste the **API key**. It is stored in `platform_settings` and redacted
    in audit logs.
 5. Leave **System Prompt Template** empty unless you have a specific
@@ -27,26 +33,31 @@ Open **Settings → Platform → AI / LLM** (the **LLM Configuration** panel).
 Nothing useful happens until this is done. The exact key names are in the
 [Config &amp; environment reference](/reference/config/).
 
-## 2. Confirm the voice runtime
+## 2. Turn on voice mode
 
-A fresh install ships with every TTS engine enabled and a Kokoro voice
-already picked on every shipped persona, so audio works the moment step 1
-finishes. Each voice plays on its own engine; to enable engines or add
+Voice mode is **off** on a fresh install. Turn it on in the wizard's **Voice**
+step, or with **Enable voice mode** in **Settings → Voice**. Every TTS engine
+is enabled and every shipped persona already has a Kokoro voice, so nothing
+else is needed for English. The first reply is slow: the server downloads the
+Kokoro model (~330 MB) once. Each voice plays on its own engine; to enable engines or add
 keys, see [Voice / TTS providers](/admin/voice-providers).
 
-Tail the boot log once. A clean boot prints exactly one line:
+Tail the boot log once. A clean boot prints:
 
 ```text
 voice catalogue audit clean
 ```
 
-Any other line names a stale row. Fix what it names before opening to a
-class. The audit reasons are documented in
+It also warns `no default voice for language` for each language without a
+platform default voice. That matters only if you teach in that language. A
+`stale case_voice values detected` or `default voice unplayable` line names a
+voice that cannot play: fix it before opening to a class. The audit reasons are documented in
 [Voice / TTS providers](/admin/voice-providers).
 
 ## 3. Create the admin and educator accounts
 
-The install seeds a first admin. Create the people who will run classes:
+You are signed in as the first admin: the account from `ROHY_ADMIN_USERNAME` and
+`ROHY_ADMIN_PASSWORD`, or else the first account registered. Create the people who will run classes:
 
 1. Open **Settings → Users**.
 2. Create one account per teacher with the **educator** role (surfaced in

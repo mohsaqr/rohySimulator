@@ -21,6 +21,6 @@ The operator manuals, reconciled into VitePress-safe pages:
 |---|---|
 | [Backup & restore](/operator/backup-restore) | VACUUM-INTO snapshots, restore drills |
 | [Migrations runbook](/operator/migrations) | Applying/auditing migrations safely |
-| [Retention & purges](/operator/retention) | `retention-sweep.js`, per-tenant windows |
+| [Retention & purges](/operator/retention) | `sweep-retention.js`, per-tenant windows |
 | [Observability](/operator/observability) | NDJSON logs, slow queries, request IDs |
 | [Incident playbooks](/operator/incidents) | Wedged DB, failed update, TTS outage |

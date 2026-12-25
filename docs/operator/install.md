@@ -56,7 +56,10 @@ Then:
    its **AI engine** step takes an LLM provider (OpenAI, Anthropic,
    OpenRouter, Groq, Together AI, Azure OpenAI, a local LM Studio or Ollama, or
    any OpenAI-compatible server), a model and a key. **Until this is done the
-   virtual patients cannot talk.** Details: [ADMIN_FIRST_RUN.md](https://github.com/mohsaqr/rohySimulator/blob/main/docs/ADMIN_FIRST_RUN.md).
+   virtual patients cannot talk.** For a model server on your own machine,
+   `localhost` in the base URL means the container; with Docker Desktop use
+   `http://host.docker.internal:1234/v1` (LM Studio) or port `11434` (Ollama).
+   Details: [ADMIN_FIRST_RUN.md](https://github.com/mohsaqr/rohySimulator/blob/main/docs/ADMIN_FIRST_RUN.md).
 4. **Install the imaging content** if you use the PACS and Pathology rooms
    (about 780 MB, verified by SHA-256):
 
@@ -67,7 +70,8 @@ Then:
 
 For a server with a real hostname, set `ROHY_HOSTNAME` to it and see
 [§ Docker](#docker) for TLS. To upgrade later:
-`docker compose -f compose.image.yml pull && docker compose -f compose.image.yml up -d`.
+`docker compose -f compose.image.yml pull && docker compose -f compose.image.yml up -d`
+(on images up to `v3.1.3`, repeat step 4 afterwards; see [Known gaps](#known-gaps)).
 If ports 80/443 are taken, add `CADDY_HTTP_PORT=8080`, `CADDY_HTTPS_PORT=8443`
 and `FRONTEND_URL=https://localhost:8443/rohy` to `.env` and open
 `https://localhost:8443/rohy/`.
@@ -83,7 +87,7 @@ and `FRONTEND_URL=https://localhost:8443/rohy` to `.env` and open
 | **Single machine** (lab / classroom) | [§ Local install](#single-machine-local-install) | `bash deploy/local-install.sh`: runs as your user, no root, no Docker |
 | **Linux + systemd** (multi-user prod) | [§ Linux + systemd](#linux-systemd-bootstrap) | `sudo deploy/bootstrap.sh`: systemd unit, nginx vhost, env file |
 | **Docker (build from source)** | [§ Docker](#docker) | `docker compose -f deploy/docker/compose.yml up -d --build`: Caddy TLS, named volumes |
-| **Air-gapped** (no internet on target) | [§ Air-gap](#air-gapped-target) | One signed tarball, sha256-verified, platform-stamped |
+| **Air-gapped** (no internet on target) | [§ Air-gap](#air-gapped-target) | One tarball, sha256-verified, platform-stamped |
 
 After any path → [§ First boot](#first-boot) (first admin, **AI engine**),
 [§ Imaging content](#imaging-content) and [§ Smoke verify](#smoke-verify).
@@ -112,9 +116,10 @@ starter studies.
 |---|---|---|
 | **Node.js** | 22.x (LTS) | Vite 7 requires 20.19+ or 22.12+. Rohy targets 22. Not needed for the Docker paths |
 | **npm** | 10.x | Bundled with Node 22 |
-| **SQLite** | 3.x | System binary needed for the air-gap install path; the dev install uses bundled `sqlite3` npm package |
-| **curl** | any | Required for the post-install Oyon model download (~93 MB from jsDelivr); skip with no internet → see air-gap path |
-| **Python 3** | 3.10+ | Optional, only for `post-verify-rohy.sh` JSON parsing |
+| **git** | any | Clones rohy and its two siblings |
+| **SQLite** | 3.x | System `sqlite3` binary, used on servers by `deploy/preflight.sh`, backups and `bin/rohy-update`. Rohy itself uses the bundled `sqlite3` npm package |
+| **curl** | any | Required for the post-install Oyon model download (~93 MB from Google Storage and GitHub); skip with no internet → see air-gap path |
+| **Python 3** | 3.9+ | Optional: the Piper TTS engine, and JSON parsing in `post-verify-rohy.sh` |
 | **OS** | macOS arm64, Linux x86_64, Linux arm64 | Native binaries are platform-locked; cross-builds need Docker (see [§ Air-gap](#air-gapped-target)) |
 
 ### The `dynajs` sibling: clone it before `npm install`
@@ -162,10 +167,10 @@ install. Every tag publishes three artifacts:
 | Artifact | What | Where |
 |---|---|---|
 | `ghcr.io/mohsaqr/rohy:<tag>` | Multi-arch Docker image (amd64 + arm64), models baked in | GitHub Container Registry |
-| `rohy-airgap-source-<sha>-linux-amd64-<date>.tar.gz` | Self-contained source tarball (~1.8 GB), zero-network install | GitHub Releases |
-| `rohy-airgap-docker-<sha>-linux-amd64-<date>.tar.gz` | `docker save`'d image tarball for air-gapped sites with Docker | GitHub Releases |
+| `rohy-airgap-source-<sha>-linux-x86_64-<date>.tar.gz` | Source tarball with its npm packages (~1 GB). See the warning under [Air-gap tarball](#air-gap-tarball-zero-network-target) | GitHub Releases |
+| `rohy-airgap-docker-<sha>-linux-amd64-<date>.tar.gz` | `docker save`'d image tarball (~1.2 GB) for air-gapped sites with Docker | GitHub Releases |
 
-Each has a `.sha256` sidecar for integrity verification.
+Each tarball has a `.sha256` sidecar for integrity verification.
 
 ### Docker pull (smallest, simplest)
 
@@ -191,35 +196,46 @@ has nested keys, and a one-line rewrite leaves invalid YAML behind.
 
 ### Air-gap tarball (zero-network target)
 
-```bash
-# On a host that CAN reach the internet (this is the only network step):
-TAG=v0.1.0   # the release you want
-curl -LO https://github.com/mohsaqr/rohySimulator/releases/download/$TAG/rohy-airgap-source-*-linux-amd64-*.tar.gz
-curl -LO https://github.com/mohsaqr/rohySimulator/releases/download/$TAG/rohy-airgap-source-*-linux-amd64-*.tar.gz.sha256
+**The published source tarballs, up to and including `v3.1.3`, do not contain
+the built web app.** Rohy starts from them, but every page answers
+`Frontend not found`. For an offline site use the
+[Docker tarball](#air-gapped-docker-target-has-docker-but-no-internet), or
+build a complete source bundle yourself: [§ Air-gap](#air-gapped-target).
 
-# Transfer both files to the offline target host, then:
-sha256sum -c rohy-airgap-source-*-linux-amd64-*.tar.gz.sha256
-tar xzf rohy-airgap-source-*-linux-amd64-*.tar.gz
-cd rohy-airgap-*
-sudo ./airgap-install.sh --frontend-url=https://your-host
-sudo systemctl start rohy
+To check a later release before you carry it to the target:
+
+```bash
+# On a host that CAN reach the internet. gh is the GitHub CLI; the two files
+# can also be downloaded by hand from the releases page.
+TAG=v3.1.3   # the release you want
+gh release download "$TAG" --repo mohsaqr/rohySimulator --pattern 'rohy-airgap-source-*'
+sha256sum -c rohy-airgap-source-*.sha256
+tar tzf rohy-airgap-source-*.tar.gz | grep -c 'repo/frontend/index.html'   # 1 = complete, 0 = unusable
 ```
 
-The target needs `node 22`, `sqlite3`, and a reverse proxy (`nginx` or
-`caddy`) already installed. Nothing else fetches from the network.
+A complete tarball installs as in [Target host](#target-host-last-network-step-is-the-download).
 
 ### Air-gapped Docker (target has Docker but no internet)
 
 ```bash
-# On a connected host:
-curl -LO https://github.com/mohsaqr/rohySimulator/releases/download/$TAG/rohy-airgap-docker-*-linux-amd64-*.tar.gz
+# On a connected host (gh is the GitHub CLI; the releases page works too):
+TAG=v3.1.3   # the release you want
+gh release download "$TAG" --repo mohsaqr/rohySimulator --pattern 'rohy-airgap-docker-*'
+sha256sum -c rohy-airgap-docker-*.sha256
+docker pull --platform linux/amd64 caddy:2-alpine           # the reverse proxy is not in the tarball
+docker save caddy:2-alpine | gzip > caddy-image.tar.gz
 
-# Transfer it, plus deploy/docker/compose.image.yml and deploy/docker/Caddyfile,
-# to the offline target. Then, in the folder holding the two files:
-docker load < rohy-airgap-docker-*-linux-amd64-*.tar.gz     # loads ghcr.io/mohsaqr/rohy:$TAG
+# Transfer both .tar.gz files, plus deploy/docker/compose.image.yml and
+# deploy/docker/Caddyfile, to one folder on the offline target. Then, in it:
+TAG=v3.1.3   # the same release
+docker load < rohy-airgap-docker-*.tar.gz                   # loads ghcr.io/mohsaqr/rohy:$TAG
+docker load < caddy-image.tar.gz
 printf 'ROHY_IMAGE_TAG=%s\nROHY_HOSTNAME=your-host\n' "$TAG" > .env   # plus ROHY_ADMIN_* as in the Quick start
-docker compose -f compose.image.yml up -d                   # the image is local, so nothing is pulled
+docker compose -f compose.image.yml up -d                   # both images are local, so nothing is pulled
 ```
+
+The image holds no Kokoro voice model and no imaging content; both are
+downloads. Without the model, Kokoro voices are silent on an offline host.
 
 ---
 
@@ -241,7 +257,11 @@ npm run dev
 - **Default seeded users**: `admin` / `admin123`, `student` / `student123`
   → never seeded in production, which also refuses to boot with `ALLOW_DEFAULT_USERS=1`. Change them before any real user touches the box.
 
-If `npm install` ran without `curl` or network, Oyon does not work until you re-fetch:
+The API answers on port 3000; open the app on 5173. Port 3000 serves the app
+itself only after `npm run build:e2e`.
+
+`npm install` stops with an error if it cannot fetch the Oyon models. Once
+`curl` and the network are there, run it again. To fetch only the models:
 
 ```bash
 npm run setup:oyon          # idempotent — only fetches missing files
@@ -262,11 +282,20 @@ npm run setup:content
 
 That fetches 741 MB of imaging (48 studies) and 35 MB of cardiac pathology
 (27 slides), verifies both by SHA-256, and installs them under
-`server/plugin-content/` (or `ROHY_STARTER_CONTENT_DIR`, if set), which rohy
-serves from its own disk. It is idempotent: re-running after an upgrade is a
-no-op unless the content version changed. **Restart rohy afterwards** if it was
+`server/plugin-content/`, which rohy serves from its own disk. To put it
+elsewhere, set `ROHY_STARTER_CONTENT_DIR` both in rohy's env file and in the
+shell that runs this command: the installer does not read the env file. It is
+idempotent: re-running after an upgrade is a no-op unless the content version
+changed. **Restart rohy afterwards** if it was
 already running: the server remembers a missing content directory until it
 restarts.
+
+On a systemd install, run it as the service user:
+
+```bash
+cd /opt/repos/rohy && sudo -u rohy npm run setup:content
+sudo systemctl restart rohy
+```
 
 In Docker, run the same command inside the container, then restart it:
 
@@ -282,8 +311,9 @@ were found they are masked. Clinical and technical annotation (view, stage,
 heart rate, ECG, depth, probe) is left intact because it carries no identity
 and you need it to read the study.
 
-**This is a required step.** The default case orders four imaging
-studies, so a learner reaches the PACS room on the first case they open. Without content that room is empty.
+**Do not skip this step** unless you turn the content off (below). The default
+case orders imaging studies, so a learner reaches the PACS room on the first
+case they open. Without content that room is empty.
 
 ### Installing from a file: no credentials at all
 
@@ -334,12 +364,13 @@ for a deployment that must show only its own material.
 ### Known gaps
 
 The Docker image and the air-gap tarballs do **not** carry imaging content;
-install it as above after the stack is up. Images built from this revision on
-set `ROHY_STARTER_CONTENT_DIR=/var/lib/rohy-content`, which both compose files
+install it as above after the stack is up. Images newer than `v3.1.3`, and
+images you build from this checkout, set
+`ROHY_STARTER_CONTENT_DIR=/var/lib/rohy-content`, which both compose files
 mount as the `rohy-content` volume, so the content survives an image upgrade.
-Older images (up to and including `v3.1.3`) install it inside the container
-itself: it survives a restart but not a `pull` + `up -d`, after which you run
-the command again.
+Images up to and including `v3.1.3` install it inside the container itself: it
+survives a restart but not a `pull` + `up -d`, after which you run the command
+again.
 
 ---
 
@@ -368,10 +399,25 @@ Then open http://127.0.0.1:4000/. `local-install.sh` is idempotent and will:
   printed once. Without it, the first account you register becomes the admin.
 
 Useful flags: `--host 0.0.0.0` to listen on the LAN (the browser microphone
-then needs HTTPS: see `scripts/gen-self-signed-tls.sh`), `--with-piper` for
-offline TTS, `--prewarm-kokoro` to download the voice model now, `--no-oyon`
+then needs HTTPS, below), `--with-piper` for offline TTS, `--prewarm-kokoro` to download the voice model now, `--no-oyon`
 to set `OYON_ENABLED=0`. Then sign in, finish the **AI engine** step, and run
 `npm run setup:content` for the imaging rooms.
+
+For HTTPS on the LAN, make a self-signed certificate for the machine's address
+(here `192.168.1.20`) and give your user the key, which the script leaves
+readable by root only:
+
+```bash
+bash scripts/gen-self-signed-tls.sh 192.168.1.20       # writes /etc/rohy-tls/{cert,key}.pem, uses sudo
+sudo chown "$USER" /etc/rohy-tls/key.pem
+cat >> server/.env <<EOF
+TLS_CERT_PATH=/etc/rohy-tls/cert.pem
+TLS_KEY_PATH=/etc/rohy-tls/key.pem
+EOF
+```
+
+Restart rohy and open `https://192.168.1.20:5000/`: HTTPS listens on the HTTP
+port plus 1000 unless you set `HTTPS_PORT`. The browser warns once.
 
 ---
 
@@ -380,7 +426,8 @@ to set `OYON_ENABLED=0`. Then sign in, finish the **AI engine** step, and run
 The packaged path for a real multi-user deploy on a Linux box. It builds
 rohy **in the checkout it is run from**, writes `/etc/rohy/env`, drops a
 `/etc/systemd/system/rohy.service` whose `WorkingDirectory` is
-`ROHY_REPO_DIR` (default `/opt/repos/rohy`), configures nginx (or Caddy), and
+`ROHY_REPO_DIR` (default `/opt/repos/rohy`), writes an nginx (or Caddy) site
+for you to complete, and
 starts the service; migrations run on its first start. So clone into
 `ROHY_REPO_DIR`, as the service user, which must already exist:
 
@@ -390,6 +437,7 @@ sudo mkdir -p /opt/repos && sudo chown rohy:rohy /opt/repos  # the siblings are 
 cd /opt/repos
 sudo -u rohy git clone https://github.com/mohsaqr/rohySimulator.git rohy
 cd rohy
+sudo -u rohy mkdir -p public/uploads                       # the systemd unit does not start without it
 sudo ROHY_USER=rohy deploy/bootstrap.sh \
     --frontend-url=https://your-host/rohy \
     --admin-bootstrap \
@@ -412,7 +460,7 @@ Flags:
 | `--reverse-proxy=nginx\|caddy\|none` | `nginx` | Which reverse proxy to configure. `none` builds the app for the site root and binds `0.0.0.0` |
 | `--no-nginx` | | Same as `--reverse-proxy=none` |
 | `--no-piper` | Piper on | Skip the Piper TTS venv |
-| `--prewarm-kokoro` | off | Download the Kokoro voice model now (~330 MB) |
+| `--prewarm-kokoro` | off | Download the Kokoro voice model now (~330 MB). Recommended if you use Kokoro voices: the model is kept in `node_modules`, which the service cannot write to |
 | `--skip-build` | build on | Skip `npm install` + build (CI produced the build) |
 | `--dry-run` | off | Print every step without doing it |
 
@@ -425,12 +473,18 @@ Re-running `bootstrap.sh` is **idempotent**: it detects existing
 state and skips what is already done. It is safe to use as an upgrade tool
 too, though [`bin/rohy-update`](/operator/updating) is the operator path for that.
 
-After install:
+After install, finish the reverse proxy. The site it wrote names a placeholder
+host and certificate, and nothing is reachable from outside until you replace
+them:
 
 ```bash
+sudoedit /etc/nginx/conf.d/rohy.conf   # server_name and the two certificate paths (Caddy: /etc/caddy/Caddyfile)
+sudo nginx -t && sudo systemctl reload nginx
 sudo systemctl status rohy             # confirm running
 sudo journalctl -u rohy -f             # live logs
 ```
+
+[DEPLOY.md](/operator/deploy) covers certificates.
 
 ---
 
@@ -472,7 +526,7 @@ Persistent volumes (named volumes, prefixed with the Compose project name):
   [Pathology slides](/admin/pathology-slides#what-an-operator-provisions).
   Plan the volume's size: a slide package is gigabytes.
 - `rohy-content` → `/var/lib/rohy-content`: the PACS/Pathology content from
-  `setup:content` (images built from this revision on; see
+  `setup:content` (images newer than `v3.1.3`; see
   [Known gaps](#known-gaps))
 
 Configuration reaches the container through Compose only. `server/.env` is
@@ -493,7 +547,7 @@ in `.env`.
 ## Air-gapped target
 
 For sites with **no internet on the target host**: clinical labs,
-secured networks, or restricted egress. One signed tarball carries
+secured networks, or restricted egress. One tarball carries
 everything bundled.
 
 ### Build host (must match target's OS+arch)
@@ -501,11 +555,19 @@ everything bundled.
 ```bash
 git clone https://github.com/mohsaqr/rohySimulator.git
 cd rohySimulator
+git clone https://github.com/mohsaqr/dynajs.git ../dynajs && (cd ../dynajs && npm install)
+bash scripts/clone-room3d.sh ../3D
 npm install                                                    # fetches Oyon models
-bash server/scripts/install-piper.sh                           # optional, +326 MB
-deploy/bundle-airgap.sh --mode=source --with-hf-cache          # optional Kokoro pre-warm
+npm run build                                                  # required: the bundler packs frontend/, it does not build it
+npm run setup:content                                          # optional, imaging rooms (+776 MB)
+bash server/scripts/install-piper.sh                           # optional, Piper voices (+326 MB)
 
-# → dist/airgap/rohy-airgap-source-<sha>-<platform>-<date>.tar.gz   (~1.8 GB)
+# optional, Kokoro voices (+330 MB): downloads the model into node_modules, which the bundle includes
+node -e "import('./server/services/kokoroTts.js').then(m => m.loadKokoro()).then(() => console.log('cached'))"
+
+deploy/bundle-airgap.sh --mode=source --with-dynajs --with-3d
+
+# → dist/airgap/rohy-airgap-source-<sha>-<platform>-<date>.tar.gz   (~1 GB before the optional parts)
 # → dist/airgap/rohy-airgap-source-<sha>-<platform>-<date>.tar.gz.sha256
 ```
 
@@ -514,9 +576,9 @@ Common bundler flags:
 | Flag | Effect |
 |---|---|
 | `--mode=source\|docker\|both` | Source tarball (needs node + sqlite3 on target), `docker save`d image (needs only docker), or both |
-| `--with-hf-cache` | Bundle `$TRANSFORMERS_CACHE` so Kokoro TTS works offline on first request |
-| `--with-dynajs` | Bundle the `../dynajs` sibling clone if `package.json` uses `file:../dynajs` |
-| `--with-3d` | Bundle the `../3D` sibling clone (the Bedside package) if `package.json` uses `file:../3D` |
+| `--with-hf-cache` | Bundle the folder named by `$TRANSFORMERS_CACHE`. Not needed for Kokoro: the installed model library ignores that variable and keeps the model in `node_modules`, which is always bundled |
+| `--with-dynajs` | Bundle the `../dynajs` sibling clone, so the target can rebuild the app |
+| `--with-3d` | Bundle the `../3D` sibling clone (the Bedside package), so the target can rebuild the app |
 | `--no-piper` / `--with-piper` | Exclude/require the Piper venv (auto-detected; saves ~326 MB if excluded) |
 
 **Cross-platform note**: bundles are platform-stamped because they
@@ -524,16 +586,26 @@ contain native binaries (`node_sqlite3.node`, `onnxruntime.so`/`.dylib`,
 `Darwin/FBX2glTF`). To build a Linux-x86_64 bundle from a Mac:
 
 ```bash
-docker run --rm -v "$PWD:/work" -w /work --platform=linux/amd64 \
+mkdir airgap-build && docker run --rm -v "$PWD/airgap-build:/work" -w /work --platform=linux/amd64 \
     node:22-bookworm bash -c "
         apt-get update && apt-get install -y rsync python3-venv sqlite3 && \
-        npm install && bash OyonR/scripts/download-models.sh && \
-        deploy/bundle-airgap.sh --mode=source
+        git clone https://github.com/mohsaqr/rohySimulator.git && \
+        git clone https://github.com/mohsaqr/dynajs.git && (cd dynajs && npm install) && \
+        cd rohySimulator && bash scripts/clone-room3d.sh ../3D && \
+        npm install && npm run build && \
+        deploy/bundle-airgap.sh --mode=source --with-dynajs --with-3d
     "
+# → airgap-build/rohySimulator/dist/airgap/
 ```
 
+It clones afresh so that the Linux packages do not replace the Mac ones in your
+own checkout.
+
 Or use `--mode=docker`: Docker images are Linux regardless of build
-host, and the target needs only Docker.
+host, and the target needs only Docker. They are still built for one CPU
+architecture (an Apple-silicon Mac builds arm64), and the bundle does not carry
+`caddy:2-alpine`: save and load it as in
+[Air-gapped Docker](#air-gapped-docker-target-has-docker-but-no-internet).
 
 ### Publish
 
@@ -548,18 +620,30 @@ rclone copy dist/airgap/ r2:rohy-airgap/
 
 ### Target host (last network step is the download)
 
+The target needs Node 22, `sqlite3`, `rsync` and a reverse proxy (`nginx` or
+`caddy`) already installed.
+
 ```bash
-curl -L -o rohy.tar.gz <release-url>
-curl -L -o rohy.tar.gz.sha256 <release-url>.sha256
-sha256sum -c rohy.tar.gz.sha256                                # verify integrity
-tar xzf rohy.tar.gz && cd rohy-airgap-*
+curl -LO <release-url>
+curl -LO <release-url>.sha256                                  # keep the names: the checksum file records them
+sha256sum -c rohy-airgap-source-*.sha256                       # verify integrity
+tar xzf rohy-airgap-source-*.tar.gz && cd rohy-airgap-*/
+sudo adduser --system --group --home /home/rohy rohy           # once; the installer does not create it
 sudo ./airgap-install.sh \
     --user=rohy \
     --repo-dir=/opt/rohy \
     --frontend-url=https://your-host/rohy \
     --proxy=nginx                                              # nginx | caddy | none
+sudo -u rohy mkdir -p /opt/rohy/public/uploads                 # the systemd unit does not start without it
+sudoedit /etc/rohy/env                                         # ROHY_ADMIN_USERNAME + ROHY_ADMIN_PASSWORD, see First boot
+sudoedit /etc/nginx/conf.d/rohy.conf                           # server_name and certificate paths
+sudo nginx -t && sudo systemctl reload nginx
 sudo systemctl start rohy
 ```
+
+`--user` and `--frontend-url` are required. The app is built for a proxy that
+serves it under `/rohy/`, so `--proxy=none` is for a host where you configure
+your own.
 
 `airgap-install.sh` refuses to install on a mismatched platform so a
 darwin-arm64 bundle cannot get unpacked onto linux-x86_64 by accident.
@@ -615,6 +699,9 @@ or upgrade:
 scripts/smoke.sh https://your-host/rohy
 ```
 
+For a self-signed certificate, including Caddy's internal one:
+`ROHY_SMOKE_INSECURE=1 scripts/smoke.sh ...`.
+
 Light liveness probe: confirms the service answers and the SPA shell
 loads. If smoke passes but something else feels off, run the heavier
 verifier:
@@ -623,12 +710,12 @@ verifier:
 scripts/tech-test.sh https://your-host/rohy
 ```
 
-27 checks: liveness, frontend bundle integrity, Oyon API surface, nginx
+About 35 checks: liveness, frontend bundle integrity, Oyon API surface, nginx
 parity, auth gating, security headers, response timing. Used as the
 deploy verifier in the SaqrServer hub flow and by `bin/rohy-update` as
 its post-deploy step.
 
-For a self-signed LAN cert: `ROHY_INSECURE=1 scripts/tech-test.sh ...`.
+This one takes `ROHY_INSECURE=1` for a self-signed certificate.
 
 To go beyond "is it up?" and confirm the Oyon validator runs
 correctly, set up the contract probe. See [DEPLOY.md § Deploy
@@ -647,8 +734,8 @@ After a `bootstrap.sh` install:
 | `/etc/rohy/env` | `root` | systemd `EnvironmentFile`. Edit to change `OYON_ENABLED`, `JWT_SECRET`, and related variables. |
 | `/etc/rohy/update.conf` | `root` | `bin/rohy-update` config (optional; defaults work). |
 | `/etc/systemd/system/rohy.service` | `root` | systemd unit. |
-| `/etc/nginx/sites-available/rohy` | `root` | nginx vhost (or Caddyfile equivalent). |
-| `/var/backups/rohy/` | `rohy` user | Snapshot dir for `rohy-backup.sh` and `rohy-update`. |
+| `/etc/nginx/conf.d/rohy.conf` | `root` | nginx vhost (with Caddy: `/etc/caddy/Caddyfile`). |
+| `/var/backups/rohy/` | `root` | Snapshot dir for `rohy-backup.sh` and `rohy-update`, created by the first backup. |
 | `/var/log/journal/` | `root` | NDJSON logs via systemd-journald. `journalctl -u rohy`. |
 
 After Docker:
@@ -664,7 +751,7 @@ After Docker:
 openssl rand -hex 32
 ```
 
-**Oyon download failed during `npm install`.** Re-run `npm run setup:oyon`. Idempotent. Needs internet access to `cdn.jsdelivr.net`.
+**Oyon download failed during `npm install`.** Re-run `npm install`. Needs `curl` and internet access to `storage.googleapis.com` and `raw.githubusercontent.com`.
 
 **Native module mismatch (`Error: ELF header invalid`).** Cross-platform bundle. Rebuild on the target's OS+arch, or use `--mode=docker`.
 
@@ -676,7 +763,7 @@ openssl rand -hex 32
 
 **Docker: the rohy container keeps restarting with "FRONTEND_URL is not set".** `ROHY_HOSTNAME` is empty. Set it in `.env` next to the compose file (or pass `--env-file`).
 
-**Port 4000 already in use.** Change with `--port=N` (bootstrap) or `PORT=N` (env). Express falls through to the next free port automatically in dev but not in production.
+**Port 4000 already in use.** Set `ROHY_PORT=N` before the first `bootstrap.sh` run, pass `--port N` to `local-install.sh`, or change `PORT` in the env file (and in the nginx or Caddy site). Express falls through to the next free port automatically in dev but not in production.
 
 **nginx 502 immediately after install.** Express needs ~3-6s to finish migrations + seed checks. Wait, then `sudo systemctl status rohy`. If still 502 after 30s, check `journalctl -u rohy`: most often the cause is a missing env var.
 
