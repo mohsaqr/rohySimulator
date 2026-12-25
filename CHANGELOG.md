@@ -11,6 +11,15 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.41] — 2026-12-25
+
+### Fixed
+- **Wording on what camera sensing sends.** Since 3.1.5 each window carries the individual numeric samples behind
+  its aggregates, among them the sampled point of gaze on the screen. The gaze view no longer says "Aggregates
+  only — never a raw point stream" (all languages), the Oyon settings describe the samples, and
+  `docs/security/oyon-ai-act.md`, `docs/educator/oyon-analytics.md` and the website's components page list what is
+  sent, where it is stored and how it is erased. Camera images and landmarks still never leave the browser.
+
 ## [3.1.40] — 2026-12-25
 
 ### Fixed

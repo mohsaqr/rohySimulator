@@ -10,9 +10,10 @@ windows in **Settings → Logs → Oyon data**, described below.
 ## On-device and aggregated
 
 ::: warning
-Emotion inference runs **in the student's browser**. Aggregated windows
-(ten seconds by default) are the only thing that leaves the device; raw
-camera frames and facial landmarks stay in the browser, and the server hard-rejects raw frames.
+Emotion inference runs **in the student's browser**. What leaves the device
+is numbers: aggregated windows (ten seconds by default) and, since Rohy 3.1.5,
+the individual numeric samples behind each window. Raw camera frames and
+facial landmarks stay in the browser, and the server hard-rejects raw frames.
 Treat the data as a coarse-grained engagement signal a learner agreed to
 share.
 :::

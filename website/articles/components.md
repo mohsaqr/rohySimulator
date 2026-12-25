@@ -26,7 +26,7 @@ Oyon is an optional component used to estimate gaze and affect from camera image
 
 Capture begins only after explicit consent has been given and the learner has started it. It can be stopped at any time. Consent can be withdrawn and the sensing data deleted by the learner. Research use requires ethical approval and the permission of participants. These data are intended for research and formative reflection and are excluded from grading and other consequential decisions.
 
-Images are processed in the browser. Camera frames and facial landmarks remain on the device. Only observations aggregated over time windows of ten seconds by default are retained. A confidence value and the proportion of time without a detected face are supplied for each window.
+Images are processed in the browser. Camera frames and facial landmarks remain on the device. What is retained is numeric: observations aggregated over time windows of ten seconds by default, together with the individual samples from which each window was computed. A confidence value and the proportion of time without a detected face are supplied for each window.
 
 <figure class="shot"><img src="assets/affect-analytics.jpg" alt="Rohy affect analytics with emotion co-occurrence map, emotion heat strip and valence-arousal plane" loading="lazy"><figcaption>The distribution of eight facial expressions is shown over time. Each observation window is also represented by its estimated valence and arousal.</figcaption></figure>
 

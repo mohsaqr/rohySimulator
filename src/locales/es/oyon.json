@@ -158,7 +158,7 @@
   "focus_label_strong": "Señal fuerte",
   "focus_openness_hint": "Puntuación de foco y apertura ocular por ventana (0–1). Los huecos indican que no hay bloque de compromiso para esa ventana.",
   "focus_openness_multi_session": "Las ventanas de {count} sesiones se concatenan cronológicamente: filtre por una sola sesión para obtener una cronología real (allí la pestaña Atención añade la franja de lapsos).",
-  "gaze_centroids_hint": "Centroide por ventana sobre un lienzo con forma de pantalla (tamaño del punto ∝ √puntos). Solo agregados, nunca un flujo de puntos en bruto.",
+  "gaze_centroids_hint": "Centroide por ventana sobre un lienzo con forma de pantalla (tamaño del punto ∝ √puntos).",
   "gaze_empty": "No hay datos de mirada en la selección actual. La mirada llega con las ventanas capturadas por el indicador v2 (motor mediapipe, activado por defecto): ejecute una captura y actualice.",
   "gaze_map_title": "{room} · {count, plural, one {# ventana} other {# ventanas}}",
   "gaze_maps_hint": "Cada cuadrícula se superpone a una miniatura de esa pantalla, de modo que cada zona se lee como la parte de la sala que cubre.",

@@ -13,13 +13,23 @@ pipeline is: Camera → MediaPipe Face Landmarker → ONNX Runtime Web →
 PredictionSmoother → EmotionAggregator. Raw frames, images, audio, and
 landmarks are processed locally and **never stored**.
 
-## Only aggregated windows leave the device
+## Numbers leave the device, images never
 
 What leaves the browser is an **aggregate window** computed over a 5–10
 second span (Rohy stamps these as ~10-second windows): a dominant
 expression label, class probabilities, valence/arousal, confidence,
 entropy, a valid-frame count, a missing-face ratio, and quality metadata.
-No per-frame data, no images, no landmark or blendshape arrays.
+
+Since Rohy 3.1.5 (Oyon 3.5.11) each window also carries the **individual
+numeric samples** behind those aggregates (`raw_streams`), for the signal
+families the tenant has switched on: valence, arousal, confidence and label;
+eye openness, blink and iris position; head pose; posture; the point of gaze
+on the screen; illumination; and, only with physiological consent, the
+heart-rate and respiration estimates. They are stored in `oyon_raw_streams`,
+read by educators and above through `GET /addons/oyon/raw-streams`, and erased
+with the learner's own deletion, the user purge and retention.
+
+No images, no video, no landmark or blendshape arrays.
 
 The server **hard-rejects raw frames**. The server-side validation
 contract rejects the **entire batch** with a **400** if any payload

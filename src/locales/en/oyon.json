@@ -158,7 +158,7 @@
   "focus_label_strong": "Strong signal",
   "focus_openness_hint": "Per-window focus score and eye openness (0–1). Gaps mean no engagement block for that window.",
   "focus_openness_multi_session": "Windows from {count} sessions are concatenated chronologically — filter to a single session for a true timeline (the Attention tab adds the lapse strip there).",
-  "gaze_centroids_hint": "Per-window centroid on a screen-shaped canvas (dot size ∝ √points). Aggregates only — never a raw point stream.",
+  "gaze_centroids_hint": "Per-window centroid on a screen-shaped canvas (dot size ∝ √points).",
   "gaze_empty": "No gaze data in the current selection. Gaze arrives with windows captured by the v2 pill (mediapipe engine, on by default) — run a capture, then refresh.",
   "gaze_map_title": "{room} · {count, plural, one {# window} other {# windows}}",
   "gaze_maps_hint": "Each grid sits over a miniature of that screen, so a zone reads as the part of the room it covers.",

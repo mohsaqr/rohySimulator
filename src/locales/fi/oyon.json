@@ -158,7 +158,7 @@
   "focus_label_strong": "Vahva signaali",
   "focus_openness_hint": "Ikkunakohtainen fokuspisteytys ja silmien avoimuus (0–1). Aukko tarkoittaa, ettei ikkunalla ole sitoutumislohkoa.",
   "focus_openness_multi_session": "{count} istunnon ikkunat on ketjutettu aikajärjestykseen — suodata yhteen istuntoon saadaksesi todellisen aikajanan (Tarkkaavuus-välilehti lisää siihen katkonauhan).",
-  "gaze_centroids_hint": "Ikkunakohtainen keskipiste näytön muotoisella alustalla (pisteen koko ∝ √pisteet). Vain koosteita — ei koskaan raakaa pistevirtaa.",
+  "gaze_centroids_hint": "Ikkunakohtainen keskipiste näytön muotoisella alustalla (pisteen koko ∝ √pisteet).",
   "gaze_empty": "Nykyisessä valinnassa ei ole katsedataa. Katsedata kertyy v2-kuvakkeen tallentamista ikkunoista (mediapipe-moottori, oletuksena päällä) — tee tallennus ja päivitä.",
   "gaze_map_title": "{room} · {count, plural, one {# ikkuna} other {# ikkunaa}}",
   "gaze_maps_hint": "Jokainen ruudukko on kyseisen näytön pienoiskuvan päällä, joten alue vastaa sitä huoneen osaa, jonka se peittää.",

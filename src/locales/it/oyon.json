@@ -158,7 +158,7 @@
   "focus_label_strong": "Segnale forte",
   "focus_openness_hint": "Punteggio di concentrazione e apertura oculare per finestra (0–1). Le interruzioni indicano l'assenza di un blocco di coinvolgimento per quella finestra.",
   "focus_openness_multi_session": "Le finestre di {count} sessioni sono concatenate in ordine cronologico — filtrare su una singola sessione per una cronologia reale (la scheda Attenzione vi aggiunge la striscia dei cali).",
-  "gaze_centroids_hint": "Centroide per finestra su una tela a forma di schermo (dimensione del punto ∝ √punti). Solo aggregati — mai un flusso di punti grezzi.",
+  "gaze_centroids_hint": "Centroide per finestra su una tela a forma di schermo (dimensione del punto ∝ √punti).",
   "gaze_empty": "Nessun dato di sguardo nella selezione corrente. Lo sguardo arriva con le finestre acquisite dall'indicatore v2 (motore mediapipe, attivo per impostazione predefinita) — eseguire un'acquisizione, poi aggiornare.",
   "gaze_map_title": "{room} · {count, plural, one {# finestra} other {# finestre}}",
   "gaze_maps_hint": "Ogni griglia è sovrapposta a una miniatura di quella schermata, così una zona si legge come la parte di stanza che copre.",

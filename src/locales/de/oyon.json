@@ -158,7 +158,7 @@
   "focus_label_strong": "Starkes Signal",
   "focus_openness_hint": "Fokuswert und Augenöffnung pro Fenster (0–1). Lücken bedeuten, dass für dieses Fenster kein Engagement-Block vorliegt.",
   "focus_openness_multi_session": "Fenster aus {count} Sitzungen werden chronologisch aneinandergereiht — für einen echten Zeitverlauf auf eine einzelne Sitzung filtern (der Reiter „Aufmerksamkeit“ ergänzt dort den Lückenstreifen).",
-  "gaze_centroids_hint": "Schwerpunkt pro Fenster auf einer bildschirmförmigen Fläche (Punktgröße ∝ √Punkte). Nur Aggregate — nie ein roher Punktstrom.",
+  "gaze_centroids_hint": "Schwerpunkt pro Fenster auf einer bildschirmförmigen Fläche (Punktgröße ∝ √Punkte).",
   "gaze_empty": "Keine Blickdaten in der aktuellen Auswahl. Blickdaten entstehen mit Fenstern, die das v2-Symbol erfasst (MediaPipe-Engine, standardmäßig aktiv) — Erfassung starten, dann aktualisieren.",
   "gaze_map_title": "{room} · {count, plural, one {# Fenster} other {# Fenster}}",
   "gaze_maps_hint": "Jedes Raster liegt über einer Miniatur des jeweiligen Bildschirms, sodass eine Zone als der Teil des Raums lesbar ist, den sie abdeckt.",

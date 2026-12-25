@@ -574,8 +574,9 @@ export default function OyonSettingsTab({ onOpenAnalytics } = {}) {
                            <span className="text-xs font-bold uppercase tracking-wide text-purple-300">Signals</span>
                         </div>
                         <p className="text-xs text-neutral-500 mb-3">
-                           Which signal families the capture element records alongside emotion. All are
-                           aggregates only — no frames, images or landmarks ever leave the browser.
+                           Which signal families the capture element records alongside emotion. No frames,
+                           images or landmarks ever leave the browser: each window is sent as aggregates
+                           together with the individual numeric samples behind them.
                            Heart rate and respiration are camera-derived research estimates about the
                            <span className="text-neutral-300"> learner</span>, never clinical measurements
                            and unrelated to the simulated patient&apos;s vitals.
@@ -595,7 +596,7 @@ export default function OyonSettingsTab({ onOpenAnalytics } = {}) {
                            />
                            <ToggleRow
                               label="Gaze"
-                              hint="Screen-zone shares and AOI dwell. Training-free mediapipe engine; aggregates, never a raw point stream."
+                              hint="Screen-zone shares and AOI dwell, with the sampled point of gaze on the screen behind them. Training-free mediapipe engine."
                               checked={!!settings.gaze_tracking_enabled}
                               onChange={v => updateSetting({ gaze_tracking_enabled: v })}
                            />

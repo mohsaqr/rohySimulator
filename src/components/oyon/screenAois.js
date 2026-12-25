@@ -18,8 +18,9 @@
 // accumulate dwell independently (GazeAggregator.computeAoiDwell), so shares
 // need not sum to 1.
 //
-// Privacy invariant: only aggregate zone/AOI dwell stats ever leave the
-// browser — never a raw (x, y) point stream.
+// What leaves the browser: aggregate zone/AOI dwell stats per window and,
+// since Oyon 3.5.11, the sampled point of gaze behind them (`raw_streams.
+// screen_gaze`: x, y, on_screen, quality, aoi). Never a camera frame.
 //
 // Pure module — the DOM/live parts (ResizeObserver, rAF) live in
 // useAoiPublisher.js / AoiRegion.jsx, which call reportAoi() with what they

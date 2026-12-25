@@ -158,7 +158,7 @@
   "focus_label_strong": "Signal fort",
   "focus_openness_hint": "Score de focus et ouverture oculaire par fenêtre (0–1). Les trous signifient qu'aucun bloc d'engagement n'existe pour cette fenêtre.",
   "focus_openness_multi_session": "Les fenêtres de {count} sessions sont concaténées chronologiquement — filtrez sur une seule session pour obtenir une vraie chronologie (l'onglet Attention y ajoute la bande des baisses).",
-  "gaze_centroids_hint": "Centroïde par fenêtre sur un canevas en forme d'écran (taille du point ∝ √points). Agrégats uniquement — jamais un flux de points bruts.",
+  "gaze_centroids_hint": "Centroïde par fenêtre sur un canevas en forme d'écran (taille du point ∝ √points).",
   "gaze_empty": "Aucune donnée de regard dans la sélection actuelle. Le regard arrive avec les fenêtres capturées par la pastille v2 (moteur mediapipe, activé par défaut) — lancez une capture, puis actualisez.",
   "gaze_map_title": "{room} · {count, plural, one {# fenêtre} other {# fenêtres}}",
   "gaze_maps_hint": "Chaque grille se superpose à une miniature de cet écran, de sorte qu'une zone se lit comme la partie de la salle qu'elle couvre.",

@@ -1661,9 +1661,10 @@ async function insertEmotionRecord(req, session, settings, consent, event, polic
         shortText(settingsHash, 100),
         jsonTextOrNull(event.settings_snapshot),
         dynamicsOn ? jsonTextOrNull(event.dynamics) : null,
-        // Oyon v2 window blocks (migration 0028). Aggregates only — the gaze
-        // block carries zone shares / AOI dwell / centroid stats, never a raw
-        // point stream (validateGazeBlock upstream enforces the same).
+        // Oyon v2 window blocks (migration 0028). These columns hold
+        // aggregates only — the gaze block carries zone shares / AOI dwell /
+        // centroid stats (validateGazeBlock upstream enforces the same). The
+        // per-sample series of a window go to oyon_raw_streams (0076).
         block('gaze', event.gaze),
         jsonTextOrNull(event.engagement),
         shortText(event.room, 100),

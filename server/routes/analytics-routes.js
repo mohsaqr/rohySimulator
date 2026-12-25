@@ -1621,8 +1621,8 @@ router.get('/analytics/case-insights', authenticateToken, async (req, res) => {
     };
 
     // Aggregate sensing windows for the trigger sessions — same column set
-    // and caller scoping as the moments pipeline (aggregates only, never a
-    // raw gaze point stream).
+    // and caller scoping as the moments pipeline (the aggregate columns; the
+    // per-sample rows in oyon_raw_streams are not read here).
     // Windows through the one Oyon read policy (lib/oyonReadScope.js, F-03).
     const fetchWindows = async (sessionIds) => {
         if (sessionIds.length === 0) return [];

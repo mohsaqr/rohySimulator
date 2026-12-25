@@ -158,7 +158,7 @@
   "focus_label_strong": "Stark signal",
   "focus_openness_hint": "Fokuspoäng och ögonöppenhet per fönster (0–1). Luckor betyder att fönstret saknar engagemangsblock.",
   "focus_openness_multi_session": "Fönster från {count} sessioner sammanfogas kronologiskt — filtrera till en enda session för en riktig tidslinje (fliken Uppmärksamhet lägger då till raden för uppmärksamhetsavbrott).",
-  "gaze_centroids_hint": "Centroid per fönster på en skärmformad yta (punktstorlek ∝ √punkter). Endast aggregat — aldrig ett rått punktflöde.",
+  "gaze_centroids_hint": "Centroid per fönster på en skärmformad yta (punktstorlek ∝ √punkter).",
   "gaze_empty": "Inga blickdata i det aktuella urvalet. Blickdata kommer med fönster som samlats in av v2-knappen (mediapipe-motorn, på som standard) — kör en insamling och uppdatera sedan.",
   "gaze_map_title": "{room} · {count, plural, one {# fönster} other {# fönster}}",
   "gaze_maps_hint": "Varje rutnät ligger över en miniatyr av den skärmen, så att en zon läses som den del av rummet den täcker.",
