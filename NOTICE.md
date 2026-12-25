@@ -51,7 +51,8 @@ still owe this notice.
 ## First-party Carm ecosystem code bundled in rohy
 
 These carry **no separate license file**: the Carm Research License at
-[`LICENSE`](LICENSE) applies to "Carm and all associated products, libraries,
+[`LICENSE`](LICENSE) applies to "Carm, CarmNote, and all associated products,
+libraries, runtimes, source or object code, user interfaces, documentation,
 tools, and components in the Carm ecosystem", which includes them. A second
 copy of identical terms beside the first would be a copy to keep in sync, not
 an additional grant.
@@ -62,8 +63,12 @@ than an absence that looks like an oversight.
 
 | Component | Where it lives | How it reaches a user |
 |---|---|---|
-| [Oyon](https://github.com/mohsaqr/Oyon) 3.3.x | [`OyonR/`](OyonR/) — vendored in-tree, git-tracked | Express serves `/oyon/*` and `/standalone/*` from it; `COPY`ed into the Docker runtime image |
+| [Oyon](https://github.com/mohsaqr/Oyon) 3.5.14 | [`OyonR/`](OyonR/) — vendored in-tree, git-tracked | Express serves `/oyon/*` and `/standalone/*` from it; `COPY`ed into the Docker runtime image |
 | [dynajs](https://github.com/mohsaqr/dynajs) 0.1.0 | resolved as the sibling dependency `file:../dynajs` | bundled into the client analytics build; copied to `/opt/dynajs` in the runtime image |
+| 3D patient room (`rohy-3d-patient-room`) 1.0.0-beta.3 | resolved as the sibling dependency `file:../3D` | bundled into the client; copied to `/opt/3D` in the runtime image. It includes the TalkingHead AvatarSDK full-body GLB (MIT), noted in its own `THIRD_PARTY_NOTICES.md` |
+| pathoyon 0.3.0 (pathology room and slide import) | `src/components/pathology/` and `server/plugins/pathology/`, copied in-tree | bundled into the client; the server half runs in the Express server |
+| radoyon 0.4.0 (PACS room) | `src/components/pacs/`, copied in-tree | bundled into the client |
+| cardoyon 0.5.2 (ECG room) | `src/components/ecg/` and `src/components/ecg-styles/`, copied in-tree | bundled into the client |
 
 ### Oyon's own third-party licenses are carried in place
 
@@ -115,8 +120,10 @@ requirement attaches to those artifacts, not merely to this repository.
 maintained successor to the archived `rhasspy/piper`) into a project-local
 Python venv, and rohy invokes the resulting binary as a **separate process**.
 Piper is not linked into rohy's own code, and neither the venv nor the voices
-are committed to this repository — `.dockerignore` excludes
-`server/data/piper/venv` and `server/data/piper/voices`.
+are committed to this repository — `.gitignore` excludes `server/data/piper/`.
+`.dockerignore` excludes the venv, but not the voice files, which the script
+saves directly in `server/data/piper/`: an image built from a checkout where
+the script has run contains those voices.
 
 That distinction stops mattering in one case. `deploy/docker/Dockerfile` runs
 the install script inside a dedicated build stage when the image is built with

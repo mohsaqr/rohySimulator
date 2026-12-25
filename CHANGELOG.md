@@ -11,6 +11,17 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.37] — 2026-12-25
+
+### Fixed
+- **README**: camera sensing sends window summaries and the individual numeric samples behind them, never camera
+  images; heart-rate and breathing estimates are off by default.
+- **`NOTICE.md`**: Oyon 3.5.14, the licence quotation of v1.5, and the bundled 3D patient room, pathoyon, radoyon and
+  cardoyon components.
+- **Integrator pages**: three `file:` dependencies; streamed routes have their own timeout; the terms-of-use gate in
+  `authenticateToken`; tenant scoping is written in each query; `isolatedTransaction`; two examples that could not
+  run are replaced.
+
 ## [3.1.36] — 2026-12-25
 
 ### Fixed

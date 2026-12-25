@@ -19,12 +19,13 @@ CommonJS for scripts that need it — don't add new ones without a reason.
 | `client` | `jsdom` (can mount React) | `src/**/*.test.{js,jsx}`, `tests/client/**/*.test.{js,jsx}` |
 | `server` | `node` (sqlite file / spawns Express) | `tests/server/**/*.test.{js,jsx}`, `server/plugins/**/*.test.{js,jsx}` |
 
-Running a single test **requires `--project`** so the right environment
-loads:
+Each file belongs to one project by its path, and that sets its environment.
+Pass `--project` when you run a single file, so that only that project is
+loaded:
 
 ```bash
 npx vitest run src/utils/voiceResolver.test.js --project=client
-npx vitest run tests/server/auth-routes.test.js --project=server
+npx vitest run tests/server/auth-refresh.test.js --project=server
 npx vitest run -t "voice resolver"            # filter by test name
 ```
 
@@ -72,7 +73,8 @@ should fail the gate.
 npm run lint            # ESLint flat config (eslint.config.js)
 ```
 
-Zero-error policy. There are 7 pre-existing tracked warnings — don't add
+Zero-error policy. The run also reports a few hundred existing warnings (266
+on 2026-12-18), mostly `react-hooks` and `react-refresh` rules — don't add
 more, and don't "fix" them by widening rule disables.
 
 ### Addresses carry the base path
@@ -121,8 +123,10 @@ npm run build           # docs site, then vite build --base=/rohy/ → dist/ →
 ```
 
 `dynajs` (a `file:` sibling dependency) must be built before `npm run build`
-here. The other `file:` dependency, `oyon`, is the in-repo `OyonR/`
-workspace.
+here; `npm install` inside `../dynajs` builds it. The 3D patient room,
+`rohy-3d-patient-room` (`file:../3D`), is a second sibling: install the pinned
+release with `bash scripts/clone-room3d.sh ../3D`. It needs no build. The
+third `file:` dependency, `oyon`, is the in-repo `OyonR/` directory.
 
 ## Before you commit (checklist)
 

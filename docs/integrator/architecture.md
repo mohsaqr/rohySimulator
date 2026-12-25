@@ -33,7 +33,8 @@ healthRoutes            // public, BEFORE the general limiter
 generalLimiter          // 600/min per user, 1200/min per anonymous IP;
                         //   skips /tts, /proxy/llm and /plugins/ (own limiters)
 /plugins, /report, /reports → their own per-user limiters
-routeTimeout()          // 504 after ROHY_ROUTE_TIMEOUT_MS (default 30s); skips streams
+routeTimeout()          // 504 after ROHY_ROUTE_TIMEOUT_MS (default 30s);
+                        //   streams get ROHY_STREAM_ROUTE_TIMEOUT_MS (6 min)
 /catalogue → catalogueRouter
 authRoutes, usersRoutes, registrationRoutes, tenantsRoutes, uploadsRoutes,
 casesRoutes, sessionsRoutes, analyticsRoutes, notificationRoutes,
@@ -52,8 +53,9 @@ must not be able to rate-limit the liveness probe. `/ready` and
 limiter; `/health` stays unlimited. The
 per-route timeout is mounted **after** the limiter (so probes are already
 answered and exempt) and **before** the handlers (so they're all covered).
-It internally skips `/tts` and `/proxy/llm` because those are legitimate
-long-running streams.
+`/tts` and `/proxy/llm` are legitimate long-running streams, so they get a
+longer deadline (`ROHY_STREAM_ROUTE_TIMEOUT_MS`, default 6 minutes) instead of
+the 30-second one.
 
 ### Oyon mounts in one of three states
 
@@ -79,28 +81,33 @@ contract. The pieces:
 - `requestId` propagates `X-Request-Id` for log correlation.
 - `requestLogger` writes the NDJSON access log.
 - `authenticateToken` resolves the JWT (header or cookie), enforces
-  server-side revocation via `active_sessions`, loads the live user row, and
-  runs the CSRF check for cookie-auth state-changing requests.
+  server-side revocation via `active_sessions`, loads the live user row, runs
+  the CSRF check for cookie-auth state-changing requests, and answers 451
+  until the user has accepted the terms of use, when an administrator requires
+  that (`server/middleware/termsGate.js`).
 - Role gates are **rank comparisons**, never string equality. Use the
   convenience wrappers `requireAdmin` / `requireEducator` / `requireReviewer`
   / `requireStudent`, or `requireRole(ROLE_RANKS.x)`. The rank ladder is
   `guest(0) < student(1) < reviewer(2) < educator(3) < admin(4)`. The
   constant is `ROLE_RANKS` (not `RANKS`).
-- `requireSameTenant(getter)` enforces tenant scoping on routes that need it
-  — don't sprinkle ad-hoc `WHERE tenant_id=` in handlers.
+- Tenant scoping is done in the query: take the tenant from `tenantId(req)`
+  (`server/routes/_helpers.js`) and add `AND tenant_id = ?`. Session-scoped
+  routes use `verifySessionOwnership()`. `requireSameTenant(getter)` is
+  exported from `auth.js`, but no route uses it today.
 - `errorHandler` is last-mile: `throw` or `next(err)` and it formats the
   response.
 
 ## Database access goes through `dbAdapter`
 
 New code uses `server/dbAdapter.js`, not the raw `server/db.js` handle. The
-adapter wraps the same sqlite3 connection (it does **not** open a second one)
-and exposes Promise-returning `get` / `all` / `run` / `serialize` /
-`transaction` / `prepare`, plus the portability helpers `now()` and
-`upsert()`. This is the Stage E8 Postgres-readiness surface.
+adapter wraps the same sqlite3 connection and exposes Promise-returning
+`get` / `all` / `run` / `serialize` / `transaction`, a `prepare` that returns a
+statement with the same methods, and the portability helpers `now()` and
+`upsert()`. This is the Stage E8 Postgres-readiness surface. One method opens
+a connection of its own, for the length of the call: `isolatedTransaction`.
 
-Each method accepts an optional Node-style callback, so it bridges old
-callback call sites and new `await` ones:
+`get`, `all` and `run` accept an optional Node-style callback, so they bridge
+old callback call sites and new `await` ones:
 
 ```js
 import dbAdapter from '../dbAdapter.js';
@@ -114,9 +121,15 @@ const row = await dbAdapter.get(
 // Atomic multi-statement work
 await dbAdapter.transaction(async () => {
   await dbAdapter.run('UPDATE cohorts SET name = ? WHERE id = ?', [name, id]);
-  await dbAdapter.run('INSERT INTO audit_log (action) VALUES (?)', ['rename']);
+  await dbAdapter.run('UPDATE cohort_members SET status = ? WHERE cohort_id = ?', ['active', id]);
 });
 ```
+
+`transaction()` runs on the shared connection, so a write from another request
+that arrives while `work` awaits joins the open transaction, and a rollback
+undoes it too. Work that can fail part-way uses
+`isolatedTransaction(async (tx) => { … })` and calls `tx.run` / `tx.get` /
+`tx.all`.
 
 Two footguns the adapter actively guards against:
 
@@ -137,7 +150,7 @@ import { now, upsert } from '../dbAdapter.js';
 
 // now()    → "datetime('now')"  (maps to NOW() on Postgres)
 // upsert() → INSERT ... ON CONFLICT (...) DO UPDATE SET ...
-const sql = upsert('cohort_members', ['cohort_id', 'user_id'], ['member_role']);
+const sql = upsert('platform_settings', ['setting_key'], ['setting_value']);
 ```
 
 ## Response redaction
