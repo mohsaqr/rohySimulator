@@ -11,6 +11,12 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.39] — 2026-12-25
+
+### Changed
+- **Landing page**: laboratory tests are described as standardized, without a count, and the transitions between the
+  stages of a scenario as modelled algorithmically (the engine has no machine learning).
+
 ## [3.1.38] — 2026-12-25
 
 ### Added

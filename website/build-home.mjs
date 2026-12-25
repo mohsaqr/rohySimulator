@@ -20,7 +20,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 // its title, description and text are the ones search engines had indexed.
 const HEADLINE = 'Rohy: A Virtual Patient Simulator for Medical Education';
 const TITLE = `${HEADLINE} | Mohammed Saqr`;
-const DESCRIPTION = 'An open-source medical simulation platform with realistic patient monitoring, AI-driven patient conversations, 695 laboratory tests, and scenario-based clinical deterioration.';
+const DESCRIPTION = 'An open-source medical simulation platform with realistic patient monitoring, AI-driven patient conversations, standardized laboratory tests, and scenario-based clinical deterioration.';
 
 const FAQ = [
     ['What is Rohy?',
