@@ -72,6 +72,8 @@ It is a **dry run** unless you pass `--apply`. The horizon is `--days N`
 (default **365 days**). `--json` prints one machine-readable summary.
 
 ```bash
+cd /opt/repos/rohy
+export ROHY_DB=/opt/data/rohy/database.sqlite      # the live database, see below
 node scripts/sweep-retention.js                    # dry run: what would be deleted
 node scripts/sweep-retention.js --days 90 --apply  # delete rows older than 90 days
 ```
@@ -79,11 +81,29 @@ node scripts/sweep-retention.js --days 90 --apply  # delete rows older than 90 d
 The sweep is not automatic. Schedule it with cron, for example weekly:
 
 ```text
-23 4 * * 0 cd /opt/repos/rohy && /usr/bin/node scripts/sweep-retention.js --days 90 --apply --json | logger -t rohy-retention
+23 4 * * 0 cd /opt/repos/rohy && ROHY_DB=/opt/data/rohy/database.sqlite /usr/bin/node scripts/sweep-retention.js --days 90 --apply --json | logger -t rohy-retention
+```
+
+Run it as the service user (`User=` in `rohy.service`), for example from
+`sudo crontab -u <user> -e`.
+
+::: warning Always set `ROHY_DB`
+The script does not read `/etc/rohy/env`. Without `ROHY_DB` it opens
+`server/database.sqlite` inside the checkout, creating it if needed, and
+reports 0 rows while the live database keeps growing.
+:::
+
+In Docker the variable is already set in the container. Schedule this on the
+host, with the compose file you run:
+
+```bash
+docker compose -f deploy/docker/compose.image.yml exec -T rohy \
+    node scripts/sweep-retention.js --days 90 --apply --json
 ```
 
 ::: warning `retention-sweep.js` is deprecated
-`scripts/retention-sweep.js` now only delegates to `sweep-retention.js`. It
+`scripts/retention-sweep.js` now delegates to `sweep-retention.js`, and with
+`--apply` also runs the per-tenant Oyon sweep, which needs `JWT_SECRET`. It
 maps `ROHY_RETENTION_DAYS` / `RETENTION_DAYS` onto `--days`, ignores the
 `*_SECONDS` variables, and is also a dry run unless `--apply` is passed. A
 cron line written for the old script deletes nothing until you add
@@ -97,7 +117,8 @@ cron line written for the old script deletes nothing until you add
 - The scheduler's runs appear in the server log as
   `retention sweep finished`, and in the audit log as `retention_sweep`
   rows when anything was removed.
-- The sweep script prints its per-table counts; with `--json` the summary
+- The sweep script prints its per-table counts after the usual startup log
+  lines; with `--json` the last line is the summary, which
   carries `horizon_days`, `totalDeleted` and `results`.
 
 A run that deletes 0 rows is normal and healthy: nothing has aged past the

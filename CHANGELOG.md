@@ -11,6 +11,21 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.36] — 2026-12-25
+
+### Fixed
+- **Deployment** (`docs/operator/deploy.md`; `docs/DEPLOY.md` is now a short index into it): images are verified
+  after the push; the nginx snippet serves `/standalone/` and `/api/addons/oyon`; `gen-self-signed-tls.sh` takes a
+  positional host and `TLS_OUT_DIR`; certbot runs `certonly --standalone`; the contract probe needs an educator
+  account with capture on; settings that do not exist are removed (Postgres variables, `ROHY_RETENTION_DAYS`,
+  `--proxy=nginx`, a four-hour token).
+- **Backup and restore**: the environment copy is outside the snapshot; a restore removes the old `-wal` and `-shm`
+  files, without which earlier rows return; what a snapshot omits; Docker backup and restore.
+- **Incidents**: the write-ahead log is copied aside and never deleted; a failed update; a locked-out administrator;
+  a broken audit chain.
+- **Observability and retention**: health endpoints, both log formats, `/proxy/llm` as the access-log skip path;
+  the retention cron line sets `ROHY_DB`.
+
 ## [3.1.35] — 2026-12-25
 
 ### Fixed
