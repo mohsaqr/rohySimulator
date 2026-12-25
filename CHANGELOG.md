@@ -11,6 +11,29 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.40] — 2026-12-25
+
+### Fixed
+- **`bin/rohy-update` printed no error text.** `exec 9>lock 2>/dev/null` made the redirection of the error stream
+  permanent, so every `✗` line and every error of git, npm and the migration runner after the lock was lost.
+- **A failed migration dry-run, a service that did not start, and a service that did not stop now roll back.** They
+  used to exit with the new code checked out and the service down.
+- **The automatic rollback rebuilds the web application**, so the old server no longer serves the new pages.
+- **A restore removes the replaced database's `-wal` and `-shm` files** (automatic rollback, `rollback`,
+  `restore-backup`). Left in place, SQLite replayed them into the restored file.
+- **The first `apply` creates the backup directory.** Without it the disk-space check failed.
+- A rollback after which the old version does not start exits with code 2, as the header always said.
+
+### Added
+- **The pending migrations are run on a copy of the snapshot** before the service starts on the new code; the
+  `--dry-run` alone only compares checksums. A failure rolls back with the live database untouched.
+- `ROHY_LOCK`, `ROHY_LOG`, `ROHY_STATE_DIR` and `ROHY_START_TIMEOUT` can be set (defaults unchanged).
+- `tests/server/rohy-update.test.js`: the script run against a throwaway repository, six cases.
+
+### Changed
+- Update, migration, backup and incident pages describe the new behaviour and keep the old one for a `rohy-update`
+  from 3.1.39 or older (the copy that runs an update is the one installed before it).
+
 ## [3.1.39] — 2026-12-25
 
 ### Changed

@@ -74,8 +74,9 @@ the pre-flight or backup steps change nothing. Look for:
 ```
 
 If that appears, the server code and the database are back on the old version.
-The rollback does not rebuild the browser app, so rebuild it if the update had
-already passed its build step, then confirm (`<user>` is `User=` in
+Since 3.1.40 the rollback also rebuilds the browser app; with an older
+`rohy-update`, rebuild it if the update had already passed its build step.
+Then confirm (`<user>` is `User=` in
 `rohy.service`):
 
 ```bash

@@ -177,8 +177,9 @@ from an older version is migrated forward when the service starts.
 ::: danger After a crash, restore by hand
 SQLite keeps recent writes in `database.sqlite-wal`. A clean stop removes that
 file, but a crash or a killed process leaves it, and SQLite then replays it
-over the restored copy, which undoes or corrupts the restore. `rohy-update`
-does not remove it. If `ls /opt/data/rohy/` shows a `-wal` file while the
+over the restored copy, which undoes or corrupts the restore. Since 3.1.40
+`rohy-update` removes it before copying the snapshot in; an older one does
+not. With an older one, if `ls /opt/data/rohy/` shows a `-wal` file while the
 service is stopped, use the
 [manual restore](#fully-manual-restore-when-the-tool-cannot-help).
 :::

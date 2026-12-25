@@ -26,6 +26,9 @@
 #                                             URL POST_VERIFY tests against
 #   ROHY_INSECURE=1                           accept self-signed in verify
 #   ROHY_UPDATE_BRANCH=main                   git ref to track
+#   ROHY_LOCK=/var/lock/rohy-update.lock      lock file (one run at a time)
+#   ROHY_LOG=/var/log/rohy-update.log         log of applies and rollbacks
+#   ROHY_STATE_DIR=/var/lib/rohy              where the last-apply recipe is kept
 #
 # Exit codes:
 #   0   success (apply succeeded, or check found no update, etc.)
@@ -59,8 +62,9 @@ ROHY_SERVICE="${ROHY_SERVICE:-rohy}"
 ROHY_VERIFY_URL="${ROHY_VERIFY_URL:-}"
 ROHY_INSECURE="${ROHY_INSECURE:-0}"
 ROHY_UPDATE_BRANCH="${ROHY_UPDATE_BRANCH:-main}"
-ROHY_LOCK="/var/lock/rohy-update.lock"
-ROHY_LOG="/var/log/rohy-update.log"
+ROHY_LOCK="${ROHY_LOCK:-/var/lock/rohy-update.lock}"
+ROHY_LOG="${ROHY_LOG:-/var/log/rohy-update.log}"
+ROHY_STATE_DIR="${ROHY_STATE_DIR:-/var/lib/rohy}"
 
 # ── output helpers ─────────────────────────────────────────────────────────
 RED=$'\033[0;31m'; GRN=$'\033[0;32m'; YEL=$'\033[0;33m'; BLU=$'\033[0;34m'; CLR=$'\033[0m'
@@ -75,7 +79,11 @@ log()  { printf '[%s] %s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$*" >> "$ROHY_LO
 
 # ── lock guard (prevents concurrent runs) ──────────────────────────────────
 acquire_lock() {
-  exec 9>"$ROHY_LOCK" 2>/dev/null || die "cannot open lock file $ROHY_LOCK (need root?)"
+  # The redirection must not sit on `exec` itself: `exec 9>file 2>/dev/null`
+  # has no command, so BOTH redirections become permanent and every error
+  # message after this line went to /dev/null.
+  { : >>"$ROHY_LOCK"; } 2>/dev/null || die "cannot open lock file $ROHY_LOCK (need root?)"
+  exec 9>"$ROHY_LOCK"
   flock -n 9 || die "another rohy-update is running (lock $ROHY_LOCK held). Wait or remove if stale."
   trap 'rm -f "$ROHY_LOCK"' EXIT
 }
@@ -176,17 +184,34 @@ service_stop() {
     service_running || { ok "stopped"; return 0; }
     sleep 1
   done
-  die "service did not stop within 30s"
+  err "service did not stop within 30s"
+  return 1
 }
 
 service_start() {
   step "starting $ROHY_SERVICE"
-  systemctl start "$ROHY_SERVICE"
-  for i in {1..60}; do
+  systemctl start "$ROHY_SERVICE" || true
+  local i
+  for (( i = 1; i <= ${ROHY_START_TIMEOUT:-60}; i++ )); do
     if service_running; then ok "running (after ${i}s)"; return 0; fi
     sleep 1
   done
-  die "service did not start within 60s — see 'journalctl -u $ROHY_SERVICE -n 50'"
+  # Returns, never exits: `apply` has to roll back when the new version does
+  # not start, and an exit here left the service down on the new code.
+  err "service did not start within ${ROHY_START_TIMEOUT:-60}s — see 'journalctl -u $ROHY_SERVICE -n 50'"
+  return 1
+}
+
+# ── database restore ───────────────────────────────────────────────────────
+# Copy a snapshot over the live database (service stopped). The write-ahead
+# log and its index belong to the database being replaced: left in place,
+# SQLite replays them into the restored file and the rows the restore was
+# meant to remove come back. `cp` onto the existing file keeps its owner and
+# mode, so the service user can still write it.
+restore_db() {
+  local src="$1"
+  rm -f "$ROHY_DB-wal" "$ROHY_DB-shm"
+  cp "$src" "$ROHY_DB"
 }
 
 # ── verifier ───────────────────────────────────────────────────────────────
@@ -214,17 +239,43 @@ post_verify() {
 }
 
 # ── migration dry-run ──────────────────────────────────────────────────────
-# Run the migration runner with --dry-run inside the (already updated) repo.
-# Failure here aborts BEFORE we apply for real, so the DB is untouched.
+# Two checks inside the (already updated) repo, before the service starts on
+# the new code, so the live DB is untouched when either fails:
+#   1. `migrate.js --dry-run` on the live DB: checksums of applied migrations
+#      and the list of pending ones. It does not execute any SQL.
+#   2. the pending migrations run for real on a COPY of the snapshot just
+#      taken, which is what finds SQL that fails on this install's data.
+# Returns 1 on failure (never exits): the caller rolls back.
 migration_dry_run() {
+  local snapshot="${1:-}"
   step "migration dry-run"
   if [[ ! -f "$ROHY_REPO_DIR/scripts/migrate.js" ]]; then
     warn "scripts/migrate.js not found in target — skipping dry-run"
     return 0
   fi
-  ( cd "$ROHY_REPO_DIR" && ROHY_DB="$ROHY_DB" node scripts/migrate.js --dry-run ) \
-    || die "migration dry-run failed — refusing to apply (no changes made)"
+  if ! ( cd "$ROHY_REPO_DIR" && ROHY_DB="$ROHY_DB" node scripts/migrate.js --dry-run ); then
+    err "migration dry-run failed — the database was not changed"
+    return 1
+  fi
   ok "dry-run clean"
+  if [[ -z "$snapshot" || ! -f "$snapshot/database.sqlite" ]]; then
+    warn "no snapshot to try the migrations on — skipping the trial run"
+    return 0
+  fi
+  # Inside the backup directory: same free-space check, mode 0700, and a
+  # dot-name that `latest_snapshot` / `list-backups` never see.
+  local trial rc
+  trial=$(mktemp -d "$ROHY_BACKUP_DIR/.migrate-trial.XXXXXX") \
+    || { err "cannot create a directory for the trial run in $ROHY_BACKUP_DIR"; return 1; }
+  cp "$snapshot/database.sqlite" "$trial/database.sqlite" \
+    && ( cd "$ROHY_REPO_DIR" && ROHY_DB="$trial/database.sqlite" node scripts/migrate.js )
+  rc=$?
+  rm -rf "$trial"
+  if (( rc != 0 )); then
+    err "the pending migrations failed on a copy of the database — the database itself was not changed"
+    return 1
+  fi
+  ok "pending migrations applied cleanly to a copy of the database"
 }
 
 # ── subcommand: check ──────────────────────────────────────────────────────
@@ -291,6 +342,10 @@ cmd_apply() {
   # Disk space: need at least DB size × 3 (current + snapshot + working room).
   local db_bytes free_bytes
   db_bytes=$(stat -c%s "$ROHY_DB" 2>/dev/null || stat -f%z "$ROHY_DB" 2>/dev/null || echo 0)
+  # A first apply on a host that never took a backup: without the directory
+  # `df` prints nothing and the space check failed with a misleading message.
+  mkdir -p "$ROHY_BACKUP_DIR" || die "cannot create backup directory $ROHY_BACKUP_DIR"
+  chmod 700 "$ROHY_BACKUP_DIR"
   free_bytes=$(df -P "$ROHY_BACKUP_DIR" 2>/dev/null | awk 'NR==2 {print $4*1024}')
   free_bytes="${free_bytes:-0}"
   if (( db_bytes > 0 && free_bytes < db_bytes * 3 )); then
@@ -340,11 +395,11 @@ cmd_apply() {
   ok "snapshot: $snapshot"
 
   # 2. Stop service
-  service_stop
+  service_stop || rollback_to "$snapshot" "$cur" "$ROHY_SERVICE did not stop"
 
   # 3. Fetch + checkout
   step "checkout $target"
-  ( cd "$ROHY_REPO_DIR" && git checkout "$target" ) || rollback_to "$snapshot" "$cur" "git checkout failed"
+  ( cd "$ROHY_REPO_DIR" && git -c advice.detachedHead=false checkout "$target" ) || rollback_to "$snapshot" "$cur" "git checkout failed"
 
   # 4. npm install + build
   # `npm install`, NOT `npm ci`: rohy's file: siblings (dynajs/oyon) make
@@ -363,10 +418,10 @@ cmd_apply() {
     || rollback_to "$snapshot" "$cur" "npm run build failed"
 
   # 5. Migration dry-run
-  migration_dry_run || rollback_to "$snapshot" "$cur" "migration dry-run failed"
+  migration_dry_run "$snapshot" || rollback_to "$snapshot" "$cur" "migration dry-run failed"
 
   # 6. Start service (will run real migrations on boot)
-  service_start
+  service_start || rollback_to "$snapshot" "$cur" "$ROHY_SERVICE did not start on $target"
 
   # 7. Verify
   if ! post_verify; then
@@ -374,8 +429,8 @@ cmd_apply() {
   fi
 
   # 8. Persist rollback recipe
-  mkdir -p /var/lib/rohy/rollback
-  cat > "/var/lib/rohy/rollback/$target.json" <<EOF
+  mkdir -p "$ROHY_STATE_DIR/rollback"
+  cat > "$ROHY_STATE_DIR/rollback/$target.json" <<EOF
 {
   "applied_at": "$(date -u '+%Y-%m-%dT%H:%M:%SZ')",
   "from_sha": "$cur",
@@ -384,7 +439,7 @@ cmd_apply() {
   "destructive": $([[ "$class" == "destructive" ]] && echo true || echo false)
 }
 EOF
-  ln -sf "/var/lib/rohy/rollback/$target.json" /var/lib/rohy/rollback/last
+  ln -sf "$ROHY_STATE_DIR/rollback/$target.json" "$ROHY_STATE_DIR/rollback/last"
   log "apply success: $cur → $target"
 
   step "done"
@@ -400,12 +455,17 @@ rollback_to() {
   warn "auto-rollback to $old_sha"
   log "auto-rollback: reason=$reason → snapshot=$snapshot"
   systemctl stop "$ROHY_SERVICE" 2>/dev/null || true
-  ( cd "$ROHY_REPO_DIR" && git checkout "$old_sha" ) \
+  ( cd "$ROHY_REPO_DIR" && git -c advice.detachedHead=false checkout "$old_sha" ) \
     || die "git checkout $old_sha failed during rollback — MANUAL RECOVERY REQUIRED. snapshot=$snapshot"
   ( cd "$ROHY_REPO_DIR" && npm install --prefer-offline --no-audit --no-fund ) \
     || warn "npm install failed during rollback — you may need to install deps manually"
+  # The failed apply may already have built the NEW web application into
+  # frontend/; without a rebuild the old server would serve the new pages.
+  ( cd "$ROHY_REPO_DIR" && npm run build ) \
+    || warn "npm run build failed during rollback — the web application may be the new one; run 'npm run build' in $ROHY_REPO_DIR"
   if [[ -f "$snapshot/database.sqlite" ]]; then
-    cp "$snapshot/database.sqlite" "$ROHY_DB"
+    restore_db "$snapshot/database.sqlite" \
+      || die "could not restore the database during rollback — MANUAL RECOVERY REQUIRED. snapshot=$snapshot"
     ok "DB restored from $snapshot"
   fi
   local saved_env
@@ -415,7 +475,8 @@ rollback_to() {
     chmod 600 "$ROHY_ENV_FILE"
     ok "env restored"
   fi
-  systemctl start "$ROHY_SERVICE" || die "service failed to start after rollback — MANUAL RECOVERY REQUIRED"
+  systemctl start "$ROHY_SERVICE" \
+    || { err "service failed to start after rollback — MANUAL RECOVERY REQUIRED. snapshot=$snapshot"; exit 2; }
   warn "rolled back to $old_sha (was attempting update). See $ROHY_LOG."
   exit 1
 }
@@ -423,7 +484,7 @@ rollback_to() {
 # ── subcommand: rollback ───────────────────────────────────────────────────
 cmd_rollback() {
   acquire_lock
-  local recipe="/var/lib/rohy/rollback/last"
+  local recipe="$ROHY_STATE_DIR/rollback/last"
   [[ -L "$recipe" ]] || die "no last-apply recipe at $recipe — nothing to roll back"
   recipe="$(readlink -f "$recipe")"
   [[ -f "$recipe" ]] || die "stale symlink — recipe missing"
@@ -449,19 +510,20 @@ cmd_rollback() {
   read -r REPLY
   [[ "$REPLY" =~ ^[Yy]$ ]] || { say "aborted"; return 0; }
 
-  service_stop
-  ( cd "$ROHY_REPO_DIR" && git checkout "$from_sha" ) || die "git checkout $from_sha failed"
+  [[ -f "$snapshot/database.sqlite" ]] || die "snapshot is missing database.sqlite: $snapshot"
+  service_stop || exit 1
+  ( cd "$ROHY_REPO_DIR" && git -c advice.detachedHead=false checkout "$from_sha" ) || die "git checkout $from_sha failed"
   ( cd "$ROHY_REPO_DIR" && npm install --prefer-offline --no-audit --no-fund ) \
     || die "npm install failed during rollback"
   ( cd "$ROHY_REPO_DIR" && npm run build ) || die "npm run build failed during rollback"
-  cp "$snapshot/database.sqlite" "$ROHY_DB"
+  restore_db "$snapshot/database.sqlite" || die "could not restore the database from $snapshot"
   local saved_env
   saved_env="$(snapshot_env_file "$snapshot")"
   if [[ -n "$saved_env" && -w "$ROHY_ENV_FILE" ]]; then
     cp "$saved_env" "$ROHY_ENV_FILE"
     chmod 600 "$ROHY_ENV_FILE"
   fi
-  service_start
+  service_start || exit 1
   log "rollback: $to_sha → $from_sha (snapshot=$snapshot)"
   ok "rolled back to $from_sha"
 }
@@ -506,8 +568,8 @@ cmd_restore_backup() {
   read -r REPLY
   [[ "$REPLY" =~ ^[Yy]$ ]] || { say "aborted"; return 0; }
 
-  service_stop
-  cp "$d/database.sqlite" "$ROHY_DB"
+  service_stop || exit 1
+  restore_db "$d/database.sqlite" || die "could not restore the database from $d"
   ok "DB restored"
   local saved_env
   saved_env="$(snapshot_env_file "$d")"
@@ -520,7 +582,7 @@ cmd_restore_backup() {
       ok "env restored"
     fi
   fi
-  service_start
+  service_start || exit 1
   log "manual restore: $name"
 }
 

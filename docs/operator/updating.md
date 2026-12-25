@@ -103,10 +103,10 @@ deploy passes on the other checks.
 
 ### 3. Take a manual baseline backup
 
-**Do not skip this before the first `apply`.** It creates `/var/backups/rohy`;
-without that directory the disk-space check reads zero free bytes and `apply`
-stops at pre-flight without a message. It also gives you a known-good restore
-point before you start trusting the automatic snapshots:
+**Do not skip this before the first `apply`.** It gives you a known-good
+restore point before you start trusting the automatic snapshots. (Up to
+3.1.39 it was also needed to create `/var/backups/rohy`; `apply` now creates
+the directory itself.)
 
 ```bash
 cd /opt/repos/rohy
@@ -294,7 +294,7 @@ new code checked out and the service down, and you continue with
 | 3 | Stop service | Graceful SIGTERM, wait for clean shutdown | `systemctl start rohy` |
 | 4 | Checkout new code | `git checkout <new-sha>` in repo dir | manual recovery |
 | 5 | npm install + build | Install deps, build frontend | manual recovery |
-| 6 | Migration dry-run | `node scripts/migrate.js --dry-run`: checks checksums and lists pending files, runs no SQL | manual recovery |
+| 6 | Migration dry-run | `node scripts/migrate.js --dry-run` (checks checksums, lists pending files), then the pending migrations are run on a copy of the snapshot from step 2 | manual recovery |
 | 7 | Start service | `systemctl start`, real migrations run on boot | manual recovery |
 | 8 | Verify | `tech-test.sh` against `ROHY_VERIFY_URL` | manual recovery |
 | 9 | Persist rollback recipe | Records what was applied for `rohy-update rollback` | done |
@@ -304,11 +304,12 @@ written only in step 9, so after an interrupted or failed apply
 `rohy-update rollback` still refers to the apply **before** it and would
 restore that older snapshot. Do not use it there.
 
-**No error text on screen.** In the current version (3.1.33) `apply`,
-`rollback` and `restore-backup` lose everything they write to the error
-stream, including their own `✗` lines. Go by the exit code and by the last
-heading printed; see
-[An apply that stops without a message](#an-apply-that-stops-without-a-message).
+**Versions up to 3.1.39 show no error text.** There, `apply`, `rollback` and
+`restore-backup` lose everything they write to the error stream, including
+their own `✗` lines. Since 3.1.40 the errors are printed. The copy of
+`rohy-update` that runs is the one installed **before** the update, so the
+first update from an older version still behaves the old way; see
+[Where an apply stopped](#where-an-apply-stopped).
 
 **You will be asked to confirm**, once, with `y`. If running unattended (cron,
 CI), pass `--yes`. If destructive migrations are pending,
@@ -335,7 +336,8 @@ broken, **do not wait**. Run `sudo rohy-update rollback` and report the issue.
 
 ### Automatic
 
-If checkout, install, build or verify fails, the tool **already rolled back**
+If the service does not stop, or checkout, install, build, the migration
+dry-run, the service start or verify fails, the tool **already rolled back**
 before exiting with code 1. You will see:
 
 ```text
@@ -345,15 +347,21 @@ before exiting with code 1. You will see:
 ! rolled back to 56fe0d11a7b3 (was attempting update). See /var/log/rohy-update.log.
 ```
 
-The code, dependencies and database are back where they started. The built
-frontend is not: the rollback does not rebuild it, so if the build had
-finished, the old server is serving the new pages. Rebuild it:
+The code, dependencies, built frontend and database are back where they
+started. The database's old `-wal` and `-shm` files are removed before the
+snapshot is copied in, so nothing written after the snapshot returns. If the
+rebuild of the frontend fails, the tool says so; run it by hand:
 
 ```bash
 cd /opt/repos/rohy && sudo npm run build
 ```
 
-The log names the reason (`auto-rollback: reason=...`).
+The log names the reason (`auto-rollback: reason=...`). Exit code 2 means the
+old version did not start after the rollback: go to "Manual recovery" below.
+
+A `rohy-update` from 3.1.39 or older does not roll back a failed dry-run or
+service start, does not rebuild the frontend and leaves the `-wal` file; see
+[Where an apply stopped](#where-an-apply-stopped).
 
 ### Manual (after a successful `apply`, you change your mind)
 
@@ -483,9 +491,10 @@ a backend with at-rest encryption and audit logs. See the
 
 ## Troubleshooting
 
-### An apply that stops without a message
+### Where an apply stopped
 
-Until the lost error output is fixed, the last heading tells you where it
+Since 3.1.40 the reason is printed as a `✗` line. A `rohy-update` from 3.1.39
+or older prints no error text, and there the last heading tells you where it
 stopped. Exit code 1 in every case:
 
 | Last thing printed | Cause | State |
@@ -494,11 +503,11 @@ stopped. Exit code 1 in every case:
 | `pre-flight` | service not running, too little disk space, no `/var/backups/rohy` yet, destructive migrations without `--allow-destructive`, or a migration missing from the manifest; `rohy-update check` shows the last two | unchanged |
 | `backup` | the snapshot failed | unchanged, still running |
 | `stopping rohy` | the service did not stop within 30s | old code |
-| `migration dry-run` | an applied migration file was changed (checksum mismatch) | new code, service stopped, no rollback |
-| `starting rohy` | the service did not come up within 60s | new code, service down, no rollback |
-| `rolled back to ...` | checkout, install, build or verify failed | old version running; rebuild the frontend |
+| `migration dry-run` | an applied migration file was changed (checksum mismatch), or a pending migration failed on the copy of the database | rolled back (3.1.39 or older: new code, service stopped, no rollback) |
+| `starting rohy` | the service did not come up within 60s | rolled back (3.1.39 or older: new code, service down, no rollback) |
+| `rolled back to ...` | checkout, install, build, dry-run, start or verify failed | old version running (3.1.39 or older: rebuild the frontend) |
 
-For the two "no rollback" rows, go to "Manual recovery" below. To see the
+For the two "no rollback" cases, go to "Manual recovery" below. To see the
 error itself, run the failing command by hand in `/opt/repos/rohy`
 (`sudo npm run build`, or
 `sudo ROHY_DB=/opt/data/rohy/database.sqlite node scripts/migrate.js --dry-run`).

@@ -111,10 +111,10 @@ classify migrations in `MANIFEST.md` without changing the CLI.
 
 | Pillar | Mechanism | Subsystem |
 |---|---|---|
-| **Atomicity** | Ordered steps; a failed checkout, install, build or verify rolls back automatically, a failed dry-run or service start stops for manual recovery; lockfile prevents concurrent runs | `rohy-update apply` |
+| **Atomicity** | Ordered steps; a failed checkout, install, build, dry-run, service start or verify rolls back automatically; lockfile prevents concurrent runs | `rohy-update apply` |
 | **Backup** | `sqlite3 VACUUM INTO` consistent snapshot + manifest + integrity check; env file stored apart from it | `scripts/rohy-backup.sh` |
 | **Reversibility** | Per-apply rollback recipe (`/var/lib/rohy/rollback/<sha>.json`) recording from-sha + snapshot path | `rohy-update apply` writes; `rollback` reads |
-| **Verifiability** | Checksum check and list of pending migrations before the restart (`--dry-run` runs no SQL); `tech-test.sh` after it, with auto-rollback on failure, when `ROHY_VERIFY_URL` is set | `migrate.js --dry-run` + `tech-test.sh` |
+| **Verifiability** | Checksum check and list of pending migrations, then the pending migrations run on a copy of the snapshot, before the restart; `tech-test.sh` after it, with auto-rollback on failure, when `ROHY_VERIFY_URL` is set | `migrate.js --dry-run` + `tech-test.sh` |
 
 ---
 
@@ -206,7 +206,7 @@ Next in order: C-followup, then the rest of D.
 |---|---|---|
 | Operator runs `apply` on a sick install | Medium | Pre-flight checks `is-active --quiet`; refuses if not |
 | Disk fills mid-apply | Medium | Pre-flight requires 3× DB size free at backup dir |
-| Migration dry-run passes, real apply fails | Low | Post-restart verify fails and rolls back, restoring the DB snapshot; needs `ROHY_VERIFY_URL`, without which the failure goes unnoticed |
+| Migrations pass on the copy, real apply fails | Very low | Post-restart verify fails and rolls back, restoring the DB snapshot; needs `ROHY_VERIFY_URL`, without which the failure goes unnoticed |
 | Concurrent `rohy-update` invocations | Low | `flock` on `/var/lock/rohy-update.lock` |
 | Bad release tag on github | Medium | v1: human reviews `rohy-update check` output; v2: signed releases catch tampering, not bugs |
 | Operator skips multiple releases | High | `MANIFEST.json` per release will carry `min_supported_from_version`; v1 refuses unknown migrations |

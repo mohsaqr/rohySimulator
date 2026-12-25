@@ -75,9 +75,12 @@ sudo ROHY_DB=/opt/data/rohy/database.sqlite node scripts/migrate.js --dry-run
 
 It prints the full SQL of each pending migration (and any baseline stamp) and
 makes zero writes. **It does not run the SQL**, so a clean dry-run does not
-prove that a migration will succeed; that shows only at the real start.
-`bin/rohy-update apply` runs it as step 6. If it fails there, the database is
-untouched but the service is left stopped on the new code: follow
+prove that a migration will succeed. `bin/rohy-update apply` runs it as
+step 6 and, since 3.1.40, then runs the pending migrations on a copy of the
+snapshot it has just taken, which is the test that the SQL works on this
+install's data. If either fails, the database is untouched and the update is
+rolled back. With a `rohy-update` from 3.1.39 or older there is no trial run,
+and a failed dry-run leaves the service stopped on the new code: follow
 [Manual recovery](/operator/updating#manual-recovery-when-even-rollback-fails).
 
 Apply for real (rarely needed by hand; the server does it on boot):

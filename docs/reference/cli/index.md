@@ -35,8 +35,11 @@ Operator-driven, backup-first upgrade path. One CLI, 5 subcommands. Never execut
 | `ROHY_DB` | `/opt/data/rohy/database.sqlite` | where the DB lives |
 | `ROHY_ENV_FILE` | `/etc/rohy/env` | systemd EnvironmentFile |
 | `ROHY_INSECURE` | `0` | accept self-signed in verify |
+| `ROHY_LOCK` | `/var/lock/rohy-update.lock` | lock file (one run at a time) |
+| `ROHY_LOG` | `/var/log/rohy-update.log` | log of applies and rollbacks |
 | `ROHY_REPO_DIR` | `$REPO_DEFAULT` | where the source lives |
 | `ROHY_SERVICE` | `rohy` | systemd service name |
+| `ROHY_STATE_DIR` | `/var/lib/rohy` | where the last-apply recipe is kept |
 | `ROHY_UPDATE_BRANCH` | `main` | git ref to track |
 | `ROHY_VERIFY_URL` | `https://localhost:4001/rohy` | URL POST_VERIFY tests against |
 
