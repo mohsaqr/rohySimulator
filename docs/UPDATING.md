@@ -14,8 +14,8 @@ read **before pressing the upgrade button**.
 
 ```bash
 sudo rohy-update check       # what would change?
-sudo rohy-update apply       # apply it (auto-backup, auto-rollback on failure)
-sudo rohy-update rollback    # undo the last apply
+sudo rohy-update apply       # back up, update, verify; most failures roll back
+sudo rohy-update rollback    # undo the last successful apply (restores its DB snapshot)
 ```
 
 That is the entire happy path. Everything below is detail for when something
@@ -29,14 +29,13 @@ You only need to do this once per install.
 
 ### 1. Confirm `rohy-update` is on your `$PATH`
 
-If you installed via `deploy/bootstrap.sh`, `bin/rohy-update` is symlinked to
-`/usr/local/bin/rohy-update`. Check:
+`deploy/bootstrap.sh` does not install the command. Check:
 
 ```bash
 which rohy-update
 ```
 
-If empty, link it manually:
+If empty, link it:
 
 ```bash
 sudo ln -s /opt/repos/rohy/bin/rohy-update /usr/local/bin/rohy-update
@@ -58,49 +57,63 @@ EOF
 sudo chmod 644 /etc/rohy/update.conf
 ```
 
-If `ROHY_VERIFY_URL` is empty, the post-deploy verifier is skipped, and the
-update succeeds as long as the service comes back up. Setting it gives
-the strongest signal that the new version works correctly.
+**Set `ROHY_VERIFY_URL`.** If it is empty, the post-deploy verifier is skipped
+and `apply` checks only that systemd started the process. A server that exits
+seconds later (a failed migration, a refused `JWT_SECRET`) is then reported as
+a success and is not rolled back.
 
 ### 2b. (Optional) Arm the Oyon contract probe
 
-By default the verifier checks 27 things including liveness, route
-mounting, security headers, and bundle integrity. One extra step adds
-a contract probe that POSTs an intentionally malformed emotion
-batch and asserts the server validator catches it (the May-2026
-"label-set drift" bug class). To enable it, drop a credentials file:
+By default the verifier checks liveness, route mounting, security headers and
+bundle integrity, among others. One extra step adds a contract probe that
+POSTs an intentionally malformed emotion batch and asserts the server
+validator catches it (the May-2026 "label-set drift" bug class).
+
+Arm it only if emotion capture is turned on in **Settings → Oyon**. With
+capture off, which is the default on a new install, the server answers 403,
+the probe counts as a failure, and every `apply` rolls back.
 
 ```bash
-sudo install -m 0600 -o "$USER" -g "$USER" /dev/null "$HOME/.rohy-deploy-creds"
-sudo tee "$HOME/.rohy-deploy-creds" >/dev/null <<EOF
+sudo install -m 0600 /dev/null /etc/rohy/deploy-creds
+sudo tee /etc/rohy/deploy-creds >/dev/null <<'EOF'
 ROHY_LOGIN_URL='https://192.168.50.39:4001/rohy/api/auth/login'
 ROHY_DEPLOY_USER='deploy-verifier'
 ROHY_DEPLOY_PASS='<paste-password-here>'
 EOF
-chmod 600 "$HOME/.rohy-deploy-creds"
+echo 'export ROHY_DEPLOY_CREDS=/etc/rohy/deploy-creds' | sudo tee -a /etc/rohy/update.conf
 ```
 
-The credentials must belong to a real rohy user. Any role works: the
-contract probe does not read data, it needs only to pass `authenticateToken`
-so the route reaches the validator. A dedicated low-privilege account is
-recommended.
+Replace `<paste-password-here>` with the real password of the verifier
+account. Without the `export` line the file is looked for at
+`$HOME/.rohy-deploy-creds`, which under `sudo` is usually root's home, not
+yours. The account must be a real rohy user that has accepted the terms of
+use, if your install requires them. A learner account must also be in a course
+that enables sensing; a staff account needs only the setting above. The probe
+reads no data.
 
-If the file is absent, `rohy-update`'s post-verify still runs. The
-contract probe skips and the deploy passes on the other 27 checks.
-No breaking change.
+If the file is absent or the login fails, the contract probe skips and the
+deploy passes on the other checks.
 
 ### 3. Take a manual baseline backup
 
-Belt and braces: every `apply` snapshots automatically, and a manual
-baseline gives a known-good restore point before you start trusting the
-automation:
+**Do not skip this before the first `apply`.** It creates `/var/backups/rohy`;
+without that directory the disk-space check reads zero free bytes and `apply`
+stops at pre-flight without a message. It also gives you a known-good restore
+point before you start trusting the automatic snapshots:
 
 ```bash
+cd /opt/repos/rohy
 sudo scripts/rohy-backup.sh --label baseline
 sudo scripts/rohy-backup.sh --check          # verify it can be read
 ```
 
 Backups live at `/var/backups/rohy/<timestamp>-<git-sha>-<label>/`.
+
+The env file is kept apart from the database, as
+`/var/backups/rohy-env/<snapshot-name>.env`, so a copy of the database
+snapshot never carries `JWT_SECRET`. Snapshots taken before 3.0.0-rc.89 hold it
+inside the snapshot directory as `env`. Both directories are readable by root
+only.
 
 ---
 
@@ -110,10 +123,21 @@ Pick one; both end at the same place.
 
 ### Path A: `bin/rohy-update` (source/systemd installs)
 
-For boxes installed via `bootstrap.sh` or `local-install.sh`. Git-based:
-`rohy-update` pulls latest, rebuilds in place, runs migrations,
-verifies, auto-rolls-back on failure. **This is the path the rest of
-this document covers.**
+For boxes installed via `bootstrap.sh`, or by hand as a systemd service.
+Git-based: `rohy-update` pulls latest, rebuilds in place, runs migrations and
+verifies. **This is the path the rest of this document covers.**
+
+`rohy-update` needs systemd. An install made with `local-install.sh` has no
+service, so update it by hand: stop the running process, then
+
+```bash
+# in the rohy checkout
+sqlite3 data/database.sqlite ".backup data/backup-$(date -u +%Y%m%dT%H%M%SZ).sqlite"
+git pull
+npm install
+npm run prebuild && npm run build:e2e
+npm run production
+```
 
 ### Path B: `docker pull` a newer tag (Docker installs)
 
@@ -122,40 +146,85 @@ publishes `ghcr.io/mohsaqr/rohy:vX.Y.Z` and `:latest`. Upgrade:
 
 ```bash
 # Snapshot the DB first (Docker doesn't do this for you)
-docker compose -f deploy/docker/compose.yml exec rohy \
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml exec rohy \
     sqlite3 /var/lib/rohy/database.sqlite \
     ".backup /var/lib/rohy/backup-$(date -u +%Y%m%dT%H%M%SZ).sqlite"
 
-# Pull and recreate
-docker compose -f deploy/docker/compose.yml pull rohy
-docker compose -f deploy/docker/compose.yml up -d --no-deps rohy
+# Pull and recreate (set ROHY_IMAGE_TAG in deploy/docker/.env to the new tag)
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml pull rohy
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml up -d --no-deps rohy
 
-# Verify
-ROHY_INSECURE=0 scripts/tech-test.sh https://your-host
+# Verify (ROHY_INSECURE=1 accepts the shipped Caddyfile's self-signed certificate)
+ROHY_INSECURE=1 scripts/tech-test.sh https://your-host/rohy
 ```
 
+`ROHY_IMAGE_TAG` must be a published tag; not every version in the changelog
+has one. The [releases page](https://github.com/mohsaqr/rohySimulator/releases)
+lists them. If you installed from the quick start, in a folder without a
+clone, drop the `--env-file` option and use `-f compose.image.yml`. If you
+build the image yourself with `compose.yml`, take the same snapshot, then
+`git pull` and run the `up -d` command you installed with, plus `--build`.
+
 Migrations auto-run on container start (same code path as `rohy-update`).
-The release workflow's `verify-published-image` job already proved the
-image boots cleanly before publishing the tag, so this upgrade is
-low-risk by construction.
+There is no automatic rollback on this path. The release workflow's
+`verify-published-image` job boots the image after publishing it, so check
+that the release's workflow run passed before you pull a new tag.
 
-Rollback for Docker = pin to the previous tag in `compose.yml` and
-`up -d` again. Image layers for the previous tag are still cached
-locally until you `docker image prune`.
+Rollback for Docker = set `ROHY_IMAGE_TAG` in `deploy/docker/.env` back to
+the previous tag and `up -d` again. Image layers for the previous tag are still cached
+locally until you `docker image prune`. The database keeps the new schema,
+which the previous release can read as long as every migration was additive.
+To go back to the snapshot as well, losing everything written since, restore
+it before `up -d` (replace the backup name):
 
-Upgrading a Docker install from before 3.0.0-rc.39 takes two checks:
+```bash
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml stop rohy
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.image.yml run --rm --no-deps \
+    --entrypoint sh rohy -c 'cd /var/lib/rohy && rm -f database.sqlite-wal database.sqlite-shm \
+    && cp backup-20260510T120000Z.sqlite database.sqlite'
+```
 
-- Use the release's `deploy/docker/compose.yml`. It mounts the
-  `rohy-plugin-library` volume at `/var/lib/rohy-plugin-library`, where the
-  image keeps imported pathology slides; an older compose file does not name
-  it.
+Upgrading a Docker install from an image older than `v3.1.0` takes these checks:
+
+- Use the current `deploy/docker/compose.image.yml` (or `compose.yml`). It
+  mounts volumes older files do not name: `rohy-secrets`, where the container
+  keeps the generated `JWT_SECRET`; `rohy-plugin-library`, for imported
+  pathology slides; and `rohy-content`, for imaging content. With an older
+  file the first start moves the secret into an unnamed volume, and everyone
+  is logged out when the container is next recreated.
+- Keep the same project name, or Compose creates new, empty volumes.
+  `compose.image.yml` names the project `rohy`; if `docker volume ls` shows
+  `docker_rohy-db`, set `COMPOSE_PROJECT_NAME=docker` in `deploy/docker/.env`.
+- If `.env` sets `ROHY_TRUST_PROXY=loopback`, remove the line. Caddy is another
+  container, and the default is now `uniquelocal`.
 - The image no longer contains `server/.env`. If a setting reached your
   container only through that file, move it into `deploy/docker/.env` and the
-  `environment:` list in `compose.yml`.
+  `environment:` list in the compose file.
 
 ---
 
 ## The upgrade procedure (Path A: `bin/rohy-update`)
+
+### Step 0: the `../3D` sibling
+
+The build needs the pinned release of the 3D patient room beside the repo, at
+`/opt/repos/3D`, and `rohy-update` does not install or update it. When the pin
+moves, the build fails and the apply rolls back. Compare the two versions:
+
+```bash
+sudo git -C /opt/repos/rohy fetch origin main
+sudo git -C /opt/repos/rohy show origin/main:scripts/room3d-version.json   # required
+grep '"version"' /opt/repos/3D/package.json                                # installed
+```
+
+If they differ, or `/opt/repos/3D` is missing (installs older than
+3.0.0-beta.9), put the required release in place, using the `ref` shown above:
+
+```bash
+sudo mv /opt/repos/3D /opt/repos/3D.old        # skip if missing
+sudo git clone --depth 1 --branch v1.0.0-beta.3 \
+    https://github.com/mohsaqr/3D.git /opt/repos/3D
+```
 
 ### Step 1: `rohy-update check`
 
@@ -183,14 +252,16 @@ $ sudo rohy-update check
   sudo rohy-update apply
 ```
 
-The check is **read-only**. Run it as often as you like. It does:
+The check changes nothing but the git refs. Run it as often as you like. It does:
 - `git fetch` to refresh refs.
 - Compare local vs `origin/main`.
-- List commits and pending migrations.
+- List commits, and the migration files those commits add.
 - Classify migrations from `migrations/MANIFEST.md`.
 - Print whether destructive flags are involved.
 
 Exit code 10 means "update available," 0 means "up to date." Useful in scripts.
+If the fetch fails, git's error is printed and the comparison uses the last
+fetched state, so read the first lines before trusting "up to date".
 
 ### Step 2: `rohy-update apply`
 
@@ -198,27 +269,45 @@ Exit code 10 means "update available," 0 means "up to date." Useful in scripts.
 sudo rohy-update apply
 ```
 
-Walks through these steps, in this order. Any failure rolls back to where
-you started.
+Walks through these steps, in this order. A failure in step 4, 5 or 8 rolls
+back automatically. A failure in step 6 or 7 does not: the tool exits with the
+new code checked out and the service down, and you continue with
+[Manual recovery](#manual-recovery-when-even-rollback-fails).
 
-| # | Step | What happens | Safe to abort? |
+| # | Step | What happens | If you interrupt it |
 |---|------|-------------|---------------|
-| 1 | Pre-flight | Checks disk space, lock, service health | yes (no changes yet) |
-| 2 | Backup | DB snapshot + env copy + manifest written | yes |
-| 3 | Stop service | Graceful SIGTERM, wait for clean shutdown | recoverable: `systemctl start rohy` |
-| 4 | Checkout new code | `git checkout <new-sha>` in repo dir | recoverable: `rohy-update rollback` |
-| 5 | npm ci + build | Install deps, build frontend | recoverable: `rohy-update rollback` |
-| 6 | Migration dry-run | `node scripts/migrate.js --dry-run` | yes (no DB changes yet) |
-| 7 | Start service | `systemctl start`, real migrations run on boot | recoverable via rollback |
-| 8 | Verify | `tech-test.sh` against `ROHY_VERIFY_URL` | recoverable via rollback |
+| 1 | Pre-flight | Checks lock, disk space (3× the DB size), service active, migration types | no changes yet |
+| 2 | Backup | DB snapshot + env copy + manifest written, while rohy still runs | no changes yet |
+| 3 | Stop service | Graceful SIGTERM, wait for clean shutdown | `systemctl start rohy` |
+| 4 | Checkout new code | `git checkout <new-sha>` in repo dir | manual recovery |
+| 5 | npm install + build | Install deps, build frontend | manual recovery |
+| 6 | Migration dry-run | `node scripts/migrate.js --dry-run`: checks checksums and lists pending files, runs no SQL | manual recovery |
+| 7 | Start service | `systemctl start`, real migrations run on boot | manual recovery |
+| 8 | Verify | `tech-test.sh` against `ROHY_VERIFY_URL` | manual recovery |
 | 9 | Persist rollback recipe | Records what was applied for `rohy-update rollback` | done |
 
-Total wall time: 30-120 seconds for a typical update, depending on
-`npm ci` cache state and how much the build does.
+In step 4, `<new-sha>` is the target commit `check` reported. The recipe is
+written only in step 9, so after an interrupted or failed apply
+`rohy-update rollback` still refers to the apply **before** it and would
+restore that older snapshot. Do not use it there.
 
-**You will be asked to confirm.** If running unattended (cron, CI), pass
-`--yes`. If destructive migrations are pending, `--allow-destructive` is
-also required, and you will be prompted to type the migration filename.
+**No error text on screen.** In the current version (3.1.33) `apply`,
+`rollback` and `restore-backup` lose everything they write to the error
+stream, including their own `✗` lines. Go by the exit code and by the last
+heading printed; see
+[An apply that stops without a message](#an-apply-that-stops-without-a-message).
+
+**You will be asked to confirm**, once, with `y`. If running unattended (cron,
+CI), pass `--yes`. If destructive migrations are pending,
+`--allow-destructive` is also required.
+
+If rohy is served without a reverse proxy (`bootstrap.sh --reverse-proxy=none`),
+`rohy-update` has just built the app for the `/rohy/` path and the page stays
+blank. Rebuild it for the root after every `apply` and `rollback`:
+
+```bash
+cd /opt/repos/rohy && sudo npm run build:e2e
+```
 
 ### Step 3: Verify in the browser
 
@@ -233,21 +322,25 @@ broken, roll back immediately: `sudo rohy-update rollback` and report the issue.
 
 ### Automatic
 
-If any step in `apply` fails, the tool **already rolled back** before
-exiting non-zero. You will see:
+If checkout, install, build or verify fails, the tool **already rolled back**
+before exiting with code 1. You will see:
 
-```
-✗ post-deploy verify failed
+```text
 ! auto-rollback to 56fe0d11a7b3
 ✓ DB restored from /var/backups/rohy/20260510T120000Z-...
 ✓ env restored
-✓ running (after 4s)
 ! rolled back to 56fe0d11a7b3 (was attempting update). See /var/log/rohy-update.log.
 ```
 
-When you see this, the install is back where it started. The new code is
-checked out (so `git status` looks new), but `git checkout <old-sha>` ran
-before the service restart, so you are on the old version.
+The code, dependencies and database are back where they started. The built
+frontend is not: the rollback does not rebuild it, so if the build had
+finished, the old server is serving the new pages. Rebuild it:
+
+```bash
+cd /opt/repos/rohy && sudo npm run build
+```
+
+The log names the reason (`auto-rollback: reason=...`).
 
 ### Manual (after a successful `apply`, you change your mind)
 
@@ -256,13 +349,30 @@ sudo rohy-update rollback
 ```
 
 Reads `/var/lib/rohy/rollback/last`, restores the snapshot taken before the
-last `apply`, checks out the old git sha, restarts. Confirms with you first.
+last `apply`, checks out the old git sha, rebuilds, restarts. Confirms with you
+first.
 
-**If the apply included destructive migrations**, `rollback` refuses and
-prints an alternative procedure: restore manually, because the old
-code cannot read the new schema. Use `rohy-update restore-backup
-<snapshot>` and accept that you may have to redo anything that happened
-since the apply.
+> **Everything written since that apply is lost**, because the database goes
+> back to the snapshot. Take one more snapshot first if you may need the newer
+> data: `sudo scripts/rohy-backup.sh --label pre-rollback`. Run `rollback` once
+> per apply: a second run restores the same snapshot again.
+
+**If the apply included destructive migrations**, `rollback`
+refuses, because the old code cannot read the new schema. Restore by hand, and
+accept that anything written since the apply is lost. Check out the old code
+**before** restoring the snapshot: the tool prints the two steps the other way
+round, and in that order the new version starts on the restored database and
+applies the destructive migration again.
+
+```bash
+sudo cat /var/lib/rohy/rollback/last          # note from_sha and snapshot
+sudo systemctl stop rohy
+cd /opt/repos/rohy
+sudo git checkout <from_sha>
+sudo npm install --no-audit --no-fund
+sudo npm run build
+sudo rohy-update restore-backup <snapshot>    # the directory name only
+```
 
 ### Restoring an arbitrary snapshot
 
@@ -271,7 +381,8 @@ sudo rohy-update list-backups          # see what's available
 sudo rohy-update restore-backup 20260510T120000Z-abc123-baseline
 ```
 
-Restores DB. Optionally restores the env file too. Restarts service.
+Restores DB. Optionally restores the env file too. Restarts service. The code
+is not changed, so migrations newer than the snapshot run again at start.
 
 ---
 
@@ -293,6 +404,25 @@ upstream forgets to mark a migration destructive, you might silently take
 on incompatibility. **Always read the release notes for major version
 bumps.**
 
+### Coming from before 3.1.0
+
+Check `/etc/rohy/env` before you apply. The server now refuses to start, or
+becomes unreachable, on settings that older versions accepted:
+
+- `JWT_SECRET` must have at least 32 characters and not be a placeholder.
+- `ALLOW_DEFAULT_USERS=1` is refused in production. Remove it.
+- Production binds `127.0.0.1` unless `ROHY_BIND` is set. If no reverse proxy
+  runs on the same host, add `ROHY_BIND=0.0.0.0`.
+- An agent, session or user setting that points at a model server on a private
+  address needs `ROHY_ALLOW_PRIVATE_LLM_HOSTS=1`.
+
+Everyone signs in again once after the update. `rohy-update` does not touch
+the systemd unit; compare yours with `deploy/systemd/rohy.service.example`,
+which now keeps the service from writing to its own code.
+
+An install that has never applied `0022_voice_surface_collapse.sql`, the one
+migration marked destructive so far, also needs `--allow-destructive`.
+
 ---
 
 ## Off-site backups
@@ -300,6 +430,11 @@ bumps.**
 Local snapshots in `/var/backups/rohy/` survive bad updates. They do NOT
 survive disk failure, ransomware, or the building burning down. If your
 install carries data that must not be lost, set up an off-site copy.
+
+The snapshots hold the database only. Copy these as well, if you use them:
+`/var/backups/rohy-env/` (secrets: store it apart from the database),
+`/opt/repos/rohy/public/uploads/` (uploaded images), and the directories in
+`ROHY_PLUGIN_LIBRARY_DIRS` (pathology slides).
 
 Two simple recipes:
 
@@ -328,13 +463,53 @@ a backend with at-rest encryption and audit logs.
 
 ## Troubleshooting
 
-### "another rohy-update is running (lock /var/lock/rohy-update.lock held)"
+### An apply that stops without a message
 
-A previous run did not clean up. If you are sure none is running:
+Until the lost error output is fixed, the last heading tells you where it
+stopped. Exit code 1 in every case:
+
+| Last thing printed | Cause | State |
+|---|---|---|
+| nothing | another `rohy-update` holds the lock, or you are not root | unchanged |
+| `pre-flight` | service not running, too little disk space, no `/var/backups/rohy` yet, destructive migrations without `--allow-destructive`, or a migration missing from the manifest; `rohy-update check` shows the last two | unchanged |
+| `backup` | the snapshot failed | unchanged, still running |
+| `stopping rohy` | the service did not stop within 30s | old code |
+| `migration dry-run` | an applied migration file was changed (checksum mismatch) | new code, service stopped, no rollback |
+| `starting rohy` | the service did not come up within 60s | new code, service down, no rollback |
+| `rolled back to ...` | checkout, install, build or verify failed | old version running; rebuild the frontend |
+
+For the two "no rollback" rows, go to "Manual recovery" below. To see the
+error itself, run the failing command by hand in `/opt/repos/rohy`
+(`sudo npm run build`, or
+`sudo ROHY_DB=/opt/data/rohy/database.sqlite node scripts/migrate.js --dry-run`).
+
+### "already at  — nothing to do", with no sha
+
+Git refuses to read a repository owned by another account ("detected dubious
+ownership"), and the tool mistakes the empty answer for "up to date". Allow
+the directory for root:
 
 ```bash
-sudo ls -la /var/lock/rohy-update.lock     # check ownership
-sudo rm /var/lock/rohy-update.lock
+sudo git config --system --add safe.directory /opt/repos/rohy
+```
+
+### Every apply rolls back at checkout
+
+A tracked file in the repo was edited locally, and the update changes it too.
+Look, then keep or discard the edits:
+
+```bash
+sudo git -C /opt/repos/rohy status --short
+```
+
+### "another rohy-update is running (lock /var/lock/rohy-update.lock held)"
+
+Another run is still active. The lock ends with the process that holds it, so
+a leftover file does not block anything and there is no need to delete it.
+Find the process:
+
+```bash
+sudo fuser -v /var/lock/rohy-update.lock
 ```
 
 ### "service did not start within 60s"
@@ -352,21 +527,24 @@ Common causes:
   Compare against `deploy/env.example`.
 - A native dependency failed to install on this distro / arch.
 
-`rohy-update apply` should already have auto-rolled back. If it did not (for
-example the rollback itself failed), see "Manual recovery" below.
+`rohy-update apply` does **not** roll back from this failure. See "Manual
+recovery" below. When the process starts and only then exits, the verifier
+catches it instead, and that does roll back.
 
 ### "post-deploy verify failed"
 
-The service started but `tech-test.sh` found a regression. Look at:
+The service started but `tech-test.sh` found a regression, or the server never
+became ready. The failed check is in the output of `apply`; the log records only
+the start, the result and the reason for a rollback.
 
 ```bash
-sudo cat /var/log/rohy-update.log     # the full apply transcript
+sudo cat /var/log/rohy-update.log
 sudo journalctl -u rohy -n 100        # service-side errors
 ```
 
-Most often: one specific endpoint is broken in the new release. The tool
-auto-rolled back; you are on the old version. File a bug with the
-`tech-test.sh` output included.
+The tool auto-rolled back; you are on the old version. If the failed check is
+the Oyon contract probe with status 403, emotion capture is off: see 2b above.
+Otherwise file a bug with the `tech-test.sh` output included.
 
 ### "destructive migrations pending. Re-run with --allow-destructive after reading the release notes."
 
@@ -384,8 +562,8 @@ Then:
 sudo rohy-update apply --allow-destructive
 ```
 
-You will be prompted to type each destructive migration filename to confirm
-you read it.
+The flag and the usual `y` are the only confirmation; the tool does not ask
+about each migration.
 
 ### "one or more migrations not declared in migrations/MANIFEST.md"
 
@@ -394,39 +572,42 @@ This is a bug in the release. Open an issue or wait for a fix release.
 
 ### Manual recovery (when even rollback fails)
 
-If you see `MANUAL RECOVERY REQUIRED` in the apply output, the tool got
-stuck in a bad intermediate state. Recovery procedure:
+Use this when `apply` stopped without rolling back, was interrupted, or left
+the service down after a rollback. Do not use `rohy-update rollback` here: it
+refers to the last apply that succeeded.
 
 ```bash
 # 1. Stop the service (it may be running on broken code)
 sudo systemctl stop rohy
 
-# 2. Find your latest snapshot
-sudo ls -1dt /var/backups/rohy/*/ | head -3
+# 2. Find the snapshot of the failed apply: the newest "...-pre-apply-..."
+#    Its GIT column is the version you were running.
+sudo rohy-update list-backups
 
-# 3. Restore DB
+# 3. Restore DB (replace <snapshot> with the NAME from step 2)
 sudo cp /var/backups/rohy/<snapshot>/database.sqlite /opt/data/rohy/database.sqlite
+sudo rm -f /opt/data/rohy/database.sqlite-wal /opt/data/rohy/database.sqlite-shm
 
 # 4. Restore env if needed
-sudo cp /var/backups/rohy/<snapshot>/env /etc/rohy/env
+sudo cp /var/backups/rohy-env/<snapshot>.env /etc/rohy/env
 sudo chmod 600 /etc/rohy/env
 
-# 5. Pick a known-good git sha (the from_sha in the latest rollback recipe)
-sudo cat /var/lib/rohy/rollback/last
-# Note the "from_sha" value, then:
-sudo -u $(stat -c%U /opt/repos/rohy) git -C /opt/repos/rohy checkout <from_sha>
+# 5. Check out the version from the GIT column of step 2
+cd /opt/repos/rohy
+sudo git checkout <git-sha>
 
 # 6. Reinstall + rebuild
-cd /opt/repos/rohy
-sudo -u $(stat -c%U .) npm ci
-sudo -u $(stat -c%U .) npm run build
+sudo npm install --no-audit --no-fund
+sudo npm run build
 
 # 7. Start
 sudo systemctl start rohy
 ```
 
-If you reach this section, file a detailed bug report: the tool should
-have handled it. Include `/var/log/rohy-update.log`.
+The `-wal` and `-shm` files belong to the database you just replaced; left in
+place after a crash they can corrupt the restored one.
+
+If you reach this section, file a detailed bug report. Include `/var/log/rohy-update.log`.
 
 ---
 
@@ -458,7 +639,8 @@ stop and open an issue before applying it.
 - ❌ Modify your `/etc/rohy/env` (except restoring during rollback).
 - ❌ Touch user-uploaded data outside `/opt/data/rohy/database.sqlite`.
 - ❌ Update Node, Python, system packages. Those are your distro's job.
-- ❌ Manage TLS certs.
+- ❌ Manage TLS certs, the nginx/Caddy config, or the systemd unit.
+- ❌ Update the `../dynajs` and `../3D` siblings.
 
 ---
 
@@ -467,7 +649,7 @@ stop and open an issue before applying it.
 Include this with every bug report:
 
 ```bash
-sudo rohy-update --help                       # confirm version
+grep '"version"' /opt/repos/rohy/package.json  # rohy version
 git -C /opt/repos/rohy log -1 --oneline       # current sha
 sudo cat /var/log/rohy-update.log | tail -200
 sudo journalctl -u rohy -n 100 --no-pager
@@ -485,4 +667,4 @@ Exclude the full DB and `/etc/rohy/env` (it contains secrets).
 - [`migrations/MANIFEST.md`](../migrations/MANIFEST.md): migration policy
   plus per-migration metadata.
 - [`README.md`](../README.md): install paths.
-- [`HANDOFF.md`](../HANDOFF.md): current development state.
+- [`CHANGELOG.md`](../CHANGELOG.md): what changed in each version.

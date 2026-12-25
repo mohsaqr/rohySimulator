@@ -73,7 +73,8 @@ Five subsystems, each with a single responsibility:
    │   │  scripts/rohy-backup.sh    ← backup automation       │      │
    │   │  - sqlite VACUUM INTO                                │      │
    │   │  - integrity_check                                   │      │
-   │   │  - manifest.json + env + migrations.lst              │      │
+   │   │  - manifest.json + migrations.lst                    │      │
+   │   │  - env file, kept in $ROHY_BACKUP_ENV_DIR            │      │
    │   │  - retention sweep                                   │      │
    │   └──────────────────────────────────────────────────────┘      │
    │                                                                 │
@@ -85,7 +86,7 @@ Five subsystems, each with a single responsibility:
    │                                                                 │
    │   ┌──────────────────────────────────────────────────────┐      │
    │   │  scripts/tech-test.sh     ← post-deploy verifier     │      │
-   │   │  - readiness wait (60s)                              │      │
+   │   │  - readiness wait (30s)                              │      │
    │   │  - liveness, API surface, auth, security headers     │      │
    │   │  - non-zero exit fails the apply                     │      │
    │   └──────────────────────────────────────────────────────┘      │
@@ -110,10 +111,10 @@ classify migrations in `MANIFEST.md` without changing the CLI.
 
 | Pillar | Mechanism | Subsystem |
 |---|---|---|
-| **Atomicity** | Transactional steps; any failure rolls back automatically; lockfile prevents concurrent runs | `rohy-update apply` |
-| **Backup** | `sqlite3 VACUUM INTO` consistent snapshot + manifest + integrity check | `scripts/rohy-backup.sh` |
+| **Atomicity** | Ordered steps; a failed checkout, install, build or verify rolls back automatically, a failed dry-run or service start stops for manual recovery; lockfile prevents concurrent runs | `rohy-update apply` |
+| **Backup** | `sqlite3 VACUUM INTO` consistent snapshot + manifest + integrity check; env file stored apart from it | `scripts/rohy-backup.sh` |
 | **Reversibility** | Per-apply rollback recipe (`/var/lib/rohy/rollback/<sha>.json`) recording from-sha + snapshot path | `rohy-update apply` writes; `rollback` reads |
-| **Verifiability** | Migration dry-run before real apply; `tech-test.sh` after restart; auto-rollback on either failure | `migrate.js --dry-run` + `tech-test.sh` |
+| **Verifiability** | Checksum check and list of pending migrations before the restart (`--dry-run` runs no SQL); `tech-test.sh` after it, with auto-rollback on failure, when `ROHY_VERIFY_URL` is set | `migrate.js --dry-run` + `tech-test.sh` |
 
 ---
 
@@ -128,7 +129,7 @@ Lives in `migrations/MANIFEST.md`. Summary:
   against any adjacent release's schema.
 - **The CLI enforces the manifest:** `apply` refuses if a pending migration
   isn't classified, and refuses destructive without `--allow-destructive`
-  + interactive confirmation.
+  (plus the usual y/N prompt, which `--yes` skips).
 
 This is the same approach Mastodon uses (see their
 [v4 destructive migration notes](https://github.com/mastodon/mastodon/blob/main/CHANGELOG.md))
@@ -144,9 +145,18 @@ and what Postgres-shop SREs call ["expand and contract"](https://martinfowler.co
   `ROHY_UPDATE_BRANCH`).
 - `apply` does `git fetch + checkout <target>` inside that already-trusted
   clone.
-- `npm ci` is lockfile-strict — exact versions from `package-lock.json`,
-  no surprise upgrades.
+- `npm install` starts from the versions in `package-lock.json`. It is used
+  instead of the stricter `npm ci` because the `file:` siblings (`../dynajs`,
+  `../3D`) can differ from the ones the lock was written against. The Docker
+  image pins them and uses `npm ci`.
 - If the github remote is compromised, the operator gets compromised code.
+
+### What releases carry today
+
+Pushing a `v*` tag publishes a multi-arch image at `ghcr.io/mohsaqr/rohy` and a
+GitHub Release with the air-gap tarballs, their `.sha256` files and the
+changelog section. Nothing is signed, and `rohy-update` does not use tags: it
+follows the branch.
 
 ### What v2 (Phase D) will add
 
@@ -174,22 +184,19 @@ to GPG only if there's a specific operator audience that requires it.
 
 ## Phased roadmap
 
-| Phase | Scope | Status (2026-05-10) |
+| Phase | Scope | Status (2026-12-25) |
 |---|---|---|
 | **A** | `scripts/rohy-backup.sh` + retention | ✅ delivered |
-| **B** | `migrations/MANIFEST.md` policy + classification | ✅ delivered (all 18 existing migrations classified) |
+| **B** | `migrations/MANIFEST.md` policy + classification | ✅ delivered (every migration has a row) |
 | **C** | `bin/rohy-update` v1: check / apply / rollback / list / restore | ✅ delivered |
-| **C-followup** | Wire `update.conf` into `bootstrap.sh` so fresh installs include the symlink + a default config | ⏳ next session |
-| **D** | Github Releases pipeline: tags + signed artifacts + `MANIFEST.json` per release; `rohy-update` verifies | ⏳ planned |
+| **C-followup** | Wire `update.conf` into `bootstrap.sh` so fresh installs include the symlink + a default config | ⏳ pending: `bootstrap.sh` installs neither |
+| **D** | Github Releases pipeline: tags + signed artifacts + `MANIFEST.json` per release; `rohy-update` verifies | ⏳ partly: tags, image and checksummed artifacts are published; signatures, `MANIFEST.json` and verification are planned |
 | **E** | `docs/UPDATING.md` — operator manual | ✅ delivered |
 | **F** | Off-site backup integration in `update.conf` (rclone preset) — optional | ⏳ documented in `UPDATING.md`, not yet first-class |
-| **G** | In-app release-notes display ("a new version is available — see release notes") | ⏳ future |
+| **G** | In-app release-notes display ("a new version is available — see release notes") | ⏳ partly: **Help → What's new** shows the changelog of the running version; there is no notice of a newer one |
 | **H** | Litestream for continuous DB replication (point-in-time recovery, not just per-deploy) | ⏳ optional luxury |
 
-Done in this session: A, B, C, E.
-
-Recommended next: C-followup + D, in that order. C-followup is half a day
-of `bootstrap.sh` editing; D is 1-2 days of github-actions + signing setup.
+Next in order: C-followup, then the rest of D.
 
 ---
 
@@ -199,7 +206,7 @@ of `bootstrap.sh` editing; D is 1-2 days of github-actions + signing setup.
 |---|---|---|
 | Operator runs `apply` on a sick install | Medium | Pre-flight checks `is-active --quiet`; refuses if not |
 | Disk fills mid-apply | Medium | Pre-flight requires 3× DB size free at backup dir |
-| Migration dry-run passes, real apply fails | Low | Auto-rollback on any failure including post-restart verify; rollback restores DB snapshot |
+| Migration dry-run passes, real apply fails | Low | Post-restart verify fails and rolls back, restoring the DB snapshot; needs `ROHY_VERIFY_URL`, without which the failure goes unnoticed |
 | Concurrent `rohy-update` invocations | Low | `flock` on `/var/lock/rohy-update.lock` |
 | Bad release tag on github | Medium | v1: human reviews `rohy-update check` output; v2: signed releases catch tampering, not bugs |
 | Operator skips multiple releases | High | `MANIFEST.json` per release will carry `min_supported_from_version`; v1 refuses unknown migrations |
@@ -217,7 +224,7 @@ These shaped concrete decisions, not just inspiration:
 | **[Plausible self-hosted](https://plausible.io/docs/self-hosting)** | The "one upgrade page, three commands" UX shape. UPDATING.md aims for this length and tone. |
 | **[Mastodon admin docs](https://docs.joinmastodon.org/admin/upgrading/)** | The "before you upgrade" framing; migration-notes-per-release pattern in MANIFEST.md. |
 | **[Vaultwarden](https://github.com/dani-garcia/vaultwarden/wiki/Updating-the-vaultwarden-image)** | Single-binary update story — keep the operator surface minimal. |
-| **[Discourse upgrade procedure](https://meta.discourse.org/t/upgrade-discourse-to-the-latest-version/3805)** | The "explicit destructive-action acknowledgment" pattern (`--allow-destructive` + filename confirmation). |
+| **[Discourse upgrade procedure](https://meta.discourse.org/t/upgrade-discourse-to-the-latest-version/3805)** | The "explicit destructive-action acknowledgment" pattern (`--allow-destructive`). |
 | **[Litestream](https://litestream.io/)** | The model for SQLite continuous backup (Phase H, when ready). |
 | **[Kamal](https://kamal-deploy.org/)** | The transactional-deploy step ordering (snapshot → stop → checkout → build → migrate → start → verify → rollback-on-fail). |
 | **[Sigstore](https://www.sigstore.dev/how-it-works)** | The keyless signing pattern for Phase D. Used by Kubernetes, npm provenance. |
@@ -241,11 +248,10 @@ These have come up in discussions; recording why they're out:
 4. **Postgres migration** — SQLite is the right call for the target
    deployment shape. Reconsider only when forced (multi-writer concurrency
    or replication needs that aren't covered by Litestream).
-5. **Container-image-based updates** (a la Kamal) — deferred. The current
-   docker path uses `compose` with `image: rohy:latest`; switching to
-   immutable-image-per-release is a separate redesign. Note the implication:
-   today's docker users effectively get rolling builds, not signed releases,
-   until Phase D resolves how docker fits in.
+5. **Container-image-based updates** (a la Kamal): `rohy-update` does not
+   drive them. Each release tag has an immutable image, and docker users pull
+   it with `compose.image.yml` and take the DB snapshot themselves (see
+   Path B in [`UPDATING.md`](UPDATING.md)).
 6. **Rolling secret rotation** — JWT_SECRET rotation, API key rotation —
    these are operationally important but not the same problem as code/schema
    updates. Separate doc when ready.
@@ -257,7 +263,7 @@ These have come up in discussions; recording why they're out:
 - **Apply**: a state-changing run of `rohy-update apply`, going from one
   git sha to another, with associated migrations.
 - **Snapshot**: a point-in-time copy of the DB + env + version metadata,
-  living under `/var/backups/rohy/`.
+  living under `/var/backups/rohy/` (env file: `/var/backups/rohy-env/`).
 - **Manifest** (two senses):
   - `migrations/MANIFEST.md` — the migration policy doc.
   - `<snapshot>/manifest.json` — metadata about a specific snapshot.
@@ -271,5 +277,5 @@ These have come up in discussions; recording why they're out:
 
 ---
 
-*Last updated: 2026-05-10. Phase A/B/C/E delivered. Next priority: C-followup
-(bootstrap integration) and D (signed releases).*
+*Last updated: 2026-12-25. Phase A/B/C/E delivered. Next priority: C-followup
+(bootstrap integration) and the rest of D (signed releases).*

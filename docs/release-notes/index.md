@@ -1,7 +1,12 @@
 # Release notes
 
-This page is bound to the repository `CHANGELOG.md`. Stage 4 (P4) adds an
-in-app "what's new" surface that reads the same source, and Stage 7 wires
-the build to keep this page in sync with each release.
+The repository [`CHANGELOG.md`](https://github.com/mohsaqr/rohySimulator/blob/main/CHANGELOG.md)
+is the record of every version. Signed-in users read the same file in the app,
+under **Help → What's new**, for the version that is running.
 
-> Bound to `CHANGELOG.md` in **Stage 7**; in-app surface in **Stage 4 (P4)**.
+Versions published as a Docker image and downloadable bundles are on the
+[releases page](https://github.com/mohsaqr/rohySimulator/releases). Not every
+version in the changelog is published there.
+
+Before an upgrade, read the entries between your version and the new one, then
+follow [Updating](/operator/updating).

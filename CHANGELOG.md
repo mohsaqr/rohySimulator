@@ -11,6 +11,19 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.35] — 2026-12-25
+
+### Fixed
+- **Update manuals** (`docs/UPDATING.md`, `docs/operator/updating.md`, both update-strategy pages), checked against
+  `bin/rohy-update` in a sandbox: only a failed checkout, install, build or verification rolls back; a failed
+  migration dry-run or service start stops without one; the automatic rollback does not rebuild the web
+  application; error lines are not shown on screen; the environment copy is in `/var/backups/rohy-env/`; `npm
+  install`, not `npm ci`. Added: an `apply` that stops without a message, the baseline backup, Docker database
+  restore, and what the snapshots leave out.
+- **Migration guide** (`docs/operator/migrations.md`): the dry-run checks checksums and lists pending files and does
+  not execute the SQL; the automatic backup name and keep-five rule; always set `ROHY_DB`.
+- **Release notes index**: links to the changelog, Help → What's new and the releases page.
+
 ## [3.1.34] — 2026-12-25
 
 ### Fixed

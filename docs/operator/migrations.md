@@ -19,11 +19,19 @@ Migrations are versioned SQL files in `migrations/` (`0001_initial.sql`,
 `0002_...`, ...). The runner (`server/migrationRunner.js`) tracks applied
 versions in the `schema_migrations` table by **version + checksum**.
 
-Three things to know:
+Five things to know:
 
 - **Auto-run on boot.** The server applies any pending migration on
   start-up. A normal upgrade requires no manual migrate step: `npm
   run production` / `systemctl start rohy` does it.
+- **Backed up first.** When anything is pending, the runner copies the
+  database to `<database>.bak.<timestamp>.<last pending version>` beside it,
+  for example `database.sqlite.bak.2026-12-25T09-58-30-510Z.0078`, and keeps
+  the newest five. A failed copy is logged and does not stop the migration, so
+  this does not replace `scripts/rohy-backup.sh`.
+  `ROHY_BACKUP_BEFORE_MIGRATE=0` turns it off.
+- **One transaction per migration.** If one fails, the server logs the error
+  and does not start; those applied before it in the same run stay applied.
 - **Checksum-pinned.** If a file's contents change after it was applied,
   the runner aborts with `Migration checksum mismatch`, catching the
   drift immediately. A migration that has shipped stays as it is; a
@@ -45,32 +53,44 @@ sudo rohy-update check
 
 The `━━ migrations ━━` block lists pending files and classifies them
 from `migrations/MANIFEST.md` as **additive**, **destructive**, or
-**unknown**.
+**unknown**. The list comes from git: the migration files added between your
+version and the target. To see what a database has applied:
+
+```bash
+sudo sqlite3 /opt/data/rohy/database.sqlite \
+  "SELECT name, applied_at FROM schema_migrations ORDER BY version DESC LIMIT 5"
+```
 
 ---
 
 ## Dry-run
 
-Before any real apply, a dry-run confirms the pending set parses and
-would apply cleanly without touching the DB:
+A dry-run checks that no applied migration file has changed and lists what is
+pending, without touching the DB:
 
 ```bash
-node scripts/migrate.js --dry-run
+cd /opt/repos/rohy
+sudo ROHY_DB=/opt/data/rohy/database.sqlite node scripts/migrate.js --dry-run
 ```
 
-`--dry-run` discovers pending migrations, prints what would run (and any
-baseline stamp), and makes zero writes. `bin/rohy-update apply` runs
-this automatically as step 6, so a dry-run failure aborts the apply
-before the real migration and the DB stays untouched.
+It prints the full SQL of each pending migration (and any baseline stamp) and
+makes zero writes. **It does not run the SQL**, so a clean dry-run does not
+prove that a migration will succeed; that shows only at the real start.
+`bin/rohy-update apply` runs it as step 6. If it fails there, the database is
+untouched but the service is left stopped on the new code: follow
+[Manual recovery](/operator/updating#manual-recovery-when-even-rollback-fails).
 
 Apply for real (rarely needed by hand; the server does it on boot):
 
 ```bash
-node scripts/migrate.js
+sudo systemctl stop rohy
+sudo ROHY_DB=/opt/data/rohy/database.sqlite node scripts/migrate.js
+sudo systemctl start rohy
 ```
 
-`ROHY_DB=/path/to/database.sqlite` overrides the target DB if it is
-not at the default location.
+Always set `ROHY_DB`. The script does not read `/etc/rohy/env`; without the
+variable it opens `server/database.sqlite` inside the repo, creating it if it
+is missing, and reports success on the wrong database.
 
 ---
 
@@ -133,18 +153,18 @@ the update tool reads. Before applying, `bin/rohy-update`:
 
 1. Reads the manifest at the **target** git sha.
 2. For each pending migration, reads its `Type` column.
-3. `additive`: applies after the transactional dry-run.
-4. `destructive`: refuses unless `--allow-destructive` is passed **and**
-   the migration filename is typed to confirm.
+3. `additive`: goes ahead.
+4. `destructive`: refuses unless `--allow-destructive` is passed.
 5. `unknown` (migration not in the manifest): refuses to apply at
    all. It fails closed.
 
 Adding a migration therefore also requires adding its manifest row in
 the same commit. A release that ships a migration without a manifest
-row makes `rohy-update` refuse the whole upgrade with:
+row makes `rohy-update` refuse the whole upgrade. `rohy-update check` says so
+beforehand:
 
 ```text
-one or more migrations not declared in migrations/MANIFEST.md. Refusing to apply.
+! one or more migrations missing from migrations/MANIFEST.md — apply will refuse
 ```
 
 That is a bug in the release. Do not hand-edit the manifest to work
@@ -171,13 +191,14 @@ If `check` reports destructive migrations:
    sudo rohy-update apply --allow-destructive
    ```
 
-   Each destructive migration's filename must be typed to confirm.
+   It asks once, for the whole update; `--yes` skips the question.
 
 ::: danger Rollback is not automatic after a destructive apply
 Once a destructive migration has run, old code cannot read the new
 schema, so `rohy-update rollback` refuses. Recovery is a manual
 `restore-backup` of the pre-destructive snapshot, which means losing
-anything written since. This is exactly why step 2 above is mandatory.
+anything written since. Check out the old code first; the order is in
+[Updating § Rollback](/operator/updating#rollback).
 :::
 
 ---
