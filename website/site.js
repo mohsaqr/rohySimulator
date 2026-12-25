@@ -22,3 +22,23 @@ for (const image of document.querySelectorAll('.shot:not(.portrait) img')) {
         }
     });
 }
+
+// Closed tables: one button opens or closes all of them, and a link to a
+// heading inside a closed table opens it first.
+const lists = [...document.querySelectorAll('details.feature-list')];
+const all = document.querySelector('.expand-all');
+all?.addEventListener('click', () => {
+    const open = lists.some((list) => !list.open);
+    for (const list of lists) list.open = open;
+    all.textContent = open ? all.dataset.close : all.dataset.open;
+});
+function openTarget() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const inside = id && document.getElementById(id)?.closest('details.feature-list');
+    if (inside && !inside.open) {
+        inside.open = true;
+        document.getElementById(id).scrollIntoView();
+    }
+}
+addEventListener('hashchange', openTarget);
+openTarget();

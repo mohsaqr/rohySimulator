@@ -43,6 +43,8 @@ html.rohy-site {
         padding-inline: var(--gutter);
     }
     .rohy-site :is(.site-top, .site-bottom) { grid-column: 1 / -1; margin-inline: calc(-1 * var(--gutter)); }
+    /* The menus of the header open over the sidebar and the page. */
+    .rohy-site .site-top { position: relative; z-index: 70; }
     .rohy-site .site-bottom { grid-row: 4; }
     .rohy-site .VPLocalNav { grid-area: 2 / 3; padding-left: 0; }
     .rohy-site .VPSidebar {

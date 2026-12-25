@@ -16,8 +16,11 @@ import {
 } from './site-shell.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const TITLE = 'Rohy virtual patient simulator';
-const DESCRIPTION = 'Rohy allows clinical reasoning to be practised in simulated encounters and studied through the sequence of questions, investigations and treatments.';
+// The landing page is the page that stood at saqr.me/rohy/ until 2026-12-22, word for word:
+// its title, description and text are the ones search engines had indexed.
+const HEADLINE = 'Rohy: A Virtual Patient Simulator for Medical Education';
+const TITLE = `${HEADLINE} | Mohammed Saqr`;
+const DESCRIPTION = 'An open-source medical simulation platform with realistic patient monitoring, AI-driven patient conversations, 695 laboratory tests, and scenario-based clinical deterioration.';
 
 const FAQ = [
     ['What is Rohy?',
@@ -90,8 +93,8 @@ const html = shell({
     description: DESCRIPTION,
     ogType: 'website',
     current: 'overview',
-    headline: TITLE,
-    lead: 'Clinical reasoning is practised in simulated patient encounters. The sequence of decisions in each encounter is recorded for feedback and research.',
+    headline: HEADLINE,
+    lead: '',
     body: `${overview.body}\n${faqHtml}`,
     ld,
 });

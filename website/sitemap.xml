@@ -541,6 +541,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://saqr.me/rohy/scenarios.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://saqr.me/rohy/screenshots.html</loc>
     <priority>0.8</priority>
   </url>

@@ -7,7 +7,14 @@ import { projectNav, projectFooter } from '../../../website/navigation.mjs';
 
 const props = defineProps({ part: { type: String, required: true } });
 const { page } = useData();
-const current = computed(() => page.value.relativePath === 'INSTALL.md' ? 'install' : 'docs');
+// Which entry of the Rohy menu a documentation page belongs to (keys in website/navigation.mjs).
+const PAGES = { 'INSTALL.md': 'install', 'ADMIN_FIRST_RUN.md': 'first-run', 'UPDATING.md': 'update', 'DEPLOY.md': 'deploy', 'licence.md': 'licence' };
+const SECTIONS = ['trainee', 'educator', 'admin', 'operator', 'integrator', 'tutorials', 'reference'];
+const current = computed(() => {
+  const path = page.value.relativePath;
+  const section = SECTIONS.find((name) => path.startsWith(`${name}/`));
+  return PAGES[path] ?? (section ? `docs-${section}` : 'docs');
+});
 
 // Bind the host menus once, after hydration. The search shortcut remains
 // available to VitePress's local index in the documentation.

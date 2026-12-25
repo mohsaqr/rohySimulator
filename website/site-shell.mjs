@@ -165,7 +165,7 @@ ${projectNav(current)}
     <article class="prose">
         <header>
             <h1>${escapeHtml(headline)}</h1>
-            <p class="lede">${escapeHtml(lead)}</p>
+${lead ? `            <p class="lede">${escapeHtml(lead)}</p>` : ''}
         </header>
 ${body.trim()}
     </article>

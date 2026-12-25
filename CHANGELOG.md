@@ -11,6 +11,22 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.38] — 2026-12-25
+
+### Added
+- **A second menu in saqr.me's style** on every page and in the documentation: Product, Get Rohy (installation,
+  first sign-in, updating, deployment, source code on GitHub, releases, licence) and Documentation, with a direct
+  GitHub link. The same links form four columns in the footer.
+- **Features page as a catalogue**: 18 areas, each with a short summary and its features in tables that open on
+  request, from an inventory of the code.
+- **Evolving scenarios page** (`scenarios.html`): how a patient passes through stability, instability and crisis,
+  the sixteen supplied scenarios with their durations, and four pictures taken from a running case.
+
+### Changed
+- **The landing page is the page that stood at saqr.me/rohy/ until 2026-12-22**, with its title and description;
+  it now names sixteen scenarios and links the author's university profile. The questions follow it.
+- The menus of the header open over the documentation sidebar.
+
 ## [3.1.37] — 2026-12-25
 
 ### Fixed
