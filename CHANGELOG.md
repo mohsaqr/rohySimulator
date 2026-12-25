@@ -11,6 +11,15 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.42] — 2026-12-25
+
+### Changed
+- **Every GitHub Action in the workflows is pinned to its current release**, all of which run on Node 24: the
+  runners had been forcing the previous pins (Node 20, deprecated) onto Node 24 with a warning on every job.
+  checkout 7.0.1, setup-node 7.2.0, cache 6.1.0, upload-artifact 7.0.2, setup-python 7.1.0, codecov 7.2.0,
+  docker build-push 7.4.0, login 4.8.0, setup-buildx 4.4.1, setup-qemu 4.4.0, action-gh-release 3.1.1. The release
+  workflow has not run with the new pins yet.
+
 ## [3.1.41] — 2026-12-25
 
 ### Fixed
