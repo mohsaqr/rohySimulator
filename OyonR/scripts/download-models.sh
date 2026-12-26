@@ -40,7 +40,10 @@ download() {
     printf '  ↻ existing file is stale or invalid; replacing it\n'
   fi
   printf '  ↓ %s\n' "$url"
-  if ! curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
+  # Six tries with curl's doubling wait (1+2+4+8+16+32 s): the hosts answer 503
+  # for longer than the 7 s that three tries covered, and one failed model
+  # fails the whole `npm install`.
+  if ! curl -fL --retry 6 --retry-all-errors --connect-timeout 20 \
     --progress-bar "$url" -o "$tmp"; then
     rm -f "$tmp"
     return 1

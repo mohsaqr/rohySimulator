@@ -11,6 +11,13 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.43] — 2026-12-26
+
+### Fixed
+- **The Oyon model download tries six times instead of three** (`OyonR/scripts/download-models.sh` and its overlay
+  copy), waiting up to about a minute in all. A host that answered 503 for more than seven seconds failed
+  `npm install`, and with it a CI job.
+
 ## [3.1.42] — 2026-12-25
 
 ### Changed
