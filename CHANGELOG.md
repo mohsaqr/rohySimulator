@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.57] — 2026-12-26
+
+### Fixed
+- **sqlite3 back at 5.1.7.** The prebuilt binary of sqlite3 6.0.1 needs glibc 2.38; the Docker image (Debian 12,
+  glibc 2.36) and any Debian 12 or Ubuntu 22.04 host could not load it and the server did not start
+  (`GLIBC_2.38 not found`, Install from scratch check). 3.1.56 must not be deployed on those systems. The upgrade
+  needs the driver compiled from source at install time before it can return.
+
 ## [3.1.56] — 2026-12-26
 
 ### Security
