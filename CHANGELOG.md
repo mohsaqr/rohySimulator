@@ -11,6 +11,12 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.55] — 2026-12-26
+
+### Security
+- vitest, `@vitest/ui` and `@vitest/coverage-v8` at 4.1.12 (was 4.1.9): closes the path traversal and the mock
+  registration advisories in `@vitest/mocker`. Development only. Reported vulnerabilities: 32 to 28.
+
 ## [3.1.54] — 2026-12-26
 
 ### Security
