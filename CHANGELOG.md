@@ -11,6 +11,12 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.52] — 2026-12-26
+
+### Fixed
+- Configuration reference regenerated (the acute-case seeder now reads `ROHY_DB`), and the update and deployment
+  pages name the versions in which 3.1.48 and 3.1.49 changed behaviour.
+
 ## [3.1.51] — 2026-12-26
 
 ### Fixed
