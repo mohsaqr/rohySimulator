@@ -11,6 +11,18 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.54] — 2026-12-26
+
+### Security
+- Non-breaking `npm audit fix`: 47 reported vulnerabilities down to 32 (lockfile only, `package.json` ranges
+  unchanged). Updated among others: papaparse 5.7.2, dompurify 3.5.2, ws 8.23.4, undici 7.30.5, tar 7.5.24,
+  protobufjs 7.6.6, zod 4.6.7, vite 7.3.8, terser 5.51.4.
+- The lockfile was repaired with npm 10 (`npm install --package-lock-only`) after the fix, and `npm ci --dry-run`
+  passes with npm 10 and npm 11, with and without the sibling folders. The attempt in 3.1.47 was written by
+  npm 11 alone, which drops the nested React 18 that npm 10 expects under `@docsearch/js`.
+- Still open: major upgrades (sqlite3 6, jsdom 31) and packages with no fixed release (vite, kokoro-js,
+  @huggingface/transformers, mathjs, sharp, vitepress, esbuild, webeyetrack).
+
 ## [3.1.53] — 2026-12-26
 
 ### Reverted
