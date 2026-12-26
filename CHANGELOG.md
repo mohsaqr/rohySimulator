@@ -11,6 +11,13 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.50] — 2026-12-26
+
+### Fixed
+- **Selected medication unreadable in the Treatments room.** The brand layer in `src/index.css` repaints every pink
+  dark tint pale mint, also on the simulator's dark surfaces, and the row's white name vanished on it. Medications
+  use a teal theme, which that layer repaints only in the light administration interface.
+
 ## [3.1.49] — 2026-12-26
 
 ### Fixed

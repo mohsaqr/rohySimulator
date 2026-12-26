@@ -41,12 +41,25 @@ describe('treatmentTheme returns literal, complete class strings', () => {
 
     it('covers every colour the call sites can actually produce', () => {
         // TreatmentPanel's `categories` array, plus getCategoryColor's fallback.
-        for (const color of ['pink', 'blue', 'cyan', 'green', DEFAULT_CATEGORY_COLOR]) {
+        for (const color of ['teal', 'pink', 'blue', 'cyan', 'green', DEFAULT_CATEGORY_COLOR]) {
             expect(CATEGORY_COLORS).toContain(color);
         }
         // CaseTreatmentConfig: expected / contraindicated / neither.
         for (const color of ['green', 'red', 'yellow']) {
             expect(STATUS_COLORS).toContain(color);
+        }
+    });
+
+    // Regression lock: src/index.css repaints every purple / violet / pink
+    // dark tint with a pale mint (--rohy-accent-soft) on the simulator's dark
+    // surfaces too, so the selected medication's white name was unreadable.
+    it('the learner panel uses no colour the brand layer repaints pale', () => {
+        const source = fs.readFileSync(path.join(SRC, 'treatments', 'TreatmentPanel.jsx'), 'utf8');
+        const colours = [...source.matchAll(/id: '\w+', label: t\('category_\w+'\), icon: \w+, color: '(\w+)'/g)].map((m) => m[1]);
+        expect(colours).toHaveLength(4);
+        for (const colour of colours) {
+            expect(['purple', 'violet', 'pink']).not.toContain(colour);
+            expect(CATEGORY_COLORS).toContain(colour);
         }
     });
 

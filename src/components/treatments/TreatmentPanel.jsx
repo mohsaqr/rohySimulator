@@ -98,7 +98,7 @@ export default function TreatmentPanel({ sessionId, _caseId, onEffectsUpdate }) 
     });
 
     const categories = [
-        { id: 'medication', label: t('category_medications'), icon: Pill, color: 'pink' },
+        { id: 'medication', label: t('category_medications'), icon: Pill, color: 'teal' },
         { id: 'iv_fluid', label: t('category_iv_fluids'), icon: Droplets, color: 'blue' },
         { id: 'oxygen', label: t('category_oxygen'), icon: Wind, color: 'cyan' },
         { id: 'nursing', label: t('category_nursing'), icon: HeartPulse, color: 'green' }

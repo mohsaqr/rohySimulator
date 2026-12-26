@@ -28,6 +28,16 @@ export const DEFAULT_CATEGORY_COLOR = 'neutral';
 // neutral fallback. `tab` is the selected category button, `action` the order
 // button, `row` the selected treatment row.
 const CATEGORY_THEME = {
+    // Medications in the learner's Treatments room. NOT pink: the brand compat
+    // layer in src/index.css repaints every `bg-pink-900/…` (and purple,
+    // violet) tint with --rohy-accent-soft, a pale mint, on dark surfaces
+    // too, and the selected row's white name disappeared on it. Teal tints
+    // are repainted only inside .rohy-admin-light, where the text is dark.
+    teal: {
+        tab: 'bg-teal-600 text-white',
+        action: 'bg-teal-600 hover:bg-teal-500',
+        row: 'bg-teal-900/30 border-teal-600',
+    },
     pink: {
         tab: 'bg-pink-600 text-white',
         action: 'bg-pink-600 hover:bg-pink-500',
