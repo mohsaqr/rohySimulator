@@ -11,6 +11,12 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.44] — 2026-12-26
+
+### Fixed
+- `tests/server/install/oyon-runtime-assets.test.js` pinned `--retry 3`; 3.1.43 changed the download to six tries
+  without it, which failed the Vitest job in CI.
+
 ## [3.1.43] — 2026-12-26
 
 ### Fixed

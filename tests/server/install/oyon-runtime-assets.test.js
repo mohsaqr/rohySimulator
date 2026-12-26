@@ -63,7 +63,7 @@ describe('Oyon ONNX Runtime packaging contract', () => {
 
   it('downloads models atomically and verifies immutable checksums', () => {
     expect(installer).toContain('.part.$$');
-    expect(installer).toContain('--retry 3');
+    expect(installer).toContain('--retry 6');
     expect(installer).toContain('verify_sha256');
     expect(installer).toContain('checksum mismatch');
     expect(installer).not.toContain('EmotiEffLib/main/');
