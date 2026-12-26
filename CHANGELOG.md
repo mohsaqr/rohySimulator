@@ -11,6 +11,13 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.53] — 2026-12-26
+
+### Reverted
+- The lockfile update of 3.1.47. `npm audit fix --package-lock-only` removed entries that `npm ci` needs (react 18
+  for a nested dependency), and every CI job failed at install. The lockfile is the one of 3.1.46 again; the 47
+  reported vulnerabilities stand.
+
 ## [3.1.52] — 2026-12-26
 
 ### Fixed
