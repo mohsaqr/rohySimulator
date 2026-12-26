@@ -11,6 +11,12 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.46] — 2026-12-26
+
+### Fixed
+- API reference regenerated: 3.1.45 moved the line numbers of the session routes, which the reference records, and
+  the Docs drift gate failed.
+
 ## [3.1.45] — 2026-12-26
 
 ### Fixed
