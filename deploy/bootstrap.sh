@@ -476,6 +476,11 @@ fi
 
 # -- 8. systemd unit ------------------------------------------------------
 printf '\n[8/10] systemd unit\n'
+# The unit lists public/uploads in ReadWritePaths without the "-" prefix on
+# purpose (a missing folder must not turn into uploads that silently fail),
+# so systemd refuses to start the service until the folder exists. It is
+# gitignored, so a fresh clone has none.
+run install -d -o "$ROHY_USER" -g "$ROHY_USER" "$ROHY_REPO_DIR/public/uploads"
 UNIT_DST=/etc/systemd/system/rohy.service
 UNIT_SRC="$REPO_SRC/deploy/systemd/rohy.service.example"
 if [[ ! -f "$UNIT_SRC" ]]; then

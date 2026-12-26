@@ -38,9 +38,12 @@ server {
 
 # === HTTPS server — proxy to rohy ===
 server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    http2 on;
+    # `http2` on the listen line works on every nginx. The newer `http2 on;`
+    # directive needs 1.25.1, and Ubuntu 24.04 (1.24) and Debian 12 (1.22)
+    # refuse to start with it. nginx 1.25.1+ accepts this form with a
+    # deprecation warning.
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
 
     # CHANGE — your hostname or IP.
     server_name your-deploy-host.example.com;

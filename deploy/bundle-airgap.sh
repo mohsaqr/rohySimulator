@@ -152,6 +152,13 @@ if [[ "$MODE" == "source" || "$MODE" == "both" ]]; then
         echo "FATAL: $REPO_SRC/node_modules missing. Run 'npm install' on this build host first." >&2
         exit 1
     fi
+    # The target has no network and the bundle carries no build step: without
+    # the built web application the installed server answers "frontend folder
+    # missing" (the v3.1.3 source tarball shipped that way).
+    if [[ ! -f "$REPO_SRC/frontend/index.html" ]]; then
+        echo "FATAL: $REPO_SRC/frontend/index.html missing. Run 'npm run build' on this build host first." >&2
+        exit 1
+    fi
     # OyonR vendor bundles live under node_modules and a few specific paths;
     # the canonical "did download-models.sh succeed?" probe is the existence
     # of face_landmarker.task or one of the EmotiEffLib ONNX files.
@@ -397,7 +404,13 @@ command -v sqlite3 >/dev/null 2>&1 || echo "WARN: sqlite3 not on PATH — DB int
 
 echo "[airgap] copying repo to $REPO_DIR"
 mkdir -p "$REPO_DIR"
-rsync -a --delete --exclude='/server/database.sqlite*' "$BUNDLE/repo/" "$REPO_DIR/"
+# --delete removes what the bundle does not carry. Uploaded images are runtime
+# data the bundle never carries, so they are excluded: installing a newer
+# bundle over an existing install must not erase them.
+rsync -a --delete --exclude='/server/database.sqlite*' --exclude='/public/uploads/' "$BUNDLE/repo/" "$REPO_DIR/"
+# The unit lists public/uploads in ReadWritePaths; systemd refuses to start
+# the service while the folder is missing, and the bundle does not carry it.
+mkdir -p "$REPO_DIR/public/uploads"
 chown -R "$ROHY_USER:$ROHY_USER" "$REPO_DIR"
 
 mkdir -p "$DATA_DIR" "$HF_DIR" "$(dirname "$ENV_FILE")"

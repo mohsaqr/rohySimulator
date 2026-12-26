@@ -11,6 +11,23 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.49] — 2026-12-26
+
+### Fixed
+- **nginx template**: `listen 443 ssl http2;` instead of `http2 on;`, which nginx before 1.25.1 (Ubuntu 24.04,
+  Debian 12) refuses.
+- **`public/uploads` is created by `deploy/bootstrap.sh` and by the air-gap installer.** The systemd unit names it
+  and did not start on a fresh clone. The install guide no longer asks for it by hand.
+- **The air-gap installer no longer deletes uploaded images** when a newer bundle is installed over an existing
+  install (`rsync --delete` without an exclusion).
+- **The release source bundle carries the built web application.** The release workflow clones dynajs at the
+  image's commit and runs `npm run build` first, and `deploy/bundle-airgap.sh --mode=source` stops when
+  `frontend/index.html` is missing.
+- **`server/scripts/seed-acute-cases.cjs` honours `ROHY_DB`.**
+
+### Added
+- `tests/server/install/deploy-contracts.test.js`: one text-level lock per defect above.
+
 ## [3.1.48] — 2026-12-26
 
 ### Fixed

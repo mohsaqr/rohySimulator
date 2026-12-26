@@ -190,6 +190,19 @@ jobs:
           node-version: '22'
           cache: npm
 
+      # The web application imports dynajs (a file:../dynajs dependency); npm
+      # resolves a missing sibling to an empty stub and the build then fails.
+      # Same pinned commit as the image: read from the Dockerfile, so the two
+      # cannot drift.
+      - name: Clone dynajs sibling
+        run: |
+          DYNAJS_GIT_REF=$(sed -n 's/^ARG DYNAJS_GIT_REF=//p' deploy/docker/Dockerfile)
+          test -n "$DYNAJS_GIT_REF"
+          git init -q ../dynajs
+          git -C ../dynajs fetch -q --depth 1 https://github.com/mohsaqr/dynajs.git "$DYNAJS_GIT_REF"
+          git -C ../dynajs checkout -q --detach FETCH_HEAD
+          cd ../dynajs && npm install --prefer-offline --no-audit --no-fund
+
       - name: Clone pinned 3D patient room sibling
         env:
           ROOM3D_GIT_TOKEN: ${{ secrets.ROOM3D_GIT_TOKEN }}
@@ -210,6 +223,12 @@ jobs:
       # standalone/vendor/dynajs is already tracked in-repo). The 3D package
       # is required by package.json, so the published source bundle carries
       # the same pinned, metadata-free package as CI and Docker.
+      # The bundle is installed on a host with no network and no build step,
+      # so it must carry the built web application and docs (frontend/,
+      # docs/.vitepress/dist). The v3.1.3 tarball was made without this step.
+      - name: Build the web application
+        run: npm run build
+
       - name: Build air-gap source tarball
         run: |
           bash deploy/bundle-airgap.sh --mode=source --with-3d --output=dist/airgap

@@ -437,7 +437,6 @@ sudo mkdir -p /opt/repos && sudo chown rohy:rohy /opt/repos  # the siblings are 
 cd /opt/repos
 sudo -u rohy git clone https://github.com/mohsaqr/rohySimulator.git rohy
 cd rohy
-sudo -u rohy mkdir -p public/uploads                       # the systemd unit does not start without it
 sudo ROHY_USER=rohy deploy/bootstrap.sh \
     --frontend-url=https://your-host/rohy \
     --admin-bootstrap \
@@ -634,7 +633,6 @@ sudo ./airgap-install.sh \
     --repo-dir=/opt/rohy \
     --frontend-url=https://your-host/rohy \
     --proxy=nginx                                              # nginx | caddy | none
-sudo -u rohy mkdir -p /opt/rohy/public/uploads                 # the systemd unit does not start without it
 sudoedit /etc/rohy/env                                         # ROHY_ADMIN_USERNAME + ROHY_ADMIN_PASSWORD, see First boot
 sudoedit /etc/nginx/conf.d/rohy.conf                           # server_name and certificate paths
 sudo nginx -t && sudo systemctl reload nginx

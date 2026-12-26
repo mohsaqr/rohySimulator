@@ -99,10 +99,12 @@ Walk this before any user touches the box:
 
 `bootstrap.sh` (default `--reverse-proxy=nginx`) writes
 `deploy/nginx/rohy.conf.example` to `/etc/nginx/conf.d/rohy.conf`; set
-`server_name` and the certificate paths there. The template uses the
-`http2 on;` directive, which needs nginx 1.25.1 or newer. On an older nginx
-(`nginx -v`; Ubuntu 24.04 ships 1.24, Debian 12 ships 1.22) delete that line and write
-`listen 443 ssl http2;` instead.
+`server_name` and the certificate paths there. The template writes
+`listen 443 ssl http2;`, which every nginx accepts (Ubuntu 24.04 ships 1.24,
+Debian 12 ships 1.22). nginx 1.25.1 and newer print a deprecation warning for
+it; there the line can be replaced by `listen 443 ssl;` and `http2 on;`. A
+template from 3.1.46 or older uses `http2 on;` and does not start on the
+older versions.
 
 The key parts, if you are rolling your own:
 

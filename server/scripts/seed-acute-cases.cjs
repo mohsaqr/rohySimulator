@@ -9,7 +9,9 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
-const DB_PATH = path.join(__dirname, '..', 'database.sqlite');
+// The same database the server opens: ROHY_DB when set (every packaged
+// install sets it), else the development file beside the server.
+const DB_PATH = process.env.ROHY_DB || path.join(__dirname, '..', 'database.sqlite');
 
 const ACUTE_CASES = [
     // ========================================
