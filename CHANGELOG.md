@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.45] — 2026-12-26
+
+### Fixed
+- **`POST /sessions` answered before the session's settings row existed.** That row carries the pinned treatment
+  rubric; a client acting on the new session at once could find it missing, and
+  `tests/server/order-treatment-guards.test.js` failed that way about once in a full run under load. The answer now
+  waits for the row, written or failed.
+
 ## [3.1.44] — 2026-12-26
 
 ### Fixed

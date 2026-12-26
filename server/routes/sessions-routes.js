@@ -287,8 +287,13 @@ router.post('/sessions', authenticateToken, async (req, res) => {
             if (settingsErr) {
                 (req.log || routesCasesLog).warn('session_settings snapshot insert failed', { session_id: sessionId, error: settingsErr.message });
             }
+            // The answer waits for this row (written or failed): a client
+            // that acts on the session id at once must find the pinned rubric,
+            // not a session whose settings are still on their way.
+            respond();
         });
 
+        const respond = () => {
         // Log case load event
         dbAdapter.run(
             `INSERT INTO settings_logs (user_id, session_id, case_id, setting_type, settings_json, tenant_id, timestamp) VALUES (?, ?, ?, ?, ?, ?, ${SQL_NOW})`,
@@ -303,6 +308,7 @@ router.post('/sessions', authenticateToken, async (req, res) => {
             ,
             tenant_id: tenantId(req)
         });
+        };
     });
 });
 
