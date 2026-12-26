@@ -11,6 +11,12 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.51] — 2026-12-26
+
+### Fixed
+- Website, clinical modules page: scenarios are written by an institution's administrators (the Scenarios tab is
+  shown to them only), not by educators.
+
 ## [3.1.50] — 2026-12-26
 
 ### Fixed

@@ -14,7 +14,7 @@ The timeline consists of *keyframes*. Each keyframe specifies the state of the p
 
 <figure class="shot"><img src="assets/screenshots/sim-scenarios.webp" alt="Rohy simulator controls with the scenario of an acute chest pain case: keyframes at 0, 10 and 20 minutes labelled initial presentation, worsening with premature ventricular contractions, and deterioration, beside the live monitor" loading="lazy"><figcaption>The timeline of an acute chest pain case is shown beside the monitor. The scenario can be paused, reset or advanced to a selected keyframe.</figcaption></figure>
 
-Sixteen editable templates are provided, including septic shock, respiratory failure, anaphylaxis and acute ischaemic stroke. Scenarios written by educators can be shared within an institution. Alternative courses can be prepared for the same patient and selected by an instructor during the session.
+Sixteen editable templates are provided, including septic shock, respiratory failure, anaphylaxis and acute ischaemic stroke. Scenarios written by an institution's administrators can be shared within it. Alternative courses can be prepared for the same patient and selected by an instructor during the session.
 
 <figure class="shot"><img src="assets/screenshots/case-scenario.webp" alt="Rohy case editor, Scenario step, with the scenario repository, quick templates, alternative evolutions and the timeline preview" loading="lazy"><figcaption>The timeline can be reviewed in the case editor before the case is assigned.</figcaption></figure>
 
