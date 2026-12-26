@@ -11,6 +11,13 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.47] — 2026-12-26
+
+### Security
+- `npm audit fix` without breaking changes: 47 reported vulnerabilities down to 32 (lockfile only; `package.json`
+  ranges unchanged). The rest need a major upgrade (sqlite3 6, jsdom 31) or have no fixed release (vite, kokoro-js,
+  @huggingface/transformers, mathjs, sharp, vitepress).
+
 ## [3.1.46] — 2026-12-26
 
 ### Fixed
