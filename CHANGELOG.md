@@ -11,6 +11,17 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.56] — 2026-12-26
+
+### Security
+- **sqlite3 6.0.1** (was 5.1.7). The 5 line installed with tar 6 and node-gyp 8, the source of the critical
+  advisory in the production tree; 6 uses tar 7 and node-gyp 12. Reported vulnerabilities: 28 to 22, none
+  critical in production.
+
+### Changed
+- The driver's JavaScript layer is unchanged; the bundled SQLite engine goes from 3.44.2 to 3.52.0. sqlite3 6
+  needs Node 20.17 or later (Rohy requires 22).
+
 ## [3.1.55] — 2026-12-26
 
 ### Security
