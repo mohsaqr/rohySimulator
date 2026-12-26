@@ -288,8 +288,10 @@ new code checked out and the service down, and you continue with
 
 In step 4, `<new-sha>` is the target commit `check` reported. The recipe is
 written only in step 9, so after an interrupted or failed apply
-`rohy-update rollback` still refers to the apply **before** it and would
-restore that older snapshot. Do not use it there.
+the recipe on disk still describes the apply **before** it. Since 3.1.47
+`rohy-update rollback` notices that the repository is not on that recipe's
+commit and refuses; an older one would restore that older snapshot, so do
+not use it there.
 
 **Versions up to 3.1.39 show no error text.** There, `apply`, `rollback` and
 `restore-backup` lose everything they write to the error stream, including
@@ -583,7 +585,8 @@ This is a bug in the release. Open an issue or wait for a fix release.
 
 Use this when `apply` stopped without rolling back, was interrupted, or left
 the service down after a rollback. Do not use `rohy-update rollback` here: it
-refers to the last apply that succeeded.
+refers to the last apply that succeeded (since 3.1.47 it refuses in this
+state).
 
 ```bash
 # 1. Stop the service (it may be running on broken code)

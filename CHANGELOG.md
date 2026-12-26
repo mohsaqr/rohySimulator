@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.48] — 2026-12-26
+
+### Fixed
+- **`rohy-update rollback` after a failed or interrupted apply** followed the recipe of the apply before it and would
+  have restored that older snapshot over everything written since. It now compares the repository's commit with the
+  recipe's and refuses when they differ.
+- `rohy-update --help` prints the whole configuration list.
+
 ## [3.1.47] — 2026-12-26
 
 ### Security

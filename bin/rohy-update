@@ -495,6 +495,18 @@ cmd_rollback() {
   snapshot=$(grep -oE '"snapshot": "[^"]+"' "$recipe" | head -1 | sed 's/.*"\([^"]*\)"$/\1/')
   destructive=$(grep -oE '"destructive": (true|false)' "$recipe" | awk '{print $2}')
 
+  # The recipe is written only by an apply that succeeded. After a failed or
+  # interrupted apply, or a manual checkout, it still describes the apply
+  # BEFORE it, and following it would restore that older snapshot over
+  # everything written since.
+  local head_sha; head_sha=$(git_cur_sha)
+  if [[ "$head_sha" != "$to_sha" ]]; then
+    err "the last recorded apply moved to $to_sha, but the repository is on $head_sha."
+    say "That recipe does not describe the current state, so there is nothing safe to roll back."
+    say "To restore a snapshot by hand: sudo rohy-update list-backups, then restore-backup <name>."
+    exit 1
+  fi
+
   step "rollback plan"
   say "current : $to_sha"
   say "target  : $from_sha"
@@ -594,7 +606,7 @@ case "${1:-}" in
   list-backups|list) shift; cmd_list_backups "$@" ;;
   restore-backup)  shift; cmd_restore_backup "$@" ;;
   -h|--help|help|"")
-    sed -n '2,30p' "$0" | sed 's/^# \?//'
+    sed -n '2,33p' "$0" | sed 's/^# \?//'
     exit 0
     ;;
   *)

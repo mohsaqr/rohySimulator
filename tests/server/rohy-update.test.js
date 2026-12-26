@@ -173,6 +173,29 @@ describe.skipIf(!supported)('bin/rohy-update', () => {
         expect(fs.readdirSync(env.ROHY_BACKUP_DIR).filter(name => name.startsWith('.'))).toEqual([]);
     });
 
+    // Regression lock: after a failed apply the recipe on disk still described
+    // the apply before it, and `rollback` restored that older snapshot.
+    it('rollback refuses when the repository is not on the commit of the last recorded apply', () => {
+        expect(run(['apply', '--yes']).status).toBe(0);
+        git(repo, '-c', 'advice.detachedHead=false', 'checkout', '-q', oldSha);
+        fs.writeFileSync(db, 'rows-written-since\n');
+
+        const result = run(['rollback'], {}, 'y\n');
+        expect(result.status).toBe(1);
+        expect(result.stderr).toContain(`the last recorded apply moved to ${newSha}`);
+        expect(readDb()).toBe('rows-written-since\n');
+        expect(head()).toBe(oldSha);
+    });
+
+    it('rollback after a successful apply returns to the old commit and snapshot', () => {
+        expect(run(['apply', '--yes']).status).toBe(0);
+        fs.writeFileSync(db, 'rows-written-by-the-new-version\n');
+        const result = run(['rollback'], {}, 'y\n');
+        expect(result.status).toBe(0);
+        expect(head()).toBe(oldSha);
+        expect(readDb()).toBe('rows-before-update\n');
+    });
+
     it('restore-backup replaces the database and removes the old write-ahead log', () => {
         expect(run(['apply', '--yes']).status).toBe(0);
         const [snapshot] = fs.readdirSync(env.ROHY_BACKUP_DIR);
