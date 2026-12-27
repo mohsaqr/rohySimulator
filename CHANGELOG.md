@@ -11,6 +11,19 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.65] — 2026-12-27
+
+### Changed
+- **Changing Rohy's core code now needs written permission.** Clause (c) of the Rohy Additional Permission allowed it
+  after an email. Cases, content, themes, settings, modules, updates and the changes needed to run, secure or repair an
+  installation stay free for non-commercial use and do not count as modifications. Repackaging Rohy for others, in any
+  form, needs permission too, and so does passing on an altered copy (clause (f)). Copies obtained earlier keep their terms
+  until they are updated.
+
+### Fixed
+- **The website no longer says that Rohy is open source and MIT licensed.** It has been under the Carm Research License
+  since v2.9.14.
+
 ## [3.1.64] — 2026-12-27
 
 ### Fixed

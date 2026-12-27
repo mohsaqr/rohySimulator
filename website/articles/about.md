@@ -24,8 +24,8 @@ His research spans medicine, medical education, problem-based learning and learn
 
 ## Licence and contact
 
-Rohy is distributed under the [Carm Research License with the Rohy Additional Permission](docs/licence.html). Non-commercial hosting, the creation and sharing of cases, and the development of modules through the plugin interfaces are permitted without notice. Prior notification is required for changes to the core code before a modified version is made available to others.
+Rohy is distributed under the [Carm Research License with the Rohy Additional Permission](docs/licence.html). Non-commercial hosting, the creation and sharing of cases, the development of modules through the plugin interfaces, and the changes necessary to run, secure or repair an installation are permitted without notice. Any other change to the core code requires prior written permission.
 
-Commercial use, integration into another product or service, distribution of modified copies and rebranding require prior written permission. Reports and other outputs generated from an institution's own data remain its property.
+Commercial use, integration into another product or service, repackaging, distribution of altered copies and rebranding require prior written permission. Reports and other outputs generated from an institution's own data remain its property.
 
 Licensing and institutional enquiries may be addressed to [saqr@saqr.me](mailto:saqr@saqr.me).

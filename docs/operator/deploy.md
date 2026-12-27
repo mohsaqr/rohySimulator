@@ -21,7 +21,7 @@ Two ways to get rohy running in production:
 | Approach | When to use | Source of truth |
 |---|---|---|
 | **Pulled image** (recommended) | You want a byte-identical deploy across boxes, with the same image other operators are running | `ghcr.io/mohsaqr/rohy:vX.Y.Z` for amd64 and arm64, per tagged release. Right after the push, the release workflow's `verify-published-image` job pulls the tag and checks it: boots, answers `/api/health`, passes `tech-test.sh`, serves every Oyon vendor asset. |
-| **Built from source** | Modifying rohy, or running on an architecture the project does not publish (neither amd64 nor arm64) | `docker compose build` against the local checkout. Use this for `main` HEAD or for forks. |
+| **Built from source** | Repairing or securing your own installation (the [licence](/licence) says which changes need permission), or running on an architecture the project does not publish (neither amd64 nor arm64) | `docker compose build` against the local checkout. Use this for `main` HEAD. |
 
 For production deploys, **prefer pulled images**. The verification runs
 *after* the image and the release page are published, and a failure does not

@@ -1,6 +1,6 @@
 ---
 title: "Licence & permitted use"
-description: "What the Rohy licence allows in plain words. Rohy is free for non-commercial teaching and research; hosting it and sharing cases needs no notice, core changes need an email, and commercial use needs a written licence."
+description: "What the Rohy licence allows in plain words. Rohy is free for non-commercial teaching and research; hosting it, sharing cases and repairing your installation need no permission; core changes, repackaging and commercial use need written permission."
 ---
 
 # Licence & permitted use
@@ -31,35 +31,45 @@ telling anyone and without asking for approval:
   works through Rohy's plugin interfaces and does not change or copy Rohy's
   core code beyond the minimum needed to connect it. You own the modules you
   write. Content and modules are not modifications of Rohy.
+- **Adapt your installation**: themes, colours, settings, languages, voices, AI
+  providers and agent instructions. You may show your institution's name and logo
+  alongside Rohy's.
+- **Install, build, update, back up and restore Rohy**, including with containers
+  and packages your own IT department makes for your own installations.
+- **Fix what your installation needs**: changes reasonably necessary to run,
+  secure or repair it. These do not count as modifications, but do not pass the
+  changed copy on to others.
+- **Propose a change to Rohy**: fork, edit and test the code solely to submit the
+  change to the licensor.
 - **Connect Rohy to your institution's systems**: its learning management
   system, single sign-on or record systems.
-
-## Allowed after an email notice
-
-You may change Rohy's core code, and copy, run and host your modified
-version, free of charge for non-commercial use. **Before you make the
-modified version available to anyone else**, email
-[saqr@saqr.me](mailto:saqr@saqr.me) with:
-
-- your name or your institution's name, and
-- a short summary of what you changed.
-
-You do not need to wait for a reply. No approval is required.
 
 ## Needs written permission first
 
 The following need a prior written licence or permission from the licensor:
 
+- **Changing the core**: any other change to Rohy's code or built-in functions,
+  including adding features, rewriting it or porting it. An email notice is not
+  enough.
+- **Repackaging**: offering Rohy to others in another form, such as an installer,
+  a ZIP or portable version, an app or a container image, even if the code is
+  unchanged.
 - **Commercial use**: charging fees for Rohy or for access to it, or use by
   or on behalf of a for-profit company, including a for-profit sponsor of an
   academic project. Commercial use needs a paid licence.
 - **Using Rohy inside another product**: embedding Rohy, or reusing its code,
   in another product, platform or service, whether that product is free or
   paid.
-- **Distributing modified copies** of Rohy. Hosting a modified version is not
-  distribution; handing out copies of the modified code is.
+- **Distributing altered copies** of Rohy, including copies that contain only
+  allowed fixes. Hosting and internal deployment are not distribution.
 - **Rebranding.** The Rohy name, logo, copyright notice and licence notices
   stay intact and visible in every copy and every hosted instance.
+
+These rules apply no matter who does the work or with which tools, including
+artificial intelligence.
+
+Copies obtained under an earlier version of the licence keep its terms until they
+are updated.
 
 ## Other conditions
 

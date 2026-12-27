@@ -38,10 +38,11 @@ or its link here, so a new dependency cannot ship without a notice.
 
 Free for research, teaching, personal learning and non-profit use, including
 industry-funded academic work carried out by the institution's own staff and
-students. Hosting rohy and adding cases, content or modules needs no notice;
-changing the core code needs an email to saqr@saqr.me before others use the
-modified version. Commercial use and use inside another product need a written
-license. The two texts above are authoritative; this paragraph is a summary.
+students. Hosting rohy, adding cases, content, themes or modules, and the
+changes needed to run, secure or repair an installation need no permission.
+Any other change to the core code, repackaging, rebranding, distributing altered
+copies, commercial use and use inside another product need prior written
+permission. The two texts above are authoritative; this paragraph is a summary.
 
 The Carm ecosystem notices are carried **here at the root**, not referenced
 inside `OyonR/`, because they are rohy's own obligation as a Carm ecosystem

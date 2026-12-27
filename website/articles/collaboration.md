@@ -18,7 +18,7 @@ The session record provides time-stamped, contextualised data for learning analy
 
 ## Development of the simulator
 
-Contributions to the simulator itself are welcomed: new modules, clinical cases and scenarios, interface languages, and integration with other systems. Cases, content and modules can be added freely under the [licence](docs/licence.html); proposals for changes to the core of the simulator are discussed with the developers.
+Contributions to the simulator itself are welcomed: new modules, clinical cases and scenarios, interface languages, and integration with other systems. Cases, content and modules can be added freely under the [licence](docs/licence.html); proposals for changes to the core of the simulator are discussed with the developers, and such changes require written permission before they are used elsewhere.
 
 ## Teaching and curricula
 

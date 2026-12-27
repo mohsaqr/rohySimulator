@@ -17,10 +17,11 @@ import {
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 // The landing page is the page that stood at saqr.me/rohy/ until 2026-12-22, word for word:
-// its title, description and text are the ones search engines had indexed.
+// its title, description and text are the ones search engines had indexed. The statements that
+// Rohy was open source and MIT licensed are corrected.
 const HEADLINE = 'Rohy: A Virtual Patient Simulator for Medical Education';
 const TITLE = `${HEADLINE} | Mohammed Saqr`;
-const DESCRIPTION = 'An open-source medical simulation platform with realistic patient monitoring, AI-driven patient conversations, standardized laboratory tests, and scenario-based clinical deterioration.';
+const DESCRIPTION = 'A medical simulation platform with realistic patient monitoring, AI-driven patient conversations, standardized laboratory tests, and scenario-based clinical deterioration.';
 
 const FAQ = [
     ['What is Rohy?',
@@ -29,8 +30,8 @@ const FAQ = [
         'Rohy is intended for students and trainees in medicine, nursing and other health professions. Cases are designed by educators. Session records can be used by researchers to study the development of clinical reasoning.'],
     ['Under which terms is Rohy available?',
         `Rohy is provided free of charge for research, teaching, personal learning and non-profit use under the ${LICENSE_NAME} and the Rohy Additional Permission. `
-        + 'Non-commercial hosting and the addition of cases, content and modules require no notice. Prior notification by email to saqr@saqr.me is required for modification of the core code. '
-        + 'Commercial use, integration into another product and rebranding require a written licence. Consent, the required permissions, respect for privacy and ethical standards, and compliance with applicable law are required for all uses.'],
+        + 'Non-commercial hosting and the addition of cases, content and modules require no notice, nor do the changes necessary to run, secure or repair an installation. Any other modification of the core code requires prior written permission. '
+        + 'Commercial use, integration into another product, repackaging and rebranding require a written licence. Consent, the required permissions, respect for privacy and ethical standards, and compliance with applicable law are required for all uses.'],
     ['How is Rohy installed?',
         'The published image ghcr.io/mohsaqr/rohy:latest can be installed with Docker Compose. Installation on a single computer, on a Linux server and at sites without internet access is described in the installation guide.'],
     ['Which language models and voices are supported?',

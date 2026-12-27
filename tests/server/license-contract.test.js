@@ -136,6 +136,28 @@ describe('license contract', () => {
             ]);
         });
 
+        it('needs permission for core changes and repackaging, not for running an installation', () => {
+            const clause = supplement.split('**(c) ')[1].split('**(d) ')[0];
+            expect(clause).toContain('do not count as modifications');
+            expect(clause).toContain('internal deployment packages');
+            expect(clause).toMatch(/adding features, rewriting or porting it, requires the Licensor's prior written permission/);
+            expect(clause).toMatch(/repackaging or bundling Rohy for distribution in any form/);
+            // An allowed fix must not turn a changed copy into a distributable one.
+            expect(supplement).toContain('including one containing changes allowed under (c)');
+        });
+
+        // Regression lock: the site said "MIT license" and "open-source" months after rohy left MIT,
+        // and core changes were once free after an email.
+        it.each([
+            'LICENSE-ROHY', 'README.md', 'NOTICE.md', 'docs/licence.md', 'website/build-home.mjs',
+            'website/home/overview.md', 'website/articles/about.md', 'website/index.html',
+            'website/about.html', 'website/help.html',
+        ])('%s does not state a superseded licence rule', (file) => {
+            const text = read(file);
+            expect(text).not.toMatch(/under the MIT licen[sc]e|rohy is an open-source/i);
+            expect(text).not.toMatch(/No approval is required|Allowed after an email notice|(?:notice|notification)[^.]{0,40}by email/i);
+        });
+
         it.each(['README.md', 'NOTICE.md'])('is linked from %s', (file) => {
             expect(read(file)).toContain('(LICENSE-ROHY)');
         });

@@ -6,12 +6,24 @@ This supplement forms part of the Carm Research License v1.5 solely for Rohy ("S
 
 **(b) Modules.** For Non-commercial use, the User may, free of charge and without notice or approval, create, add, host and share modules. A module is a separate component that works through Rohy's plugin interfaces and neither changes nor copies Rohy's core code, except for the minimum code needed to register or connect the module. The author of a module retains ownership of the module. Content and modules do not constitute modification.
 
-**(c) Core modification.** For Non-commercial use, the User may modify Rohy's core code and copy, run and host the modified version free of charge, provided that the User emails saqr@saqr.me the User's or institution's name and a summary of changes before making the modified version available to others. No approval is required.
+**(c) Core modification.** For Non-commercial use, the User may, free of charge and without notice or approval:
+
+- create, edit, translate and update cases, scenarios, courses, questionnaires and other content;
+- change themes, colours, settings, languages, voices, AI providers and agent instructions, and display the institution's name and logo alongside Rohy's identity;
+- create and use modules under (b);
+- install, build, configure, update, back up and restore Rohy, including through containers and internal deployment packages;
+- make changes reasonably necessary to run, secure or repair the User's installations or make connections permitted under (e).
+
+These activities do not count as modifications. The User may run and host the resulting installations under (a). The User may also fork, edit and test Rohy solely to submit proposed changes to the Licensor.
+
+Any other change to Rohy's code or built-in functions, including adding features, rewriting or porting it, requires the Licensor's prior written permission. So does repackaging or bundling Rohy for distribution in any form, such as an installer, ZIP or portable version, app or container image, even if the code is unchanged.
+
+These rules apply no matter who does the work or with which tools, including artificial intelligence. Notice alone is not enough.
 
 **(d) Commercial use.** Any commercial use, including charging fees or use by or for a for-profit entity, requires a prior written paid license from the Licensor.
 
 **(e) Integration.** Using Rohy or reusing Rohy code in another product, platform or service, free or paid, requires a prior written license from the Licensor. Mere connection to institutional learning management, single sign-on or record systems is exempt.
 
-**(f) Distribution and branding.** Distributing modified copies requires prior written permission from the Licensor. Hosting alone is not distribution. The User must retain the Rohy name, logo and copyright and license notices intact and visible. Rebranding requires prior written permission from the Licensor.
+**(f) Distribution and branding.** Except for contributions under (c), distributing any altered copy of Rohy, including one containing changes allowed under (c), requires the Licensor's prior written permission. Hosting alone and internal deployment are not distribution. The User must keep the Rohy name, logo, copyright and license notices intact and clearly visible. Renaming or rebranding Rohy, replacing its identity or presenting it as another product requires the Licensor's prior written permission.
 
 **(g) Lawful and ethical use.** All use of Rohy, especially the collection and analysis of camera, gaze, affect and physiological data, requires the consent of the persons concerned, the required permissions, respect for ethics and privacy, and compliance with applicable law.
