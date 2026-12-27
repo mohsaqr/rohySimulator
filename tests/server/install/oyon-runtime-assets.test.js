@@ -52,7 +52,7 @@ describe('Oyon ONNX Runtime packaging contract', () => {
   });
 
   it('fails installation and builds when required Oyon assets are incomplete', () => {
-    expect(packageJson.scripts.postinstall).toBe('npm run setup:oyon');
+    expect(packageJson.scripts.postinstall).toBe('node scripts/ensure-sqlite3.mjs && npm run setup:oyon');
     expect(packageJson.scripts['setup:oyon']).toContain('npm run verify:oyon');
     // `toContain`, matching setup:oyon above: what matters is that
     // verify:oyon gates the build, not that it is the only thing prebuild

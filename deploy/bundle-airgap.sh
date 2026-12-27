@@ -411,6 +411,17 @@ rsync -a --delete --exclude='/server/database.sqlite*' --exclude='/public/upload
 # The unit lists public/uploads in ReadWritePaths; systemd refuses to start
 # the service while the folder is missing, and the bundle does not carry it.
 mkdir -p "$REPO_DIR/public/uploads"
+# The bundled sqlite3 binary was linked against the BUILD host's C library. On
+# an older system (a bundle built on Ubuntu 24.04, installed on Debian 12) it
+# does not load, and the service would fail at its first start with
+# "GLIBC_… not found". The check compiles it when this host has python3, make,
+# g++ and the Node headers; offline it usually cannot, and says so here.
+# Before the chown below, so files a compile writes get the service's owner.
+if ! ( cd "$REPO_DIR" && node scripts/ensure-sqlite3.mjs ); then
+    echo "ERROR: the bundled sqlite3 binary does not load on this host and could not be compiled here." >&2
+    echo "       Build the bundle on the same OS release as this host, or an older one." >&2
+    exit 1
+fi
 chown -R "$ROHY_USER:$ROHY_USER" "$REPO_DIR"
 
 mkdir -p "$DATA_DIR" "$HF_DIR" "$(dirname "$ENV_FILE")"

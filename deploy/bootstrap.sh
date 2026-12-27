@@ -173,7 +173,9 @@ printf 'dry-run        : %s\n' "$([[ $DRY_RUN -eq 1 ]] && echo yes || echo no)"
 printf '\n[1/10] package prereqs (%s)\n' "$PKG_MGR"
 case "$PKG_MGR" in
     apt)
-        APT_PKGS=(nodejs npm sqlite3 python3-venv git curl ca-certificates)
+        # python3 + make + g++: sqlite3 6's prebuilt binary needs glibc 2.38, so on
+        # Debian 12 and Ubuntu 22.04 `npm install` compiles it (scripts/ensure-sqlite3.mjs).
+        APT_PKGS=(nodejs npm sqlite3 python3 python3-venv make g++ git curl ca-certificates)
         [[ "$DO_PROXY" == "nginx" ]] && APT_PKGS+=(nginx)
         # Caddy needs an extra apt repo — see DigitalOcean / Caddy docs.
         # We don't add it automatically; print the command instead.
@@ -194,7 +196,7 @@ case "$PKG_MGR" in
         fi
         ;;
     dnf|yum)
-        DNF_PKGS=(nodejs npm sqlite python3 python3-pip git curl ca-certificates)
+        DNF_PKGS=(nodejs npm sqlite python3 python3-pip make gcc-c++ git curl ca-certificates)
         [[ "$DO_PROXY" == "nginx" ]] && DNF_PKGS+=(nginx)
         [[ "$DO_PROXY" == "caddy" ]] && DNF_PKGS+=(caddy)
         run "$PKG_MGR" install -y "${DNF_PKGS[@]}"

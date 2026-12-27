@@ -11,6 +11,17 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.58] — 2026-12-27
+
+### Changed
+- **sqlite3 6.0.1, compiled from source where its binary does not load.** The prebuilt binary of sqlite3 6 needs
+  glibc 2.38, which Debian 12 (the Docker image) and Ubuntu 22.04 do not have. `scripts/ensure-sqlite3.mjs` now runs
+  first in `postinstall`: it loads the driver and, when that fails, compiles it with node-gyp. The Docker builder
+  stage already has the compiler; `deploy/bootstrap.sh` now installs `make` and `g++` (`gcc-c++` on dnf), and the
+  air-gapped installer checks the bundled binary on the target host. Hosts on Debian 12 or Ubuntu 22.04 need
+  `python3 make g++` before updating (see UPDATING, "Coming from 3.1.57 or older"). The upgrade removes the `tar`
+  and `node-gyp` findings of `npm audit` (28 → 22).
+
 ## [3.1.57] — 2026-12-26
 
 ### Fixed

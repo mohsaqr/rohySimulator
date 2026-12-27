@@ -433,6 +433,21 @@ upstream forgets to mark a migration destructive, you might silently take
 on incompatibility. **Always read the release notes for major version
 bumps.**
 
+### Coming from 3.1.57 or older
+
+From 3.1.58 the database driver is sqlite3 6. Its prebuilt binary needs glibc
+2.38, which Debian 12 and Ubuntu 22.04 do not have. On those systems the
+`npm install` step of the update compiles the driver instead, and for that the
+host needs a compiler. Install it before `rohy-update apply`:
+
+```bash
+sudo apt-get install -y python3 make g++        # RHEL / Fedora: python3 make gcc-c++
+```
+
+Without it, `npm install` fails and `rohy-update` rolls back to the version
+that was running; nothing is lost. Ubuntu 24.04 and Docker installs need
+nothing. To see which C library a host has, run `ldd --version`.
+
 ### Coming from before 3.1.0
 
 Check `/etc/rohy/env` before you apply. The server now refuses to start, or

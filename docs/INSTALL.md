@@ -107,6 +107,7 @@ starter studies.
 | **SQLite** | 3.x | System `sqlite3` binary, used on servers by `deploy/preflight.sh`, backups and `bin/rohy-update`. Rohy itself uses the bundled `sqlite3` npm package |
 | **curl** | any | Required for the post-install Oyon model download (~93 MB from Google Storage and GitHub); skip with no internet → see air-gap path |
 | **Python 3** | 3.9+ | Optional: the Piper TTS engine, and JSON parsing in `post-verify-rohy.sh` |
+| **python3, make, g++** | any | Only on systems whose C library is older than glibc 2.38 (Debian 12, Ubuntu 22.04): the prebuilt database driver does not load there, and `npm install` compiles it instead, in about a minute. `deploy/bootstrap.sh` installs them. Ubuntu 24.04, macOS and the Docker paths need nothing |
 | **OS** | macOS arm64, Linux x86_64, Linux arm64 | Native binaries are platform-locked; cross-builds need Docker (see [§ Air-gap](#air-gapped-target)) |
 
 ### The `dynajs` sibling: clone it before `npm install`
@@ -633,6 +634,13 @@ your own.
 `airgap-install.sh` refuses to install on a mismatched platform so a
 darwin-arm64 bundle cannot get unpacked onto linux-x86_64 by accident.
 
+It also loads the bundled database driver once. A bundle built on a newer
+Linux than the target (built on Ubuntu 24.04, installed on Debian 12) carries
+a driver the target cannot load; the installer then tries to compile it and,
+when it cannot, stops with that message. Build the bundle on the same OS
+release as the target or an older one: the `node:22-bookworm` container above
+produces a bundle that Debian 12, Ubuntu 24.04 and newer all load.
+
 ---
 
 ## First boot
@@ -737,6 +745,8 @@ openssl rand -hex 32
 ```
 
 **Oyon download failed during `npm install`.** Re-run `npm install`. Needs `curl` and internet access to `storage.googleapis.com` and `raw.githubusercontent.com`.
+
+**`GLIBC_2.38' not found (required by …/node_sqlite3.node)`.** The database driver was built for a newer Linux than this one. Install `python3 make g++` and run `node scripts/ensure-sqlite3.mjs` in the repository; it compiles the driver for this host. `npm install` does this by itself from 3.1.58.
 
 **Native module mismatch (`Error: ELF header invalid`).** Cross-platform bundle. Rebuild on the target's OS+arch, or use `--mode=docker`.
 

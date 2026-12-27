@@ -1,7 +1,7 @@
 {
   "name": "rohy",
   "private": true,
-  "version": "3.1.57",
+  "version": "3.1.58",
   "description": "Virtual Patient Simulation Platform for Medical Education",
   "author": {
     "name": "Mohammed Saqr",
@@ -22,7 +22,7 @@
     "license:sync": "node scripts/sync-licenses.mjs",
     "license:verify": "node scripts/sync-licenses.mjs --strict && vitest run --project=server tests/server/license-contract.test.js",
     "license:latest": "node scripts/check-license-version.mjs",
-    "postinstall": "npm run setup:oyon",
+    "postinstall": "node scripts/ensure-sqlite3.mjs && npm run setup:oyon",
     "prebuild": "npm run verify:oyon && npm run verify:room3d && npm run license:sync && npm run plugins:check",
     "production": "NODE_ENV=production node server/server.js",
     "build": "{ npm run docs:build || echo '[build] docs:build failed — continuing without the docs site'; } && vite build --base=/rohy/ && rm -rf frontend && mkdir -p frontend && cp -rf dist/. frontend/",
@@ -118,7 +118,7 @@
     "react-dom": "^19.2.0",
     "react-i18next": "^17.0.8",
     "rohy-3d-patient-room": "file:../3D",
-    "sqlite3": "^5.1.7",
+    "sqlite3": "^6.0.1",
     "three": "^0.184.0",
     "wawa-lipsync": "^0.0.2"
   },

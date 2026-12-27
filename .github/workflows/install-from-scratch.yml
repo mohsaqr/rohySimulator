@@ -37,6 +37,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - '.gitignore'
+      - 'scripts/ensure-sqlite3.mjs'
       - 'scripts/clone-room3d.sh'
       - 'scripts/room3d-version.json'
       - 'scripts/tech-test.sh'
@@ -50,6 +51,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - '.gitignore'
+      - 'scripts/ensure-sqlite3.mjs'
       - 'scripts/clone-room3d.sh'
       - 'scripts/room3d-version.json'
   workflow_dispatch:
