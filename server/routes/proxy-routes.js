@@ -23,9 +23,12 @@ import {
     TTS_PROVIDERS,
     guessVoiceProvider,
 } from '../shared/voiceIdentity.js';
+import { LANGUAGES } from '../shared/languages.js';
 import {
     PIPER_DIR,
     PIPER_BIN,
+    defaultVoiceKey,
+    defaultVoiceKeys,
     deriveVoiceProvider,
     providerHasVoice,
     getProviderStatus,
@@ -1773,8 +1776,9 @@ router.get('/tts/voices', authenticateToken, async (req, res) => {
     }
 });
 
-// GET /api/tts/voice-usage — which cases/personas rely on each engine,
-// derived per stored case_voice. Feeds the engine-off impact modal in
+// GET /api/tts/voice-usage — which cases, personas, per-case agent overrides
+// and language defaults rely on each engine, derived per stored voice.
+// Feeds the shutdown notice and the engine-off impact modal in
 // Settings → Voice: a configured voice is LITERAL (it fails rather than
 // substitute), so disabling an engine strands these rows — the admin sees
 // the blast radius, by name, BEFORE flipping the toggle. Admin-only: it
@@ -1788,8 +1792,21 @@ router.get('/tts/voice-usage', authenticateToken, requireAdmin, async (req, res)
                 UNION ALL
                 SELECT 'case' AS kind, id, name, config FROM cases
                 WHERE tenant_id = ? AND deleted_at IS NULL AND config LIKE '%case_voice%'
-            `, [tenantId(req), tenantId(req)], (err, r) => err ? reject(err) : resolve(r || []));
+                UNION ALL
+                SELECT 'case_agent' AS kind, ca.id,
+                       c.name || ' — ' || COALESCE(NULLIF(ca.name_override, ''), a.name) AS name,
+                       ca.config_override AS config
+                FROM case_agents ca
+                JOIN cases c ON c.id = ca.case_id
+                JOIN agent_templates a ON a.id = ca.agent_template_id
+                WHERE c.tenant_id = ? AND c.deleted_at IS NULL AND ca.config_override LIKE '%case_voice%'
+            `, [tenantId(req), tenantId(req), tenantId(req)], (err, r) => err ? reject(err) : resolve(r || []));
         });
+        const defaultRows = await dbAdapter.all(
+            `SELECT setting_key, setting_value FROM platform_settings
+             WHERE setting_key IN (${defaultVoiceKeys().map(() => '?').join(', ')})`,
+            defaultVoiceKeys()
+        );
         const byProvider = Object.fromEntries(TTS_PROVIDERS.map(p => [p, []]));
         const unknown = [];
         for (const row of rows) {
@@ -1801,6 +1818,14 @@ router.get('/tts/voice-usage', authenticateToken, requireAdmin, async (req, res)
             if (typeof cv !== 'string' || !cv) continue;
             const { provider } = await deriveVoiceProvider(cv);
             const entry = { kind: row.kind, id: row.id, name: row.name, voice: cv };
+            if (provider) byProvider[provider].push(entry);
+            else unknown.push(entry);
+        }
+        for (const lang of Object.keys(LANGUAGES)) {
+            const voice = defaultRows.find(r => r.setting_key === defaultVoiceKey(lang))?.setting_value;
+            if (!voice) continue;
+            const { provider } = await deriveVoiceProvider(voice);
+            const entry = { kind: 'default', id: lang, name: LANGUAGES[lang].name, voice };
             if (provider) byProvider[provider].push(entry);
             else unknown.push(entry);
         }
@@ -1967,6 +1992,19 @@ async function handleTtsSynthesis(req, res, { isPreview }) {
                 provider,
                 requested_voice: requestedVoice,
                 reason: resolved.reason
+            });
+        }
+        // A disabled engine may still be auditioned; a retired one has nothing
+        // left to call.
+        const status = await getProviderStatus(provider);
+        if (status.retired) {
+            return res.status(400).json({
+                error: 'invalid_voice',
+                message: `Voice "${requestedVoice}" cannot play: the "${provider}" engine was ${status.reason}. Pick another voice.`,
+                provider,
+                requested_voice: requestedVoice,
+                reason: 'engine_unusable',
+                detail: status.reason
             });
         }
         plan = { provider, voice: requestedVoice, substituted: false };

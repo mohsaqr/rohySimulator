@@ -43,6 +43,24 @@ export function isOpenaiVoice(name) {
     return typeof name === 'string' && VALID_VOICES.has(name);
 }
 
+// OpenAI shuts down every model that serves /v1/audio/speech (tts-1, tts-1-hd,
+// gpt-4o-mini-tts) on this date; its replacement runs only on the Realtime API
+// and may not say the text word for word, so it cannot stand in for a scripted
+// patient line. Source: developers.openai.com/api/docs/deprecations (read
+// 2026-12-27). ROHY_OPENAI_TTS_END_DATE (YYYY-MM-DD) follows OpenAI if it moves
+// the date, without waiting for a Rohy release.
+export const OPENAI_TTS_END_DATE = '2027-01-06';
+
+export function openaiTtsEndDate() {
+    const override = process.env.ROHY_OPENAI_TTS_END_DATE || '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(override) ? override : OPENAI_TTS_END_DATE;
+}
+
+/** True from the shutdown day on (UTC). ISO dates compare as strings. */
+export function openaiTtsRetired(now = new Date()) {
+    return now.toISOString().slice(0, 10) >= openaiTtsEndDate();
+}
+
 function resolveApiKey(platformApiKey) {
     // Env var wins so admins can keep the API key out of the database. Falls
     // back to whatever the platform LLM settings hold IF that platform is

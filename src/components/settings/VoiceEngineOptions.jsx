@@ -8,7 +8,8 @@
 //                             grouped engine → language with a free/paid
 //                             badge; unusable engines render as a disabled
 //                             group naming the reason (discoverable, not
-//                             hidden).
+//                             hidden). A vendor shutdown still ahead
+//                             (`notice`) is named on the group label.
 //   <VoiceSubstitutionNote/> — the amber truth-clause line: when the saved
 //                             value can't play, say what WILL play (or that
 //                             playback fails loudly). Mirrors the stale-
@@ -51,7 +52,7 @@ export function VoiceEngineOptions({ providers, t }) {
         return groupVoicesByLanguage(p.voices || []).map(group => (
             <optgroup
                 key={`${p.id}:${group.language || 'other'}`}
-                label={`${p.id} · ${engineBadge(p.id, t)} — ${group.language || t('voice_group_other')}`}
+                label={`${p.id} · ${engineBadge(p.id, t)} — ${group.language || t('voice_group_other')}${p.notice ? ` (${p.notice})` : ''}`}
             >
                 {group.voices.map(v => {
                     const genderLabel = voiceGenderLabel(v);

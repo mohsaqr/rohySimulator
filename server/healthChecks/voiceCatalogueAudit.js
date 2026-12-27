@@ -59,6 +59,14 @@ function fetchVoiceRows(dbAdapter) {
             UNION ALL
             SELECT 'case' AS kind, id, name, config FROM cases
             WHERE config LIKE '%case_voice%'
+            UNION ALL
+            SELECT 'case_agent' AS kind, ca.id,
+                   c.name || ' — ' || COALESCE(NULLIF(ca.name_override, ''), a.name) AS name,
+                   ca.config_override AS config
+            FROM case_agents ca
+            JOIN cases c ON c.id = ca.case_id
+            JOIN agent_templates a ON a.id = ca.agent_template_id
+            WHERE ca.config_override LIKE '%case_voice%'
         `, (err, rows) => err ? reject(err) : resolve(rows || []));
     });
 }
@@ -116,7 +124,7 @@ async function auditDefaultVoices(dbAdapter, log, statusCache) {
  *
  * @param {{ get: Function, all: Function }} dbAdapter
  * @param {{ info: Function, warn: Function }} log
- * @returns {Promise<{ checked: number, stale: Array, defaults: Array }>}
+ * @returns {Promise<{ checked: number, stale: Array, ending: Array, defaults: Array }>}
  */
 export async function auditPersonaAndCaseVoices(dbAdapter, log) {
     const settingsReader = (key) => getSetting(dbAdapter, key);
@@ -125,6 +133,7 @@ export async function auditPersonaAndCaseVoices(dbAdapter, log) {
 
     const rows = await fetchVoiceRows(dbAdapter);
     const stale = [];
+    const ending = []; // plays today, on an engine its vendor is shutting down
     for (const row of rows) {
         const cv = extractCaseVoice(row);
         if (!cv) continue;
@@ -138,6 +147,7 @@ export async function auditPersonaAndCaseVoices(dbAdapter, log) {
             const status = statusCache[derived]
                 ?? (statusCache[derived] = await getProviderStatus(derived, { getSetting: settingsReader }));
             if (!status.usable) problem = `its engine "${derived}" is not usable (${status.reason})`;
+            else if (status.notice) ending.push({ kind: row.kind, id: row.id, name: row.name, case_voice: cv, provider: derived, notice: status.notice });
         }
         if (!problem) continue;
 
@@ -157,6 +167,20 @@ export async function auditPersonaAndCaseVoices(dbAdapter, log) {
         });
     }
 
+    for (const d of defaults) {
+        if (d.status !== 'ok') continue;
+        const { provider } = await deriveVoiceProvider(d.voice);
+        const notice = statusCache[provider]?.notice;
+        if (notice) ending.push({ kind: 'default', id: d.language, name: LANGUAGES[d.language].name, case_voice: d.voice, provider, notice });
+    }
+    if (ending.length > 0) {
+        log.warn('voices on an engine that is shutting down', {
+            ending_count: ending.length,
+            entries: ending,
+            hint: 'These voices play today and go silent on the date in "notice". Pick other voices before then: Settings → Agent Personas (persona), the case editor (case, case_agent), Settings → Voice (default).'
+        });
+    }
+
     if (stale.length === 0) {
         log.info('voice catalogue audit clean', { checked: rows.length });
     } else {
@@ -166,5 +190,5 @@ export async function auditPersonaAndCaseVoices(dbAdapter, log) {
             hint: 'Each row stores a voice whose engine cannot play it on this server. Re-pick in Settings → Agent Personas (kind=persona) or the case editor (kind=case); the "consequence" field says what plays meanwhile.'
         });
     }
-    return { checked: rows.length, stale, defaults };
+    return { checked: rows.length, stale, ending, defaults };
 }

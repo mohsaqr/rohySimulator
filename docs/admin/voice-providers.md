@@ -16,11 +16,29 @@ voice) and in **Settings → Agents** (each agent persona).
 | **Kokoro** | Local, in-process | Offline / classroom. Expressive. Voice packs cover English, Spanish, French, Italian, Hindi, Japanese, Portuguese and Chinese. | Bundled. ~3 s model load on the first synthesis after a restart. |
 | **Piper** | Local subprocess | Fast, more robotic. The free way to cover German, Finnish and Swedish. | Install Piper with `server/scripts/install-piper.sh` and put `.onnx` voices in `server/data/piper/`. |
 | **Google** | Cloud | Most natural prosody. | Google Cloud TTS API key. |
-| **OpenAI** | Cloud | Six fixed voices (`alloy`, `echo`, `fable`, `nova`, `onyx`, `shimmer`). | An OpenAI key; reuses the platform LLM key when the LLM provider is OpenAI. |
+| **OpenAI** | Cloud, **ends 2027-01-06** | Six fixed voices (`alloy`, `echo`, `fable`, `nova`, `onyx`, `shimmer`). See [below](#openai-voices-end-on-6-january-2027). | An OpenAI key; reuses the platform LLM key when the LLM provider is OpenAI. |
 
 A fresh install ships with every engine enabled. Kokoro works with no
 configuration; the shipped personas carry Kokoro voices, so audio works
 immediately after the LLM is configured.
+
+## OpenAI voices end on 6 January 2027
+
+OpenAI [shuts down](https://developers.openai.com/api/docs/deprecations) every
+model behind its speech endpoint on that date. Its replacement runs only on
+the Realtime API, and OpenAI states that it may not say the text word for word,
+so Rohy does not use it for patient speech.
+
+- **Until then** OpenAI voices play as before. The OpenAI card in
+  **Settings → Voice** shows the date and lists every case, persona, agent in a
+  case and default voice that uses one. The server log names the same voices at
+  every start (`voices on an engine that is shutting down`).
+- **From that date** the engine shows as retired, its voices cannot be picked,
+  and a character that still has one is silent with a message naming the voice.
+
+Pick another voice for each entry on the list before the date. Rohy does not
+choose one for you, because a configured voice is never substituted. If OpenAI
+moves the date, set `ROHY_OPENAI_TTS_END_DATE` (`YYYY-MM-DD`) and restart.
 
 ## Enable or disable an engine
 
@@ -63,6 +81,7 @@ and case voice against the engine that owns it, and logs:
 |---|---|---|
 | `voice catalogue audit clean` | Every stored voice has a usable engine. This is the healthy state. | None. |
 | `stale case_voice values detected` | A case or persona stores a voice that is in no catalogue, or whose engine is not usable here. Those characters fail loudly until fixed. | Re-pick the voice in **Settings → Agents** (persona) or the case editor (case), or restore its engine. |
+| `voices on an engine that is shutting down` | These voices play today and go silent on the date in the entry. | Pick another voice for each before that date. |
 | `default voice unplayable` | A per-language default voice needs an engine that is not usable, or does not speak that language. | Pick another default for that language. |
 
 ## Rate and pitch

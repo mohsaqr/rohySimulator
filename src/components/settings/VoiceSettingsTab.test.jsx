@@ -392,6 +392,31 @@ describe('VoiceSettingsTab apiFetch migration', () => {
         });
     });
 
+    it.each([
+        ['still ahead', { usable: true, capable: true, retired: false, reason: null, notice: 'OpenAI ends this service on 2027-01-06' }, /ends this service on 2027-01-06\. Its voices go silent on that date/],
+        ['past', { usable: false, capable: false, retired: true, reason: 'retired by OpenAI on 2027-01-06', notice: null }, /was retired by OpenAI on 2027-01-06\. Its voices no longer play/],
+    ])('an engine shutdown that is %s is announced on its card, with every voice to replace', async (_when, openai, text) => {
+        const providers = PROVIDERS_STATUS.map(p => (p.id === 'openai' ? { ...p, ...openai } : p));
+        fetchSpy.mockImplementation((url) => {
+            const u = String(url);
+            if (u.endsWith('/api/platform-settings/voice')) return Promise.resolve(jsonResponse(voiceSettingsPayload({ providers })));
+            if (u.endsWith('/api/tts/voice-usage')) {
+                return Promise.resolve(jsonResponse({ unknown: [], providers: { kokoro: [], google: [], piper: [], openai: [
+                    { kind: 'case', id: 4, name: 'Chest pain', voice: 'onyx' },
+                    { kind: 'default', id: 'fi', name: 'Finnish', voice: 'nova' },
+                ] } }));
+            }
+            if (u.endsWith('/api/llm/models')) return Promise.resolve(jsonResponse({ models: [] }));
+            if (u.includes('/api/tts/voices')) return Promise.resolve(jsonResponse(allVoicesPayload()));
+            if (u.includes('/api/tts/usage')) return Promise.resolve(jsonResponse({ today: [], last_7_days: [], this_month: [], all_time: [] }));
+            return Promise.resolve(jsonResponse({}));
+        });
+        renderWithProviders(<VoiceSettingsTab />, { withAuth: false, withNotifications: false, withToast: false });
+        expect(await screen.findByText(text)).toBeInTheDocument();
+        expect(await screen.findByText('Case: Chest pain')).toBeInTheDocument();
+        expect(screen.getByText('Default voice: Finnish')).toBeInTheDocument();
+    });
+
     it('shows the admin usage scope selector only for admins', async () => {
         renderWithProviders(
             <VoiceSettingsTab />,

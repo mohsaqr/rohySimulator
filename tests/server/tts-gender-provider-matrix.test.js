@@ -125,6 +125,7 @@ describe('POST /api/tts — the voice owns its engine, and is literal', () => {
                 JWT_SECRET: TEST_JWT_SECRET,
                 GOOGLE_TTS_API_KEY: 'fake-google-key',
                 OPENAI_API_KEY: 'fake-openai-key',
+                ROHY_OPENAI_TTS_END_DATE: '2099-01-01',   // the engine before its shutdown
                 ROHY_TEST_FAKE_GOOGLE_TTS: '1',
                 ROHY_TEST_FAKE_OPENAI_TTS: '1',
                 ROHY_TEST_FAKE_KOKORO_TTS: '1',
@@ -330,6 +331,12 @@ describe('POST /api/tts — the voice owns its engine, and is literal', () => {
             await dbRun(db,
                 `INSERT INTO agent_templates (agent_type, name, system_prompt, config) VALUES (?, ?, ?, ?)`,
                 ['nurse2', 'Kokoro Persona', 'You are a nurse.', JSON.stringify({ voice: { case_voice: 'af_sky' } })]);
+            // The same persona, given another voice inside one case only.
+            await dbRun(db,
+                `INSERT INTO case_agents (case_id, agent_template_id, config_override)
+                 SELECT c.id, a.id, ? FROM cases c, agent_templates a
+                 WHERE c.name = 'Google-voiced case' AND a.name = 'Kokoro Persona'`,
+                [JSON.stringify({ voice: { case_voice: 'onyx' } })]);
             await dbClose(db);
         });
 
@@ -346,6 +353,12 @@ describe('POST /api/tts — the voice owns its engine, and is literal', () => {
             const entry = body.providers.google.find(e => e.name === 'Google-voiced case');
             expect(entry.kind).toBe('case');
             expect(entry.voice).toBe('en-US-Chirp3-HD-Aoede');
+        });
+
+        it('names a voice set for an agent inside one case', async () => {
+            const res = await fetch(`${server.baseUrl}/api/tts/voice-usage`, { headers: { Authorization: `Bearer ${token}` } });
+            expect((await res.json()).providers.openai).toContainEqual(
+                expect.objectContaining({ kind: 'case_agent', name: 'Google-voiced case — Kokoro Persona', voice: 'onyx' }));
         });
 
         it('requires auth', async () => {
@@ -365,6 +378,7 @@ describe('POST /api/tts — runtime paid-engine failure is an honest error', () 
                 JWT_SECRET: TEST_JWT_SECRET,
                 GOOGLE_TTS_API_KEY: 'fake-google-key',
                 OPENAI_API_KEY: 'fake-openai-key',
+                ROHY_OPENAI_TTS_END_DATE: '2099-01-01',   // the engine before its shutdown
                 ROHY_TEST_FAIL_GOOGLE_TTS: '1',   // google dies at request time
                 ROHY_TEST_FAKE_OPENAI_TTS: '1',
                 ROHY_TEST_FAKE_KOKORO_TTS: '1',
@@ -407,5 +421,56 @@ describe('POST /api/tts — runtime paid-engine failure is an honest error', () 
     it('kokoro voices keep playing while google is down (mixed engines isolate failures)', async () => {
         const out = await postTts(server, token, { text: TEXT, voice: 'af_bella' });
         expect(out.status).toBe(200);
+    });
+});
+
+// Regression lock: OpenAI ends /v1/audio/speech on 2027-01-06. From then on its
+// voices answered "openai synthesis failed" (502) while Settings said "ready".
+describe('an engine its vendor has shut down (OpenAI TTS)', () => {
+    let server;
+    let token;
+
+    beforeAll(async () => {
+        server = await startTestServer({
+            env: {
+                JWT_SECRET: TEST_JWT_SECRET,
+                OPENAI_API_KEY: 'fake-openai-key',
+                ROHY_OPENAI_TTS_END_DATE: '2020-01-01',
+                ROHY_TEST_FAKE_OPENAI_TTS: '1',   // would play, if it were asked
+                ROHY_TEST_FAKE_KOKORO_TTS: '1',
+            }
+        });
+        token = await installAdmin(server.dbPath);
+    }, 90_000);
+
+    afterAll(async () => {
+        if (server) await server.close();
+    });
+
+    it.each([['/api/tts', {}], ['/api/tts/preview', { provider: 'openai' }]])(
+        '%s refuses its voice with the reason, before calling it', async (path, extra) => {
+            const out = await postTts(server, token, { text: TEXT, voice: 'alloy', ...extra }, { path });
+            expect(out.status).toBe(400);
+            expect(out.json()).toMatchObject({
+                error: 'invalid_voice', provider: 'openai', reason: 'engine_unusable',
+                detail: 'retired by OpenAI on 2020-01-01',
+            });
+        });
+
+    it('is listed as retired, with its catalogue kept so stored voices are still recognised', async () => {
+        const res = await fetch(`${server.baseUrl}/api/tts/voices`, { headers: { Authorization: `Bearer ${token}` } });
+        const openai = (await res.json()).providers.find(p => p.id === 'openai');
+        expect(openai).toMatchObject({ usable: false, capable: false, retired: true, reason: 'retired by OpenAI on 2020-01-01' });
+        expect(openai.voices).toHaveLength(6);
+    });
+
+    it('voice-usage names the language defaults on it too', async () => {
+        await putVoiceSettings(server, token, { tts_default_voice_it: 'alloy' });
+        const res = await fetch(`${server.baseUrl}/api/tts/voice-usage`, { headers: { Authorization: `Bearer ${token}` } });
+        expect((await res.json()).providers.openai).toContainEqual({ kind: 'default', id: 'it', name: 'Italian', voice: 'alloy' });
+    });
+
+    it('leaves the other engines alone', async () => {
+        expect((await postTts(server, token, { text: TEXT, voice: 'af_bella' })).status).toBe(200);
     });
 });

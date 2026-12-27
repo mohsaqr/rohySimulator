@@ -198,6 +198,20 @@ async function probeCapability(provider, getSetting) {
     }
 }
 
+// An engine its vendor is shutting down. Before the date it still plays and
+// carries a `notice`; from the date on it is `retired`: not capable, whatever
+// keys are stored. The engine and its catalogue stay registered on purpose, so
+// a stored voice is still recognised and fails with the real reason instead of
+// "in no catalogue".
+async function probeRetirement(provider) {
+    if (provider !== 'openai') return { retired: false, retiredReason: null, notice: null };
+    const { openaiTtsRetired, openaiTtsEndDate } = await import('./openaiTts.js');
+    const date = openaiTtsEndDate();
+    return openaiTtsRetired()
+        ? { retired: true, retiredReason: `retired by OpenAI on ${date}`, notice: null }
+        : { retired: false, retiredReason: null, notice: `OpenAI ends this service on ${date}` };
+}
+
 async function providerEnabled(provider, getSetting) {
     const raw = await getSetting(providerEnabledKey(provider));
     // Default enabled: capability already gates cloud engines (no key ⇒
@@ -208,17 +222,24 @@ async function providerEnabled(provider, getSetting) {
 
 /**
  * Status of one provider: usable = capable ∧ enabled.
- * @returns {{ id, capable, enabled, usable, reason: string|null }}
+ * `notice` announces a vendor shutdown that is still ahead; `retired` is true
+ * once it has happened.
+ * @returns {{ id, capable, enabled, usable, reason: string|null, notice: string|null, retired: boolean }}
  */
 export async function getProviderStatus(provider, { getSetting = defaultGetSetting } = {}) {
-    const { capable, reason } = await probeCapability(provider, getSetting);
+    const { retired, retiredReason, notice } = await probeRetirement(provider);
+    const { capable, reason } = retired
+        ? { capable: false, reason: retiredReason }
+        : await probeCapability(provider, getSetting);
     const enabled = await providerEnabled(provider, getSetting);
     return {
         id: provider,
         capable,
         enabled,
         usable: capable && enabled,
-        reason: !enabled ? 'disabled in settings' : reason
+        reason: !enabled && !retired ? 'disabled in settings' : reason,
+        notice,
+        retired
     };
 }
 

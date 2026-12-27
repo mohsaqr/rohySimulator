@@ -181,4 +181,24 @@ describe('auditPersonaAndCaseVoices (Voice 2.0)', () => {
         const result = await auditPersonaAndCaseVoices(adapter, log);
         expect(result.stale).toEqual([]);
     });
+
+    it('names voices that still play on an engine that is shutting down, defaults included', async () => {
+        vi.stubEnv('ROHY_OPENAI_TTS_END_DATE', '2099-01-01');
+        const adapter = makeDbAdapter({
+            settings: { ...EN_DEFAULT, tts_default_voice_de: 'nova', openai_tts_api_key: 'sk-x' },
+            rows: [personaRow(1, 'alloy'), personaRow(2, 'af_bella')]
+        });
+        const result = await auditPersonaAndCaseVoices(adapter, log);
+        expect(result.stale).toEqual([]);
+        expect(result.ending.map(e => [e.kind, e.id, e.case_voice])).toEqual([['persona', 1, 'alloy'], ['default', 'de', 'nova']]);
+        expect(log.warn.mock.calls.some(c => c[0] === 'voices on an engine that is shutting down')).toBe(true);
+    });
+
+    it('once the engine is retired the same voice is stale, with the retirement as the reason', async () => {
+        vi.stubEnv('ROHY_OPENAI_TTS_END_DATE', '2020-01-01');
+        const adapter = makeDbAdapter({ settings: { ...EN_DEFAULT, openai_tts_api_key: 'sk-x' }, rows: [personaRow(1, 'alloy')] });
+        const result = await auditPersonaAndCaseVoices(adapter, log);
+        expect(result.ending).toEqual([]);
+        expect(result.stale[0].problem).toContain('retired by OpenAI on 2020-01-01');
+    });
 });

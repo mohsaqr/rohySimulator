@@ -48,6 +48,54 @@ const ENGINE_INFO = {
     }
 };
 
+// Where a stored voice sits, by the `kind` of GET /tts/voice-usage.
+const VOICE_USE_LABEL = {
+    case: 'Case',
+    persona: 'Persona',
+    case_agent: 'Agent in a case',
+    default: 'Default voice'
+};
+
+// Shown on an engine its vendor is shutting down (or has shut down): what
+// happens, and every stored voice that has to be picked again, by name. A
+// configured voice is never swapped for another, so this list is the work.
+function EngineEndingNotice({ provider, status }) {
+    const [entries, setEntries] = useState(null); // null = not known (loading or scan failed)
+    const [failed, setFailed] = useState(false);
+    useEffect(() => {
+        let cancelled = false;
+        apiFetch('/tts/voice-usage')
+            .then(u => { if (!cancelled) setEntries(u?.providers?.[provider] || []); })
+            .catch(() => { if (!cancelled) setFailed(true); });
+        return () => { cancelled = true; };
+    }, [provider]);
+
+    return (
+        <div role="note" className="text-[11px] text-amber-300 bg-amber-900/20 border border-amber-800 rounded p-2 space-y-1">
+            <p>
+                {status.retired
+                    ? `This engine was ${status.reason}. Its voices no longer play.`
+                    : `${status.notice}. Its voices go silent on that date.`}
+                {entries?.length === 0 && ' No case, persona or default uses one.'}
+                {failed && ' The list of voices to replace could not be loaded.'}
+            </p>
+            {entries?.length > 0 && (
+                <>
+                    <p>Pick another voice for:</p>
+                    <ul className="max-h-40 overflow-y-auto space-y-0.5 text-neutral-300">
+                        {entries.map(e => (
+                            <li key={`${e.kind}-${e.id}`} className="flex justify-between gap-3">
+                                <span>{VOICE_USE_LABEL[e.kind] || e.kind}: {e.name}</span>
+                                <span className="font-mono text-neutral-500">{e.voice}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </>
+            )}
+        </div>
+    );
+}
+
 const blankSettings = {
     voice_mode_enabled: false,
     tts_rate: 1.0,
@@ -338,6 +386,9 @@ export default function VoiceSettingsTab() {
                                         );
                                     })()}
                                 </div>
+                                {(status.notice || status.retired) && (
+                                    <EngineEndingNotice provider={p} status={status} />
+                                )}
                                 <p className="text-[11px] text-neutral-500">
                                     {p === 'kokoro' && settings.kokoro_remote?.enabled
                                         ? `Synthesized on ${settings.kokoro_remote.host}, one sentence at a time; this server's local model speaks if that host fails.`
@@ -543,7 +594,7 @@ export default function VoiceSettingsTab() {
                         <ul className="text-xs text-neutral-300 max-h-40 overflow-y-auto space-y-1 border border-neutral-800 rounded p-2">
                             {disableConfirm.entries.map(e => (
                                 <li key={`${e.kind}-${e.id}`} className="flex justify-between gap-3">
-                                    <span>{e.kind === 'case' ? 'Case' : 'Persona'}: {e.name}</span>
+                                    <span>{VOICE_USE_LABEL[e.kind] || e.kind}: {e.name}</span>
                                     <span className="font-mono text-neutral-500">{e.voice}</span>
                                 </li>
                             ))}

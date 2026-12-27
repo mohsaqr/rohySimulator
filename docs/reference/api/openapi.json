@@ -8508,7 +8508,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:1670",
+        "x-rohy-source": "server/routes/proxy-routes.js:1673",
         "x-rohy-auth": [
           "authenticateToken"
         ],
@@ -8542,7 +8542,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:2524",
+        "x-rohy-source": "server/routes/proxy-routes.js:2562",
         "x-rohy-auth": [
           "authenticateToken",
           "requireAdmin"
@@ -8575,7 +8575,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:2542",
+        "x-rohy-source": "server/routes/proxy-routes.js:2580",
         "x-rohy-auth": [
           "authenticateToken"
         ],
@@ -8609,7 +8609,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:2420",
+        "x-rohy-source": "server/routes/proxy-routes.js:2458",
         "x-rohy-auth": [
           "authenticateToken"
         ],
@@ -8643,7 +8643,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:2456",
+        "x-rohy-source": "server/routes/proxy-routes.js:2494",
         "x-rohy-auth": [
           "authenticateToken",
           "requireAdmin"
@@ -8678,7 +8678,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:2485",
+        "x-rohy-source": "server/routes/proxy-routes.js:2523",
         "x-rohy-auth": [
           "authenticateToken",
           "requireAdmin"
@@ -11083,7 +11083,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:241",
+        "x-rohy-source": "server/routes/proxy-routes.js:244",
         "x-rohy-auth": [
           "authenticateToken"
         ],
@@ -12179,7 +12179,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:217",
+        "x-rohy-source": "server/routes/proxy-routes.js:220",
         "x-rohy-auth": [
           "authenticateToken",
           "requireReviewer"
@@ -15294,7 +15294,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:1918",
+        "x-rohy-source": "server/routes/proxy-routes.js:1943",
         "x-rohy-auth": [
           "authenticateToken"
         ],
@@ -15328,7 +15328,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:1925",
+        "x-rohy-source": "server/routes/proxy-routes.js:1950",
         "x-rohy-auth": [
           "authenticateToken",
           "requireAdmin"
@@ -15363,7 +15363,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:1681",
+        "x-rohy-source": "server/routes/proxy-routes.js:1684",
         "x-rohy-auth": [
           "authenticateToken"
         ],
@@ -15397,7 +15397,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:1782",
+        "x-rohy-source": "server/routes/proxy-routes.js:1786",
         "x-rohy-auth": [
           "authenticateToken",
           "requireAdmin"
@@ -15432,7 +15432,7 @@
             "description": "Insufficient role"
           }
         },
-        "x-rohy-source": "server/routes/proxy-routes.js:1751",
+        "x-rohy-source": "server/routes/proxy-routes.js:1754",
         "x-rohy-auth": [
           "authenticateToken"
         ],

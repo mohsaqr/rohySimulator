@@ -12,6 +12,7 @@ import { useDiscussionEngine } from '../../hooks/useDiscussionEngine';
 import EventLogger, { COMPONENTS, VERBS, OBJECT_TYPES } from '../../services/eventLogger';
 import VoiceControl from './VoiceControl';
 import DiscussionTranscript from './DiscussionTranscript';
+import { useToast } from '../../contexts/ToastContext';
 import TextComposerModal from './TextComposerModal';
 import NotesDrawer from './NotesDrawer';
 import PatientSummaryCard from './PatientSummaryCard';
@@ -21,7 +22,8 @@ import PatientRecordViewer from '../PatientRecordViewer';
 const PatientAvatar = lazy(() => import('../chat/PatientAvatar.jsx'));
 
 export default function DiscussionScreen({ sessionId, activeCase, onClose, roomNav = null, topBarControls = null }) {
-    const { t } = useTranslation('discussion');
+    const { t } = useTranslation(['discussion', 'chat']);
+    const toast = useToast();
     const { headManifest, platformAvatars, voiceSettings } = useVoice();
     const { user } = useAuth();
     const { caseLanguage } = useLanguage();
@@ -93,6 +95,11 @@ export default function DiscussionScreen({ sessionId, activeCase, onClose, roomN
     const { messages, busy, speaking, visemes, error, sendMessage, startConversation } = useDiscussionEngine({
         sessionId, activeCase, discussant, voiceMode: true,
         voiceSettings,
+        onVoiceProblem: (p) => {
+            if (p.reason === 'unplayable') toast?.error?.(t('chat:voice_wrong_provider', { voice: p.voice, provider: p.provider || '?' }));
+            else if (p.reason === 'not_configured') toast?.error?.(t('chat:no_voice_configured_agent'));
+            else toast?.error?.(t('chat:voice_playback_failed', { msg: p.message || t('chat:tts_failed') }));
+        },
     });
     turnsRef.current = messages.filter((m) => m.role === 'user').length;
 

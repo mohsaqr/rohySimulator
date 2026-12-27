@@ -755,3 +755,31 @@ describe('useDiscussionEngine — the tutor\'s turn is stored by the server', ()
         expect(EventLogger.debriefMessageReceived).toHaveBeenCalledTimes(1);
     });
 });
+
+// Regression lock: a debrief tutor whose voice could not play was silent with
+// nothing on screen, only a console line.
+describe('useDiscussionEngine — a voice that will not be heard is reported', () => {
+    const say = async (result, text) => {
+        await act(async () => { await result.current.sendMessage(text); });
+    };
+
+    it('a synthesis failure is reported once, not on every turn', async () => {
+        LLMService.streamMessage.mockResolvedValue('Go on.');
+        const onVoiceProblem = vi.fn();
+        const { result } = renderHook(() => useDiscussionEngine(makeProps({ onVoiceProblem })));
+        await say(result, 'one');
+        act(() => VoiceService.__sessions[0].opts.onError(new Error('TTS failed (502)')));
+        await say(result, 'two');
+        act(() => VoiceService.__sessions[1].opts.onError(new Error('TTS failed (502)')));
+        expect(onVoiceProblem.mock.calls).toEqual([[{ reason: 'failed', message: 'TTS failed (502)' }]]);
+    });
+
+    it('a configured voice on an unusable engine is named', async () => {
+        LLMService.streamMessage.mockResolvedValue('Go on.');
+        resolveVoice.mockImplementation(() => ({ file: null, tier: 'invalid', requestedFile: 'alloy', provider: 'openai' }));
+        const onVoiceProblem = vi.fn();
+        const { result } = renderHook(() => useDiscussionEngine(makeProps({ onVoiceProblem })));
+        await say(result, 'one');
+        expect(onVoiceProblem).toHaveBeenCalledWith({ reason: 'unplayable', voice: 'alloy', provider: 'openai' });
+    });
+});

@@ -18,7 +18,7 @@ function resolveDiscussantVoice(discussant, voiceSettings, language) {
         voiceSettings,
         language
     });
-    if (!r.file) return null;
+    if (!r.file) return { voice: null, tier: r.tier, requestedFile: r.requestedFile, provider: r.provider };
     return {
         voice: r.file,
         provider: r.provider,
@@ -46,7 +46,12 @@ async function logTurn(sessionId, role, content) {
 //   - per-sentence TTS playback during the stream
 //   - viseme + speaking state for the avatar
 //   - lifecycle cleanup so leaving mid-stream cancels everything
-export function useDiscussionEngine({ sessionId, activeCase, discussant, voiceMode, voiceSettings }) {
+//
+// onVoiceProblem({ reason: 'unplayable' | 'not_configured' | 'failed', … }) is
+// called when a reply will not be heard, so the screen can say so. At most once
+// per discussant: the text is still there, and the cause does not change
+// between turns.
+export function useDiscussionEngine({ sessionId, activeCase, discussant, voiceMode, voiceSettings, onVoiceProblem }) {
     // Session dialogue language — threaded into every discussant LLM call so
     // the server appends the output-language directive (same contract as the
     // patient chat). Without it a non-English learner gets an English
@@ -69,6 +74,13 @@ export function useDiscussionEngine({ sessionId, activeCase, discussant, voiceMo
 
     const abortRef = useRef(null);
     const speechRef = useRef(null);
+    const voiceProblemForRef = useRef(null);
+    const reportVoiceProblem = (problem) => {
+        const who = discussant?.id ?? 'discussant';
+        if (voiceProblemForRef.current === who) return;
+        voiceProblemForRef.current = who;
+        onVoiceProblem?.(problem);
+    };
 
     useEffect(() => {
         setHydrated(false);
@@ -196,11 +208,21 @@ export function useDiscussionEngine({ sessionId, activeCase, discussant, voiceMo
                         setVisemes({ viseme_sil: 1 });
                         settle();
                     },
-                    onError: (err) => console.error('[useDiscussionEngine] TTS error:', err),
+                    onError: (err) => {
+                        console.error('[useDiscussionEngine] TTS error:', err);
+                        reportVoiceProblem({ reason: 'failed', message: err?.message || null });
+                    },
                 });
                 speechRef.current = speech;
             } else {
                 console.warn('[useDiscussionEngine] no TTS voice could be resolved — discussant will be text-only');
+                // resolved === null: voice settings have not loaded, which is
+                // not a fault to announce.
+                if (resolved) {
+                    reportVoiceProblem(resolved.tier === 'invalid'
+                        ? { reason: 'unplayable', voice: resolved.requestedFile, provider: resolved.provider }
+                        : { reason: 'not_configured' });
+                }
             }
         }
 

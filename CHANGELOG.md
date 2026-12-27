@@ -11,6 +11,24 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.63] — 2026-12-27
+
+### Changed
+- **OpenAI voices end on 6 January 2027, and Rohy says so.** OpenAI shuts down every model behind its speech endpoint
+  on that date, and its replacement may not say a text word for word, so it cannot speak for a scripted patient. Until
+  then the voices play as before. The OpenAI card in Settings → Voice shows the date and lists every case, persona, agent
+  in a case and default voice to replace, the voice pickers show the date, and the server log names the same voices at
+  start. From that date the engine is shown as retired and its voices cannot be picked; a character that still has one
+  is silent with a message that names the voice, instead of a 502 while Settings said "ready". No voice is replaced
+  automatically. `ROHY_OPENAI_TTS_END_DATE` follows OpenAI if the date moves. Shipped personas use Kokoro voices and are
+  not affected.
+
+### Fixed
+- **The debrief tutor no longer goes silent without a word.** When its voice cannot play, the learner gets the same
+  message as in the patient chat, once.
+- **`GET /api/tts/voice-usage`** and the voice check at start also cover voices set for an agent inside one case; the
+  first also lists default voices.
+
 ## [3.1.62] — 2026-12-27
 
 ### Changed

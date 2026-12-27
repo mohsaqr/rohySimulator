@@ -72,7 +72,7 @@ Kokoro voice, so for English you can stop here.
 | **Kokoro** (local, shipped voices) | Offline / classroom. English and several other languages. | Downloaded (~330 MB) on the first spoken reply, which is slow for that reason; later loads take seconds. |
 | **Piper** (local) | Multilingual, lower quality. Per-voice `.onnx` files. | `bash server/scripts/install-piper.sh` and drop voices into `server/data/piper/`. |
 | **Google** (cloud) | Most natural prosody. | Google Cloud TTS API key. |
-| **OpenAI** (cloud) | Six voices (`alloy`, `echo`, `fable`, `nova`, `onyx`, `shimmer`). | An OpenAI key; reuses the platform LLM key when the LLM provider is OpenAI. |
+| **OpenAI** (cloud, ends 2027-01-06) | Six voices (`alloy`, `echo`, `fable`, `nova`, `onyx`, `shimmer`). Do not choose one for a new setup: [OpenAI ends the service](admin/voice-providers.md#openai-voices-end-on-6-january-2027). | An OpenAI key; reuses the platform LLM key when the LLM provider is OpenAI. |
 
 Which languages each engine covers, and the key fields:
 [Voice / TTS providers](admin/voice-providers.md).

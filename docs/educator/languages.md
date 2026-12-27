@@ -44,8 +44,8 @@ interface language never changes how a case behaves.
   international practice and stays standard by design.
 - **Voices:** for a case that is not in English, pick a per-character voice
   that speaks the case language in the case editor (Piper voice packs per
-  language can be installed server-side), or use an OpenAI voice, which
-  speaks whatever the patient writes.
+  language can be installed server-side) or a Google voice. OpenAI voices end
+  on 6 January 2027, so do not pick one for a new case.
 
 ## For translators / maintainers
 
