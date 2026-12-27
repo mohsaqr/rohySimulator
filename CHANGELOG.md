@@ -11,6 +11,12 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.60] — 2026-12-27
+
+### Fixed
+- **One copy of the tiptap editor.** 3.1.59 moved only the starter kit to 3.35.3 and left the editor core at 3.31.4, so
+  two copies of the core and of its document model were installed. All tiptap packages are now 3.35.3.
+
 ## [3.1.59] — 2026-12-27
 
 ### Changed
