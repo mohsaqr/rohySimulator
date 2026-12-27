@@ -11,6 +11,17 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.59] — 2026-12-27
+
+### Changed
+- **Direct dependencies updated inside their declared ranges** (lockfile only, `package.json` ranges unchanged):
+  react and react-dom 19.3.1, @playwright/test 1.66.1, @tanstack/react-query 5.108.11, tiptap 3.35.3,
+  @react-three/fiber 9.8.2, @react-three/drei 10.7.9, i18next 26.7.2, react-i18next 17.1.13, i18next-icu 2.7.1,
+  express-rate-limit 8.7.6, tailwindcss 4.3.5, eslint 9.39.5, msw 2.15.0, supertest 7.3.2, openseadragon 6.1.1,
+  postcss 8.5.35, autoprefixer 10.7.1 and the testing-library and React type packages. Packages that are not
+  direct dependencies stay where they were: updating all of them pulled in a `quick-temp` release with four new
+  `npm audit` findings.
+
 ## [3.1.58] — 2026-12-27
 
 ### Changed
