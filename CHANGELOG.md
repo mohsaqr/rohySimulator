@@ -11,6 +11,13 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.64] — 2026-12-27
+
+### Fixed
+- **The check of the published Docker image no longer fails at random.** On some GitHub machines port 443 is already in
+  use, and the proxy could not start there. The check now uses ports 8080 and 8443, as the install guide says for such a
+  host, and still verifies that the defaults are 80 and 443. CI only.
+
 ## [3.1.63] — 2026-12-27
 
 ### Changed

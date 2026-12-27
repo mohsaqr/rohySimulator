@@ -362,7 +362,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The same .env the quick start writes: a hostname and a first admin
-      # whose password is generated, never a well-known one.
+      # whose password is generated, never a well-known one. Plus the ports the
+      # guide gives for a host where 80/443 are taken: on some GitHub runners
+      # 443 is in use, and the proxy then could not start ("failed to bind host
+      # port 0.0.0.0:443: address already in use", two runs on 2026-12-27).
       - name: Write .env as the quick start does
         run: |
           ROHY_CI_ADMIN_PASSWORD="Rohy-$(openssl rand -hex 12)-Aa1"
@@ -370,21 +373,34 @@ jobs:
           echo "ROHY_CI_ADMIN_PASSWORD=$ROHY_CI_ADMIN_PASSWORD" >> "$GITHUB_ENV"
           printf '%s\n' \
             'ROHY_HOSTNAME=localhost' \
+            'CADDY_HTTP_PORT=8080' \
+            'CADDY_HTTPS_PORT=8443' \
+            'FRONTEND_URL=https://localhost:8443/rohy' \
             'ROHY_ADMIN_USERNAME=admin' \
             "ROHY_ADMIN_PASSWORD=$ROHY_CI_ADMIN_PASSWORD" > .env
 
       - name: Compose accepts the file
         run: docker compose -f compose.image.yml config --quiet
 
+      # The run below uses other ports, so the quick start's own are checked
+      # here (an empty variable overrides .env and falls back to the default).
+      - name: Default ports are 80 and 443
+        run: |
+          ports=$(CADDY_HTTP_PORT= CADDY_HTTPS_PORT= docker compose -f compose.image.yml config --format json | jq -r '[.services.caddy.ports[].published] | join(" ")')
+          echo "default ports: $ports"
+          test "$ports" = "80 443"
+          echo "listeners on 80/443 on this runner:"
+          sudo ss -ltnp '( sport = :80 or sport = :443 )'
+
       - name: Pull the published image and start the stack
         run: |
           docker compose -f compose.image.yml pull
           docker compose -f compose.image.yml up -d --wait --wait-timeout 240
 
-      - name: Health through Caddy (https://localhost/rohy/api/health)
+      - name: Health through Caddy (https://localhost:8443/rohy/api/health)
         run: |
           for i in $(seq 1 60); do
-            if curl -fsSk https://localhost/rohy/api/health > /dev/null; then
+            if curl -fsSk https://localhost:8443/rohy/api/health > /dev/null; then
               echo "healthy after ${i}s"
               exit 0
             fi
@@ -398,7 +414,7 @@ jobs:
           body=$(jq -nc --arg p "$ROHY_CI_ADMIN_PASSWORD" '{username:"admin",password:$p}')
           code=$(curl -sk -o /tmp/login.json -w '%{http_code}' \
             -H 'Content-Type: application/json' -d "$body" \
-            https://localhost/rohy/api/auth/login)
+            https://localhost:8443/rohy/api/auth/login)
           if [ "$code" != "200" ]; then
             echo "admin login returned $code: $(cat /tmp/login.json)"
             exit 1
@@ -420,10 +436,10 @@ jobs:
       - name: setup:content runs inside the container
         run: |
           docker compose -f compose.image.yml exec -T rohy npm run setup:content -- --only pathology
-          version=$(curl -fsSk -H "Authorization: Bearer $ROHY_CI_ADMIN_TOKEN" https://localhost/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
+          version=$(curl -fsSk -H "Authorization: Bearer $ROHY_CI_ADMIN_TOKEN" https://localhost:8443/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
           if [ -z "$version" ]; then
             echo "pathology content is not reported as installed"
-            curl -sk -H "Authorization: Bearer $ROHY_CI_ADMIN_TOKEN" https://localhost/rohy/api/health/plugins
+            curl -sk -H "Authorization: Bearer $ROHY_CI_ADMIN_TOKEN" https://localhost:8443/rohy/api/health/plugins
             exit 1
           fi
           echo "pathology content installed: $version"
@@ -439,7 +455,7 @@ jobs:
             exit 0
           fi
           docker compose -f compose.image.yml up -d --force-recreate --wait --wait-timeout 240 rohy
-          version=$(curl -fsSk -H "Authorization: Bearer $ROHY_CI_ADMIN_TOKEN" https://localhost/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
+          version=$(curl -fsSk -H "Authorization: Bearer $ROHY_CI_ADMIN_TOKEN" https://localhost:8443/rohy/api/health/plugins | jq -r '.content.installed.pathology.version // empty')
           if [ -z "$version" ]; then
             echo "pathology content was lost when the container was replaced"
             exit 1
