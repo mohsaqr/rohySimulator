@@ -11,6 +11,12 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.62] — 2026-12-27
+
+### Changed
+- **jsdom 31.3.0** (was 25), the DOM used by the client tests. Development only. It removes one finding of
+  `npm audit` (22 → 21). Running the client tests now needs Node 22.22.2 or newer.
+
 ## [3.1.61] — 2026-12-27
 
 ### Fixed
