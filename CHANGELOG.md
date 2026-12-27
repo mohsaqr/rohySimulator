@@ -20,10 +20,6 @@ release before tagging.
   form, needs permission too, and so does passing on an altered copy (clause (f)). Copies obtained earlier keep their terms
   until they are updated.
 
-### Fixed
-- **The website no longer says that Rohy is open source and MIT licensed.** It has been under the Carm Research License
-  since v2.9.14.
-
 ## [3.1.64] — 2026-12-27
 
 ### Fixed
