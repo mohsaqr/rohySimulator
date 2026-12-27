@@ -181,8 +181,12 @@ test.describe('the room bar', () => {
             // Read from the wrapper's children: room-view is display:contents
             // (no box of its own), and innerText on a box-less element is not
             // something every browser build answers the same way.
+            // The read carries the poll's own limit: under the config's 10 s action
+            // timeout, one read that waited on a busy 3D scene threw out of the poll
+            // and failed the test with 50 s of its minute unused.
             await expect.poll(async () => page.getByTestId('room-view').evaluate(
-                (el) => [...el.children].map((c) => c.innerText || '').join('').trim().length),
+                (el) => [...el.children].map((c) => c.innerText || '').join('').trim().length,
+                undefined, { timeout: 60_000 }),
                 { message: `${key} shows content`, timeout: 60_000 }).toBeGreaterThan(0);
             await expectNothingBehindTheBar(page, key);
         }

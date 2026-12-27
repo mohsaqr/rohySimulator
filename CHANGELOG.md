@@ -11,6 +11,12 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.61] — 2026-12-27
+
+### Fixed
+- **Browser test of the room bar on a slow machine.** It allows a minute for the 3D room to draw, but each read inside
+  that minute was cut off after 10 seconds. The read now has the same limit. Test only.
+
 ## [3.1.60] — 2026-12-27
 
 ### Fixed
