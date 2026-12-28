@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rohy architecture</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Okabe-Ito palette only. Every component is also named in text, so colour never carries a distinction alone. */
+  :root {
+    --orange: #E69F00; --sky: #56B4E9; --green: #009E73; --yellow: #F0E442;
+    --blue: #0072B2; --vermillion: #D55E00; --purple: #CC79A7; --grey: #999999;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111; font: 15px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { width: 2314px; margin: 0 auto; padding: 26px 28px 36px; }
+  h1 { font-size: 32px; margin: 0 0 4px; }
+  .sub { color: #222; margin: 0 0 22px; font-size: 17px; }
+  section { margin: 0 0 48px; }
+
+  /* ---------- Figure 1 ---------- */
+  .canvas { position: relative; display: grid; width: 2258px; padding: 30px;
+            grid-template-columns: 1700px 118px 380px;
+            grid-template-rows: auto 96px auto 70px auto 26px auto; }
+  #wires { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2; overflow: visible; }
+  .w { fill: none; stroke: #111; stroke-width: 1.5; }
+  .w.big { stroke-width: 2.8; }
+  .lab { position: absolute; z-index: 3; font-size: 12px; font-weight: 600; line-height: 1.2; background: #fff; padding: 1px 4px; border-radius: 3px; }
+  .lab.above { transform: translate(-50%, calc(-100% - 7px)); text-align: center; max-width: 66px; }
+  .lab.abovewide { transform: translate(-50%, calc(-100% - 7px)); text-align: center; max-width: 96px; }
+  .lab.abovetight { transform: translate(-50%, calc(-100% - 8px)); text-align: center; max-width: 50px; font-size: 10.5px; padding: 0 1px; }
+  .lab.right { transform: translate(10px, -50%); white-space: nowrap; }
+
+  /* the session frame and its two rows */
+  #frame { grid-column: 1; grid-row: 1; position: relative; z-index: 0; border: 2.6px dashed #111; border-radius: 18px; background: rgba(0,0,0,.025);
+           padding: 34px 24px 26px; display: grid; grid-template-columns: 1fr 90px 1fr 90px 1fr; grid-template-rows: auto 84px auto; }
+  #frame > .ftitle { position: absolute; top: -14px; left: 30px; background: #fff; padding: 0 9px; font-weight: 700; font-size: 16px; }
+  #rooms { grid-column: 1 / -1; grid-row: 1; border: 1.6px dashed #111; border-radius: 12px; background: #fff; padding: 8px 14px 16px; }
+  #rooms > .cap { font-size: 16px; font-weight: 700; margin: 0 0 10px; }
+  #rooms > .cap span { font-weight: 400; font-size: 13px; }
+  .rrow { display: grid; column-gap: 50px; }
+  .rrow.five { grid-template-columns: repeat(5, 1fr); margin-bottom: 46px; }
+  .rrow.four { grid-template-columns: repeat(4, 1fr); }
+  #side { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 70px; }
+
+  /* a component */
+  .mod { position: relative; z-index: 1; border: 2px solid #111; border-top: 14px solid var(--c); border-radius: 10px; background: var(--bg); padding: 9px 12px 13px; display: flex; flex-direction: column; }
+  .mod > .parts { flex: 1; }
+  .mod > .parts > .p { display: flex; flex-direction: column; justify-content: center; }
+  .mh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .mh h2 { font-size: 18px; margin: 0; }
+  .mh .tags { white-space: nowrap; }
+  .what { font-size: 12.8px; color: #1a1a1a; margin: 1px 0 11px; }
+  .runs { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; padding: 0 5px; border-radius: 3px; background: #fff; white-space: nowrap; }
+  .runs.br { border: 1.4px solid #111; }
+  .runs.sv { border: 1.4px dashed #111; }
+  .runs.bo { border: 3px double #111; }
+  .pl { display: inline-block; font-style: normal; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; border: 1.4px dotted #111; border-radius: 3px; padding: 0 5px; background: #fff; margin-left: 4px; }
+
+  /* a room: the same component, smaller */
+  .mod.room { border-top-width: 10px; padding: 6px 10px 11px; }
+  .mod.room .mh { margin-bottom: 9px; }
+  .mod.room .mh h2 { font-size: 15.5px; white-space: nowrap; }
+  .mod.room .runs, .mod.room .pl { font-size: 9.4px; padding: 0 4px; }
+  .mod.room .pl { margin-left: 3px; }
+  .mod.side .mh { margin-bottom: 0; }
+
+  /* the parts inside a component */
+  .parts { display: grid; }
+  .parts.c3 { grid-template-columns: 1fr 1fr 1fr; gap: 20px 30px; }
+  .parts.k2 { grid-template-columns: 1fr 1fr; gap: 18px 26px; }
+  .parts.k3 { grid-template-columns: 1fr 1fr 1fr; gap: 18px 26px; }
+  .p { background: #fff; border: 1.3px solid #111; border-radius: 6px; padding: 6px 8px 7px; font-size: 12.2px; line-height: 1.3; color: #1a1a1a; }
+  .p b { display: block; font-size: 13.4px; color: #000; line-height: 1.22; margin-bottom: 1px; }
+  .p.core { border-width: 3px; }
+  .p.core b { font-size: 14.5px; }
+  .p.n { font-size: 12.8px; font-weight: 700; color: #000; text-align: center; line-height: 1.2; padding: 5px 5px; min-height: 34px; align-items: center; display: flex; flex-direction: column; justify-content: center; }
+  .grp { border: 1.4px dashed #111; border-radius: 8px; padding: 6px 9px 10px; }
+  .grp.core { border: 3px solid #111; background: #fff; }
+  .grp > .cap { font-size: 11.6px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 7px; }
+  .grp > .cap span { font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .grp .tiles { display: grid; gap: 9px 10px; }
+
+  /* colours */
+  .room   { --c: var(--blue); --bg: rgba(0,114,178,.10); }
+  #m-deb  { --c: var(--yellow); --bg: rgba(240,228,66,.22); }
+  #m-voice { grid-column: 1; grid-row: 3; --c: var(--sky); --bg: rgba(86,180,233,.16); }
+  #m-agents{ grid-column: 3; grid-row: 3; --c: var(--green); --bg: rgba(0,158,115,.10); }
+  #m-sim   { grid-column: 5; grid-row: 3; --c: var(--vermillion); --bg: rgba(213,94,0,.12); border-width: 3.5px; border-top-width: 16px; }
+  #m-auth, #m-class { --c: var(--purple); --bg: rgba(204,121,167,.14); }
+  #m-oyon, #m-logs { --c: var(--orange); --bg: rgba(230,159,0,.12); }
+  #m-logs  { grid-column: 1 / -1; grid-row: 3; }
+  #dash    { grid-column: 1 / -1; grid-row: 5; display: grid; grid-template-columns: 1fr 60px 1fr; }
+  #m-plata { grid-column: 1; }
+  #m-rta   { grid-column: 3; }
+  #m-plata, #m-rta { --c: var(--orange); --bg: rgba(230,159,0,.12); }
+  .parts.dash { grid-template-columns: 1fr; gap: 22px; grid-template-rows: auto 1fr auto; }
+  .parts.dash .tiles { grid-template-columns: repeat(6, 1fr); gap: 9px 10px; }
+  .parts.dash .grp { background: rgba(255,255,255,.55); }
+  .parts.dash .grp.core { background: #fff; }
+  #m-plat  { grid-column: 1 / -1; grid-row: 7; --c: var(--grey); --bg: rgba(153,153,153,.14); }
+
+  #m-logs .parts { grid-template-columns: 1fr 1fr 1.05fr 2.7fr 1.7fr; gap: 20px 44px; }
+  #g-sess .tiles { grid-template-columns: repeat(5, 1fr); }
+  #g-gov .tiles  { grid-template-columns: repeat(3, 1fr); }
+  #g-course .tiles { grid-template-columns: 1fr 1fr; gap: 16px 26px; }
+  #m-class .parts { grid-template-columns: 1fr; gap: 14px; }
+  #g-reports { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 26px; }
+  #m-plat .parts { grid-template-columns: repeat(9, 1fr); gap: 10px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; font-size: 14px; margin: 14px 0 0 30px; color: #111; }
+  .legend .runs, .legend .pl { margin: 0 6px 0 0; }
+  .legend .k { display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .legend .k.core { width: 26px; height: 15px; border: 3px solid #111; border-radius: 4px; }
+  .legend .k.thin { width: 30px; border-top: 1.5px solid #111; }
+  .legend .k.thick { width: 30px; border-top: 3px solid #111; }
+
+  /* ---------- Figure 2 ---------- */
+  h2.fig { font-size: 21px; margin: 0 0 12px 30px; }
+  .tiers { display: grid; grid-template-columns: 1fr 104px 1.12fr 104px 0.86fr; align-items: stretch; width: 1600px; margin-left: 30px; }
+  .tier { border: 1.6px solid #111; border-radius: 8px; border-top: 12px solid var(--c); padding: 10px 14px 12px; background: var(--bg); }
+  .tier h3 { margin: 0 0 2px; font-size: 17px; }
+  .tier .rule { font-size: 13px; font-style: italic; color: #222; margin: 0 0 8px; }
+  .tier ul { margin: 0; padding: 0; list-style: none; }
+  .tier li { background: #fff; border: 1.2px solid #111; border-radius: 5px; padding: 5px 9px; margin: 0 0 6px; font-size: 13.2px; line-height: 1.3; }
+  .link { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 12.5px; padding: 0 4px; }
+  .link .ar { font-size: 30px; line-height: 1; }
+  .stack { display: grid; grid-template-rows: auto auto auto; gap: 10px; }
+  .foot { font-size: 12.5px; color: #333; margin: 14px 0 0 30px; }
+
+  /* ---------- interactive layer ---------- */
+  html { scroll-padding-top: 70px; }
+  #bar { position: sticky; top: 0; z-index: 60; background: #fff; border-bottom: 1.5px solid #111; padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; font-size: 13.5px; }
+  #bar .ttl { font-weight: 700; font-size: 15.5px; }
+  #bar .set { display: flex; align-items: center; gap: 5px; }
+  #bar .set > span { color: #333; margin-right: 2px; }
+  #bar button { font: inherit; font-size: 13px; padding: 3px 11px; border: 1.4px solid #111; border-radius: 14px; background: #fff; color: #111; cursor: pointer; }
+  #bar button:hover { background: #eee; }
+  #bar button[aria-pressed="true"] { background: #111; color: #fff; }
+  #stage { overflow: hidden; }
+  main { margin: 0 !important; transform-origin: 0 0; }
+  .mod { cursor: pointer; transition: opacity .18s; }
+  .canvas.focusing .mod.off { opacity: .13; }
+  .mod.sel { box-shadow: 0 0 0 6px #111; }
+  .p { transition: opacity .18s, box-shadow .18s; }
+  .p.hot { box-shadow: 0 0 0 5px #D55E00; }
+  .canvas.touring .mod:not(.off) .p:not(.hot) { opacity: .36; }
+  #wires path, .lab { transition: opacity .18s; }
+  #panel { position: fixed; right: 0; bottom: 0; width: 380px; overflow: auto; z-index: 55; background: #fff; border-left: 1.5px solid #111; padding: 14px 16px 20px; font-size: 13.6px; line-height: 1.42; }
+  #panel h3 { margin: 0 0 4px; font-size: 19px; }
+  #panel .tags { display: block; margin: 0 0 8px; }
+  #panel p { margin: 0 0 9px; }
+  #panel h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; margin: 13px 0 5px; }
+  #panel ul { margin: 0; padding-left: 18px; }
+  #panel li { margin: 0 0 4px; }
+  #panel code { font-size: 11.4px; background: #f0f0f0; padding: 0 3px; border-radius: 3px; word-break: break-all; }
+  #panel .lk { font: inherit; font-size: 12.6px; padding: 2px 9px; margin: 0 5px 5px 0; border: 1.3px solid #111; border-radius: 12px; background: #fff; cursor: pointer; }
+  #panel .lk:hover { background: #eee; }
+  #panel .steps { display: flex; gap: 8px; align-items: center; margin: 12px 0 4px; }
+  #panel .steps button { font: inherit; font-size: 13px; padding: 4px 14px; border: 1.4px solid #111; border-radius: 6px; background: #fff; cursor: pointer; }
+  #panel .steps button.go { background: #111; color: #fff; }
+  #panel .steps button:disabled { opacity: .35; cursor: default; }
+  #panel .n { color: #444; font-size: 12.5px; }
+  #panel .cap2 { font-size: 15px; }
+  #panel .pt { margin: 0 0 13px; }
+  #panel .pt b { display: block; }
+  #panel .pt p { margin: 2px 0 3px; }
+  #tip { position: fixed; z-index: 80; max-width: 310px; background: #111; color: #fff; font-size: 12.6px; line-height: 1.36; padding: 7px 10px; border-radius: 6px; pointer-events: none; display: none; }
+  #tip b { display: block; font-size: 13px; }
+  #tip code { display: block; color: #cfcfcf; font-size: 11px; margin-top: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <span class="ttl">Rohy: system architecture</span>
+  <span class="set"><span>Show</span>
+    <button data-show="all" aria-pressed="true">Everything</button>
+    <button data-show="plugin" aria-pressed="false">Plugins</button>
+  </span>
+  <span class="set"><span>Follow</span>
+    <button data-tour="ask" aria-pressed="false">A spoken question</button>
+    <button data-tour="treat" aria-pressed="false">A treatment</button>
+    <button data-tour="lab" aria-pressed="false">A lab order</button>
+  </span>
+  <span class="set"><span>Zoom</span>
+    <button data-zoom="out" aria-label="Zoom out">&minus;</button>
+    <button data-zoom="fit">Fit</button>
+    <button data-zoom="in" aria-label="Zoom in">+</button>
+  </span>
+</div>
+<div id="stage">
+<main>
+
+<section id="components">
+  <h1>Rohy: system architecture</h1>
+  <p class="sub">The components of Rohy, each with the parts inside it. Thick arrows run between components, thin arrows inside one.</p>
+
+  <div class="canvas" id="canvas">
+    <svg id="wires" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#111"/></marker>
+        <marker id="ahb" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="13" refY="6.5" orient="auto-start-reverse"><path d="M0,0 L13,6.5 L0,13 z" fill="#111"/></marker>
+      </defs>
+    </svg>
+
+    <!-- ================= one session ================= -->
+    <div id="frame">
+      <span class="ftitle">One session: a learner works on one case</span>
+
+      <div id="rooms">
+        <p class="cap">Rooms <span>&nbsp;five core rooms and four added as plugins; the learner moves between them freely</span></p>
+
+        <div class="rrow five">
+          <div class="mod room" id="m-pat">
+            <div class="mh"><h2>Patient room</h2><span class="tags"></span></div>
+            <div class="parts k2">
+              <div class="p n" id="pt-voice">Voice control</div>
+              <div class="p n core" id="pt-chat">Chat</div>
+              <div class="p n" id="pt-sub">Subtitles</div>
+              <div class="p n" id="pt-av">Patient avatar</div>
+              <div class="p n" id="pt-call" style="grid-column: 1 / -1">On-call phone</div>
+            </div>
+          </div>
+
+          <div class="mod room" id="m-exam">
+            <div class="mh"><h2>Examination room</h2><span class="tags"></span></div>
+            <div class="parts k2">
+              <div class="p n" id="ex-map">Body map</div>
+              <div class="p n" id="ex-tech">Technique selector</div>
+              <div class="p n" id="ex-aus">Auscultation panel</div>
+              <div class="p n core" id="ex-find">Finding display</div>
+              <div class="p n" id="ex-notes">Examination notes</div>
+              <div class="p n" id="ex-log">Examination log</div>
+            </div>
+          </div>
+
+          <div class="mod room" id="m-bed">
+            <div class="mh"><h2>Bedside 3D room</h2><span class="tags"><i class="pl">plugin</i></span></div>
+            <div class="parts k2">
+              <div class="p n" id="bd-scene">3D scene</div>
+              <div class="p n core" id="bd-body">Patient body</div>
+              <div class="p n" id="bd-find">Finding panel</div>
+              <div class="p n" id="bd-wheel">Technique wheel</div>
+              <div class="p n" id="bd-talk">Voice conversation</div>
+              <div class="p n" id="bd-mon">Bedside monitor</div>
+            </div>
+          </div>
+
+          <div class="mod room" id="m-lab">
+            <div class="mh"><h2>Laboratory</h2><span class="tags"></span></div>
+            <div class="parts k2">
+              <div class="p n" id="lb-cat">Test catalogue</div>
+              <div class="p n core" id="lb-ord">Order entry</div>
+              <div class="p n" id="lb-work">Worklist</div>
+              <div class="p n" id="lb-wait">Turnaround timer</div>
+              <div class="p n" id="lb-rep">Lab report</div>
+              <div class="p n" id="lb-gen">Result generator</div>
+            </div>
+          </div>
+
+          <div class="mod room" id="m-rad">
+            <div class="mh"><h2>Radiology</h2><span class="tags"></span></div>
+            <div class="parts k2">
+              <div class="p n" id="rd-cat">Study catalogue</div>
+              <div class="p n core" id="rd-ord">Order entry</div>
+              <div class="p n" id="rd-work">Worklist</div>
+              <div class="p n" id="rd-wait">Turnaround timer</div>
+              <div class="p n" id="rd-rep">Radiology report</div>
+              <div class="p n" id="rd-img">Image attachment</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rrow four">
+          <div class="mod room" id="m-deb">
+            <div class="mh"><h2>Debrief room (reflection)</h2><span class="tags"></span></div>
+            <div class="parts k3">
+              <div class="p n" id="db-rec">Encounter record</div>
+              <div class="p n core" id="db-tut">Debrief tutor</div>
+              <div class="p n" id="db-conv">Transcript</div>
+              <div class="p n" id="db-sum">Case summary</div>
+              <div class="p n" id="db-lock">Debrief lock</div>
+              <div class="p n" id="db-notes">Notes</div>
+            </div>
+          </div>
+
+          <div class="mod room" id="m-ecg">
+            <div class="mh"><h2>12-lead ECG room</h2><span class="tags"><i class="pl">plugin</i></span></div>
+            <div class="parts k3">
+              <div class="p n" id="ec-src">Recording source</div>
+              <div class="p n core" id="ec-paper">ECG paper</div>
+              <div class="p n" id="ec-read">Interpretation panel</div>
+              <div class="p n" id="ec-lead">Lead selector</div>
+              <div class="p n" id="ec-disp">Display controls</div>
+              <div class="p n" id="ec-cal">Calipers</div>
+            </div>
+          </div>
+
+          <div class="mod room" id="m-path">
+            <div class="mh"><h2>Pathology room</h2><span class="tags"><i class="pl">plugin</i></span></div>
+            <div class="parts k3">
+              <div class="p n" id="ph-imp">Slide importer</div>
+              <div class="p n core" id="ph-view">Slide viewer</div>
+              <div class="p n" id="ph-ann">Annotations</div>
+              <div class="p n" id="ph-assess">Read assessment</div>
+              <div class="p n" id="ph-rec">Read recorder</div>
+              <div class="p n" id="ph-rep">Report panel</div>
+            </div>
+          </div>
+
+          <div class="mod room" id="m-pacs">
+            <div class="mh"><h2>PACS reading room</h2><span class="tags"><i class="pl">plugin</i></span></div>
+            <div class="parts k3">
+              <div class="p n" id="pc-work">Worklist</div>
+              <div class="p n" id="pc-ser">Series rail</div>
+              <div class="p n core" id="pc-view">Viewport</div>
+              <div class="p n" id="pc-arch">Normal-study archive</div>
+              <div class="p n" id="pc-tool">Toolbar</div>
+              <div class="p n" id="pc-dcm">DICOM parser</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- the three engines -->
+      <div class="mod" id="m-voice">
+        <div class="mh"><h2>Voice, sound and avatars</h2><span class="tags"></span></div>
+        <p class="what">The patient as a person who speaks and listens</p>
+        <div class="parts c3">
+          <div class="p" id="v-stt"><b>Speech recognition</b>speech turned into text</div>
+          <div class="p" id="v-echo"><b>Echo filter</b>drops the patient's own voice from what is heard</div>
+          <div class="p" id="v-turn"><b>Turn-taking</b>push-to-talk or hands-free; the learner can interrupt</div>
+          <div class="p" id="v-av"><b>Avatar</b>28 talking 3D heads</div>
+          <div class="p" id="v-lip"><b>Lip-sync</b>the lips follow the voice</div>
+          <div class="p" id="v-tts"><b>Speech synthesis</b>a voice for each character</div>
+          <div class="p" id="v-tone"><b>Alarm tones</b>the sounds of the monitor</div>
+          <div class="p" id="v-clip"><b>Sound clips</b>heart and lung sounds</div>
+          <div class="p" id="v-sub"><b>Subtitles</b>shown as the reply is spoken</div>
+        </div>
+      </div>
+
+      <div class="mod" id="m-agents">
+        <div class="mh"><h2>Agents</h2><span class="tags"></span></div>
+        <p class="what">AI characters with bounded knowledge</p>
+        <div class="parts c3">
+          <div class="p" id="a-per" style="grid-area: 1 / 1"><b>Persona library</b>role, character, voice; 10 supplied</div>
+          <div class="p" id="a-kno" style="grid-area: 2 / 1"><b>Knowledge scope</b>how much of the case a character knows</div>
+          <div class="p" id="a-sit" style="grid-area: 3 / 1"><b>Situation brief</b>what is happening in the case right now</div>
+          <div class="p core" id="a-pro" style="grid-area: 1 / 2 / 4 / 3"><b>Prompt builder</b>prepares what each character is told</div>
+          <div class="p" id="a-llm" style="grid-area: 1 / 3"><b>Language-model proxy</b>passes the question to a language model</div>
+          <div class="p" id="a-saf" style="grid-area: 2 / 3"><b>Reply guard</b>a specialist cannot name the diagnosis</div>
+          <div class="p" id="a-cast" style="grid-area: 3 / 3"><b>Case team</b>patient, nurse, consultant, relative, tutor, on-call specialists</div>
+        </div>
+      </div>
+
+      <div class="mod" id="m-sim">
+        <div class="mh"><h2>Simulator</h2><span class="tags"></span></div>
+        <p class="what">The engine: a patient who changes over time</p>
+        <div class="parts c3">
+          <div class="p" id="s-ecg" style="grid-area: 1 / 1"><b>Rhythm and ECG generator</b>10 heart rhythms as a live trace</div>
+          <div class="p" id="s-scn" style="grid-area: 2 / 1"><b>Scenario timeline</b>the planned course of the patient</div>
+          <div class="p" id="s-trt" style="grid-area: 3 / 1"><b>Treatment effects</b>264 treatments, each with an effect over time</div>
+          <div class="p" id="s-ord" style="grid-area: 4 / 1"><b>Orders drawer</b>order, give or stop a treatment</div>
+          <div class="p core" id="s-eng" style="grid-area: 2 / 2 / 4 / 3"><b>Vital-sign engine</b>the patient's condition at each moment</div>
+          <div class="p" id="s-clk" style="grid-area: 4 / 2"><b>Session clock</b>real time; can be paused</div>
+          <div class="p" id="s-mon" style="grid-area: 1 / 3 / 3 / 4"><b>Patient monitor</b>7 vital-sign channels and 3 traces</div>
+          <div class="p" id="s-alm" style="grid-area: 3 / 3 / 5 / 4"><b>Alarms</b>limits per institution and per case; sound; acknowledgement</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= beside the session ================= -->
+    <div id="side">
+      <div class="mod side" id="m-auth">
+        <div class="mh"><h2>Case authoring</h2><span class="tags"></span></div>
+        <p class="what">Where an educator writes the case</p>
+        <div class="parts k2">
+          <div class="p n" id="u-scn" style="grid-area: 1 / 1">Scenario repository</div>
+          <div class="p n" id="u-per" style="grid-area: 2 / 1">Persona editor</div>
+          <div class="p n" id="u-cat" style="grid-area: 3 / 1">Clinical catalogues</div>
+          <div class="p n core" id="u-wiz" style="grid-area: 1 / 2 / 4 / 3">Case wizard</div>
+          <div class="p n" id="u-pkg" style="grid-area: 4 / 1">Case packages</div>
+          <div class="p n" id="u-ver" style="grid-area: 4 / 2">Case versions</div>
+        </div>
+      </div>
+
+      <div class="mod side" id="m-class">
+        <div class="mh"><h2>Classroom</h2><span class="tags"></span></div>
+        <p class="what">Courses, lessons and questionnaires around the cases</p>
+        <div class="parts">
+          <div class="grp" id="g-course">
+            <p class="cap">Course <span>(class)</span></p>
+            <div class="tiles">
+              <div class="p n" id="c-code">Join code</div>
+              <div class="p n" id="c-mem">Members</div>
+              <div class="p n" id="c-cases">Case assignment</div>
+              <div class="p n" id="c-gate">Course gate</div>
+              <div class="p n" id="c-q">Questionnaires</div>
+              <div class="p n" id="c-les">Lessons</div>
+            </div>
+          </div>
+          <div id="g-reports">
+            <div class="p n" id="c-feed">Activity feed</div>
+            <div class="p n" id="c-rep">Class reports</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod side" id="m-oyon">
+        <div class="mh"><h2>Oyon (optional)</h2><span class="tags"></span></div>
+        <p class="what">Emotion and gaze of the learner, with consent</p>
+        <div class="parts k2">
+          <div class="p n" id="o-con">Consent gate</div>
+          <div class="p n" id="o-aoi">Areas of interest</div>
+          <div class="p n core" id="o-cap" style="grid-column: 1 / -1">Capture widget</div>
+          <div class="p n" id="o-emo">Emotion model</div>
+          <div class="p n" id="o-gaze">Gaze model</div>
+          <div class="p n" id="o-bridge" style="grid-column: 1 / -1">Capture bridge</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= logs ================= -->
+    <div class="mod" id="m-logs">
+      <div class="mh"><h2>Logs</h2><span class="tags"></span></div>
+      <p class="what">Everything that happens in a session is recorded</p>
+      <div class="parts">
+        <div class="p" id="e-log"><b>Event logger</b>notes each action the learner takes</div>
+        <div class="p" id="e-in"><b>Event intake</b>confirms who acted and when</div>
+        <div class="p core" id="e-store"><b>Learning-event store</b>each action with its room, time and vital signs</div>
+        <div class="grp" id="g-sess">
+          <p class="cap">Session records</p>
+          <div class="tiles">
+            <div class="p n">Transcripts</div>
+            <div class="p n">Patient record</div>
+            <div class="p n">Vital-sign record</div>
+            <div class="p n">Alarm record</div>
+            <div class="p n">Oyon measurements</div>
+          </div>
+        </div>
+        <div class="grp" id="g-gov">
+          <p class="cap">Governance records</p>
+          <div class="tiles">
+            <div class="p n">Usage log</div>
+            <div class="p n">Audit chain</div>
+            <div class="p n">System log</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= analytics: two dashboards ================= -->
+    <div id="dash">
+      <div class="mod" id="m-plata">
+        <div class="mh"><h2>Platform analytics</h2><span class="tags"></span></div>
+        <p class="what">The learning-analytics dashboard: the process of a session, a learner or a course, read from the platform's logs</p>
+        <div class="parts dash">
+          <div class="grp" id="pa-data">
+            <p class="cap">Data in <span>filters, a coding lens, and one of six kinds of sequence</span></p>
+            <div class="tiles" style="grid-template-columns: repeat(8, 1fr)">
+              <div class="p n">Filters</div>
+              <div class="p n">Coding lenses</div>
+              <div class="p n">Activity</div>
+              <div class="p n">Emotions</div>
+              <div class="p n">Locations</div>
+              <div class="p n">Gaze targets</div>
+              <div class="p n">Typing</div>
+              <div class="p n">Voice</div>
+            </div>
+          </div>
+          <div class="grp core" id="pa-meth">
+            <p class="cap">Methods <span>the analyses on offer</span></p>
+            <div class="tiles">
+              <div class="p n">Frequencies</div>
+              <div class="p n">Daily activity</div>
+              <div class="p n">Day-hour matrix</div>
+              <div class="p n">Time on task</div>
+              <div class="p n">Index plot</div>
+              <div class="p n">Distribution plot</div>
+              <div class="p n">Relative network (TNA)</div>
+              <div class="p n">Frequency network</div>
+              <div class="p n">Co-occurrence network</div>
+              <div class="p n">Attention network</div>
+              <div class="p n">Pruning</div>
+              <div class="p n">Centralities</div>
+              <div class="p n">Sequence patterns</div>
+              <div class="p n">Process map</div>
+              <div class="p n">Clustering</div>
+              <div class="p n">Emotion co-occurrence</div>
+              <div class="p n">Affect speed and instability</div>
+              <div class="p n">Engagement and focus</div>
+            </div>
+          </div>
+          <div class="grp" id="pa-tabs">
+            <p class="cap">Tabs</p>
+            <div class="tiles">
+              <div class="p n">Activity</div>
+              <div class="p n">Network</div>
+              <div class="p n">Patterns</div>
+              <div class="p n">Process map</div>
+              <div class="p n">Clusters</div>
+              <div class="p n">Attention</div>
+              <div class="p n">Affect</div>
+              <div class="p n">Gaze</div>
+              <div class="p n">Text</div>
+              <div class="p n">Voice</div>
+              <div class="p n">Compare</div>
+              <div class="p n">Sessions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="m-rta">
+        <div class="mh"><h2>Real-time analytics</h2><span class="tags"></span></div>
+        <p class="what">Oyon's own dashboards: affect, attention and gaze of the learner, read from its measurements</p>
+        <div class="parts dash">
+          <div class="grp" id="rt-data">
+            <p class="cap">Data in <span>the measurements of a session, and the state sequences built from them</span></p>
+            <div class="tiles">
+              <div class="p n">Session filter</div>
+              <div class="p n">Emotion</div>
+              <div class="p n">Gaze</div>
+              <div class="p n">Position</div>
+              <div class="p n">Heart and breathing</div>
+              <div class="p n">State sequences</div>
+            </div>
+          </div>
+          <div class="grp core" id="rt-meth">
+            <p class="cap">Methods <span>the analyses on offer</span></p>
+            <div class="tiles">
+              <div class="p n">Valence-arousal plane</div>
+              <div class="p n">Affect speed and instability</div>
+              <div class="p n">Gaze entropy</div>
+              <div class="p n">Gaze transitions</div>
+              <div class="p n">Sequence indices</div>
+              <div class="p n">State distribution</div>
+              <div class="p n">Entropy profile</div>
+              <div class="p n">Transition network (TNA)</div>
+              <div class="p n">Centralities</div>
+              <div class="p n">Communities</div>
+              <div class="p n">Bootstrap and stability</div>
+              <div class="p n">Lag-sequential analysis</div>
+              <div class="p n">Transfer entropy</div>
+              <div class="p n">Mixture Markov models</div>
+              <div class="p n">Sequence clustering</div>
+              <div class="p n">Sub-patterns</div>
+              <div class="p n">Simplicial patterns</div>
+              <div class="p n">Context trees</div>
+            </div>
+          </div>
+          <div class="grp" id="rt-tabs">
+            <p class="cap">Tabs</p>
+            <div class="tiles" style="grid-template-columns: repeat(5, 1fr)">
+              <div class="p n">Affect</div>
+              <div class="p n">Dynamics</div>
+              <div class="p n">Patterns</div>
+              <div class="p n">Attention &amp; engagement</div>
+              <div class="p n">Gaze</div>
+              <div class="p n">Position</div>
+              <div class="p n">Heart &amp; breathing</div>
+              <div class="p n">Logs</div>
+              <div class="p n">Comparison</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= platform ================= -->
+    <div class="mod" id="m-plat">
+      <div class="mh"><h2>Platform</h2><span class="tags"></span></div>
+      <p class="what">Serves every component above</p>
+      <div class="parts">
+        <div class="p"><b>Authentication</b>who the user is</div>
+        <div class="p"><b>Roles and tenants</b>5 ranked roles; institutions</div>
+        <div class="p"><b>Case snapshot</b>the case, frozen per session</div>
+        <div class="p"><b>Plugin host</b>rooms added by a standard</div>
+        <div class="p"><b>Translations</b>8 languages</div>
+        <div class="p"><b>Redaction</b>hides private data</div>
+        <div class="p"><b>Database</b>where everything is kept</div>
+        <div class="p"><b>API</b>access for other systems</div>
+        <div class="p"><b>Deployment</b>on a server, or offline</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="k core"></span>the part that does the central work</span>
+    <span><span class="k thin"></span>inside a component</span>
+    <span><span class="k thick"></span>between components</span>
+    <span><i class="pl" style="margin-left:0">plugin</i> room added through the plugin standard</span>
+  </div>
+</section>
+
+
+</main>
+
+</div>
+<aside id="panel" aria-live="polite"></aside>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var cv = document.getElementById('canvas');
+  var svg = document.getElementById('wires');
+  var WIRES = window.__wires = [];
+
+  function box(id) {
+    var el = document.getElementById(id);
+    if (!el) { throw new Error('missing element: ' + id); }
+    var r = el.getBoundingClientRect(), R = cv.getBoundingClientRect();
+    return { l: r.left - R.left, t: r.top - R.top, r: r.right - R.left, b: r.bottom - R.top, w: r.width, h: r.height };
+  }
+  // spec = [id, side, fraction along that side]
+  function point(spec) {
+    var q = box(spec[0]), side = spec[1], t = spec[2] === undefined ? 0.5 : spec[2];
+    if (side === 'left') { return [q.l, q.t + q.h * t]; }
+    if (side === 'right') { return [q.r, q.t + q.h * t]; }
+    if (side === 'top') { return [q.l + q.w * t, q.t]; }
+    return [q.l + q.w * t, q.b];
+  }
+  function wire(a, b, o) {
+    o = o || {};
+    var p1 = point(a), p2 = point(b), q;
+    if (o.lockY) { q = box(o.lockY[0]); p1[1] = p2[1] = q.t + q.h * (o.lockY[1] === undefined ? 0.5 : o.lockY[1]); }
+    if (o.lockX) { q = box(o.lockX[0]); p1[0] = p2[0] = q.l + q.w * (o.lockX[1] === undefined ? 0.5 : o.lockX[1]); }
+    var d = 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' L' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('class', 'w' + (o.big ? ' big' : ''));
+    path.setAttribute('marker-end', o.big ? 'url(#ahb)' : 'url(#ah)');
+    if (o.both) { path.setAttribute('marker-start', o.big ? 'url(#ahb)' : 'url(#ah)'); }
+    svg.appendChild(path);
+    var rec = { path: path, a: a[0], b: b[0], big: !!o.big, lab: null }; WIRES.push(rec);
+    if (o.label) {
+      var lab = document.createElement('div');
+      lab.className = 'lab ' + (o.lpos || 'right');
+      lab.textContent = o.label;
+      lab.style.left = ((p1[0] + p2[0]) / 2) + 'px';
+      lab.style.top = ((p1[1] + p2[1]) / 2) + 'px';
+      cv.appendChild(lab); rec.lab = lab;
+    }
+  }
+  // thin arrows between neighbouring parts; the shared edge is found from the direction
+  function right(a, b, o) { wire([a, 'right'], [b, 'left'], o); }
+  function left(a, b, o) { wire([a, 'left'], [b, 'right'], o); }
+  function down(a, b, o) { wire([a, 'bottom'], [b, 'top'], o); }
+  function up(a, b, o) { wire([a, 'top'], [b, 'bottom'], o); }
+
+  function draw() {
+    document.documentElement.dataset.h = document.documentElement.scrollHeight;
+    svg.setAttribute('width', cv.offsetWidth);
+    svg.setAttribute('height', cv.offsetHeight);
+
+    // ----- rooms
+    right('pt-voice', 'pt-chat'); down('pt-chat', 'pt-av'); left('pt-av', 'pt-sub');
+    right('ex-map', 'ex-tech'); down('ex-tech', 'ex-find'); left('ex-find', 'ex-aus'); down('ex-find', 'ex-log');
+    right('bd-scene', 'bd-body'); down('bd-body', 'bd-wheel'); left('bd-wheel', 'bd-find');
+    right('lb-cat', 'lb-ord'); down('lb-ord', 'lb-wait'); left('lb-wait', 'lb-work'); down('lb-work', 'lb-rep'); left('lb-gen', 'lb-rep');
+    right('rd-cat', 'rd-ord'); down('rd-ord', 'rd-wait'); left('rd-wait', 'rd-work'); down('rd-work', 'rd-rep'); left('rd-img', 'rd-rep');
+    right('db-rec', 'db-tut'); right('db-tut', 'db-conv', { both: true }); up('db-lock', 'db-tut');
+    right('ec-src', 'ec-paper'); right('ec-paper', 'ec-read'); up('ec-disp', 'ec-paper');
+    right('ph-imp', 'ph-view'); right('ph-view', 'ph-ann'); down('ph-view', 'ph-rec'); left('ph-rec', 'ph-assess');
+    right('pc-work', 'pc-ser'); right('pc-ser', 'pc-view'); up('pc-arch', 'pc-work'); up('pc-dcm', 'pc-view');
+
+    // ----- Voice, sound and avatars
+    right('v-stt', 'v-echo'); right('v-echo', 'v-turn');
+    left('v-tts', 'v-lip'); left('v-lip', 'v-av'); down('v-tts', 'v-sub');
+
+    // ----- Agents
+    right('a-per', 'a-pro', { lockY: ['a-per'] });
+    right('a-kno', 'a-pro', { lockY: ['a-kno'] });
+    right('a-sit', 'a-pro', { lockY: ['a-sit'] });
+    right('a-pro', 'a-llm', { lockY: ['a-llm'] });
+    down('a-llm', 'a-saf'); down('a-saf', 'a-cast');
+
+    // ----- Simulator
+    right('s-ecg', 's-mon', { lockY: ['s-ecg'] });
+    right('s-scn', 's-eng', { lockY: ['s-scn'] });
+    right('s-trt', 's-eng', { lockY: ['s-trt'] });
+    right('s-eng', 's-mon', { lockY: ['s-scn'] });
+    right('s-eng', 's-alm', { lockY: ['s-trt'] });
+    up('s-ord', 's-trt'); up('s-clk', 's-eng');
+
+    // ----- Case authoring, Classroom, Oyon
+    right('u-scn', 'u-wiz', { lockY: ['u-scn'] });
+    right('u-per', 'u-wiz', { lockY: ['u-per'] });
+    right('u-cat', 'u-wiz', { lockY: ['u-cat'] });
+    down('u-wiz', 'u-ver'); left('u-ver', 'u-pkg');
+    right('c-code', 'c-mem'); right('c-cases', 'c-gate'); down('c-gate', 'c-les');
+    down('o-con', 'o-cap', { lockX: ['o-con'] }); down('o-aoi', 'o-cap', { lockX: ['o-aoi'] });
+    down('o-cap', 'o-emo', { lockX: ['o-emo'] }); down('o-cap', 'o-gaze', { lockX: ['o-gaze'] });
+    down('o-emo', 'o-bridge', { lockX: ['o-emo'] }); down('o-gaze', 'o-bridge', { lockX: ['o-gaze'] });
+
+    // ----- Logs and Analytics
+    right('e-log', 'e-in'); right('e-in', 'e-store');
+    down('pa-data', 'pa-meth'); down('pa-meth', 'pa-tabs'); down('rt-data', 'rt-meth'); down('rt-meth', 'rt-tabs');
+
+    // ----- between components
+    wire(['m-exam', 'right'], ['m-bed', 'left'], { big: true, both: true, label: 'same findings', lpos: 'abovetight' });
+    wire(['m-rad', 'bottom'], ['m-pacs', 'top'], { big: true, lockX: ['m-rad'], label: 'images' });
+    wire(['rooms', 'bottom'], ['m-voice', 'top'], { big: true, both: true, lockX: ['m-voice'], label: 'speech in, speech out' });
+    wire(['rooms', 'bottom'], ['m-agents', 'top'], { big: true, both: true, lockX: ['m-agents'], label: 'questions and replies' });
+    wire(['m-sim', 'top'], ['rooms', 'bottom'], { big: true, lockX: ['m-sim'], label: 'vital signs, alarms' });
+    wire(['m-agents', 'left'], ['m-voice', 'right'], { big: true, label: 'reply text', lpos: 'above' });
+    wire(['m-sim', 'left'], ['m-agents', 'right'], { big: true, label: 'vital signs', lpos: 'above' });
+    wire(['m-auth', 'bottom'], ['m-class', 'top'], { big: true, label: 'a case is assigned' });
+    wire(['m-auth', 'left'], ['frame', 'right'], { big: true, lockY: ['m-auth'], label: 'the case, frozen at the start', lpos: 'abovewide' });
+    wire(['m-class', 'left'], ['frame', 'right'], { big: true, lockY: ['m-class'], label: 'who may open which case', lpos: 'abovewide' });
+    wire(['frame', 'right'], ['m-oyon', 'left'], { big: true, lockY: ['m-oyon'], label: "the learner's face", lpos: 'abovewide' });
+    wire(['frame', 'bottom'], ['m-logs', 'top'], { big: true, lockX: ['m-sim'], label: 'every action in every room' });
+    wire(['m-logs', 'top'], ['m-agents', 'bottom'], { big: true, lockX: ['m-agents'], label: "the learner's record" });
+    wire(['m-oyon', 'bottom'], ['m-logs', 'top'], { big: true, lockX: ['m-oyon'], label: 'measurements' });
+    wire(['m-logs', 'bottom'], ['m-plata', 'top'], { big: true, lockX: ['m-plata'], label: 'events and records' });
+    wire(['m-logs', 'bottom'], ['m-rta', 'top'], { big: true, lockX: ['m-rta'], label: 'Oyon measurements' });
+  }
+
+  if (document.readyState === 'complete') { draw(); } else { window.addEventListener('load', draw); }
+})();
+</script>
+
+<script>
+// Runs after the figure's own script has drawn the arrows at full size.
+function boot() {
+  'use strict';
+  // ---------- what the panel says about each component ----------
+  const COMP = {
+    "m-pat": {
+      "sum": [
+        "The patient room is where the learner takes the history. A question is typed or spoken, and the patient answers in words, in voice and through a talking avatar. The patient is played by an AI character that knows the case as the patient would.",
+        "The monitor and the treatment controls stay beside the conversation, so that talking and acting can alternate as they do at the bedside. The members of the care team and the specialists on call are reached from the same room."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-exam": {
+      "sum": [
+        "Physical examination is done on a drawing of the body. The learner chooses a region, then a technique, and receives the finding which the author of the case wrote for that combination.",
+        "Nothing is revealed that was not looked for, so the completeness and the order of the examination are the learner's own. A case uses either this room or the three-dimensional bedside, and the findings are the same in both."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-bed": {
+      "sum": [
+        "The same patient seen at the bed, in a ward drawn in three dimensions. The learner talks to the patient and examines the body directly, while the monitor shows the vital signs.",
+        "The room offers the examination in a more lifelike setting. The conversation, the vital signs and the findings are shared with the other rooms. It is added as a plugin."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-lab": {
+      "sum": [
+        "Laboratory tests are ordered from a catalogue of 201 tests, as in a hospital order system. A result is not available at once: it arrives after its turnaround time, so the learner has to decide what to order first and what to do while waiting.",
+        "Each value is shown against its reference range. Where the author wrote no result for a test, a normal value is returned, so that an irrelevant test can be ordered and tells nothing, as in practice."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-rad": {
+      "sum": [
+        "Imaging studies are requested in the same way as laboratory tests, from a catalogue of 74 studies. After the turnaround time the learner receives the report written by the author, with an image or a video when one was attached.",
+        "A study for which no report was written returns a normal report. The images can be read in full in the PACS reading room."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-deb": {
+      "sum": [
+        "After the case the learner discusses it with an AI tutor. Debriefing is a guided reflection on what was done: the tutor has the record of the encounter and asks about the decisions in it, and it does not give a grade.",
+        "By default the tutor becomes available only when the case has ended, so that reflection follows action and cannot be used to obtain the answer during the case."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-ecg": {
+      "sum": [
+        "One 12-lead electrocardiogram of the case, read as on an ECG workstation. It is a recording that belongs to the case, separate from the moving trace on the monitor.",
+        "The learner inspects the leads on calibrated paper, measures intervals and writes an interpretation. The room is added as a plugin to the cases that include an ECG."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-path": {
+      "sum": [
+        "A microscope on the screen. A whole slide can be viewed at any magnification, marked and measured, and the learner writes a report on it.",
+        "The room also records how the slide was read, that is, which areas were looked at and at what magnification, so that the reading can be compared with what the author considered necessary. It is added as a plugin."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-pacs": {
+      "sum": [
+        "A workstation for medical images, of the kind used in radiology departments. PACS stands for picture archiving and communication system. The images of a study requested in the radiology room are opened here and read with the usual tools.",
+        "A study that has no images of its own is given a complete normal study, so that there is always something to read. The room is added as a plugin."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-voice": {
+      "sum": [
+        "This component makes the patient a person who listens and speaks. The learner's speech is turned into text, the reply is spoken in the character's voice, and the avatar's lips move with it.",
+        "History taking is a spoken skill, and it is practised differently when the questions have to be said aloud and the answers heard. The same component provides the sounds of the clinical setting: the alarms of the monitor and the heart and lung sounds of the examination."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-agents": {
+      "sum": [
+        "The agents are the AI characters of a case: the patient, a nurse, a consultant, a relative, the specialists on call and the debrief tutor. Each is given a role, a character and a voice.",
+        "Each character knows only what a person in that role would know. A character may know nothing beyond what the learner tells it, or the history, or the whole chart, as the author of the case decides. This bounding of knowledge is what keeps a conversation with an AI from simply handing over the answer.",
+        "The characters are also told the present state of the patient, so that what they say agrees with what the monitor shows."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-sim": {
+      "sum": [
+        "The simulator is the patient's body. It keeps the vital signs changing over time according to the scenario, which is the course of the illness written by the author, and according to the treatments the learner gives.",
+        "The values are shown on a monitor like the one at the bedside, and alarms sound when limits are crossed. Because the patient responds to what is done and to what is left undone, decisions have consequences that can be seen.",
+        "The patient follows rules set by the author. It is a model for teaching and not a model of human physiology."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-auth": {
+      "sum": [
+        "Case authoring is where an educator writes a case. A guided sequence of steps leads from the patient and the story of the illness to the findings, the results, the treatments and the characters.",
+        "Parts that are used again, such as scenarios and characters, are kept in libraries, and a finished case can be passed to another institution as a single file. A learner always works on the case as it was when the session started, so that a later correction does not disturb work in progress."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-class": {
+      "sum": [
+        "The classroom is the part of Rohy through which a teacher runs a course. A course is a group of learners together with the cases they are given. Without it Rohy would be a collection of separate cases: nobody would decide who may open which case and when, and nobody could see how a group has done.",
+        "A learner joins a course by typing its code. From then on the learner sees the cases assigned to that course and, by default, no others. Lessons and questionnaires are attached to the cases, so that theory and measurement arrive at a chosen moment and not all at once.",
+        "A teacher follows a class through reports and a feed of recent activity. There is no live classroom mode: a teacher does not watch or steer a session while it runs."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-oyon": {
+      "sum": [
+        "Oyon is an optional component that estimates the learner's expression of emotion and direction of gaze from the camera. It is used to study attention and affect during a case, for example which part of the screen was looked at when the patient deteriorated.",
+        "It runs only with the learner's consent. The camera image is not stored: only the measurements derived from it are kept."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-logs": {
+      "sum": [
+        "Everything the learner does in a session is recorded as an event: what was done, in which room, at what time, and what the patient's vital signs were at that moment. The last point matters, because an action can be judged only against the state of the patient when it was taken.",
+        "The same record serves three purposes: the debrief, in which the tutor refers to it; the analytics, which read it as a sequence; and accountability, since administrative actions are kept in a log that shows whether it has been altered."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-plata": {
+      "sum": [
+        "Platform analytics shows how a learner, a group or a whole course worked through a case. It reads the recorded events as a sequence, so that the question is not only what was done but in what order, and what followed what.",
+        "The process can be shown as counts, as timelines and as a network of transitions between kinds of action, which makes typical paths and the differences between learners visible. It describes how a case was worked through, and it does not grade."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-rta": {
+      "sum": [
+        "Real-time analytics shows the measurements that Oyon takes during a session: the learner's expression of emotion, attention and gaze, moment by moment.",
+        "It answers questions such as how affect changed in the course of a case and where attention went. For these signals it offers methods for sequences of states, among them transition networks."
+      ],
+      "facts": [],
+      "src": []
+    },
+    "m-plat": {
+      "sum": [
+        "The platform is what every other component relies on: who the user is and what that user may do, which institution the data belong to, the language of the interface, and the keeping of data.",
+        "It is not visible to a learner, but it decides who can see what."
+      ],
+      "facts": [],
+      "src": []
+    }
+  };
+
+  // ---------- what a box says when the pointer is on it: [text, source file] ----------
+  const PART = {
+    "pt-voice": [
+      "The microphone control.",
+      "",
+      "The microphone control. The learner either marks each utterance or speaks hands-free, in which case a pause ends the turn."
+    ],
+    "pt-chat": [
+      "The conversation itself, typed or spoken.",
+      "",
+      "The conversation itself, typed or spoken. It is kept as a transcript that can be read back at any time."
+    ],
+    "pt-sub": [
+      "The patient's answer shown as text while it is spoken.",
+      "",
+      "The patient's answer shown as text while it is spoken. The exchange remains usable when the sound is off or the speech is hard to follow."
+    ],
+    "pt-av": [
+      "The patient shown as a talking head whose lips move with the voice.",
+      "",
+      "The patient shown as a talking head whose lips move with the voice. A visible patient brings the interview closer to a real one."
+    ],
+    "pt-call": [
+      "A telephone to the specialists on call, among them the laboratory and radiology.",
+      "",
+      "A telephone to the specialists on call, among them the laboratory and radiology. A specialist advises as a colleague would, without naming the diagnosis."
+    ],
+    "ex-map": [
+      "A front and a back view of the body, on which a region is selected.",
+      "",
+      "A front and a back view of the body, on which a region is selected."
+    ],
+    "ex-tech": [
+      "The techniques available for the selected region",
+      "",
+      "The techniques available for the selected region: inspection, palpation, percussion, auscultation and special tests."
+    ],
+    "ex-aus": [
+      "Heart and lung sounds, played as recordings at the points where a stethoscope would be placed.",
+      "",
+      "Heart and lung sounds, played as recordings at the points where a stethoscope would be placed. The author can supply the sounds of the case."
+    ],
+    "ex-find": [
+      "The result of examining one region with one technique, as written by the author of the case.",
+      "",
+      "The result of examining one region with one technique, as written by the author of the case."
+    ],
+    "ex-notes": [
+      "The learner's own notes on what was found.",
+      "",
+      "The learner's own notes on what was found."
+    ],
+    "ex-log": [
+      "A list of what was examined, in order and with the time.",
+      "",
+      "A list of what was examined, in order and with the time. It can be reviewed after the case."
+    ],
+    "bd-scene": [
+      "The ward around the bed, which the learner can look around.",
+      "",
+      "The ward around the bed, which the learner can look around."
+    ],
+    "bd-body": [
+      "The patient lying in the bed as a whole figure.",
+      "",
+      "The patient lying in the bed as a whole figure. A region of the body is selected by pointing at it."
+    ],
+    "bd-find": [
+      "The finding for the selected region and technique, the same as in the examination room.",
+      "",
+      "The finding for the selected region and technique, the same as in the examination room."
+    ],
+    "bd-wheel": [
+      "A ring of the examination techniques that apply to the selected region.",
+      "",
+      "A ring of the examination techniques that apply to the selected region."
+    ],
+    "bd-talk": [
+      "Questions are asked aloud at the bedside and the patient answers, without the room being left.",
+      "",
+      "Questions are asked aloud at the bedside and the patient answers, without the room being left."
+    ],
+    "bd-mon": [
+      "The patient's monitor shown beside the bed, with the same trace and values as in the other rooms.",
+      "",
+      "The patient's monitor shown beside the bed, with the same trace and values as in the other rooms."
+    ],
+    "lb-cat": [
+      "The list of available tests, arranged in groups.",
+      "",
+      "The list of available tests, arranged in groups."
+    ],
+    "lb-ord": [
+      "Where tests are selected and the order is placed.",
+      "",
+      "Where tests are selected and the order is placed."
+    ],
+    "lb-work": [
+      "The tests ordered so far, and whether the result of each is ready.",
+      "",
+      "The tests ordered so far, and whether the result of each is ready."
+    ],
+    "lb-wait": [
+      "The waiting time of each test.",
+      "",
+      "The waiting time of each test. A result cannot be read before it is due."
+    ],
+    "lb-rep": [
+      "The results set out as a laboratory report, each value with its reference range and a flag when it is abnormal.",
+      "",
+      "The results set out as a laboratory report, each value with its reference range and a flag when it is abnormal."
+    ],
+    "lb-gen": [
+      "Supplies the value of each test",
+      "",
+      "Supplies the value of each test: the one written by the author of the case, or otherwise a value within the normal range."
+    ],
+    "rd-cat": [
+      "The list of imaging studies that can be requested.",
+      "",
+      "The list of imaging studies that can be requested."
+    ],
+    "rd-ord": [
+      "Where a study is selected and requested.",
+      "",
+      "Where a study is selected and requested."
+    ],
+    "rd-work": [
+      "The requested studies, and whether the report of each is ready.",
+      "",
+      "The requested studies, and whether the report of each is ready."
+    ],
+    "rd-wait": [
+      "The waiting time before a report becomes available.",
+      "",
+      "The waiting time before a report becomes available."
+    ],
+    "rd-rep": [
+      "The written report of the study, as a radiologist would issue it.",
+      "",
+      "The written report of the study, as a radiologist would issue it."
+    ],
+    "rd-img": [
+      "A picture or a video of the study which the author attached, shown with the report.",
+      "",
+      "A picture or a video of the study which the author attached, shown with the report."
+    ],
+    "db-rec": [
+      "The list of what the learner did during the case, which the tutor reads before the discussion.",
+      "",
+      "The list of what the learner did during the case, which the tutor reads before the discussion."
+    ],
+    "db-tut": [
+      "The AI character that leads the discussion.",
+      "",
+      "The AI character that leads the discussion. It asks why decisions were taken and what could have been done differently."
+    ],
+    "db-conv": [
+      "The discussion with the tutor, spoken or typed, kept as text.",
+      "",
+      "The discussion with the tutor, spoken or typed, kept as text."
+    ],
+    "db-sum": [
+      "A summary of the case and of the learner's actions, for reading before or after the discussion.",
+      "",
+      "A summary of the case and of the learner's actions, for reading before or after the discussion."
+    ],
+    "db-lock": [
+      "Keeps the tutor closed until the case has ended.",
+      "",
+      "Keeps the tutor closed until the case has ended. The author of a case can change this."
+    ],
+    "db-notes": [
+      "The learner's own notes from the discussion.",
+      "",
+      "The learner's own notes from the discussion."
+    ],
+    "ec-src": [
+      "Where the recording comes from.",
+      "",
+      "Where the recording comes from. It is generated for the rhythm of the case, imported as a signal or uploaded as an image."
+    ],
+    "ec-paper": [
+      "The twelve leads drawn on the standard grid.",
+      "",
+      "The twelve leads drawn on the standard grid."
+    ],
+    "ec-read": [
+      "The learner's structured reading of the recording",
+      "",
+      "The learner's structured reading of the recording: rhythm, findings and notes."
+    ],
+    "ec-lead": [
+      "Chooses which leads are shown.",
+      "",
+      "Chooses which leads are shown."
+    ],
+    "ec-disp": [
+      "Gain, paper speed and filters, as on an ECG machine.",
+      "",
+      "Gain, paper speed and filters, as on an ECG machine."
+    ],
+    "ec-cal": [
+      "Measurement of intervals on the trace, including the QT interval corrected for heart rate.",
+      "",
+      "Measurement of intervals on the trace, including the QT interval corrected for heart rate."
+    ],
+    "ph-imp": [
+      "Brings a slide into a case from a link supplied by the author and prepares it for viewing.",
+      "",
+      "Brings a slide into a case from a link supplied by the author and prepares it for viewing."
+    ],
+    "ph-view": [
+      "The slide itself, enlarged and moved as under a microscope.",
+      "",
+      "The slide itself, enlarged and moved as under a microscope."
+    ],
+    "ph-ann": [
+      "Marks, outlines and measurements placed on the slide.",
+      "",
+      "Marks, outlines and measurements placed on the slide."
+    ],
+    "ph-assess": [
+      "Compares how the slide was read with the criteria set by the author.",
+      "",
+      "Compares how the slide was read with the criteria set by the author."
+    ],
+    "ph-rec": [
+      "Records which parts of the slide were viewed and at what magnification.",
+      "",
+      "Records which parts of the slide were viewed and at what magnification."
+    ],
+    "ph-rep": [
+      "The learner's written report on the slide.",
+      "",
+      "The learner's written report on the slide."
+    ],
+    "pc-work": [
+      "The studies of the case that can be opened.",
+      "",
+      "The studies of the case that can be opened."
+    ],
+    "pc-ser": [
+      "The image series of the selected study.",
+      "",
+      "The image series of the selected study."
+    ],
+    "pc-view": [
+      "The image area, with one, two or four panes side by side.",
+      "",
+      "The image area, with one, two or four panes side by side."
+    ],
+    "pc-arch": [
+      "A set of normal studies, used when the case has no images of its own.",
+      "",
+      "A set of normal studies, used when the case has no images of its own."
+    ],
+    "pc-tool": [
+      "Brightness and contrast, zoom, measurement and the playing of a series.",
+      "",
+      "Brightness and contrast, zoom, measurement and the playing of a series."
+    ],
+    "pc-dcm": [
+      "Reads medical image files in DICOM, the standard format of hospital imaging.",
+      "",
+      "Reads medical image files in DICOM, the standard format of hospital imaging."
+    ],
+    "v-stt": [
+      "Turns what the learner says into text, in the language of the case.",
+      "",
+      "Turns what the learner says into text, in the language of the case."
+    ],
+    "v-echo": [
+      "Prevents the patient's own voice, coming from the loudspeaker, from being taken for the learner's speech.",
+      "",
+      "Prevents the patient's own voice, coming from the loudspeaker, from being taken for the learner's speech."
+    ],
+    "v-turn": [
+      "Decides whose turn it is to speak.",
+      "",
+      "Decides whose turn it is to speak. The learner either marks the beginning and the end of each utterance or speaks hands-free, in which case a pause ends the turn."
+    ],
+    "v-av": [
+      "The face of a character.",
+      "",
+      "The face of a character. 28 heads are available for the characters of a case."
+    ],
+    "v-lip": [
+      "Moves the lips of the avatar with the speech.",
+      "",
+      "Moves the lips of the avatar with the speech."
+    ],
+    "v-tts": [
+      "Gives each character a voice and speaks its replies.",
+      "",
+      "Gives each character a voice and speaks its replies."
+    ],
+    "v-tone": [
+      "The sounds of the monitor's alarms.",
+      "",
+      "The sounds of the monitor's alarms."
+    ],
+    "v-clip": [
+      "Recorded heart and lung sounds, heard during auscultation.",
+      "",
+      "Recorded heart and lung sounds, heard during auscultation."
+    ],
+    "v-sub": [
+      "The reply as text on the screen while it is spoken.",
+      "",
+      "The reply as text on the screen while it is spoken."
+    ],
+    "a-per": [
+      "Ready-made characters, each with a role, a manner of speaking and a voice.",
+      "",
+      "Ready-made characters, each with a role, a manner of speaking and a voice. Ten are supplied, and an educator can write others."
+    ],
+    "a-kno": [
+      "Sets how much of the case a character knows, from nothing beyond what the learner tells it to the whole chart.",
+      "",
+      "Sets how much of the case a character knows, from nothing beyond what the learner tells it to the whole chart. Whether a character knows the diagnosis is set separately."
+    ],
+    "a-sit": [
+      "What a character is told about the present moment",
+      "",
+      "What a character is told about the present moment: the state of the patient and what has been done so far."
+    ],
+    "a-pro": [
+      "Brings together the character, its knowledge and the situation before each reply, so that the answer stays in role.",
+      "",
+      "Brings together the character, its knowledge and the situation before each reply, so that the answer stays in role."
+    ],
+    "a-llm": [
+      "Passes the question to the language model and returns the reply.",
+      "",
+      "Passes the question to the language model and returns the reply. Which model is used is chosen by the institution."
+    ],
+    "a-saf": [
+      "Checks the reply of a consulted specialist, so that advice is given without the diagnosis being named.",
+      "",
+      "Checks the reply of a consulted specialist, so that advice is given without the diagnosis being named."
+    ],
+    "a-cast": [
+      "The characters that take part in a particular case.",
+      "",
+      "The characters that take part in a particular case."
+    ],
+    "s-ecg": [
+      "Draws the electrical trace of the heart for the rhythm of the moment.",
+      "",
+      "Draws the electrical trace of the heart for the rhythm of the moment. Ten rhythms are available."
+    ],
+    "s-scn": [
+      "The planned course of the patient",
+      "",
+      "The planned course of the patient: how the vital signs develop over the minutes of the case."
+    ],
+    "s-trt": [
+      "What each treatment does to the vital signs, and for how long.",
+      "",
+      "What each treatment does to the vital signs, and for how long. 264 treatments are described: medications, fluids, oxygen and nursing measures."
+    ],
+    "s-ord": [
+      "Where a treatment is ordered, given and stopped.",
+      "",
+      "Where a treatment is ordered, given and stopped."
+    ],
+    "s-eng": [
+      "Combines the course of the case with the effects of the treatments given, and so determines the patient's condition at every moment.",
+      "",
+      "Combines the course of the case with the effects of the treatments given, and so determines the patient's condition at every moment."
+    ],
+    "s-clk": [
+      "The time of the case.",
+      "",
+      "The time of the case. It runs in real time and can be paused."
+    ],
+    "s-mon": [
+      "Shows the vital signs as numbers and moving traces, as a bedside monitor does.",
+      "",
+      "Shows the vital signs as numbers and moving traces, as a bedside monitor does."
+    ],
+    "s-alm": [
+      "Warn when a vital sign passes its limit.",
+      "",
+      "Warn when a vital sign passes its limit. A critical alarm remains until it is acknowledged, and the limits can be set for an institution and for a case."
+    ],
+    "u-scn": [
+      "A library of patient courses, that is, of how the vital signs develop over time.",
+      "",
+      "A library of patient courses, that is, of how the vital signs develop over time. A scenario can be reused in several cases."
+    ],
+    "u-per": [
+      "Where the characters of a case are written",
+      "",
+      "Where the characters of a case are written: their role, their manner, their voice and what they know."
+    ],
+    "u-cat": [
+      "The lists from which an author chooses",
+      "",
+      "The lists from which an author chooses: laboratory tests, imaging studies and treatments."
+    ],
+    "u-wiz": [
+      "The guided sequence of steps in which a case is written.",
+      "",
+      "The guided sequence of steps in which a case is written."
+    ],
+    "u-pkg": [
+      "A case saved as one file, with its images and sounds, to be passed to another installation of Rohy.",
+      "",
+      "A case saved as one file, with its images and sounds, to be passed to another installation of Rohy."
+    ],
+    "u-ver": [
+      "Earlier states of a case, which can be looked at and restored.",
+      "",
+      "Earlier states of a case, which can be looked at and restored."
+    ],
+    "c-code": [
+      "A code of 8 letters and digits which the teacher gives to the class.",
+      "",
+      "A code of 8 letters and digits which the teacher gives to the class. A learner who types it becomes a member of the course, so that learners do not have to be enrolled one by one. Characters that are easily confused, such as the letter O and the digit 0, are not used."
+    ],
+    "c-mem": [
+      "The learners who have joined the course.",
+      "",
+      "The learners who have joined the course. Membership decides two things: who may open the cases of the course, and whose work is counted in the class reports."
+    ],
+    "c-cases": [
+      "The teacher chooses which cases the course receives.",
+      "",
+      "The teacher chooses which cases the course receives. Each case can be given an opening date and a closing date, which allows a case to appear in the week in which it is taught and to close afterwards."
+    ],
+    "c-gate": [
+      "A case can carry course materials, such as a lesson, which stay locked until the learner has worked on the case.",
+      "",
+      "A case can carry course materials, such as a lesson, which stay locked until the learner has worked on the case. Two conditions can be set: a number of minutes since the learner first started the case and, for a case with pathology slides, that every slide has been opened. The purpose is that the case is attempted before the theory is read."
+    ],
+    "c-q": [
+      "Sets of questions attached to a case and answered inside Rohy.",
+      "",
+      "Sets of questions attached to a case and answered inside Rohy. A questionnaire is given at one of three moments: once at any time during the case; once after the course materials have opened; or twice with the same questions, before the materials open and after, so that the difference shows what was gained."
+    ],
+    "c-les": [
+      "Teaching material placed beside the cases",
+      "",
+      "Teaching material placed beside the cases: sections of text and media with multiple-choice questions. A lesson can be tied to a case through the course gate, so that it opens only after the case has been attempted."
+    ],
+    "c-feed": [
+      "A list of what the learners of the course are doing, shown to the teacher.",
+      "",
+      "A list of what the learners of the course are doing, shown to the teacher. It is refreshed every 10 seconds, so it is close to the present without being instantaneous. It shows activity only; a session cannot be entered or changed from it."
+    ],
+    "c-rep": [
+      "The teacher's summary of the whole course.",
+      "",
+      "The teacher's summary of the whole course. A roster lists the enrolled learners with their sessions, their progress through the cases and their latest activity. A grid shows the progress of each learner case by case, and an export gives one row per learner and case, for grading."
+    ],
+    "o-con": [
+      "Asks for the learner's consent before any measurement starts.",
+      "",
+      "Asks for the learner's consent before any measurement starts. Without consent nothing is captured."
+    ],
+    "o-aoi": [
+      "The parts of the screen, such as the monitor or the conversation, to which the direction of gaze is assigned.",
+      "",
+      "The parts of the screen, such as the monitor or the conversation, to which the direction of gaze is assigned."
+    ],
+    "o-cap": [
+      "The control with which the learner starts and stops the capture.",
+      "",
+      "The control with which the learner starts and stops the capture."
+    ],
+    "o-emo": [
+      "Estimates the expression of emotion from the camera image.",
+      "",
+      "Estimates the expression of emotion from the camera image."
+    ],
+    "o-gaze": [
+      "Estimates where on the screen the learner is looking.",
+      "",
+      "Estimates where on the screen the learner is looking."
+    ],
+    "o-bridge": [
+      "Passes the measurements to Rohy, where they are kept with the session.",
+      "",
+      "Passes the measurements to Rohy, where they are kept with the session."
+    ],
+    "e-log": [
+      "Notes each action of the learner as it happens.",
+      "",
+      "Notes each action of the learner as it happens."
+    ],
+    "e-in": [
+      "Receives the events and confirms who acted and when.",
+      "",
+      "Receives the events and confirms who acted and when."
+    ],
+    "e-store": [
+      "Keeps the events of all sessions, each with its room, its time and the vital signs of the moment.",
+      "",
+      "Keeps the events of all sessions, each with its room, its time and the vital signs of the moment."
+    ],
+    "g-sess-transcripts": [
+      "The conversations with the patient, the team and the tutor, kept as text.",
+      "",
+      "The conversations with the patient, the team and the tutor, kept as text."
+    ],
+    "g-sess-patient-record": [
+      "A running list of the clinical acts of the session",
+      "",
+      "A running list of the clinical acts of the session: what was asked, examined, ordered and given."
+    ],
+    "g-sess-vital-sign-record": [
+      "The vital signs over the course of the session.",
+      "",
+      "The vital signs over the course of the session."
+    ],
+    "g-sess-alarm-record": [
+      "Each alarm, when it sounded and when it was acknowledged.",
+      "",
+      "Each alarm, when it sounded and when it was acknowledged."
+    ],
+    "g-sess-oyon-measurements": [
+      "The emotion and gaze measurements of the sessions in which Oyon was used.",
+      "",
+      "The emotion and gaze measurements of the sessions in which Oyon was used."
+    ],
+    "g-gov-usage-log": [
+      "How much the language and speech services were used.",
+      "",
+      "How much the language and speech services were used."
+    ],
+    "g-gov-audit-chain": [
+      "A log of administrative actions which reveals any later alteration.",
+      "",
+      "A log of administrative actions which reveals any later alteration."
+    ],
+    "g-gov-system-log": [
+      "Technical messages of the system, for those who operate it.",
+      "",
+      "Technical messages of the system, for those who operate it."
+    ],
+    "m-plat-authentication": [
+      "Establishes who the user is, at sign-in and for as long as the visit lasts.",
+      "",
+      "Establishes who the user is, at sign-in and for as long as the visit lasts."
+    ],
+    "m-plat-roles-and-tenants": [
+      "Five roles, from guest to administrator, decide what a user may do.",
+      "",
+      "Five roles, from guest to administrator, decide what a user may do. A tenant is an institution, and the data of one institution are kept apart from those of another."
+    ],
+    "m-plat-case-snapshot": [
+      "The copy of a case taken when a session starts, so that the learner's case does not change if the author edits it in the meantime.",
+      "",
+      "The copy of a case taken when a session starts, so that the learner's case does not change if the author edits it in the meantime."
+    ],
+    "m-plat-plugin-host": [
+      "Allows further rooms to be added to Rohy without Rohy itself being changed.",
+      "",
+      "Allows further rooms to be added to Rohy without Rohy itself being changed."
+    ],
+    "m-plat-translations": [
+      "The interface in eight languages.",
+      "",
+      "The interface in eight languages. The language of a case, in which the patient answers, is set separately."
+    ],
+    "m-plat-redaction": [
+      "Removes secrets and personal data from what is shown or sent.",
+      "",
+      "Removes secrets and personal data from what is shown or sent."
+    ],
+    "m-plat-database": [
+      "Where cases, sessions and records are kept.",
+      "",
+      "Where cases, sessions and records are kept."
+    ],
+    "m-plat-api": [
+      "The interface through which other systems can work with Rohy.",
+      "",
+      "The interface through which other systems can work with Rohy."
+    ],
+    "m-plat-deployment": [
+      "How Rohy is installed",
+      "",
+      "How Rohy is installed: on an institution's own server, as a container, or without an internet connection."
+    ]
+  };
+
+  // ---------- what the panel says about a group of boxes as a whole ----------
+  const GROUP = {
+    "pa-data": "What is analysed. A filter selects the course, the case, the learner and the room. A coding lens decides how the recorded actions are grouped and named. One of six kinds of sequence is then chosen: activity, emotions, locations, gaze targets, typing or voice.",
+    "pa-meth": "The analyses on offer, from simple counts and time on task to networks of transitions between actions, recurring patterns, process maps and groups of similar sessions.",
+    "pa-tabs": "The pages of the dashboard, one for each view of the data.",
+    "rt-data": "What is analysed: the measurements of one or more sessions, and the sequences of states derived from them.",
+    "rt-meth": "The analyses on offer, from the description of affect and gaze to the way they change over time.",
+    "rt-tabs": "The pages of the dashboard, one for each kind of measurement."
+  };
+
+  // ---------- one request, followed through the system ----------
+  const TOURS = {
+    "ask": {
+      "name": "A spoken question",
+      "steps": [
+        {
+          "ids": [
+            "pt-voice"
+          ],
+          "text": "The learner asks the patient a question, by voice or by typing."
+        },
+        {
+          "ids": [
+            "v-stt",
+            "v-echo",
+            "v-turn"
+          ],
+          "text": "The spoken question is turned into text. In hands-free conversation a pause ends the learner's turn."
+        },
+        {
+          "ids": [
+            "pt-chat"
+          ],
+          "text": "The question appears in the conversation and is passed to the patient's character."
+        },
+        {
+          "ids": [
+            "a-per",
+            "a-kno",
+            "a-sit",
+            "a-pro"
+          ],
+          "text": "The character is prepared for its answer: who it is, how much of the case it knows, and what is happening at this moment."
+        },
+        {
+          "ids": [
+            "a-llm",
+            "a-cast"
+          ],
+          "text": "The language model answers in the role of the patient."
+        },
+        {
+          "ids": [
+            "v-tts",
+            "v-lip",
+            "v-av",
+            "v-sub",
+            "pt-av",
+            "pt-sub"
+          ],
+          "text": "The answer is spoken in the patient's voice. The avatar's lips move with it, and the subtitles appear as it is said."
+        },
+        {
+          "ids": [
+            "e-log",
+            "e-in",
+            "e-store",
+            "g-sess-transcripts"
+          ],
+          "text": "The question and the answer are recorded and kept in the transcript."
+        }
+      ]
+    },
+    "treat": {
+      "name": "A treatment",
+      "steps": [
+        {
+          "ids": [
+            "s-ord"
+          ],
+          "text": "The learner orders a treatment and gives it."
+        },
+        {
+          "ids": [
+            "s-trt",
+            "s-clk"
+          ],
+          "text": "The treatment begins to act on the vital signs, and its effect wears off with time."
+        },
+        {
+          "ids": [
+            "s-scn",
+            "s-eng"
+          ],
+          "text": "The patient's condition is worked out from the course of the case and the treatments given."
+        },
+        {
+          "ids": [
+            "s-ecg",
+            "s-mon",
+            "s-alm"
+          ],
+          "text": "The monitor shows the new values. An alarm sounds when a limit is crossed."
+        },
+        {
+          "ids": [
+            "a-sit"
+          ],
+          "text": "The characters are told the present vital signs, so that the patient and the nurse speak in agreement with the monitor."
+        },
+        {
+          "ids": [
+            "e-log",
+            "e-in",
+            "e-store",
+            "g-sess-vital-sign-record",
+            "g-sess-alarm-record"
+          ],
+          "text": "The action is recorded together with the vital signs of that moment."
+        }
+      ]
+    },
+    "lab": {
+      "name": "A lab order",
+      "steps": [
+        {
+          "ids": [
+            "lb-cat",
+            "lb-ord"
+          ],
+          "text": "The learner chooses tests from the catalogue and orders them."
+        },
+        {
+          "ids": [
+            "lb-wait",
+            "lb-gen"
+          ],
+          "text": "Each result becomes available after its turnaround time. The value is the one written by the author, or otherwise a normal one."
+        },
+        {
+          "ids": [
+            "lb-work",
+            "lb-rep"
+          ],
+          "text": "When a result is ready it appears in the worklist and opens as a report, each value against its reference range."
+        },
+        {
+          "ids": [
+            "e-log",
+            "e-in",
+            "e-store",
+            "g-sess-patient-record"
+          ],
+          "text": "Ordering the test and reading the result are both recorded, and both enter the patient record."
+        },
+        {
+          "ids": [
+            "pa-data-activity",
+            "pa-meth-sequence-patterns",
+            "pa-meth-process-map"
+          ],
+          "text": "Platform analytics later reads these events as a sequence: what the learner did, and in what order."
+        }
+      ]
+    }
+  };
+
+  const cv = document.getElementById('canvas');
+  const main = document.querySelector('main');
+  const stage = document.getElementById('stage');
+  const bar = document.getElementById('bar');
+  const panel = document.getElementById('panel');
+  const tip = document.getElementById('tip');
+  const WIRES = window.__wires || [];
+
+  const mods = Array.from(cv.querySelectorAll('.mod'));
+  const ALL = mods.map(function (m) { return m.id; });
+  const ROOMS = mods.filter(function (m) { return m.classList.contains('room'); }).map(function (m) { return m.id; });
+  const SESSION = ROOMS.concat(['m-voice', 'm-agents', 'm-sim']);
+
+  // what a component is shown with when it is selected
+  const NB = {
+    'm-pat': ['m-voice', 'm-agents', 'm-sim', 'm-logs', 'm-auth'],
+    'm-exam': ['m-bed', 'm-logs', 'm-auth'],
+    'm-bed': ['m-exam', 'm-voice', 'm-agents', 'm-sim', 'm-logs', 'm-auth'],
+    'm-lab': ['m-logs', 'm-auth'],
+    'm-rad': ['m-pacs', 'm-logs', 'm-auth'],
+    'm-deb': ['m-voice', 'm-agents', 'm-logs'],
+    'm-ecg': ['m-logs', 'm-auth'],
+    'm-path': ['m-logs', 'm-auth'],
+    'm-pacs': ['m-rad', 'm-logs', 'm-auth'],
+    'm-voice': ['m-pat', 'm-bed', 'm-deb', 'm-agents'],
+    'm-agents': ['m-pat', 'm-bed', 'm-deb', 'm-voice', 'm-sim', 'm-logs', 'm-auth'],
+    'm-sim': ['m-pat', 'm-bed', 'm-agents', 'm-logs', 'm-auth'],
+    'm-auth': ['m-class'].concat(SESSION),
+    'm-class': ['m-auth'].concat(SESSION),
+    'm-oyon': ['m-logs', 'm-rta', 'm-plata'].concat(SESSION),
+    'm-logs': SESSION.concat(['m-oyon', 'm-plata', 'm-rta']),
+    'm-plata': ['m-logs', 'm-oyon'],
+    'm-rta': ['m-logs', 'm-oyon'],
+    'm-plat': ALL
+  };
+
+  function nameOf(p) { const b = p.querySelector('b'); return (b ? b.textContent : p.textContent).trim(); }
+  function titleOf(id) { return document.getElementById(id).querySelector('h2').textContent.trim(); }
+  function compOf(id) { const el = document.getElementById(id); const m = el && el.closest('.mod'); return m ? m.id : null; }
+  function groupOf(id) { if (id === 'rooms') { return ROOMS; } if (id === 'frame') { return SESSION; } const c = compOf(id); return c ? [c] : []; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  // every box gets an id, so a tour can point at it
+  cv.querySelectorAll('.p').forEach(function (p) {
+    if (p.id) { return; }
+    const host = p.closest('[id]');
+    p.id = host.id + '-' + nameOf(p).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  });
+
+  // ---------- state ----------
+  let state = { mode: 'all', focus: null, show: null, tour: null, step: 0 };
+
+  function litSet() {
+    if (state.mode === 'focus') { return [state.focus].concat(NB[state.focus] || []); }
+    if (state.mode === 'show') {
+      return mods.filter(function (m) {
+        const tags = m.querySelector('.mh .tags');
+        if (state.show === 'plugin') { return !!tags.querySelector('.pl'); }
+        if (state.show === 'browser') { return !!tags.querySelector('.runs.br, .runs.bo'); }
+        return !!tags.querySelector('.runs.sv, .runs.bo');
+      }).map(function (m) { return m.id; });
+    }
+    if (state.mode === 'tour') {
+      const ids = TOURS[state.tour].steps[state.step].ids;
+      return ids.map(compOf).filter(function (c, i, a) { return c && a.indexOf(c) === i; });
+    }
+    return ALL;
+  }
+
+  function render() {
+    const active = state.mode !== 'all';
+    const lit = litSet();
+    const hot = state.mode === 'tour' ? TOURS[state.tour].steps[state.step].ids : [];
+    cv.classList.toggle('focusing', active);
+    cv.classList.toggle('touring', state.mode === 'tour');
+    mods.forEach(function (m) {
+      m.classList.toggle('off', active && lit.indexOf(m.id) < 0);
+      m.classList.toggle('sel', state.mode === 'focus' && m.id === state.focus);
+    });
+    cv.querySelectorAll('.p').forEach(function (p) { p.classList.toggle('hot', hot.indexOf(p.id) >= 0); });
+
+    function any(group) { return group.some(function (c) { return lit.indexOf(c) >= 0; }); }
+    WIRES.forEach(function (w) {
+      let on = true;
+      if (active) {
+        if (w.big) {
+          const ga = groupOf(w.a), gb = groupOf(w.b);
+          on = any(ga) && any(gb);
+          if (on && state.mode === 'focus') { on = ga.indexOf(state.focus) >= 0 || gb.indexOf(state.focus) >= 0; }
+        } else {
+          on = lit.indexOf(compOf(w.a)) >= 0;
+          if (on && state.mode === 'tour') { on = hot.indexOf(w.a) >= 0 && hot.indexOf(w.b) >= 0; }
+        }
+      }
+      w.path.style.opacity = on ? 1 : 0.08;
+      if (w.lab) { w.lab.style.opacity = on ? 1 : 0.08; }
+    });
+
+    bar.querySelectorAll('[data-show]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(state.mode === 'show' ? b.dataset.show === state.show : (state.mode === 'all' && b.dataset.show === 'all')));
+    });
+    bar.querySelectorAll('[data-tour]').forEach(function (b) { b.setAttribute('aria-pressed', String(state.mode === 'tour' && b.dataset.tour === state.tour)); });
+
+    renderPanel(lit);
+    const hash = state.mode === 'focus' ? '#focus=' + state.focus : state.mode === 'show' ? '#show=' + state.show : state.mode === 'tour' ? '#tour=' + state.tour + '.' + (state.step + 1) : '';
+    history.replaceState(null, '', location.pathname + location.search + hash);
+    document.documentElement.dataset.state = hash || '#all';
+  }
+
+  function partsHtml(mod) {
+    const groups = Array.from(mod.querySelectorAll('.grp'));
+    const loose = Array.from(mod.querySelectorAll('.p')).filter(function (p) { return !p.closest('.grp'); });
+    let html = '';
+    // a part with a written explanation is shown as a short paragraph under its name
+    function explained(list) { return list.length > 0 && list.every(function (p) { return PART[p.id] && PART[p.id][2]; }); }
+    function blocks(list) { return list.map(function (p) { return '<div class="pt"><b>' + esc(nameOf(p)) + '</b><p>' + esc(PART[p.id][2]) + '</p></div>'; }).join(''); }
+    if (explained(loose)) {
+      html += blocks(loose);
+    } else if (loose.length) {
+      html += '<ul>' + loose.map(function (p) {
+        const b = p.querySelector('b');
+        const own = b ? p.textContent.replace(b.textContent, '').trim() : '';
+        const extra = PART[p.id] || ['', ''];
+        const text = own || extra[0];
+        return '<li><b>' + esc(nameOf(p)) + '</b>' + (text ? ': ' + esc(text) : '') + (extra[1] ? ' <code>' + esc(extra[1]) + '</code>' : '') + '</li>';
+      }).join('') + '</ul>';
+    }
+    groups.forEach(function (g) {
+      const cap = esc(g.querySelector('.cap').firstChild.textContent.trim());
+      const chips = Array.from(g.querySelectorAll('.p'));
+      if (explained(chips)) { html += '<h4>' + cap + '</h4>' + blocks(chips); return; }
+      const names = esc(chips.map(nameOf).join(', '));
+      // a group explained as a whole: what it is, then its members by name
+      html += GROUP[g.id]
+        ? '<div class="pt"><b>' + cap + '</b><p>' + esc(GROUP[g.id]) + '</p><p class="n">' + names + '</p></div>'
+        : '<p><b>' + cap + ':</b> ' + names + '</p>';
+    });
+    return html;
+  }
+
+  function renderPanel(lit) {
+    let html = '';
+    if (state.mode === 'focus') {
+      const m = document.getElementById(state.focus), c = COMP[state.focus];
+      html += '<h3>' + esc(titleOf(state.focus)) + '</h3><span class="tags">' + m.querySelector('.mh .tags').innerHTML + '</span>';
+      html += [].concat(c.sum).map(function (para) { return '<p>' + esc(para) + '</p>'; }).join('');
+      if (c.facts.length) { html += '<h4>Key facts</h4><ul>' + c.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'; }
+      html += '<h4>Parts</h4>' + partsHtml(m);
+      const nb = (NB[state.focus] || []).filter(function (id) { return id !== state.focus; });
+      html += '<h4>Shown with</h4><div>' + (nb.length === ALL.length - 1 ? 'every component' : nb.map(function (id) { return '<button class="lk" data-go="' + id + '">' + esc(titleOf(id)) + '</button>'; }).join('')) + '</div>';
+      if (c.src && c.src.length) { html += '<h4>In the source</h4><ul>' + c.src.map(function (s) { return '<li><code>' + esc(s) + '</code></li>'; }).join('') + '</ul>'; }
+      html += '<div class="steps"><button data-reset="1">Show everything</button></div>';
+    } else if (state.mode === 'tour') {
+      const t = TOURS[state.tour], s = t.steps[state.step];
+      html += '<h3>' + esc(t.name) + '</h3><p class="n">Step ' + (state.step + 1) + ' of ' + t.steps.length + '</p>';
+      html += '<p class="cap2">' + esc(s.text) + '</p>';
+      html += '<p class="n">In: ' + lit.map(titleOf).map(esc).join(', ') + '</p>';
+      html += '<div class="steps"><button data-step="-1"' + (state.step === 0 ? ' disabled' : '') + '>Back</button><button class="go" data-step="1"' + (state.step === t.steps.length - 1 ? ' disabled' : '') + '>Next</button><button data-reset="1">End</button></div>';
+      html += '<p class="n">The arrow keys also move between steps.</p>';
+    } else if (state.mode === 'show') {
+      const label = { browser: 'Runs in the browser', server: 'Runs on the server', plugin: 'Plugins' }[state.show];
+      html += '<h3>' + label + '</h3><p>' + lit.length + ' of ' + ALL.length + ' components.</p>';
+      html += '<div>' + lit.map(function (id) { return '<button class="lk" data-go="' + id + '">' + esc(titleOf(id)) + '</button>'; }).join('') + '</div>';
+      html += '<div class="steps"><button data-reset="1">Show everything</button></div>';
+    } else {
+      html += '<h3>How to read this</h3>';
+      html += '<ul><li><b>Click a component</b> to see what it is, what is inside it and what it works with.</li><li><b>Point at a box</b> for a line about it.</li><li><b>Show</b> lights up the rooms that are added as plugins.</li><li><b>Follow</b> takes one request through the system, step by step.</li><li><b>Esc</b> returns to the whole figure.</li></ul>';
+      html += '<h4>Components</h4><div>' + ALL.map(function (id) { return '<button class="lk" data-go="' + id + '">' + esc(titleOf(id)) + '</button>'; }).join('') + '</div>';
+    }
+    panel.innerHTML = html;
+  }
+
+  function set(next, scroll) {
+    state = Object.assign({ mode: 'all', focus: null, show: null, tour: null, step: 0 }, next);
+    render();
+    if (scroll) {
+      const id = state.mode === 'focus' ? state.focus : state.mode === 'tour' ? TOURS[state.tour].steps[state.step].ids[0] : null;
+      const el = id && document.getElementById(id);
+      if (el) { el.scrollIntoView({ behavior: scroll === 'jump' ? 'auto' : 'smooth', block: 'center', inline: 'nearest' }); }
+    }
+  }
+
+  // ---------- events ----------
+  cv.addEventListener('click', function (e) {
+    const m = e.target.closest('.mod');
+    if (!m) { set({}); return; }
+    if (state.mode === 'focus' && state.focus === m.id) { set({}); return; }
+    set({ mode: 'focus', focus: m.id });
+  });
+  bar.addEventListener('click', function (e) {
+    const b = e.target.closest('button');
+    if (!b) { return; }
+    if (b.dataset.show) { set(b.dataset.show === 'all' ? {} : { mode: 'show', show: b.dataset.show }); }
+    if (b.dataset.tour) { set({ mode: 'tour', tour: b.dataset.tour, step: 0 }, true); }
+    if (b.dataset.zoom) { zoom(b.dataset.zoom); }
+  });
+  panel.addEventListener('click', function (e) {
+    const b = e.target.closest('button');
+    if (!b) { return; }
+    if (b.dataset.go) { set({ mode: 'focus', focus: b.dataset.go }, true); }
+    if (b.dataset.reset) { set({}); }
+    if (b.dataset.step) { step(Number(b.dataset.step)); }
+  });
+  function step(d) {
+    if (state.mode !== 'tour') { return; }
+    const n = TOURS[state.tour].steps.length;
+    const s = Math.max(0, Math.min(n - 1, state.step + d));
+    if (s !== state.step) { set({ mode: 'tour', tour: state.tour, step: s }, true); }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { set({}); }
+    if (e.key === 'ArrowRight') { step(1); }
+    if (e.key === 'ArrowLeft') { step(-1); }
+  });
+
+  // tooltip
+  cv.addEventListener('mousemove', function (e) {
+    const p = e.target.closest('.p');
+    const info = p && PART[p.id];
+    if (!info) { tip.style.display = 'none'; return; }
+    tip.innerHTML = '<b>' + esc(nameOf(p)) + '</b>' + esc(info[0]) + (info[1] ? '<code>' + esc(info[1]) + '</code>' : '');
+    tip.style.display = 'block';
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(e.clientX + 14, window.innerWidth - w - 8) + 'px';
+    tip.style.top = (e.clientY + 18 + h > window.innerHeight ? e.clientY - h - 12 : e.clientY + 18) + 'px';
+  });
+  cv.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+
+  // ---------- size: the figure is drawn once at full size, then scaled ----------
+  const natW = main.offsetWidth, natH = main.offsetHeight;
+  let k = 1, fitted = true;
+  function applyScale() {
+    main.style.transform = 'scale(' + k + ')';
+    stage.style.width = Math.ceil(natW * k) + 'px';
+    stage.style.height = Math.ceil(natH * k) + 'px';
+  }
+  function layout() {
+    panel.style.top = bar.offsetHeight + 'px';
+    if (fitted) { k = Math.max(0.3, Math.min(1, (window.innerWidth - panel.offsetWidth - 14) / natW)); }
+    applyScale();
+  }
+  function zoom(how) {
+    if (how === 'fit') { fitted = true; } else { fitted = false; k = Math.max(0.3, Math.min(1.6, k * (how === 'in' ? 1.2 : 1 / 1.2))); }
+    layout();
+  }
+  window.addEventListener('resize', layout);
+
+  // ---------- start, from the address if it names a view ----------
+  function fromHash() {
+    const h = location.hash.slice(1), eq = h.indexOf('='), key = h.slice(0, eq), val = h.slice(eq + 1);
+    if (key === 'focus' && COMP[val]) { return { mode: 'focus', focus: val }; }
+    if (key === 'show' && ['browser', 'server', 'plugin'].indexOf(val) >= 0) { return { mode: 'show', show: val }; }
+    if (key === 'tour') {
+      const parts = val.split('.'), t = TOURS[parts[0]];
+      if (t) { return { mode: 'tour', tour: parts[0], step: Math.max(0, Math.min(t.steps.length - 1, (Number(parts[1]) || 1) - 1)) }; }
+    }
+    return {};
+  }
+  function check() {
+    const missing = [];
+    Object.keys(PART).forEach(function (id) { if (!document.getElementById(id)) { missing.push(id); } });
+    Object.keys(TOURS).forEach(function (t) { TOURS[t].steps.forEach(function (s) { s.ids.forEach(function (id) { if (!document.getElementById(id)) { missing.push(t + ':' + id); } }); }); });
+    ALL.forEach(function (id) { if (!COMP[id] || !NB[id]) { missing.push('component:' + id); } });
+    if (missing.length) { throw new Error('unknown ids: ' + missing.join(', ')); }
+  }
+  try {
+    check();
+    layout();
+    const first = fromHash();
+    set(first, first.mode === 'focus' || first.mode === 'tour' ? 'jump' : false);
+    document.documentElement.dataset.ready = String(WIRES.length);
+  } catch (err) {
+    document.documentElement.dataset.err = err.message;
+    throw err;
+  }
+}
+if (document.readyState === 'complete') { boot(); } else { window.addEventListener('load', boot); }
+</script>
+</body>
+</html>

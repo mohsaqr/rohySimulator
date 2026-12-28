@@ -116,6 +116,29 @@ Transition networks and clusters of learners, derived from the sequences of acti
 
 More views: [screenshot gallery](website/screenshots.html) and [room guide](docs/trainee/rooms.md).
 
+## How Rohy is organised
+
+A learner works through one clinical case in a session. The case is presented in rooms, one for each clinical activity. Three services stand behind every room: a simulator that keeps the patient's condition, AI characters that speak for the patient and the care team, and a voice layer that allows the encounter to be spoken. What the learner does is recorded, so that it can be discussed in the debrief and studied afterwards.
+
+![The components of Rohy and the parts within each](docs/images/rohy-architecture.png)
+
+The components of Rohy and the parts within each. Thick arrows run between components and thin arrows within one.
+
+| Component | What it is for |
+|---|---|
+| Rooms | The places of a clinical encounter: talking to the patient, examining, ordering laboratory tests and imaging, and a debrief. Moving between them follows the order of clinical work. |
+| Specialist rooms | A three-dimensional bedside, a 12-lead ECG, a pathology slide viewer and an imaging workstation, added to the cases that need them. |
+| Simulator | Keeps the patient's vital signs changing with the course of the case and with the treatments given, and raises alarms, so that decisions have visible consequences. |
+| Agents | The AI characters of a case: the patient, a nurse, a consultant, a relative, on-call specialists and a debrief tutor. Each knows only what its role would know. |
+| Voice, sound and avatars | The learner speaks with the patient and hears the answer from a talking avatar. Alarms, heart sounds and lung sounds are heard as they would be at the bedside. |
+| Case authoring | Where an educator writes a case: the patient, the course of the illness, the findings, the results and the characters. |
+| Classroom | Courses that learners join with a code. The teacher assigns cases, adds lessons and questionnaires, and follows the class through reports. |
+| Oyon (optional) | With the learner's consent, emotion and gaze are estimated from the camera, to study attention and affect during a case. The camera image is not stored. |
+| Logs | A record of what was done in each room, together with the patient's condition at that moment. |
+| Platform analytics | Shows how a learner or a class worked through a case: what was done, in what order and for how long. |
+| Real-time analytics | Shows the emotion and gaze measurements of a session. |
+| Platform | Accounts and roles, institutions, languages and the protection of data. |
+
 ## Getting started locally
 
 Use Node.js **22.x**, npm, Git, Bash, `curl`, and a SHA-256 utility (`sha256sum` or `shasum`). Dependency installation downloads the Oyon model files and needs network access. If native dependency binaries are unavailable for your system, installation also requires Python 3 and C++ build tools.

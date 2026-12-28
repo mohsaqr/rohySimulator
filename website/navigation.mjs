@@ -17,6 +17,7 @@ const product = ['Product', [
     ['modules', 'Clinical modules', 'modules.html'],
     ['scenarios', 'Evolving scenarios', 'scenarios.html'],
     ['components', 'Components', 'components.html'],
+    ['architecture', 'Architecture', 'architecture.html'],
     ['rooms', 'Rooms', 'rooms.html'],
     ['screenshots', 'Screenshots', 'screenshots.html'],
     ['whats-new', 'What is new', 'whats-new.html'],

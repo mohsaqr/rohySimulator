@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="/assets/tokens.css">
     <script src="/assets/analytics.js" async></script>
     <link rel="stylesheet" href="theme/saqrme-chrome.css?v=58b3d238bd">
-    <link rel="stylesheet" href="site.css?v=4f347779a6">
+    <link rel="stylesheet" href="site.css?v=685ebd945a">
 </head>
 <body class="rohy-article">
 <a class="skip" href="#top">Skip to content</a>
@@ -59,7 +59,7 @@
 <ul class="menu">
 <li class="has-sub">
 <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">Product <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="submenu"><div class="col"><a class="menu-link" href="/rohy/features.html">Features</a><a class="menu-link" href="/rohy/modules.html">Clinical modules</a><a class="menu-link" href="/rohy/scenarios.html">Evolving scenarios</a><a class="menu-link" href="/rohy/components.html">Components</a><a class="menu-link" href="/rohy/rooms.html">Rooms</a><a class="menu-link" href="/rohy/screenshots.html">Screenshots</a><a class="menu-link" href="/rohy/whats-new.html">What is new</a></div></div>
+<div class="submenu"><div class="col"><a class="menu-link" href="/rohy/features.html">Features</a><a class="menu-link" href="/rohy/modules.html">Clinical modules</a><a class="menu-link" href="/rohy/scenarios.html">Evolving scenarios</a><a class="menu-link" href="/rohy/components.html">Components</a><a class="menu-link" href="/rohy/architecture.html">Architecture</a><a class="menu-link" href="/rohy/rooms.html">Rooms</a><a class="menu-link" href="/rohy/screenshots.html">Screenshots</a><a class="menu-link" href="/rohy/whats-new.html">What is new</a></div></div>
 </li>
 <li class="has-sub">
 <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-active="true">Get Rohy <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -184,6 +184,65 @@ grep ROHY_ADMIN_PASSWORD .env        # your first admin password
 <figure class="shot"><img src="assets/gaze-analytics.jpg" alt="Gaze analytics"><figcaption>Gaze, related to the rooms and screens used during the case.</figcaption></figure>
 <figure class="shot"><img src="assets/tna-clusters.jpg" alt="Transition networks and learner clusters"><figcaption>Transition networks and clusters of learners, derived from the sequences of actions across encounters.</figcaption></figure>
 <p>More views: <a href="screenshots.html">screenshot gallery</a> and <a href="docs/trainee/rooms.html">room guide</a>.</p>
+<h2 id="how-rohy-is-organised">How Rohy is organised</h2>
+<p>A learner works through one clinical case in a session. The case is presented in rooms, one for each clinical activity. Three services stand behind every room: a simulator that keeps the patient&#39;s condition, AI characters that speak for the patient and the care team, and a voice layer that allows the encounter to be spoken. What the learner does is recorded, so that it can be discussed in the debrief and studied afterwards.</p>
+<figure class="shot"><img src="assets/rohy-architecture.png" alt="The components of Rohy and the parts within each"><figcaption>The components of Rohy and the parts within each. Thick arrows run between components and thin arrows within one.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rooms</td>
+<td>The places of a clinical encounter: talking to the patient, examining, ordering laboratory tests and imaging, and a debrief. Moving between them follows the order of clinical work.</td>
+</tr>
+<tr>
+<td>Specialist rooms</td>
+<td>A three-dimensional bedside, a 12-lead ECG, a pathology slide viewer and an imaging workstation, added to the cases that need them.</td>
+</tr>
+<tr>
+<td>Simulator</td>
+<td>Keeps the patient&#39;s vital signs changing with the course of the case and with the treatments given, and raises alarms, so that decisions have visible consequences.</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>The AI characters of a case: the patient, a nurse, a consultant, a relative, on-call specialists and a debrief tutor. Each knows only what its role would know.</td>
+</tr>
+<tr>
+<td>Voice, sound and avatars</td>
+<td>The learner speaks with the patient and hears the answer from a talking avatar. Alarms, heart sounds and lung sounds are heard as they would be at the bedside.</td>
+</tr>
+<tr>
+<td>Case authoring</td>
+<td>Where an educator writes a case: the patient, the course of the illness, the findings, the results and the characters.</td>
+</tr>
+<tr>
+<td>Classroom</td>
+<td>Courses that learners join with a code. The teacher assigns cases, adds lessons and questionnaires, and follows the class through reports.</td>
+</tr>
+<tr>
+<td>Oyon (optional)</td>
+<td>With the learner&#39;s consent, emotion and gaze are estimated from the camera, to study attention and affect during a case. The camera image is not stored.</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>A record of what was done in each room, together with the patient&#39;s condition at that moment.</td>
+</tr>
+<tr>
+<td>Platform analytics</td>
+<td>Shows how a learner or a class worked through a case: what was done, in what order and for how long.</td>
+</tr>
+<tr>
+<td>Real-time analytics</td>
+<td>Shows the emotion and gaze measurements of a session.</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Accounts and roles, institutions, languages and the protection of data.</td>
+</tr>
+</tbody></table></div>
 <h2 id="getting-started-locally">Getting started locally</h2>
 <p>Use Node.js <strong>22.x</strong>, npm, Git, Bash, <code>curl</code>, and a SHA-256 utility (<code>sha256sum</code> or <code>shasum</code>). Dependency installation downloads the Oyon model files and needs network access. If native dependency binaries are unavailable for your system, installation also requires Python 3 and C++ build tools.</p>
 <p>Rohy has two local package dependencies: <code>dynajs</code> and the Bedside package, <code>rohy-3d-patient-room</code>. They must sit beside the Rohy checkout. The helper below installs the Bedside release pinned by this repository. If its repository requires authentication, provide <code>ROOM3D_GIT_TOKEN</code> to the helper.</p>
@@ -345,7 +404,7 @@ npm run test:basepath
 <p>For licensing and institutional enquiries: <a href="mailto:saqr@saqr.me">saqr@saqr.me</a>.</p>
     </article>
     <nav class="rohy-footer-links" aria-label="Rohy pages">
-<div class="col"><p class="menu-header">Product</p><a class="footer-link" href="/rohy/features.html">Features</a><a class="footer-link" href="/rohy/modules.html">Clinical modules</a><a class="footer-link" href="/rohy/scenarios.html">Evolving scenarios</a><a class="footer-link" href="/rohy/components.html">Components</a><a class="footer-link" href="/rohy/rooms.html">Rooms</a><a class="footer-link" href="/rohy/screenshots.html">Screenshots</a><a class="footer-link" href="/rohy/whats-new.html">What is new</a></div>
+<div class="col"><p class="menu-header">Product</p><a class="footer-link" href="/rohy/features.html">Features</a><a class="footer-link" href="/rohy/modules.html">Clinical modules</a><a class="footer-link" href="/rohy/scenarios.html">Evolving scenarios</a><a class="footer-link" href="/rohy/components.html">Components</a><a class="footer-link" href="/rohy/architecture.html">Architecture</a><a class="footer-link" href="/rohy/rooms.html">Rooms</a><a class="footer-link" href="/rohy/screenshots.html">Screenshots</a><a class="footer-link" href="/rohy/whats-new.html">What is new</a></div>
 <div class="col"><p class="menu-header">Get Rohy</p><a class="footer-link" href="/rohy/docs/INSTALL.html">Installation</a><a class="footer-link" href="/rohy/docs/ADMIN_FIRST_RUN.html">First sign-in as administrator</a><a class="footer-link" href="/rohy/docs/UPDATING.html">Updating</a><a class="footer-link" href="/rohy/docs/DEPLOY.html">Deployment</a><a class="footer-link" href="/rohy/help.html">Quick start</a><a class="footer-link" href="https://github.com/mohsaqr/rohySimulator" rel="noopener">Source code on GitHub</a><a class="footer-link" href="https://github.com/mohsaqr/rohySimulator/releases" rel="noopener">Releases</a><a class="footer-link" href="/rohy/docs/licence.html">Licence</a></div>
 <div class="col"><p class="menu-header">Documentation</p><a class="footer-link" href="/rohy/docs/">All documentation</a><a class="footer-link" href="/rohy/docs/trainee/">For learners</a><a class="footer-link" href="/rohy/docs/educator/">For educators</a><a class="footer-link" href="/rohy/docs/admin/">For administrators</a><a class="footer-link" href="/rohy/docs/operator/">For operators</a><a class="footer-link" href="/rohy/docs/integrator/">For integrators</a><a class="footer-link" href="/rohy/docs/tutorials/">Tutorials</a><a class="footer-link" href="/rohy/docs/reference/">Reference</a></div>
 <div class="col"><p class="menu-header">Project</p><a class="footer-link" href="/rohy/collaboration.html">Collaboration</a><a class="footer-link" href="/rohy/about.html">About</a><a class="footer-link" href="https://github.com/mohsaqr/rohySimulator/issues" rel="noopener">Report a problem</a><a class="footer-link" href="/rohy/privacy.html">Privacy and cookies</a></div>

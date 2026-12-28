@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Architecture of Rohy</title>
+    <meta name="description" content="The components of Rohy, the AI virtual patient simulator, and the reason for each: clinical rooms, the simulator, AI characters, speech, case authoring, the classroom, the record of a session and its analysis.">
+    <link rel="canonical" href="https://saqr.me/rohy/architecture.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <meta property="og:site_name" content="Rohy">
+    <meta property="og:title" content="Architecture of Rohy">
+    <meta property="og:description" content="The components of Rohy, the AI virtual patient simulator, and the reason for each: clinical rooms, the simulator, AI characters, speech, case authoring, the classroom, the record of a session and its analysis.">
+    <meta property="og:url" content="https://saqr.me/rohy/architecture.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://saqr.me/rohy/assets/patient-room.jpg">
+    <meta property="og:image:alt" content="The Patient room in Rohy: a 3D patient avatar, the conversation and a live physiological monitor on one screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Architecture of Rohy">
+    <meta name="twitter:description" content="The components of Rohy, the AI virtual patient simulator, and the reason for each: clinical rooms, the simulator, AI characters, speech, case authoring, the classroom, the record of a session and its analysis.">
+    <meta name="twitter:image" content="https://saqr.me/rohy/assets/patient-room.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://saqr.me/rohy/architecture.html#webpage","url":"https://saqr.me/rohy/architecture.html","name":"Architecture of Rohy","description":"The components of Rohy, the AI virtual patient simulator, and the reason for each: clinical rooms, the simulator, AI characters, speech, case authoring, the classroom, the record of a session and its analysis.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://saqr.me/rohy/#website","name":"Rohy","url":"https://saqr.me/rohy/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rohy","item":"https://saqr.me/rohy/"},{"@type":"ListItem","position":2,"name":"Architecture of Rohy","item":"https://saqr.me/rohy/architecture.html"}]}]}</script>
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <script src="/assets/analytics.js" async></script>
+    <link rel="stylesheet" href="theme/saqrme-chrome.css?v=58b3d238bd">
+    <link rel="stylesheet" href="site.css?v=685ebd945a">
+</head>
+<body class="rohy-article">
+<a class="skip" href="#top">Skip to content</a>
+<header class="site-header">
+  <a class="brand brand-lg" href="/">Mohammed Saqr</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav id="site-nav" aria-label="Main">
+    <ul class="menu">
+      <li><a class="menu-top" href="/">Home</a></li><li class="has-sub">
+          <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">Research <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="submenu"><div class="col"><a class="menu-link" href="/publications/">Publications</a><a class="menu-link" href="/research/coauthorship-map/">Co-authorship Map</a><a class="menu-link" href="/research/author-network/">Collaboration Network</a><a class="menu-link" href="/research/institution-network/">Institutional Collaboration</a></div></div>
+        </li><li class="has-sub wide">
+          <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-active="true">Works <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="submenu"><div class="col"><p class="menu-header">Books</p><a class="menu-link" href="/works/lamethods/">Learning Analytics Methods and Tutorials</a><a class="menu-link" href="/works/advanced/">Advanced Learning Analytics Methods</a><a class="menu-link" href="/works/cer/">Computing Education Research</a><p class="menu-header">Methods &amp; Overviews</p><a class="menu-link" href="/works/tna/">Transition Network Analysis</a><a class="menu-link" href="/centralities/">Centrality Catalogue</a><a class="menu-link" href="/works/methods-software/">Methodological Innovation Software</a><a class="menu-link" href="/works/ai-software/">AI Software</a><a class="menu-link" href="/software/">Software — all tools</a><p class="menu-header">Tutorials</p><a class="menu-link" href="/tutorials/">All tutorials</a><a class="menu-link" href="/readings/">Readings — tutorials &amp; articles</a></div><div class="col"><p class="menu-header">R Packages</p><a class="menu-link" href="/works/r-packages/">All R packages</a><a class="menu-link" href="/tna-pkg/">tna</a><a class="menu-link" href="/cograph-r/">cograph</a><a class="menu-link" href="/nestimate/">Nestimate</a><a class="menu-link" href="/codyna/">codyna</a><a class="menu-link" href="/snakeplot/">snakeplot</a><a class="menu-link" href="/bibnets/">bibnets</a><a class="menu-link" href="/cooccur/">cooccur</a><a class="menu-link" href="/works/cite-r-packages/">Citing the packages</a><p class="menu-header">AI Applications</p><a class="menu-link" href="/chatoyon/">ChatOyon+ — AI Tutoring</a><a class="menu-link" href="/laila/">LAILA — AI LMS</a><a class="menu-link" href="/rohy/">Rohy — Virtual Patient Simulator</a><a class="menu-link" href="/handai-about/">Handai — Data Transformer</a></div></div>
+        </li><li><a class="menu-top" href="/blog/">Blog</a></li><li class="has-sub wide align-right">
+          <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">Interests <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="submenu"><div class="col"><a class="menu-link" href="/interests/">Overview</a><a class="menu-link" href="/research/keyword-network/">Keyword Network</a><hr class="menu-divider"><a class="menu-link" href="/interests/precision-xai/">Precision Explainable AI</a><a class="menu-link" href="/interests/transition-network-analysis/">Transition Network Analysis</a><a class="menu-link" href="/interests/network-analysis/">Network Analysis in Education</a><a class="menu-link" href="/interests/temporal-networks/">Temporal Networks</a></div><div class="col"><a class="menu-link" href="/interests/complex-systems/">Complex Systems</a><a class="menu-link" href="/interests/temporal-methods/">Temporal and Sequence Methods</a><a class="menu-link" href="/interests/learning-analytics/">Learning Analytics</a><hr class="menu-divider"><a class="menu-link" href="/interests/scientometrics/">Scientometrics and Bibliometrics</a></div></div>
+        </li><li class="has-sub align-right">
+          <button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">Teaching <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="submenu"><div class="col"><a class="menu-link" href="/teaching/">Teaching Philosophy</a><hr class="menu-divider"><a class="menu-link" href="/teaching/summer-course/">Summer Course: LA &amp; AI in Education</a><a class="menu-link" href="/teaching/learning-analytics/">Learning Analytics</a><a class="menu-link" href="/teaching/social-network-analysis/">Social Network Analysis</a></div></div>
+        </li><li><a class="menu-top" href="/cv/">CV</a></li><li><a class="menu-top" href="/sitemap-visual/">Sitemap</a></li><li><a class="menu-top" href="/get-in-touch/">Contact</a></li>
+      <li class="header-tools">
+        <button class="tool-btn search-btn" type="button" aria-label="Search the site" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hint">Search</span><kbd>Ctrl K</kbd></button>
+      </li>
+    </ul>
+  </nav>
+</header>
+<nav class="rohy-nav" aria-label="Rohy"><div class="rohy-wrap">
+<a class="rohy-brand" href="/rohy/">Rohy</a>
+<ul class="menu">
+<li class="has-sub">
+<button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-active="true">Product <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="submenu"><div class="col"><a class="menu-link" href="/rohy/features.html">Features</a><a class="menu-link" href="/rohy/modules.html">Clinical modules</a><a class="menu-link" href="/rohy/scenarios.html">Evolving scenarios</a><a class="menu-link" href="/rohy/components.html">Components</a><a class="menu-link" href="/rohy/architecture.html" aria-current="page">Architecture</a><a class="menu-link" href="/rohy/rooms.html">Rooms</a><a class="menu-link" href="/rohy/screenshots.html">Screenshots</a><a class="menu-link" href="/rohy/whats-new.html">What is new</a></div></div>
+</li>
+<li class="has-sub">
+<button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">Get Rohy <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="submenu"><div class="col"><a class="menu-link" href="/rohy/docs/INSTALL.html">Installation</a><a class="menu-link" href="/rohy/docs/ADMIN_FIRST_RUN.html">First sign-in as administrator</a><a class="menu-link" href="/rohy/docs/UPDATING.html">Updating</a><a class="menu-link" href="/rohy/docs/DEPLOY.html">Deployment</a><a class="menu-link" href="/rohy/help.html">Quick start</a><a class="menu-link" href="https://github.com/mohsaqr/rohySimulator" rel="noopener">Source code on GitHub</a><a class="menu-link" href="https://github.com/mohsaqr/rohySimulator/releases" rel="noopener">Releases</a><a class="menu-link" href="/rohy/docs/licence.html">Licence</a></div></div>
+</li>
+<li class="has-sub">
+<button class="menu-top sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">Documentation <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="submenu"><div class="col"><a class="menu-link" href="/rohy/docs/">All documentation</a><a class="menu-link" href="/rohy/docs/trainee/">For learners</a><a class="menu-link" href="/rohy/docs/educator/">For educators</a><a class="menu-link" href="/rohy/docs/admin/">For administrators</a><a class="menu-link" href="/rohy/docs/operator/">For operators</a><a class="menu-link" href="/rohy/docs/integrator/">For integrators</a><a class="menu-link" href="/rohy/docs/tutorials/">Tutorials</a><a class="menu-link" href="/rohy/docs/reference/">Reference</a></div></div>
+</li>
+<li><a class="menu-top" href="/rohy/collaboration.html">Collaboration</a></li>
+<li><a class="menu-top" href="/rohy/about.html">About</a></li>
+<li><a class="menu-top" href="https://github.com/mohsaqr/rohySimulator" rel="noopener">GitHub</a></li>
+</ul>
+</div></nav>
+<main class="rohy-wrap" id="top">
+    <article class="prose">
+        <header>
+            <h1>Architecture of Rohy</h1>
+            <p class="lede">Rohy is divided into components, each of which answers for one part of a simulated clinical encounter. The components are shown in one figure, and the reason for each is given below.</p>
+        </header>
+<h2 id="organisation-of-a-session">Organisation of a session</h2>
+<p>A session is the work of one learner on one clinical case. The case is presented in rooms, one for each clinical activity: the history is taken in the patient room, the patient is examined in the examination room, and investigations are requested in the laboratory and in radiology. Three components serve every room. The simulator maintains the condition of the patient, the agents are the AI characters that speak for the patient and for the other clinical roles, and the voice component allows the encounter to be conducted in speech.</p>
+<p>Three further components stand beside the session. A case is written in case authoring, it is given to a group of learners through the classroom, and the learner&#39;s expression of emotion and direction of gaze can be estimated by Oyon, an optional component that requires consent. Beneath the session, every action is entered in the logs, the logs are examined through two analytics dashboards, and the platform provides what all components share, such as accounts and languages.</p>
+<figure class="wide"><a href="assets/architecture/rohy-architecture.html" target="_blank" rel="noopener"><img src="assets/rohy-architecture.png" alt="Diagram of the components of Rohy. Nine rooms, the simulator, the agents and the voice component lie inside a session. Case authoring, the classroom and Oyon stand beside it. The logs, two analytics dashboards and the platform lie beneath it." loading="lazy"></a><figcaption><strong>The components of Rohy and the parts within each.</strong> Thick arrows run between components and thin arrows within one. A heavy border marks the part that does the central work of its component. In the <a href="assets/architecture/rohy-architecture.html" target="_blank" rel="noopener">navigable figure</a>, each component can be opened to read what it and its parts are for, and three requests can be followed through the system step by step.</figcaption></figure>
+
+<h2 id="three-decisions-behind-the-design">Three decisions behind the design</h2>
+<p>A virtual patient is a computer simulation of a clinical encounter in which information is gathered and decisions are taken by the learner. When the patient is played by a large language model, any question can be asked in the learner&#39;s own words. Three properties of a scripted case are lost in the same step: the patient said only what the author intended, the clinical condition was consistent, and the actions of the learner could be enumerated. Each of these properties is restored in Rohy by a separate component.</p>
+<p>Language is separated from the condition of the patient. The language model speaks for the characters of a case and decides nothing about the patient&#39;s body. The vital signs are supplied by the simulator, which follows the scenario, that is, the course of the illness written by the author, and they are told to the characters as facts. What the patient says can therefore agree with what the monitor shows.</p>
+<p>The knowledge of each character is bounded. For each character the author decides how much of the case is known, from nothing beyond what the learner tells it to the whole chart, and decides separately whether the diagnosis is known. A consultant can thus be allowed to read the results without being told the answer. Limiting what a character knows is more dependable than instructing it to keep a secret.</p>
+<p>The session is treated as evidence. Every action is recorded with the room, the time and the vital signs of the patient at that moment, because an action can be interpreted only against the condition in which it was taken. Oxygen given at a saturation of 85% and at 97% is the same action and a different decision.</p>
+<h2 id="components-and-the-reason-for-each">Components and the reason for each</h2>
+<p>The session is composed of the rooms and of the three components that serve them.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it provides, and why it is separate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rooms</td>
+<td>The patient room, examination, laboratory, radiology and a debrief room. Clinical work consists of distinct activities, each with its own instruments. A room for each allows the location of the learner, and the order of the visits, to be observed as part of the process.</td>
+</tr>
+<tr>
+<td>Specialist rooms</td>
+<td>A three-dimensional bedside, a 12-lead ECG, a pathology slide viewer and a workstation for medical images. Specialised viewers are not required by every case, and are therefore added only to the cases that need them.</td>
+</tr>
+<tr>
+<td>Simulator</td>
+<td>The vital signs over time, determined by the scenario and by the treatments given, with a monitor and its alarms. The condition of the patient has to be consistent and open to inspection by the author, and decisions are given visible consequences.</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>The characters of a case: the patient, a nurse, a consultant, a relative, specialists on call and a debrief tutor. Free conversation requires a language model, and a language model requires limits, which are set for each character by the author.</td>
+</tr>
+<tr>
+<td>Voice, sound and avatars</td>
+<td>Recognition of the learner&#39;s speech, a voice and a talking avatar for each character, subtitles, alarms, and heart and lung sounds. History taking is a spoken skill, and auscultation and alarms are heard and not read.</td>
+</tr>
+</tbody></table></div>
+<p>The remaining components surround the session: they supply the case, place it in a course, and keep and analyse the record.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it provides, and why it is separate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Case authoring</td>
+<td>A guided sequence in which the patient, the scenario, the findings, the results and the characters are written. The case is the unit of teaching and of exchange between institutions. A learner works on the case as it was when the session started, so that a later correction alters neither the session nor the meaning of its record.</td>
+</tr>
+<tr>
+<td>Classroom</td>
+<td>Courses joined with a code, the assignment of cases, lessons, questionnaires and class reports. A simulation is used within a course, and access, sequence and oversight belong to the teacher and not to the case.</td>
+</tr>
+<tr>
+<td>Oyon (optional)</td>
+<td>Estimates of the expression of emotion and of the direction of gaze from the camera, after consent. Affect and attention are part of the learning process, yet video is sensitive: the camera image is not stored, and only the measurements derived from it are kept.</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>A record of every action with its room, its time and the vital signs of the patient. One record serves the debrief, the analytics and accountability.</td>
+</tr>
+<tr>
+<td>Platform analytics</td>
+<td>The recorded actions examined as sequences: frequencies, time on task, transition networks, recurring patterns and groups of similar sessions. The order of actions and the transitions between them are not visible in an outcome score.</td>
+</tr>
+<tr>
+<td>Real-time analytics</td>
+<td>The measurements of emotion and gaze over the course of a session. Continuously measured signals differ from discrete actions in grain and in method, and are therefore analysed apart.</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Accounts, roles and institutions, the languages of the interface and the protection of data. Concerns shared by every component are settled once.</td>
+</tr>
+</tbody></table></div>
+<h2 id="relations-between-the-components">Relations between the components</h2>
+<p>Four relations carry most of the design. The current vital signs are reported by the simulator to the agents, which allows the patient and the nurse to speak in agreement with the monitor. Language is conditioned on the condition of the patient and never the reverse.</p>
+<p>The results of laboratory tests and imaging become available only after their turnaround time, that is, the interval between an order and its result. Waiting and the setting of priorities are part of clinical reasoning, and they can be practised only if a result cannot be read at once.</p>
+<p>The same findings are presented in the examination room and at the three-dimensional bedside. The fidelity of the presentation can thereby be changed without the case being rewritten.</p>
+<p>The record of the encounter is supplied by the logs to the tutor of the debrief room. Debriefing is a guided reflection on a simulated experience. By default the tutor is therefore unavailable until the case has ended, and the learner&#39;s decisions are questioned without being graded.</p>
+<h2 id="limits-of-the-design">Limits of the design</h2>
+<p>The simulator follows rules written by the author. A treatment has a set effect over time, and neither pharmacokinetics nor interactions between treatments are represented. This suffices for the recognition of a deteriorating patient and for the response to it, and it is not a model of human physiology.</p>
+<p>Bounding the knowledge of a character governs what can be disclosed and not the quality of what is said. A reply may still be clinically inaccurate or out of character. The analytics describe the process of a session and are not measures of competence, and estimates of emotion and gaze from a camera require interpretation in context. The classroom has no synchronous mode: the activity of a class can be followed by the teacher, but a session cannot be entered or directed while it runs. The architecture is a description of a design and is not evidence that learning is improved.</p>
+<p>The rooms are described in the <a href="rooms.html">room guide</a>, speech, avatars and analytics under <a href="components.html">components</a>, and the full list of functions under <a href="features.html">features</a>.</p>
+    </article>
+    <nav class="rohy-footer-links" aria-label="Rohy pages">
+<div class="col"><p class="menu-header">Product</p><a class="footer-link" href="/rohy/features.html">Features</a><a class="footer-link" href="/rohy/modules.html">Clinical modules</a><a class="footer-link" href="/rohy/scenarios.html">Evolving scenarios</a><a class="footer-link" href="/rohy/components.html">Components</a><a class="footer-link" href="/rohy/architecture.html">Architecture</a><a class="footer-link" href="/rohy/rooms.html">Rooms</a><a class="footer-link" href="/rohy/screenshots.html">Screenshots</a><a class="footer-link" href="/rohy/whats-new.html">What is new</a></div>
+<div class="col"><p class="menu-header">Get Rohy</p><a class="footer-link" href="/rohy/docs/INSTALL.html">Installation</a><a class="footer-link" href="/rohy/docs/ADMIN_FIRST_RUN.html">First sign-in as administrator</a><a class="footer-link" href="/rohy/docs/UPDATING.html">Updating</a><a class="footer-link" href="/rohy/docs/DEPLOY.html">Deployment</a><a class="footer-link" href="/rohy/help.html">Quick start</a><a class="footer-link" href="https://github.com/mohsaqr/rohySimulator" rel="noopener">Source code on GitHub</a><a class="footer-link" href="https://github.com/mohsaqr/rohySimulator/releases" rel="noopener">Releases</a><a class="footer-link" href="/rohy/docs/licence.html">Licence</a></div>
+<div class="col"><p class="menu-header">Documentation</p><a class="footer-link" href="/rohy/docs/">All documentation</a><a class="footer-link" href="/rohy/docs/trainee/">For learners</a><a class="footer-link" href="/rohy/docs/educator/">For educators</a><a class="footer-link" href="/rohy/docs/admin/">For administrators</a><a class="footer-link" href="/rohy/docs/operator/">For operators</a><a class="footer-link" href="/rohy/docs/integrator/">For integrators</a><a class="footer-link" href="/rohy/docs/tutorials/">Tutorials</a><a class="footer-link" href="/rohy/docs/reference/">Reference</a></div>
+<div class="col"><p class="menu-header">Project</p><a class="footer-link" href="/rohy/collaboration.html">Collaboration</a><a class="footer-link" href="/rohy/about.html">About</a><a class="footer-link" href="https://github.com/mohsaqr/rohySimulator/issues" rel="noopener">Report a problem</a><a class="footer-link" href="/rohy/privacy.html">Privacy and cookies</a></div>
+</nav>
+<div class="footer-bottom">
+    <p>Rohy is intended for clinical education and research. It must not be used for patient care.</p>
+    <p>All algorithms used in Rohy and its components have known limitations and must not be taken as medical-grade or research-grade accurate instruments: <a href="/rohy/docs/licence.html">read the licence</a>.</p>
+    <a href="/rohy/docs/licence.html">Carm Research License v1.5 with the Rohy Additional Permission</a>
+    <a href="/rohy/privacy.html">Privacy and cookies</a>
+</div>
+</main>
+<footer class="site-footer">
+  <nav class="footer-links" aria-label="Footer"><a href="/publications/">Publications</a><a href="/software/">Software</a><a href="/blog/">Blog</a><a href="/cv/">CV</a><a href="/get-in-touch/">Contact</a><a href="/sitemap-visual/">Sitemap</a><a href="https://orcid.org/0000-0001-5881-3109">ORCID</a><a href="https://scholar.google.com/citations?user=U-O6R7YAAAAJ">Google Scholar</a><a href="/feed.xml">RSS</a><a href="/privacy/">Privacy</a></nav>
+  <p class="copy">© Mohammed Saqr · University of Eastern Finland</p>
+</footer>
+<dialog id="lightbox" aria-label="Enlarged figure">
+    <button type="button" aria-label="Close figure">×</button>
+    <img alt="">
+</dialog>
+<dialog id="search" aria-label="Search the site">
+  <form method="dialog" class="search-box">
+    <input id="search-q" type="search" placeholder="Search pages, papers, posts, news…" autocomplete="off" aria-controls="search-results">
+    <button class="btn" value="close">Esc</button>
+  </form>
+  <ul id="search-results" role="listbox"></ul>
+  <p class="search-hint muted" id="search-hint">Type to search. Use ↑ ↓ and Enter.</p>
+</dialog>
+<script src="/assets/site.js" defer></script>
+<script src="site.js?v=3bcd70f153" defer></script>
+</body>
+</html>

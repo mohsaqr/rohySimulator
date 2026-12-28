@@ -111,6 +111,12 @@ body.rohy-article, .rohy-site body {
 .prose img { display: block; max-width: 100%; height: auto; border-radius: var(--r-sm); }
 .prose .shot:not(.portrait) img { width: 100%; }
 .prose .portrait { max-width: 14rem; }
+/* A diagram too detailed for the text column takes the width of the page.
+   100vw includes a classic scrollbar, hence the 1rem; on a narrow screen the
+   width of the column applies. */
+.prose figure.wide { width: max(100%, calc(min(100vw - 1rem, var(--wide)) - 2 * var(--gutter))); }
+.prose figure.wide img { width: 100%; border: 1px solid var(--line); }
+.prose figure.wide figcaption { max-width: 72ch; }
 .prose figcaption {
     margin-top: var(--s-2);
     font-size: .9rem;

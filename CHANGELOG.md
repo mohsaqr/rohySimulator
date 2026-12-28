@@ -11,6 +11,14 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.66] — 2026-12-28
+
+### Added
+- **An Architecture page on the website, and "How Rohy is organised" in the README.** Both show the components of Rohy
+  in one figure and say what each is for: the rooms, the simulator, the AI characters, speech, case authoring, the
+  classroom, the record of a session and its analysis. On the website the figure also opens in a navigable form, in
+  which each component and each of its parts is explained and three requests can be followed step by step.
+
 ## [3.1.65] — 2026-12-27
 
 ### Changed
