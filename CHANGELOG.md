@@ -11,6 +11,21 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.68] — 2026-12-31
+
+### Changed
+- **The built-in medications carry their international names.** Twelve entries of the built-in list are renamed:
+  Acetaminophen is Paracetamol, Albuterol is Salbutamol, Acyclovir is Aciclovir, Glycopyrrolate is Glycopyrronium
+  bromide, Isoproterenol is Isoprenaline, Penicillin G is Benzylpenicillin, Rifampin is Rifampicin, Phytonadione is
+  Phytomenadione and Dextrose 50% is Glucose 50%; the brand name is removed from the lipid emulsion. An existing
+  installation is updated when it starts: cases, orders and sessions in progress follow the new names, and a case
+  package exported earlier is imported under them.
+
+### Fixed
+- **Twenty built-in medications carried a wrong RxNorm code.** Nine pointed at another drug (calcium gluconate carried
+  buspirone's code, so a search for buspirone opened calcium gluconate) and eleven at no drug in the register. Each
+  now carries its own.
+
 ## [3.1.67] — 2026-12-31
 
 ### Added

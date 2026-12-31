@@ -22,6 +22,7 @@ import { fileURLToPath } from 'url';
 import dbAdapter from '../dbAdapter.js';
 import { isSpecialistType } from '../shared/specialties.js';
 import { LEGACY_SCOPE_BY_CONTEXT_FILTER } from '../shared/agentKnowledge.js';
+import { currentTreatment } from '../shared/retiredTreatmentNames.js';
 import { configOverrideProblem } from '../routes/agents-routes.js';
 import { normalizeCaseTreatmentFlags } from '../routes/orders-routes.js';
 
@@ -420,7 +421,9 @@ export async function prepareCaseRelated({ tenant, related }) {
         agents.push({ agent, ...plan });
     }
     const treatments = [];
-    for (const [index, t] of related.treatments.entries()) {
+    for (const [index, received] of related.treatments.entries()) {
+        // A package made before a seeded drug was renamed carries its old name.
+        const t = currentTreatment(received);
         const medicationId = await resolveMedication({ medication: t.medication, tenant });
         if (t.medication && !medicationId) {
             warnings.push({

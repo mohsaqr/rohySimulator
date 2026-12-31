@@ -2,7 +2,7 @@
   "$schema": "https://github.com/mohsaqr/rohySimulator/blob/main/server/data/treatment_effects.schema.json",
   "data_source_key": "curated",
   "release_version": "rohy-2026-08",
-  "notes": "Hand-curated PK + vitals-effects rows forming the teaching formulary. 264 rows: 204 medications, 16 IV fluids / blood products, 13 oxygen / airway, 31 nursing. Every medication carries an RxNorm ingredient RxCUI (looked up live from RxNav) plus pk_source + pk_evidence_url; fluids, oxygen and nursing carry rxcui null and pk_source Curated (rohy). Drugs with no acute haemodynamic effect (antibiotics, statins, PPIs, ...) have all-zero effects with onset/peak/duration reflecting dosing so they remain orderable and scorable. Rows are grouped by treatment_type; the rohy-2026-08 additions are alphabetical within each block. Do not rename rows: case_treatments overlays reference treatment_name.",
+  "notes": "Hand-curated PK + vitals-effects rows forming the teaching formulary. 264 rows: 204 medications, 16 IV fluids / blood products, 13 oxygen / airway, 31 nursing. Every medication carries an RxNorm ingredient RxCUI (looked up live from RxNav) plus pk_source + pk_evidence_url; fluids, oxygen and nursing carry rxcui null and pk_source Curated (rohy). Drugs with no acute haemodynamic effect (antibiotics, statins, PPIs, ...) have all-zero effects with onset/peak/duration reflecting dosing so they remain orderable and scorable. Rows are grouped by treatment_type; the rohy-2026-08 additions are alphabetical within each block. A row cannot be renamed here alone: cases, orders and running sessions refer to a treatment by treatment_name, so a rename also needs a migration that renames the stored copies, as 0081 did.",
   "rows": [
     {
       "treatment_type": "medication", "treatment_name": "Epinephrine", "route": "IV",
@@ -26,7 +26,7 @@
       "hr_effect": -60, "bp_sys_effect": -10, "bp_dia_effect": -5, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 0,
       "description": "Antiarrhythmic - causes transient AV block",
-      "rxcui": "432", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK519049/"
+      "rxcui": "296", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK519049/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Amiodarone", "route": "IV",
@@ -50,7 +50,7 @@
       "hr_effect": -10, "bp_sys_effect": -15, "bp_dia_effect": -8, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 17, "base_dose_unit": "mg/kg",
       "description": "Class IA antiarrhythmic - prolongs QRS/QT; stop if hypotension",
-      "rxcui": "8754", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK557788/"
+      "rxcui": "8700", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK557788/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Diltiazem", "route": "IV",
@@ -90,7 +90,7 @@
       "hr_effect": -25, "bp_sys_effect": -15, "bp_dia_effect": -10, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 500, "base_dose_unit": "mcg/kg",
       "description": "Ultra-short-acting beta-1 blocker",
-      "rxcui": "4017", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK518965/"
+      "rxcui": "49737", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK518965/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Norepinephrine", "route": "IV",
@@ -138,7 +138,7 @@
       "hr_effect": 8, "bp_sys_effect": -10, "bp_dia_effect": -8, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 0.375, "base_dose_unit": "mcg/kg/min",
       "description": "PDE-3 inhibitor - inodilator; renal dose adjustment",
-      "rxcui": "6952", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK532943/"
+      "rxcui": "52769", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK532943/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Labetalol", "route": "IV",
@@ -170,7 +170,7 @@
       "hr_effect": 5, "bp_sys_effect": -20, "bp_dia_effect": -12, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 2, "base_dose_unit": "mg/hr",
       "description": "Ultra-short-acting dihydropyridine CCB - lipid emulsion",
-      "rxcui": "596793", "pk_source": "FDA SPL", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=cleviprex"
+      "rxcui": "233603", "pk_source": "FDA SPL", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=cleviprex"
     },
     {
       "treatment_type": "medication", "treatment_name": "Nicardipine", "route": "IV",
@@ -213,7 +213,7 @@
       "rxcui": "3423", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK470393/"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Acetaminophen", "route": "IV",
+      "treatment_type": "medication", "treatment_name": "Paracetamol", "route": "IV",
       "onset_minutes": 5, "peak_minutes": 60, "duration_minutes": 360,
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0, "temp_effect": -0.5,
       "dose_dependent": 1, "base_dose": 1000, "base_dose_unit": "mg",
@@ -258,7 +258,7 @@
       "hr_effect": 0, "bp_sys_effect": -3, "bp_dia_effect": -2, "rr_effect": -3, "spo2_effect": -2,
       "dose_dependent": 1, "base_dose": 0.3, "base_dose_unit": "mg/kg",
       "description": "RSI induction - hemodynamically neutral; transient adrenal suppression",
-      "rxcui": "4112", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK535364/"
+      "rxcui": "4177", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK535364/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Ketamine", "route": "IV",
@@ -322,7 +322,7 @@
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 0.5, "base_dose_unit": "mg/kg",
       "description": "Single-bolus thrombolytic - fibrin-specific",
-      "rxcui": "81668", "pk_source": "FDA SPL", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=tnkase"
+      "rxcui": "259280", "pk_source": "FDA SPL", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=tnkase"
     },
     {
       "treatment_type": "medication", "treatment_name": "Aspirin", "route": "oral",
@@ -370,15 +370,15 @@
       "hr_effect": 0, "bp_sys_effect": -8, "bp_dia_effect": -4, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 1, "base_dose_unit": "mg per 100 units heparin",
       "description": "Heparin reversal - hypotension if rapid; anaphylaxis risk in fish-allergy/diabetics",
-      "rxcui": "8801", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK547753/"
+      "rxcui": "8825", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK547753/"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Phytonadione (Vitamin K)", "route": "IV",
+      "treatment_type": "medication", "treatment_name": "Phytomenadione (Vitamin K)", "route": "IV",
       "onset_minutes": 60, "peak_minutes": 360, "duration_minutes": 1440,
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 10, "base_dose_unit": "mg",
       "description": "Warfarin reversal - slow IV; anaphylactoid risk if rapid",
-      "rxcui": "11253", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK557623/"
+      "rxcui": "8308", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK557623/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Andexanet alfa", "route": "IV",
@@ -394,15 +394,15 @@
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 0, "base_dose": 5, "base_dose_unit": "g",
       "description": "Dabigatran reversal monoclonal Fab",
-      "rxcui": "1726328", "pk_source": "FDA SPL", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=praxbind"
+      "rxcui": "1716191", "pk_source": "FDA SPL", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=praxbind"
     },
     {
       "treatment_type": "medication", "treatment_name": "N-acetylcysteine", "route": "IV",
       "onset_minutes": 30, "peak_minutes": 240, "duration_minutes": 1260,
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 150, "base_dose_unit": "mg/kg",
-      "description": "Acetaminophen antidote - 21h IV protocol; anaphylactoid in first hour",
-      "rxcui": "191", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK537183/"
+      "description": "Paracetamol antidote - 21h IV protocol; anaphylactoid in first hour",
+      "rxcui": "197", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK537183/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Pralidoxime", "route": "IV",
@@ -410,7 +410,7 @@
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 30, "base_dose_unit": "mg/kg",
       "description": "Cholinesterase reactivator - organophosphate poisoning; pair with atropine",
-      "rxcui": "8587", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK558924/"
+      "rxcui": "34345", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK558924/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Calcium-EDTA", "route": "IV",
@@ -434,7 +434,7 @@
       "hr_effect": 0, "bp_sys_effect": -5, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 50, "base_dose_unit": "mcg",
       "description": "Somatostatin analogue - sulfonylurea OD, variceal bleed",
-      "rxcui": "7715", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK544333/"
+      "rxcui": "7617", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK544333/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Insulin Regular", "route": "IV",
@@ -442,7 +442,7 @@
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 0.1, "base_dose_unit": "units/kg/hr",
       "description": "DKA/HHS infusion; hypoglycemia + hypokalemia monitoring",
-      "rxcui": "5856", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK544250/"
+      "rxcui": "253182", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK544250/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Insulin Glargine", "route": "SC",
@@ -458,7 +458,7 @@
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 0.2, "base_dose_unit": "units/kg/day",
       "description": "Intermediate-acting insulin - peaks 4-12h",
-      "rxcui": "253182", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK549816/"
+      "rxcui": "1605101", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK549816/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Insulin Lispro", "route": "SC",
@@ -469,7 +469,7 @@
       "rxcui": "86009", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK549771/"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Dextrose 50%", "route": "IV",
+      "treatment_type": "medication", "treatment_name": "Glucose 50%", "route": "IV",
       "onset_minutes": 1, "peak_minutes": 5, "duration_minutes": 30,
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 25, "base_dose_unit": "g",
@@ -514,7 +514,7 @@
       "hr_effect": 0, "bp_sys_effect": 5, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 1, "base_dose_unit": "g",
       "description": "Membrane stabilization in hyperkalemia; CCB/BB overdose",
-      "rxcui": "1827", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK557463/"
+      "rxcui": "1908", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK557463/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Calcium chloride", "route": "IV",
@@ -522,7 +522,7 @@
       "hr_effect": 0, "bp_sys_effect": 8, "bp_dia_effect": 3, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 1, "base_dose_unit": "g",
       "description": "3x Ca content of gluconate; central line preferred (extravasation necrosis)",
-      "rxcui": "1815", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK557463/"
+      "rxcui": "1901", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK557463/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Sodium bicarbonate", "route": "IV",
@@ -546,7 +546,7 @@
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 0.32, "base_dose_unit": "mmol/kg",
       "description": "Severe hypophosphatemia; risk of hyperK + hypoCa",
-      "rxcui": "8638", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK513286/"
+      "rxcui": "34322", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK513286/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Ceftriaxone", "route": "IV",
@@ -570,7 +570,7 @@
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 4.5, "base_dose_unit": "g",
       "description": "Broad-spectrum beta-lactam - HAP, intra-abdominal sepsis",
-      "rxcui": "33533", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK537251/"
+      "rxcui": "74169", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK537251/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Cefepime", "route": "IV",
@@ -578,7 +578,7 @@
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 2, "base_dose_unit": "g",
       "description": "4th-gen cephalosporin - febrile neutropenia, Pseudomonas",
-      "rxcui": "2191", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK513246/"
+      "rxcui": "20481", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK513246/"
     },
     {
       "treatment_type": "medication", "treatment_name": "Meropenem", "route": "IV",
@@ -637,7 +637,7 @@
       "rxcui": "8745", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK545298/"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Albuterol", "route": "inhaled",
+      "treatment_type": "medication", "treatment_name": "Salbutamol", "route": "inhaled",
       "onset_minutes": 5, "peak_minutes": 30, "duration_minutes": 240,
       "hr_effect": 10, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": -2, "spo2_effect": 3,
       "dose_dependent": 0,
@@ -649,7 +649,7 @@
       "onset_minutes": 15, "peak_minutes": 60, "duration_minutes": 360,
       "hr_effect": 3, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": -2, "spo2_effect": 2,
       "dose_dependent": 0,
-      "description": "Anticholinergic bronchodilator - synergistic with albuterol",
+      "description": "Anticholinergic bronchodilator - synergistic with salbutamol",
       "rxcui": "7213", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK470635/"
     },
     {
@@ -693,11 +693,11 @@
       "rxcui": "9997", "pk_source": "StatPearls", "pk_evidence_url": "https://www.ncbi.nlm.nih.gov/books/NBK554421/"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Acetaminophen", "route": "oral",
+      "treatment_type": "medication", "treatment_name": "Paracetamol", "route": "oral",
       "onset_minutes": 30, "peak_minutes": 60, "duration_minutes": 360,
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0, "temp_effect": -1,
       "dose_dependent": 1, "base_dose": 1000, "base_dose_unit": "mg",
-      "description": "Antipyretic + analgesic (paracetamol) oral - max 4 g/day; hepatotoxic in overdose",
+      "description": "Antipyretic + analgesic oral - max 4 g/day; hepatotoxic in overdose",
       "rxcui": "161", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Acetaminophen"
     },
     {
@@ -709,7 +709,7 @@
       "rxcui": "272", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Activated%20charcoal"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Acyclovir", "route": "IV",
+      "treatment_type": "medication", "treatment_name": "Aciclovir", "route": "IV",
       "onset_minutes": 30, "peak_minutes": 60, "duration_minutes": 480,
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 10, "base_dose_unit": "mg/kg",
@@ -717,7 +717,7 @@
       "rxcui": "281", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Acyclovir"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Albuterol/Ipratropium (nebulised)", "route": "inhaled",
+      "treatment_type": "medication", "treatment_name": "Salbutamol/Ipratropium (nebulised)", "route": "inhaled",
       "onset_minutes": 5, "peak_minutes": 30, "duration_minutes": 300,
       "hr_effect": 10, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": -3, "spo2_effect": 4,
       "dose_dependent": 0,
@@ -1017,7 +1017,7 @@
       "onset_minutes": 5, "peak_minutes": 20, "duration_minutes": 120,
       "hr_effect": 10, "bp_sys_effect": 5, "bp_dia_effect": 0, "rr_effect": -3, "spo2_effect": 3,
       "dose_dependent": 1, "base_dose": 5, "base_dose_unit": "mg",
-      "description": "Nebulised adrenaline - croup, post-extubation stridor; rebound after ~2 h, observe",
+      "description": "Nebulised epinephrine - croup, post-extubation stridor; rebound after ~2 h, observe",
       "rxcui": "3992", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Epinephrine"
     },
     {
@@ -1109,7 +1109,7 @@
       "rxcui": "4821", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Glipizide"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Glycopyrrolate", "route": "IV",
+      "treatment_type": "medication", "treatment_name": "Glycopyrronium bromide", "route": "IV",
       "onset_minutes": 2, "peak_minutes": 5, "duration_minutes": 120,
       "hr_effect": 10, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 0.2, "base_dose_unit": "mg",
@@ -1181,7 +1181,7 @@
       "rxcui": "139825", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Insulin%20Detemir"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Intravenous lipid emulsion 20% (Intralipid)", "route": "IV",
+      "treatment_type": "medication", "treatment_name": "Intravenous lipid emulsion 20%", "route": "IV",
       "onset_minutes": 2, "peak_minutes": 10, "duration_minutes": 60,
       "hr_effect": 5, "bp_sys_effect": 8, "bp_dia_effect": 5, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 1.5, "base_dose_unit": "mL/kg",
@@ -1189,7 +1189,7 @@
       "rxcui": "9949", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Intravenous%20lipid%20emulsion"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Isoproterenol", "route": "IV",
+      "treatment_type": "medication", "treatment_name": "Isoprenaline", "route": "IV",
       "onset_minutes": 1, "peak_minutes": 3, "duration_minutes": 10,
       "hr_effect": 25, "bp_sys_effect": 5, "bp_dia_effect": -10, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 2, "base_dose_unit": "mcg/min",
@@ -1329,7 +1329,7 @@
       "onset_minutes": 5, "peak_minutes": 10, "duration_minutes": 60,
       "hr_effect": -10, "bp_sys_effect": -3, "bp_dia_effect": 0, "rr_effect": 6, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 0.05, "base_dose_unit": "mg/kg",
-      "description": "Anticholinesterase - NMB reversal (pair with glycopyrrolate), Ogilvie syndrome; bradycardia",
+      "description": "Anticholinesterase - NMB reversal (pair with glycopyrronium), Ogilvie syndrome; bradycardia",
       "rxcui": "7315", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Neostigmine"
     },
     {
@@ -1421,11 +1421,11 @@
       "rxcui": "40790", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Pantoprazole"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Penicillin G", "route": "IV",
+      "treatment_type": "medication", "treatment_name": "Benzylpenicillin", "route": "IV",
       "onset_minutes": 15, "peak_minutes": 30, "duration_minutes": 240,
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 4, "base_dose_unit": "million units",
-      "description": "Benzylpenicillin - meningococcal disease, streptococcal / pneumococcal infection, syphilis",
+      "description": "Penicillin - meningococcal disease, streptococcal / pneumococcal infection, syphilis",
       "rxcui": "7980", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Penicillin%20G"
     },
     {
@@ -1501,7 +1501,7 @@
       "rxcui": "73032", "pk_source": "DailyMed", "pk_evidence_url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Remifentanil"
     },
     {
-      "treatment_type": "medication", "treatment_name": "Rifampin", "route": "oral",
+      "treatment_type": "medication", "treatment_name": "Rifampicin", "route": "oral",
       "onset_minutes": 120, "peak_minutes": 240, "duration_minutes": 1440,
       "hr_effect": 0, "bp_sys_effect": 0, "bp_dia_effect": 0, "rr_effect": 0, "spo2_effect": 0,
       "dose_dependent": 1, "base_dose": 600, "base_dose_unit": "mg",
