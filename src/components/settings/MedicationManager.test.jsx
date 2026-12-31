@@ -155,6 +155,26 @@ describe('MedicationManager apiFetch migration', () => {
         });
     });
 
+    // Regression lock: label text stored whole was cut at its commas by any save.
+    it('leaves lists that were not edited alone, and saves label text whole when it was', async () => {
+        const text = 'Pain, fever;\nand others, as published.';
+        fetchSpy.mockImplementation((url) => Promise.resolve(jsonResponse(
+            String(url).endsWith('/api/master/medications')
+                ? { medications: [{ ...medication, route: null, indications: JSON.stringify([text]), side_effects: JSON.stringify([text]) }] }
+                : { ok: true })));
+        renderWithProviders(<MedicationManager />, { withAuth: false, withNotifications: false, withToast: false });
+        fireEvent.click(await screen.findByText('Aspirin'));
+        fireEvent.click(await screen.findByRole('button', { name: /^Edit$/i }));
+        const [indications] = [...document.querySelectorAll('textarea')].filter((area) => area.value === text);
+        fireEvent.change(indications, { target: { value: `${text} Mine, too.` } });
+        fireEvent.click(screen.getByRole('button', { name: /^Save$/i }));
+        await waitFor(() => expect(medicationCalls().some(([, init]) => init?.method === 'PUT')).toBe(true));
+        const body = JSON.parse(medicationCalls().find(([, init]) => init?.method === 'PUT')[1].body);
+        expect(body.indications).toEqual([`${text} Mine, too.`]);
+        expect(body).not.toHaveProperty('side_effects');
+        expect(body.route).toBeNull();
+    });
+
     it('surfaces an API error toast when adding a medication fails', async () => {
         fetchSpy.mockImplementation((url, init) => {
             if (typeof url === 'string' && url.endsWith('/api/master/medications') && init?.method === 'POST') {

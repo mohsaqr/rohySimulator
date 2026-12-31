@@ -46,6 +46,23 @@ function csvToArray(value) {
     return String(value).split(',').map((s) => s.trim()).filter(Boolean);
 }
 
+// Published label text is stored as one list item with its own commas; splitting
+// it on commas would break it up. Such a field is edited as text and saved whole.
+function isProse(value) {
+    let items = value;
+    if (typeof value === 'string') {
+        try { items = JSON.parse(value); } catch { items = []; }
+    }
+    return Array.isArray(items) && items.some((item) => /[,\n]/.test(String(item)));
+}
+const LIST_FIELDS = ['indications', 'contraindications', 'side_effects'];
+// Only the lists that were edited: one that was not stays as it is stored.
+function editedLists(med, draft) {
+    return Object.fromEntries(LIST_FIELDS
+        .filter((key) => draft[key] !== jsonToCsv(med[key]))
+        .map((key) => [key, isProse(med[key]) ? [draft[key]].filter((text) => text.trim()) : csvToArray(draft[key])]));
+}
+
 const ROUTE_OPTIONS = ['oral', 'iv', 'im', 'sc', 'topical', 'inhaled', 'sublingual', 'rectal', 'other'];
 
 function ScopeBadge({ scope, isCurated }) {
@@ -66,7 +83,7 @@ function MedDetail({ med, currentUser, onEdit, onCancel, isEditing, onSave, savi
         generic_name: med.generic_name || '',
         drug_class: med.drug_class || '',
         category: med.category || '',
-        route: med.route || 'oral',
+        route: med.route || '',
         typical_dose: med.typical_dose || '',
         dose_unit: med.dose_unit || '',
         frequency: med.frequency || '',
@@ -147,6 +164,7 @@ function MedDetail({ med, currentUser, onEdit, onCancel, isEditing, onSave, savi
                     onChange={(e) => setDraft({ ...draft, route: e.target.value })}
                     className="rohy-field w-full px-2 py-1.5 rounded text-xs"
                 >
+                    {!med.route && <option value="">—</option>}
                     {ROUTE_OPTIONS.map((r) => <option key={r} value={r}>{r}</option>)}
                 </select>
             </div>
@@ -156,10 +174,10 @@ function MedDetail({ med, currentUser, onEdit, onCancel, isEditing, onSave, savi
             <Input label={t('field_rxcui')} value={draft.rxcui} onChange={(v) => setDraft({ ...draft, rxcui: v })} />
             <Input label={t('field_ndc_primary')} value={draft.ndc_primary} onChange={(v) => setDraft({ ...draft, ndc_primary: v })} />
             <Input label={t('field_atc_code')} value={draft.atc_code} onChange={(v) => setDraft({ ...draft, atc_code: v })} />
-            <Input label={t('field_boxed_warning')} value={draft.boxed_warning} onChange={(v) => setDraft({ ...draft, boxed_warning: v })} wide />
-            <Input label={t('field_indications_csv')} value={draft.indications} onChange={(v) => setDraft({ ...draft, indications: v })} wide />
-            <Input label={t('field_contraindications_csv')} value={draft.contraindications} onChange={(v) => setDraft({ ...draft, contraindications: v })} wide />
-            <Input label={t('field_side_effects_csv')} value={draft.side_effects} onChange={(v) => setDraft({ ...draft, side_effects: v })} wide />
+            <Input label={t('field_boxed_warning')} value={draft.boxed_warning} onChange={(v) => setDraft({ ...draft, boxed_warning: v })} wide multiline={(med.boxed_warning || '').length > 100} />
+            <Input label={isProse(med.indications) ? t('field_indications') : t('field_indications_csv')} value={draft.indications} onChange={(v) => setDraft({ ...draft, indications: v })} wide multiline={isProse(med.indications)} />
+            <Input label={isProse(med.contraindications) ? t('field_contraindications') : t('field_contraindications_csv')} value={draft.contraindications} onChange={(v) => setDraft({ ...draft, contraindications: v })} wide multiline={isProse(med.contraindications)} />
+            <Input label={isProse(med.side_effects) ? t('field_side_effects') : t('field_side_effects_csv')} value={draft.side_effects} onChange={(v) => setDraft({ ...draft, side_effects: v })} wide multiline={isProse(med.side_effects)} />
             <div className="col-span-2 flex justify-end gap-2 pt-2 border-t border-neutral-800">
                 <button
                     onClick={onCancel}
@@ -169,12 +187,10 @@ function MedDetail({ med, currentUser, onEdit, onCancel, isEditing, onSave, savi
                     <X className="w-3.5 h-3.5" /> {t('cancel')}
                 </button>
                 <button
-                    onClick={() => onSave({
-                        ...draft,
-                        indications: csvToArray(draft.indications),
-                        contraindications: csvToArray(draft.contraindications),
-                        side_effects: csvToArray(draft.side_effects),
-                    })}
+                    onClick={() => {
+                        const rest = Object.fromEntries(Object.entries(draft).filter(([key]) => !LIST_FIELDS.includes(key)));
+                        onSave({ ...rest, route: draft.route || null, ...editedLists(med, draft) });
+                    }}
                     disabled={saving || !draft.generic_name.trim()}
                     className="flex items-center gap-1 px-3 py-1.5 text-xs bg-cyan-700 hover:bg-cyan-600 text-white disabled:opacity-50 rounded font-bold"
                 >
@@ -195,12 +211,13 @@ function Field({ label, children, wide }) {
     );
 }
 
-function Input({ label, value, onChange, wide }) {
+function Input({ label, value, onChange, wide, multiline = false }) {
+    const Control = multiline ? 'textarea' : 'input';
     return (
         <div className={wide ? 'col-span-2' : ''}>
             <label className="block text-[10px] uppercase tracking-wide text-neutral-400 mb-1">{label}</label>
-            <input
-                type="text"
+            <Control
+                {...(multiline ? { rows: 5 } : { type: 'text' })}
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 className="rohy-field w-full px-2 py-1.5 rounded text-xs"

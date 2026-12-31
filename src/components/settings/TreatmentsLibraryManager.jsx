@@ -118,19 +118,96 @@ export function guessRouteFromName(name) {
     return '';
 }
 
+// A hit is shown by the drug, never by a brand or a maker. The server titles
+// its own registers' hits so; the online label search titles a label by brand
+// and writes the drug's name in capitals.
+export function titleOfHit(hit) {
+    const name = (hit.external_source === 'openfda' && hit.generic_name) || hit.display_name || '';
+    return name === name.toUpperCase() ? name.toLowerCase() : name;
+}
+
 // The editor draft for a search hit: name + rxcui + route guess, everything
 // else at the zero-effect defaults (orderable + scored, no vitals change).
 export function prefillFromHit(hit) {
-    const name = hit.external_source === 'openfda'
-        ? (hit.generic_name || hit.display_name || '')
-        : (hit.display_name || '');
     return {
         treatment_type: 'medication',
-        treatment_name: name,
+        treatment_name: titleOfHit(hit),
         rxcui: hit.rxcui || '',
         route: guessRouteFromName(hit.display_name),
     };
 }
+
+// A label's route → the values this library uses. A route that is not here is
+// taken as the label writes it, in lower case.
+const LABEL_ROUTES = {
+    ORAL: 'oral', INTRAVENOUS: 'IV', INTRAMUSCULAR: 'IM', SUBCUTANEOUS: 'SC',
+    'RESPIRATORY (INHALATION)': 'inhaled',
+};
+
+// The label's route when it names one; when it names several, the guess if it
+// is among them, else blank for the educator to choose.
+export function routeFromLabel(labelRoute, guess = '') {
+    const routes = String(labelRoute || '').split(' / ').filter(Boolean).map((r) => LABEL_ROUTES[r] ?? r.toLowerCase());
+    if (routes.length === 0) return guess;
+    if (routes.length === 1) return routes[0];
+    return routes.includes(guess) ? guess : '';
+}
+
+// What is stored about the drug itself (`medications`), beside the treatment
+// row: the text of its FDA label exactly as published, its name and codes.
+// Brand names are left for the educator: students learn a drug by its own name.
+// `details` is the server's answer for the picked hit; without it (the search
+// was online) an openFDA hit is itself a label, and a RxNorm hit has none.
+export function drugFromHit(hit, details) {
+    const label = details ? details.label : (hit.external_source === 'openfda' ? hit : null);
+    if (!details && !label) return null;
+    return {
+        generic_name: details?.generic_name || titleOfHit(hit),
+        brand_names: '',
+        drug_class: label?.drug_class ?? label?.atc ?? '',
+        ndc_primary: label?.ndc_primary || '',
+        is_controlled: !!details?.is_controlled,
+        boxed_warning: label?.boxed_warning || '',
+        indications: label?.indications || '',
+        contraindications: label?.contraindications || '',
+        side_effects: label?.side_effects || '',
+        interactions: label?.interactions || '',
+        openfda_setid: label?.external_id || '',
+        external_source: hit.external_source,
+        external_id: hit.external_id || '',
+        label: label ? { name: titleOfHit(label), route: label.route || null } : null,
+    };
+}
+
+// The wire form. A section is one list item, never split: its commas and line
+// breaks are the label's own. Brand names are one per line.
+export function medicationFromDrug(drug, rxcui) {
+    const section = (text) => (text.trim() ? [text] : []);
+    return {
+        generic_name: drug.generic_name,
+        brand_names: drug.brand_names.split('\n').map((name) => name.trim()).filter(Boolean),
+        drug_class: drug.drug_class,
+        ndc_primary: drug.ndc_primary,
+        is_controlled: drug.is_controlled,
+        boxed_warning: drug.boxed_warning,
+        indications: section(drug.indications),
+        contraindications: section(drug.contraindications),
+        side_effects: section(drug.side_effects),
+        interactions: section(drug.interactions),
+        openfda_setid: drug.openfda_setid,
+        external_source: drug.external_source,
+        external_id: drug.external_id,
+        rxcui: rxcui || '',
+    };
+}
+
+const DRUG_SECTIONS = [
+    ['boxed_warning', 'field_boxed_warning'],
+    ['indications', 'field_indications'],
+    ['contraindications', 'field_contraindications'],
+    ['side_effects', 'field_side_effects'],
+    ['interactions', 'tl_field_interactions'],
+];
 
 function draftFromRow(row) {
     return {
@@ -218,6 +295,19 @@ function Field({ label, children, wide, hint }) {
     );
 }
 
+function TextArea({ value, onChange, rows, name, label }) {
+    return (
+        <textarea
+            name={name}
+            aria-label={label}
+            value={value}
+            rows={rows}
+            onChange={(e) => onChange(e.target.value)}
+            className="rohy-field w-full px-2 py-1.5 rounded text-xs"
+        />
+    );
+}
+
 function TextInput({ value, onChange, list, placeholder, disabled, name }) {
     return (
         <input
@@ -248,10 +338,63 @@ function NumberInput({ value, onChange, min, step = 'any', disabled, name }) {
     );
 }
 
+// What the drug's label says, all of it editable before the row is saved.
+function DrugSection({ drug, state, onChange }) {
+    const { t } = useTranslation('authoring_meds');
+    const set = (key) => (value) => onChange({ ...drug, [key]: value });
+    return (
+        <>
+            <div className="col-span-2 mt-2 text-[10px] uppercase tracking-wider text-neutral-500 border-b border-neutral-300 pb-1">
+                {t('tl_section_label')}
+            </div>
+            {state === 'loading' && (
+                <div className="col-span-2 flex items-center gap-2 text-neutral-500" role="status">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" /> {t('tl_label_loading')}
+                </div>
+            )}
+            {state === 'failed' && (
+                <div className="col-span-2 rohy-danger-soft rounded px-3 py-2 text-xs" role="alert">{t('tl_label_failed')}</div>
+            )}
+            {drug && (
+                <>
+                    <div className="col-span-2 text-neutral-500" data-testid="tl-label-source">
+                        {drug.label
+                            ? t('tl_label_from', { name: [drug.label.name, drug.label.route?.toLowerCase()].filter(Boolean).join(', ') })
+                            : t('tl_label_none')}
+                    </div>
+                    <Field label={t('field_generic_name')}>
+                        <TextInput name="drug_generic_name" value={drug.generic_name} onChange={set('generic_name')} />
+                    </Field>
+                    <Field label={t('field_drug_class')}>
+                        <TextInput name="drug_class" value={drug.drug_class} onChange={set('drug_class')} />
+                    </Field>
+                    <Field label={t('tl_field_brand_names')}>
+                        <TextArea name="brand_names" label={t('tl_field_brand_names')} value={drug.brand_names} onChange={set('brand_names')} rows={2} />
+                    </Field>
+                    <div className="space-y-2">
+                        <Field label={t('field_ndc_primary')}>
+                            <TextInput name="ndc_primary" value={drug.ndc_primary} onChange={set('ndc_primary')} />
+                        </Field>
+                        <label className="flex items-center gap-2 text-xs">
+                            <input type="checkbox" name="is_controlled" checked={drug.is_controlled} onChange={(e) => set('is_controlled')(e.target.checked)} />
+                            {t('tl_field_controlled')}
+                        </label>
+                    </div>
+                    {DRUG_SECTIONS.map(([key, labelKey]) => (
+                        <Field key={key} label={t(labelKey)} wide>
+                            <TextArea name={key} label={t(labelKey)} value={drug[key]} onChange={set(key)} rows={drug[key] ? 5 : 1} />
+                        </Field>
+                    ))}
+                </>
+            )}
+        </>
+    );
+}
+
 /**
- * Add / edit modal. `row` null = create.
+ * Add / edit modal. `row` null = create; `hit` = the search result it is made from.
  */
-function TreatmentEditor({ row, prefill, currentUser, onClose, onSaved }) {
+function TreatmentEditor({ row, prefill, hit, currentUser, onClose, onSaved }) {
     const { t } = useTranslation('authoring_meds');
     const toast = useToast();
     // Only a platform admin may choose (or default to) platform scope; the
@@ -262,6 +405,30 @@ function TreatmentEditor({ row, prefill, currentUser, onClose, onSaved }) {
         : { ...EMPTY_DRAFT, scope: isAdmin ? 'platform' : 'tenant', ...(prefill || {}) }));
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState(null);
+    const [drug, setDrug] = useState(null);
+    const [labelState, setLabelState] = useState(hit ? 'loading' : 'ready');
+
+    useEffect(() => {
+        if (!hit) return undefined;
+        let current = true;
+        const fill = (details) => {
+            const found = drugFromHit(hit, details);
+            setDrug(found);
+            if (!found?.label) return;
+            // Not over a route typed while the label was on its way.
+            const guess = prefillFromHit(hit).route;
+            setDraft((d) => (d.route === guess ? { ...d, route: routeFromLabel(found.label.route, guess) } : d));
+        };
+        apiFetch(`/catalogue/medications/label?source=${encodeURIComponent(hit.external_source)}&id=${encodeURIComponent(hit.external_id || hit.rxcui || '')}`)
+            .then((data) => {
+                if (!current) return;
+                fill(data?.details ?? null);
+                setLabelState('ready');
+            })
+            .catch(() => { if (current) setLabelState('failed'); });
+        return () => { current = false; };
+    }, [hit]);
+
     const set = (key) => (value) => setDraft((d) => ({ ...d, [key]: value }));
 
     const handleSave = async () => {
@@ -272,7 +439,7 @@ function TreatmentEditor({ row, prefill, currentUser, onClose, onSaved }) {
         setSaving(true);
         setError(null);
         try {
-            const body = bodyFromDraft(draft);
+            const body = { ...bodyFromDraft(draft), ...(drug ? { medication: medicationFromDrug(drug, draft.rxcui) } : {}) };
             if (row) {
                 await apiPut(`/treatment-effects/${row.id}`, body);
                 toast.success(t('tl_toast_updated'));
@@ -430,6 +597,8 @@ function TreatmentEditor({ row, prefill, currentUser, onClose, onSaved }) {
                         <TextInput name="pk_evidence_url" value={draft.pk_evidence_url} onChange={set('pk_evidence_url')} placeholder="https://" />
                     </Field>
 
+                    {(drug || labelState !== 'ready') && <DrugSection drug={drug} state={labelState} onChange={setDrug} />}
+
                     {error && (
                         <div className="col-span-2 rohy-danger-soft rounded px-3 py-2 text-xs" role="alert">{error}</div>
                     )}
@@ -442,7 +611,7 @@ function TreatmentEditor({ row, prefill, currentUser, onClose, onSaved }) {
                     <button
                         type="button"
                         onClick={handleSave}
-                        disabled={saving || !draft.treatment_name.trim()}
+                        disabled={saving || labelState === 'loading' || !draft.treatment_name.trim()}
                         className="flex items-center gap-1 px-3 py-1.5 text-xs bg-cyan-700 hover:bg-cyan-600 text-white disabled:opacity-50 rounded font-bold"
                     >
                         {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
@@ -461,12 +630,15 @@ function TreatmentEditor({ row, prefill, currentUser, onClose, onSaved }) {
  */
 const EXT_MIN_CHARS = 2;
 const EXT_DEBOUNCE_MS = 400;
+const SOURCE_NAMES = { rxnorm: 'RxNorm', openfda: 'openFDA' };
 function ExternalSearch({ rows, onPick, onOpen }) {
     const { t } = useTranslation('authoring_meds');
     const [query, setQuery] = useState('');
     const [hits, setHits] = useState(null); // null = nothing searched yet
     const [searching, setSearching] = useState(false);
     const [error, setError] = useState(false);
+    // Sources missing from the answer: [{ source, code }].
+    const [failures, setFailures] = useState([]);
     const requestSeq = useRef(0);
 
     const byRxcui = useMemo(() => {
@@ -488,6 +660,7 @@ function ExternalSearch({ rows, onPick, onOpen }) {
             setHits(null);
             setSearching(false);
             setError(false);
+            setFailures([]);
             return undefined;
         }
         const seq = ++requestSeq.current;
@@ -498,9 +671,11 @@ function ExternalSearch({ rows, onPick, onOpen }) {
                 const data = await apiFetch(`/catalogue/medications/search?q=${encodeURIComponent(q)}&sources=rxnorm,openfda&limit=20`);
                 if (seq !== requestSeq.current) return;
                 setHits(Array.isArray(data?.hits) ? data.hits : []);
+                setFailures(Array.isArray(data?.errors) ? data.errors : []);
             } catch {
                 if (seq !== requestSeq.current) return;
                 setHits([]);
+                setFailures([]);
                 setError(true);
             } finally {
                 if (seq === requestSeq.current) setSearching(false);
@@ -538,7 +713,17 @@ function ExternalSearch({ rows, onPick, onOpen }) {
                 <div className="text-xs text-neutral-500">{t('tl_ext_min_chars', { count: EXT_MIN_CHARS })}</div>
             )}
             {error && <div className="text-xs rohy-danger-soft rounded px-3 py-2" role="alert">{t('tl_ext_error')}</div>}
-            {hits && !error && hits.length === 0 && !searching && (
+            {failures.map((failure) => {
+                const source = SOURCE_NAMES[failure.source] ?? failure.source;
+                return (
+                    <div key={failure.source} className="text-xs rohy-danger-soft rounded px-3 py-2" role="alert">
+                        {failure.code === 'register_unreadable'
+                            ? t('tl_ext_error_register', { source })
+                            : t('tl_ext_error_source', { source })}
+                    </div>
+                );
+            })}
+            {hits && !error && failures.length === 0 && hits.length === 0 && !searching && (
                 <div className="text-xs text-neutral-500">{t('tl_ext_empty')}</div>
             )}
             {hits && hits.length > 0 && (
@@ -546,7 +731,7 @@ function ExternalSearch({ rows, onPick, onOpen }) {
                     {hits.map((hit) => {
                         const existing = hit.rxcui ? byRxcui.get(String(hit.rxcui)) : null;
                         const key = `${hit.external_source}:${hit.external_id || hit.rxcui || hit.display_name}`;
-                        const name = hit.display_name || hit.generic_name || hit.rxcui || '—';
+                        const name = titleOfHit(hit) || hit.rxcui || '—';
                         return (
                             <li key={key} className="flex items-center gap-3 px-3 py-2 text-xs" data-testid={`tl-hit-${hit.external_source}-${hit.rxcui || hit.external_id}`}>
                                 <div className="min-w-0 flex-1">
@@ -562,9 +747,9 @@ function ExternalSearch({ rows, onPick, onOpen }) {
                                     </div>
                                     <div className="text-[11px] text-neutral-500 flex items-center gap-2">
                                         {hit.rxcui && <span>RxCUI {hit.rxcui}</span>}
-                                        {hit.external_source === 'openfda' && hit.generic_name && hit.generic_name !== hit.display_name && (
-                                            <span>{t('tl_ext_generic', { name: hit.generic_name })}</span>
-                                        )}
+                                        {hit.route && <span>{hit.route.toLowerCase()}</span>}
+                                        {hit.product_type === 'HUMAN OTC DRUG' && <span>{t('tl_ext_otc')}</span>}
+                                        {hit.found_by && <span>{t('tl_ext_found_by', { word: hit.found_by })}</span>}
                                     </div>
                                 </div>
                                 {existing ? (
@@ -740,7 +925,7 @@ export default function TreatmentsLibraryManager() {
 
             <ExternalSearch
                 rows={rows}
-                onPick={(hit) => setEditor({ row: null, prefill: prefillFromHit(hit) })}
+                onPick={(hit) => setEditor({ row: null, prefill: prefillFromHit(hit), hit })}
                 onOpen={revealRow}
             />
 
@@ -888,6 +1073,7 @@ export default function TreatmentsLibraryManager() {
                 <TreatmentEditor
                     row={editor.row}
                     prefill={editor.prefill}
+                    hit={editor.hit}
                     currentUser={currentUser}
                     onClose={() => setEditor(null)}
                     onSaved={() => { setEditor(null); fetchRows(); }}

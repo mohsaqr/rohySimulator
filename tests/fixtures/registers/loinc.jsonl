@@ -1,0 +1,3 @@
+{"loinc":"2339-0","component":"Glucose","long_name":"Glucose [Mass/volume] in Blood","short_name":"Glucose Bld-mCnc","class":"CHEM","system":"Bld","property":"MCnc","scale":"Qn","unit":"mg/dL","rank":null}
+{"loinc":"2345-7","component":"Glucose","long_name":"Glucose [Mass/volume] in Serum or Plasma","short_name":"Glucose SerPl-mCnc","class":"CHEM","system":"Ser/Plas","property":"MCnc","scale":"Qn","unit":"mg/dL","rank":1}
+{"loinc":"2951-2","component":"Sodium","long_name":"Sodium [Moles/volume] in Serum or Plasma","short_name":"Sodium SerPl-sCnc","class":"CHEM","system":"Ser/Plas","property":"SCnc","scale":"Qn","unit":null,"rank":3}

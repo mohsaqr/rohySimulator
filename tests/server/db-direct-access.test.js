@@ -16,6 +16,10 @@ const ALLOWLIST = [
     // against arbitrary sqlite files (recovery + test fixtures), not the
     // instrumented adapter. Intentional carve-out, not a refactor target.
     'server/audit-chain.js',
+    // The registers' search files are separate sqlite files made from the files
+    // on disk (never the application database, which this service does not
+    // import), so there is no adapter to go through. Intentional carve-out.
+    'server/services/registers.js',
 ];
 
 function isAllowlisted(filePath) {

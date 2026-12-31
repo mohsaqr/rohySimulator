@@ -47,6 +47,20 @@ describe('validateEnv', () => {
         });
     });
 
+    describe('ROHY_REGISTERS_DIR', () => {
+        const check = (dir) => validateEnv({ JWT_SECRET: 'a'.repeat(64), ROHY_REGISTERS_DIR: dir });
+        const warningsFor = (dir) => check(dir).warnings.filter((w) => w.includes('ROHY_REGISTERS_DIR'));
+
+        it('warns, without stopping the server, when the folder does not exist', () => {
+            expect(warningsFor('/no/such/registers')).toEqual([expect.stringMatching(/go to the online services/)]);
+            expect(check('/no/such/registers').errors).toEqual([]);
+        });
+
+        it('says nothing when it exists or is not set', () => {
+            expect(warningsFor(import.meta.dirname)).toEqual([]);
+            expect(warningsFor(undefined)).toEqual([]);
+        });
+    });
 
     describe('JWT_SECRET', () => {
         it('errors when missing in any environment', () => {

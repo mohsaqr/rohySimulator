@@ -98,6 +98,8 @@ describe('.dockerignore does not strip what the runtime image needs (gate one of
         'server/data/lab_database.json',
         'server/data/lab_cardiac_tests.txt',
         'server/data/radiology_database.json',
+        'server/data/registers/rxnorm_prescribable.jsonl.gz',
+        'server/data/registers/fda_labels.part01.jsonl.gz',
         'migrations/0071_oncall_specialists_colleague_voice.sql',
         'package.json',
         'package-lock.json',

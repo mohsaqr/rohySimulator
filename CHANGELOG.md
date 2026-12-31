@@ -11,6 +11,22 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.67] — 2026-12-31
+
+### Added
+- **Drug search that does not leave the server.** A server that holds the RxNorm and FDA drug-label registers searches
+  them itself, so a teacher's drug search needs no internet connection. The folder is set with `ROHY_REGISTERS_DIR`.
+  The register files are not part of this repository: a server without them searches online as before, and the search
+  now says when one of its sources could not be read.
+- **Adding a drug brings its label.** "Add" opens the editor filled with the drug's name, its codes and the text of its
+  FDA label (indications, contraindications, boxed warning, side effects, interactions), all of it editable before
+  saving. One save stores the treatment together with its entry in the medication list.
+
+### Changed
+- **Drugs are shown by their international name.** On a server with the registers, search results and the "Add" form
+  use the WHO international non-proprietary name (paracetamol, salbutamol, glibenclamide). A search by an American
+  name or a brand still finds the drug and says which word found it; brands and makers are not listed.
+
 ## [3.1.66] — 2026-12-28
 
 ### Added

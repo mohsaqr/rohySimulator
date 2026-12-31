@@ -14069,6 +14069,36 @@
     "reviewer": null,
     "risk": "clinical"
   },
+  "authoring_meds.tl_ext_error_register": {
+    "src": "1e0084ff569d",
+    "tgt": "a1870150ca0b",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
+  "authoring_meds.tl_ext_error_source": {
+    "src": "85b375e520a4",
+    "tgt": "7d0f6fbf5a81",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
+  "authoring_meds.tl_ext_found_by": {
+    "src": "a15c71afb285",
+    "tgt": "5a4251f895e6",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
   "authoring_meds.tl_ext_generic": {
     "src": "edb692cb2fca",
     "tgt": "87c7e1855ab5",
@@ -14090,8 +14120,8 @@
     "risk": "clinical"
   },
   "authoring_meds.tl_ext_intro": {
-    "src": "5165cef25bce",
-    "tgt": "ffa246519c5e",
+    "src": "d54a24b12fe9",
+    "tgt": "75a2100d1bdc",
     "state": "machine",
     "origin": "machine",
     "locked": false,
@@ -14112,6 +14142,16 @@
   "authoring_meds.tl_ext_open": {
     "src": "ed077f3d8125",
     "tgt": "0845547fc248",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
+  "authoring_meds.tl_ext_otc": {
+    "src": "543a4f199a75",
+    "tgt": "c9c03b33e54d",
     "state": "machine",
     "origin": "machine",
     "locked": false,
@@ -14169,6 +14209,26 @@
     "reviewer": null,
     "risk": "clinical"
   },
+  "authoring_meds.tl_field_brand_names": {
+    "src": "dafde4ddc5c3",
+    "tgt": "b88de606d491",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
+  "authoring_meds.tl_field_controlled": {
+    "src": "4b153263cc9c",
+    "tgt": "2f0807caf239",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
   "authoring_meds.tl_field_description": {
     "src": "526e0087cc3f",
     "tgt": "56274263ddc3",
@@ -14212,6 +14272,16 @@
   "authoring_meds.tl_field_hr_effect": {
     "src": "15e68b1f4657",
     "tgt": "15e68b1f4657",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
+  "authoring_meds.tl_field_interactions": {
+    "src": "9089e4b79eb7",
+    "tgt": "f089c8aff7e0",
     "state": "machine",
     "origin": "machine",
     "locked": false,
@@ -14359,6 +14429,46 @@
     "reviewer": null,
     "risk": "clinical"
   },
+  "authoring_meds.tl_label_failed": {
+    "src": "541d8b2357e8",
+    "tgt": "6fb93123dad7",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
+  "authoring_meds.tl_label_from": {
+    "src": "ff246d004ed5",
+    "tgt": "dae36652d465",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
+  "authoring_meds.tl_label_loading": {
+    "src": "a28d2c6842da",
+    "tgt": "2c841784eae2",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
+  "authoring_meds.tl_label_none": {
+    "src": "db0b5ddb2e12",
+    "tgt": "eec01ca2c093",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
   "authoring_meds.tl_placeholder_name": {
     "src": "3231b74851c2",
     "tgt": "c8eec2884213",
@@ -14432,6 +14542,16 @@
   "authoring_meds.tl_section_evidence": {
     "src": "7dd7d420b8a6",
     "tgt": "2e296fb3d8e3",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "clinical"
+  },
+  "authoring_meds.tl_section_label": {
+    "src": "4314530cd941",
+    "tgt": "ffe96f22cda5",
     "state": "machine",
     "origin": "machine",
     "locked": false,

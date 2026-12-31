@@ -292,6 +292,59 @@ describe('treatments library routes (live server)', () => {
         expect(res.status).toBe(403);
     });
 
+    describe('a treatment added with its drug', () => {
+        const TEXT = '  1 INDICATIONS\n\nPain, fever; and "other", as published.  ';
+        const DRUG = {
+            generic_name: 'tl registerol', brand_names: ['Registerol, Extra', 'Regi'], drug_class: 'Test Agent [EPC]',
+            boxed_warning: TEXT, indications: [TEXT], contraindications: [TEXT], side_effects: [TEXT], interactions: [TEXT],
+            is_controlled: true, rxcui: '42', ndc_primary: '0000-0001', openfda_setid: 'set-42', external_source: 'rxnorm', external_id: '42',
+        };
+        const drugsNamed = (name) => new Promise((resolve, reject) => {
+            db.all('SELECT * FROM medications WHERE generic_name = ?', [name], (err, rows) => (err ? reject(err) : resolve(rows)));
+        });
+
+        it('stores both, linked, in the caller\'s own tenant, with the text unchanged', async () => {
+            const res = await post('tl-educator', '/api/treatment-effects', { ...NEW_ROW, treatment_name: 'TL Registerol', route: 'IV', medication: DRUG });
+            expect(res.status).toBe(201);
+            const { effect } = await res.json();
+            const [row] = await drugsNamed('tl registerol');
+            expect(effect.medication_id).toBe(row.id);
+            expect(row).toMatchObject({
+                scope: 'tenant', tenant_id: 1, created_by: effect.created_by, route: 'iv', is_controlled: 1, is_active: 1, is_curated: 0,
+                boxed_warning: TEXT, drug_class: DRUG.drug_class, rxcui: '42', ndc_primary: '0000-0001', openfda_setid: 'set-42',
+            });
+            expect(JSON.parse(row.brand_names)).toEqual(DRUG.brand_names);
+            for (const key of ['indications', 'contraindications', 'side_effects', 'interactions']) expect(JSON.parse(row[key])).toEqual([TEXT]);
+            const foreign = await (await call('tl-educator2', '/api/catalogue/medications?q=tl%20registerol')).json();
+            expect(foreign.medications).toEqual([]);
+        });
+
+        it('stores a label as long as the longest published one', async () => {
+            const long = 'a, b\n'.repeat(42_000);
+            const res = await post('tl-educator', '/api/treatment-effects', { ...NEW_ROW, treatment_name: 'TL Longol', medication: { generic_name: 'tl longol', side_effects: [long] } });
+            expect(res.status).toBe(201);
+            expect(JSON.parse((await drugsNamed('tl longol'))[0].side_effects)).toEqual([long]);
+        });
+
+        it('stores neither when the treatment is refused', async () => {
+            const res = await post('tl-educator', '/api/treatment-effects', { ...NEW_ROW, treatment_name: 'TL Registerol', route: 'IV', medication: { ...DRUG, generic_name: 'tl orphan' } });
+            expect(res.status).toBe(409);
+            expect(await drugsNamed('tl orphan')).toEqual([]);
+        });
+
+        it.each([
+            ['a list', [DRUG]],
+            ['a section that is not a list', { ...DRUG, indications: TEXT }],
+            ['a section with something else in it', { ...DRUG, interactions: [{ a: 1 }] }],
+            ['a warning that is not text', { ...DRUG, boxed_warning: ['x'] }],
+        ])('refuses %s, and stores nothing', async (_, medication) => {
+            const res = await post('tl-educator', '/api/treatment-effects', { ...NEW_ROW, treatment_name: 'TL Badol', medication });
+            expect(res.status).toBe(400);
+            expect(await res.json()).toMatchObject({ code: 'invalid_medication' });
+            expect(await pGet(db, "SELECT id FROM treatment_effects WHERE treatment_name = 'TL Badol'")).toBeNull();
+        });
+    });
+
     it('writes audit rows for every mutation', async () => {
         const rows = await new Promise((resolve, reject) =>
             db.all(`SELECT action, resource_type, resource_id FROM system_audit_log WHERE resource_type = 'treatment_effect'`,

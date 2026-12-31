@@ -13,6 +13,7 @@
 // process-killing wrapper is separate so unit tests can drive it without
 // killing vitest.
 
+import fs from 'node:fs';
 import path from 'node:path';
 import { logger } from '../logger.js';
 import { parsePluginOriginTokens } from '../lib/pluginOriginTokens.js';
@@ -194,6 +195,16 @@ export function validateEnv(env = process.env) {
             'ROHY_DB is not set in production. The database will live inside the repo at ' +
             'server/database.sqlite — vulnerable to a clean clone or npm ci that wipes the ' +
             'working tree. Set ROHY_DB to an absolute path outside the repo.'
+        );
+    }
+
+    // ROHY_REGISTERS_DIR — a warning, not fatal: without the folder the drug and
+    // laboratory searches still work, but they go out to the online services,
+    // which is what an operator who sets this does not expect.
+    if (env.ROHY_REGISTERS_DIR && !fs.existsSync(env.ROHY_REGISTERS_DIR)) {
+        warnings.push(
+            `ROHY_REGISTERS_DIR="${env.ROHY_REGISTERS_DIR}" does not exist, so drug and laboratory ` +
+            'searches go to the online services. Set it to the folder that holds the register files.'
         );
     }
 

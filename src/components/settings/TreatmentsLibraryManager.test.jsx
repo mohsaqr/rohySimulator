@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import renderWithProviders from '../../../tests/utils/renderWithProviders.jsx';
-import TreatmentsLibraryManager, { bodyFromDraft, canEditRow, guessRouteFromName, prefillFromHit } from './TreatmentsLibraryManager.jsx';
+import TreatmentsLibraryManager, { bodyFromDraft, canEditRow, drugFromHit, guessRouteFromName, medicationFromDrug, prefillFromHit, routeFromLabel } from './TreatmentsLibraryManager.jsx';
 
 const toast = { success: vi.fn(), error: vi.fn(), confirm: vi.fn() };
 
@@ -337,7 +337,8 @@ describe('TreatmentsLibraryManager', () => {
             const scd = within(list).getByTestId('tl-hit-rxnorm-1665021');
             expect(within(scd).getByText('Clinical drug')).toBeInTheDocument();
             const fda = within(list).getByTestId('tl-hit-openfda-set-1');
-            expect(within(fda).getByText('ROCEPHIN')).toBeInTheDocument();
+            expect(within(fda).getByText('ceftriaxone sodium')).toBeInTheDocument();
+            expect(fda).not.toHaveTextContent(/rocephin/i);
             expect(within(fda).getByText('openFDA')).toBeInTheDocument();
             expect(within(fda).getByText('FDA label')).toBeInTheDocument();
         });
@@ -357,6 +358,7 @@ describe('TreatmentsLibraryManager', () => {
             expect(q('hr_effect').value).toBe('0');
             expect(q('bp_sys_effect').value).toBe('0');
             expect(within(dialog).getByTestId('tl-prefill-hint')).toHaveTextContent(/Effects default to none/);
+            await waitFor(() => expect(within(dialog).queryByRole('status')).toBeNull());
 
             fireEvent.click(within(dialog).getAllByRole('button', { name: /Add treatment/ }).at(-1));
             await waitFor(() => expect(callsTo((u) => u.endsWith('/api/treatment-effects')).length).toBe(1));
@@ -379,10 +381,142 @@ describe('TreatmentsLibraryManager', () => {
             expect(dialog.querySelector('[name="route"]').value).toBe('');
             fireEvent.click(within(dialog).getAllByRole('button', { name: /Cancel/ }).at(-1));
 
-            fireEvent.click(within(list).getByRole('button', { name: 'Add ROCEPHIN' }));
+            fireEvent.click(within(list).getByRole('button', { name: 'Add ceftriaxone sodium' }));
             dialog = await screen.findByRole('dialog');
-            expect(dialog.querySelector('[name="treatment_name"]').value).toBe('CEFTRIAXONE SODIUM');
+            expect(dialog.querySelector('[name="treatment_name"]').value).toBe('ceftriaxone sodium');
             expect(dialog.querySelector('[name="rxcui"]').value).toBe('');
+        });
+
+        describe('the label of the picked drug', () => {
+            // As published: commas, line breaks, spaces at the ends.
+            const TEXT = '1 INDICATIONS AND USAGE\n\nMeningitis, sepsis; and "other" infections,  as published. ';
+            const label = {
+                external_id: 'set-9', display_name: 'ceftriaxone sodium', generic_name: 'ceftriaxone sodium', route: 'INTRAMUSCULAR', drug_class: 'Cephalosporin [EPC]',
+                ndc_primary: '0004-1963', boxed_warning: null, indications: TEXT, contraindications: `C ${TEXT}`, side_effects: `S ${TEXT}`, interactions: `I ${TEXT}`,
+            };
+            const details = { generic_name: 'ceftriaxone', is_controlled: false, label };
+            const answerLabel = (answer) => {
+                const base = fetchSpy.getMockImplementation();
+                fetchSpy.mockImplementation((url, init) => (String(url).includes('/api/catalogue/medications/label') ? answer(url) : base(url, init)));
+            };
+            const pick = async (name = 'Add ceftriaxone') => {
+                renderIt();
+                await screen.findByText('Aspirin');
+                fireEvent.change(searchBox(), { target: { value: 'ceftriaxone' } });
+                fireEvent.click(within(await screen.findByTestId('tl-external-hits')).getByRole('button', { name }));
+                return screen.findByRole('dialog');
+            };
+            const saveButton = (dialog) => within(dialog).getAllByRole('button', { name: /Add treatment/ }).at(-1);
+            const saved = async () => {
+                await waitFor(() => expect(callsTo((u) => u.endsWith('/api/treatment-effects')).length).toBe(1));
+                return JSON.parse(callsTo((u) => u.endsWith('/api/treatment-effects'))[0][1].body);
+            };
+
+            it('fills the draft, says whose label it is, and is saved word for word on a press', async () => {
+                answerLabel(() => Promise.resolve(jsonResponse({ details })));
+                const dialog = await pick();
+                const q = (name) => dialog.querySelector(`[name="${name}"]`);
+                expect(await within(dialog).findByTestId('tl-label-source')).toHaveTextContent('Text of the FDA label for ceftriaxone sodium, intramuscular, as published.');
+                expect(q('brand_names').value).toBe('');
+                expect(callsTo((u) => u.includes('/medications/label'))[0][0]).toContain('source=rxnorm&id=2193');
+                expect(q('indications').value).toBe(TEXT);
+                expect(q('interactions').value).toBe(`I ${TEXT}`);
+                expect(q('route').value).toBe('IM');
+                expect(callsTo((u) => u.endsWith('/api/treatment-effects')).length).toBe(0);
+                fireEvent.click(saveButton(dialog));
+                expect(await saved()).toMatchObject({
+                    treatment_name: 'ceftriaxone', route: 'IM',
+                    medication: {
+                        generic_name: 'ceftriaxone', brand_names: [], drug_class: 'Cephalosporin [EPC]',
+                        indications: [TEXT], contraindications: [`C ${TEXT}`], side_effects: [`S ${TEXT}`], interactions: [`I ${TEXT}`],
+                        boxed_warning: '', is_controlled: false, rxcui: '2193', ndc_primary: '0004-1963', openfda_setid: 'set-9',
+                        external_source: 'rxnorm', external_id: '2193',
+                    },
+                });
+            });
+
+            it('can be edited before it is saved', async () => {
+                answerLabel(() => Promise.resolve(jsonResponse({ details })));
+                const dialog = await pick();
+                await within(dialog).findByTestId('tl-label-source');
+                fireEvent.change(within(dialog).getByLabelText('Contraindications'), { target: { value: 'Mine, only' } });
+                fireEvent.change(dialog.querySelector('[name="brand_names"]'), { target: { value: 'One, Two\nThree' } });
+                fireEvent.click(dialog.querySelector('[name="is_controlled"]'));
+                fireEvent.click(saveButton(dialog));
+                expect((await saved()).medication).toMatchObject({ brand_names: ['One, Two', 'Three'], contraindications: ['Mine, only'], indications: [TEXT], is_controlled: true });
+            });
+
+            it('cannot be missed by a quick save, and leaves a route typed meanwhile', async () => {
+                let release;
+                answerLabel(() => new Promise((resolve) => { release = () => resolve(jsonResponse({ details })); }));
+                const dialog = await pick();
+                expect(within(dialog).getByRole('status')).toHaveTextContent(/Reading the drug's label/);
+                expect(saveButton(dialog)).toBeDisabled();
+                fireEvent.change(dialog.querySelector('[name="route"]'), { target: { value: 'IV' } });
+                release();
+                await within(dialog).findByTestId('tl-label-source');
+                expect(dialog.querySelector('[name="route"]').value).toBe('IV');
+                expect(saveButton(dialog)).toBeEnabled();
+            });
+
+            it('is said to be missing when no label matches', async () => {
+                answerLabel(() => Promise.resolve(jsonResponse({ details: { ...details, label: null } })));
+                const dialog = await pick();
+                expect(await within(dialog).findByTestId('tl-label-source')).toHaveTextContent(/No FDA label matches/);
+                fireEvent.click(saveButton(dialog));
+                expect((await saved()).medication).toMatchObject({ generic_name: 'ceftriaxone', indications: [], openfda_setid: '' });
+            });
+
+            it('is said to be unreadable when the request fails, and the drug can still be added', async () => {
+                answerLabel(() => Promise.resolve(jsonResponse({ error: 'damaged', code: 'register_unreadable' }, { status: 503 })));
+                const dialog = await pick();
+                expect(await within(dialog).findByRole('alert')).toHaveTextContent(/label could not be read/);
+                fireEvent.click(saveButton(dialog));
+                expect((await saved()).medication).toBeUndefined();
+            });
+        });
+
+        it('shows a drug by its international name, with the word that found it, the route and nothing else', async () => {
+            const base = fetchSpy.getMockImplementation();
+            fetchSpy.mockImplementation((url, init) => (String(url).includes('/medications/search')
+                ? Promise.resolve(jsonResponse({ errors: [], hits: [
+                    { external_source: 'rxnorm', external_id: '161', rxcui: '161', display_name: 'paracetamol', tty: 'IN', found_by: 'acetaminophen' },
+                    { external_source: 'openfda', external_id: 'iv', rxcui: null, display_name: 'paracetamol', generic_name: 'paracetamol', route: 'INTRAVENOUS', product_type: 'HUMAN PRESCRIPTION DRUG', found_by: null },
+                    { external_source: 'openfda', external_id: 'po', rxcui: null, display_name: 'paracetamol', generic_name: 'paracetamol', route: 'ORAL', product_type: 'HUMAN OTC DRUG', found_by: 'Tylenol' },
+                ] }))
+                : base(url, init)));
+            renderIt();
+            await screen.findByText('Aspirin');
+            fireEvent.change(searchBox(), { target: { value: 'acetaminophen' } });
+            await screen.findByTestId('tl-external-hits');
+            const text = (id) => screen.getByTestId(`tl-hit-${id}`).textContent;
+            expect(text('rxnorm-161')).toBe('paracetamolIngredientRxNormRxCUI 161found by "acetaminophen" Add');
+            expect(text('openfda-iv')).toBe('paracetamolFDA labelopenFDAintravenous Add');
+            expect(text('openfda-po')).toBe('paracetamolFDA labelopenFDAoralover the counterfound by "Tylenol" Add');
+        });
+
+        it('names a source that failed, beside the hits of the other, and never as "no matches"', async () => {
+            let hits = [searchHits[0]];
+            const base = fetchSpy.getMockImplementation();
+            fetchSpy.mockImplementation((url, init) => (String(url).includes('/medications/search')
+                ? Promise.resolve(jsonResponse({ hits, errors: [
+                    { source: 'openfda', message: 'internal detail', code: 'source_unavailable' },
+                    { source: 'rxnorm', message: 'internal detail', code: 'register_unreadable' },
+                ] }))
+                : base(url, init)));
+            renderIt();
+            await screen.findByText('Aspirin');
+            fireEvent.change(searchBox(), { target: { value: 'ceftr' } });
+            const alerts = await screen.findAllByRole('alert');
+            expect(alerts.map((a) => a.textContent)).toEqual([
+                expect.stringMatching(/^openFDA did not answer/), expect.stringMatching(/^The RxNorm list on this server could not be read/),
+            ]);
+            expect(screen.getByTestId('tl-hit-rxnorm-2193')).toBeInTheDocument();
+            hits = [];
+            fireEvent.change(searchBox(), { target: { value: 'zzz' } });
+            await waitFor(() => expect(screen.queryByTestId('tl-external-hits')).toBeNull());
+            expect(screen.getAllByRole('alert')).toHaveLength(2);
+            expect(screen.queryByText(/No matches/)).toBeNull();
         });
 
         it('marks hits already in the library and offers Open, which filters the table to that row', async () => {
@@ -442,7 +576,24 @@ describe('helpers', () => {
         expect(prefillFromHit({ external_source: 'rxnorm', rxcui: '2193', display_name: 'ceftriaxone', tty: 'IN' }))
             .toEqual({ treatment_type: 'medication', treatment_name: 'ceftriaxone', rxcui: '2193', route: '' });
         expect(prefillFromHit({ external_source: 'openfda', rxcui: null, display_name: 'ROCEPHIN', generic_name: 'CEFTRIAXONE SODIUM' }))
-            .toEqual({ treatment_type: 'medication', treatment_name: 'CEFTRIAXONE SODIUM', rxcui: '', route: '' });
+            .toEqual({ treatment_type: 'medication', treatment_name: 'ceftriaxone sodium', rxcui: '', route: '' });
+    });
+
+    it('routeFromLabel takes the one route of a label, and never picks among several', () => {
+        expect(routeFromLabel('SUBCUTANEOUS', 'IV')).toBe('SC');
+        expect(routeFromLabel('OPHTHALMIC')).toBe('ophthalmic');
+        expect(routeFromLabel('INTRAMUSCULAR / INTRAVENOUS', 'IV')).toBe('IV');
+        expect(routeFromLabel('INTRADERMAL / SUBCUTANEOUS', 'IV')).toBe('');
+        expect(routeFromLabel('INTRAMUSCULAR / INTRAVENOUS')).toBe('');
+        expect(routeFromLabel(null, 'oral')).toBe('oral');
+    });
+
+    it('drugFromHit: an online label is its own label; an online RxNorm hit has none', () => {
+        expect(drugFromHit({ external_source: 'rxnorm', external_id: '1', display_name: 'x' }, null)).toBeNull();
+        const hit = { external_source: 'openfda', external_id: 's', display_name: 'B', brand_name: 'B', generic_name: 'G', indications: 'a, b', atc: 'Class [EPC]' };
+        expect(medicationFromDrug(drugFromHit(hit, null), null)).toMatchObject({
+            generic_name: 'g', brand_names: [], drug_class: 'Class [EPC]', indications: ['a, b'], contraindications: [], openfda_setid: 's', rxcui: '',
+        });
     });
 
     it('canEditRow mirrors the server rule', () => {

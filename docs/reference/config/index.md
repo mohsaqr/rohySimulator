@@ -31,9 +31,9 @@ The following variables carry credentials or signing material. Never commit them
 
 | Variable | Required | Default | Purpose | Source |
 | --- | --- | --- | --- | --- |
-| `HTTPS_PORT` | No | — | HTTPS listen port (used when TLS cert/key are set). | `server/server.js:78` |
-| `NODE_ENV` | No | `development` | Runtime mode; `production` tightens defaults and enables prod-only validation. | `server/logger.js:40`<br>`server/logger.js:41`<br>`server/middleware/authTtl.js:65`<br>_+13 more_ |
-| `PORT` | No | — | HTTP listen port. | `server/server.js:58` |
+| `HTTPS_PORT` | No | — | HTTPS listen port (used when TLS cert/key are set). | `server/server.js:79` |
+| `NODE_ENV` | No | `development` | Runtime mode; `production` tightens defaults and enables prod-only validation. | `server/logger.js:40`<br>`server/logger.js:41`<br>`server/middleware/authTtl.js:65`<br>_+14 more_ |
+| `PORT` | No | — | HTTP listen port. | `server/server.js:59` |
 
 ## Auth/security
 
@@ -55,10 +55,10 @@ The following variables carry credentials or signing material. Never commit them
 | `ROHY_PROVA_INSTALLATION_KEY` | No | `'' (empty string)` | An installation key minted in Prova (Installations ▸ Add a trusted installation) for an installation we run: its reports go straight to triage. Unset, rohy registers itself with Prova on first use (production: at start) and its reports wait in Prova's unverified queue until someone trusts the installation. **⚠ secret — see security note above.** | `server/routes/report-routes.js:57` |
 | `ROHY_SETUP_TOKEN` | No | `'' (empty string)` | _see source_ **⚠ secret — see security note above.** | `server/routes/auth-routes.js:91`<br>`server/routes/auth-routes.js:94` |
 | `ROHY_TOKEN` | No | — | _see source_ **⚠ secret — see security note above.** | `scripts/llm-language-smoke.mjs:47`<br>`scripts/translate-locales.mjs:121` |
-| `ROHY_TRUST_PROXY` | No | `loopback` | Express `trust proxy` setting (proxy hop count / IP / preset). | `server/server.js:89` |
+| `ROHY_TRUST_PROXY` | No | `loopback` | Express `trust proxy` setting (proxy hop count / IP / preset). | `server/server.js:90` |
 | `SURVEY_DEDUPE_KEY` | No | — | _see source_ **⚠ secret — see security note above.** | `server/routes/surveys-routes.js:49` |
-| `TLS_CERT_PATH` | No | `'' (empty string)` | Path to TLS certificate; must be paired with `TLS_KEY_PATH`. _Conditionally required: if either of TLS_CERT_PATH / TLS_KEY_PATH is set, both must be._ | `server/routes/help-routes.js:180`<br>`server/server.js:79` |
-| `TLS_KEY_PATH` | No | `'' (empty string)` | Path to TLS private key; must be paired with `TLS_CERT_PATH`. _Conditionally required: if either of TLS_CERT_PATH / TLS_KEY_PATH is set, both must be._ | `server/routes/help-routes.js:180`<br>`server/server.js:80` |
+| `TLS_CERT_PATH` | No | `'' (empty string)` | Path to TLS certificate; must be paired with `TLS_KEY_PATH`. _Conditionally required: if either of TLS_CERT_PATH / TLS_KEY_PATH is set, both must be._ | `server/routes/help-routes.js:180`<br>`server/server.js:80` |
+| `TLS_KEY_PATH` | No | `'' (empty string)` | Path to TLS private key; must be paired with `TLS_CERT_PATH`. _Conditionally required: if either of TLS_CERT_PATH / TLS_KEY_PATH is set, both must be._ | `server/routes/help-routes.js:180`<br>`server/server.js:81` |
 
 ## Database
 
@@ -77,7 +77,7 @@ The following variables carry credentials or signing material. Never commit them
 | `ROHY_LOG_SKIP_PATHS` | No | — | Comma-separated request paths excluded from access logging. | `server/observability.js:46` |
 | `ROHY_PATHOLOGY_CONTENT` | No | — | Path to a built slide content origin, overriding the sibling `../Pathoyon/dist-content` that `npm run starter-content` reads by default. Build-time only — nothing at runtime reads it. | `scripts/build-starter-content.mjs:239` |
 | `ROHY_ROUTE_TIMEOUT_MS` | No | — | Per-route request timeout (ms). | `server/middleware/routeTimeout.js:62` |
-| `ROHY_SHUTDOWN_GRACE_MS` | No | — | Graceful-shutdown drain window (ms). | `server/server.js:567` |
+| `ROHY_SHUTDOWN_GRACE_MS` | No | — | Graceful-shutdown drain window (ms). | `server/server.js:572` |
 | `ROHY_SLOW_QUERY_MS` | No | — | Threshold (ms) above which a DB query is logged as slow. | `server/observability.js:22`<br>`server/observability.js:29` |
 | `ROHY_STREAM_ROUTE_TIMEOUT_MS` | No | — | _see source_ | `server/middleware/routeTimeout.js:66` |
 | `VERBOSE` | No | — | Extra console diagnostics when truthy. | `scripts/rocketbox-convert/convert.mjs:135` |
@@ -86,9 +86,9 @@ The following variables carry credentials or signing material. Never commit them
 
 | Variable | Required | Default | Purpose | Source |
 | --- | --- | --- | --- | --- |
-| `EXTRA_CORS_ORIGINS` | No | — | _see source_ | `server/server.js:115` |
-| `FRONTEND_URL` | No | `'' (empty string)` | Public frontend origin; drives CORS allow-list. _Recommended in production (validateEnv warns when unset)._ _Recommended in production (CORS rejects non-localhost origins when unset)._ | `server/middleware/authTtl.js:66`<br>`server/server.js:114` |
-| `ROHY_EXTRA_ORIGINS` | No | — | _see source_ | `server/server.js:116` |
+| `EXTRA_CORS_ORIGINS` | No | — | _see source_ | `server/server.js:116` |
+| `FRONTEND_URL` | No | `'' (empty string)` | Public frontend origin; drives CORS allow-list. _Recommended in production (validateEnv warns when unset)._ _Recommended in production (CORS rejects non-localhost origins when unset)._ | `server/middleware/authTtl.js:66`<br>`server/server.js:115` |
+| `ROHY_EXTRA_ORIGINS` | No | — | _see source_ | `server/server.js:117` |
 | `ROHY_PLUGIN_IMPORT_ORIGINS` | No | — | Comma-separated `&lt;pluginId&gt;=&lt;origin&gt;` allowlist naming the hosts a plugin may DOWNLOAD from (RPS-1 1.4). The operator's outer bound: a tenant admin narrows it through the plugin's own settings and can never widen it, because a tenant admin is not the server operator and naming a host for rohy's server to fetch from is the SSRF shape proxy-routes.js already closed once. A plugin id may repeat and the origins accumulate. Unset means NO plugin may import from anywhere — the correct default for a server nobody has told where content may come from. Malformed is fatal at boot. | `server/lib/pluginImportOrigins.js:86` |
 | `ROHY_PLUGIN_ORIGINS` | No | — | Comma-separated `&lt;pluginId&gt;=&lt;origin&gt;` allowlist naming where each RPS-1 plugin's remote content is fetched from, e.g. `pathology=https://slides.example.edu`. Unset means no plugin has a remote origin: the plugin serves the bundled starter content if any is installed, and otherwise every plugin proxy route answers 503. A malformed entry is fatal at boot — a typo must not degrade into rohy silently never contacting the host an operator believes it is using. The origin is operator configuration only: it is never read from a manifest, a case config or a request. | `server/lib/pluginRemoteOrigins.js:72` |
 
@@ -153,6 +153,7 @@ The following variables carry credentials or signing material. Never commit them
 | `ROHY_PLUGIN_LIBRARY_DIRS` | No | — | Comma-separated `&lt;pluginId&gt;=&lt;absolute path&gt;` map of the managed library directory each plugin's server module may write in (RPS-1 1.4). Plural, one per plugin, because a singular variable cannot serve a second plugin and "the second plugin needs no host edit" is the claim RPS-1 makes. Paths must be absolute: a relative path resolves against whatever working directory the service happens to have, which differs between a dev shell, a systemd unit and a Docker image. Unset means the plugin has no library and its import surface is unavailable — not an error. Malformed is fatal at boot. | `server/lib/pluginServerSlot.js:169` |
 | `ROHY_PLUGIN_VIPS_CONCURRENCY` | No | — | How many threads an image tool (libvips) may use for a plugin conversion job. Defaults to half the machine's cores, minimum 1. libvips otherwise uses every core: measured on a 4-core server, one unbounded `dzsave` took 301% CPU for 21 seconds — three of four cores — starving the web server sharing the box, and its peak memory scales with thread count too, so an unbounded tool on a wide machine uses far more RAM than a capacity proof taken on a narrow one. Raise it on a dedicated conversion host. | `server/lib/pluginSpawn.js:63` |
 | `ROHY_PROVA_URL` | No | `'' (empty string)` | Where "Report a problem" reports go: the Prova service rohy relays to (`/api/report`, `/api/reports/mine`, `/api/reports/:id/messages`). Production defaults to `https://prova.lacarm.com`; anywhere else reporting is off unless this is set; `off` turns it off. The browser never talks to Prova — this server adds the signed-in username and the installation key. | `server/routes/report-routes.js:49` |
+| `ROHY_REGISTERS_DIR` | No | — | The folder of the drug and laboratory registers (RxNorm, openFDA drug labels, LOINC). A register whose file is there is searched on this server and no search leaves it; one that is not there is searched online. Default: `server/data/registers`. | `server/routes/catalogue.js:74` |
 | `ROHY_REJECTED_EVENTS_ALERT` | No | `1000` | _see source_ | `server/routes/health-routes.js:68` |
 | `ROHY_REPORT_HOST` | No | `'' (empty string)` | The host Prova shows beside the label, e.g. `rohy.lacarm.com`. Default: the request's Host header. | `server/routes/report-routes.js:60` |
 | `ROHY_REPORT_KEY_FILE` | No | — | Where the self-registered installation key is kept (mode 0600). Default: `report-key.json` beside the database (ROHY_DB). | `server/routes/report-routes.js:56` |
@@ -163,4 +164,4 @@ The following variables carry credentials or signing material. Never commit them
 
 ---
 
-_84 variables discovered. Generated by `scripts/docs-gen/gen-config.mjs` — regenerate with `npm run docs:gen:config`._
+_85 variables discovered. Generated by `scripts/docs-gen/gen-config.mjs` — regenerate with `npm run docs:gen:config`._

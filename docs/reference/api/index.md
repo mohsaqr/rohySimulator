@@ -12,7 +12,7 @@
 ## Overview
 
 - **Routers:** 30
-- **Endpoints:** 415
+- **Endpoints:** 416
 - **Base path:** all endpoints are mounted under `/api`.
 - **Machine-readable spec:** [`openapi.json`](./openapi.json) (OpenAPI 3.1).
   Each operation carries an `x-rohy-source` extension pointing at the exact
@@ -29,7 +29,7 @@
 | [case-course](./case-course.md) | 3 |
 | [case-packages](./case-packages.md) | 11 |
 | [cases](./cases.md) | 17 |
-| [catalogue](./catalogue.md) | 19 |
+| [catalogue](./catalogue.md) | 20 |
 | [cohorts](./cohorts.md) | 33 |
 | [health](./health.md) | 3 |
 | [help](./help.md) | 3 |

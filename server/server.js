@@ -24,6 +24,7 @@ import { seedLanguageCases } from './seedLanguageCases.js';
 import seedStemiCase from './seedStemiCase.js';
 import { seedLlmDefaults } from './seeders/llmSettings.js';
 import { loadKokoro, kokoroIdleUnloadMs, kokoroRemoteEnabled, kokoroRemoteState, refreshKokoroRemoteSettings } from './services/kokoroTts.js';
+import { registers } from './routes/catalogue.js';
 import { auditPersonaAndCaseVoices } from './healthChecks/voiceCatalogueAudit.js';
 import { configureSlowQueryThresholdFromDb, instrumentSqliteDb } from './observability.js';
 import requestIdMiddleware from './middleware/requestId.js';
@@ -542,6 +543,10 @@ async function initializeAndStart() {
     const httpsServer = startHttpsServer(HTTPS_PORT);
     installGracefulShutdown([httpServer, httpsServer].filter(Boolean));
     maybeWarmupKokoro();
+    // The drug and laboratory registers on this server: read a new one now, in
+    // the background, and not during someone's first search. Failures are
+    // logged there. Test servers read one only when a test searches it.
+    if (process.env.NODE_ENV !== 'test') registers.prepare();
 
     // Fire-and-forget audit of stored case_voice values against their own
     // DERIVED engines' usability, plus the per-language default voices

@@ -64,8 +64,8 @@ greyed/absent edit button on a Curated row is expected for non-admins.
 
 1. Open **Settings → Medications**.
 2. Search for an existing entry or add a new one. The scope-aware
-   surface can proxy external sources (RxNorm / openFDA / LOINC) for
-   lookups.
+   surface can look a drug up in RxNorm and the openFDA drug labels. On a
+   server that holds these registers the search needs no internet connection.
 3. Edit the fields you need and **Save**. The **scope badge** on each row
    tells you whether it is **Curated/Platform**, **Tenant**, or **My**.
 

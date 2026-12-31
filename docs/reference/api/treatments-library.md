@@ -9,7 +9,7 @@ model.
 
 | Method | Path | Auth | Source |
 |--------|------|------|--------|
-| `POST` | `/api/treatment-effects` | `authenticateToken, requireEducator` | `server/routes/treatments-library-routes.js:199` |
-| `DELETE` | `/api/treatment-effects/:id` | `authenticateToken, requireEducator` | `server/routes/treatments-library-routes.js:333` |
-| `PUT` | `/api/treatment-effects/:id` | `authenticateToken, requireEducator` | `server/routes/treatments-library-routes.js:248` |
-| `PUT` | `/api/treatment-effects/:id/restore` | `authenticateToken, requireEducator` | `server/routes/treatments-library-routes.js:336` |
+| `POST` | `/api/treatment-effects` | `authenticateToken, requireEducator` | `server/routes/treatments-library-routes.js:243` |
+| `DELETE` | `/api/treatment-effects/:id` | `authenticateToken, requireEducator` | `server/routes/treatments-library-routes.js:402` |
+| `PUT` | `/api/treatment-effects/:id` | `authenticateToken, requireEducator` | `server/routes/treatments-library-routes.js:317` |
+| `PUT` | `/api/treatment-effects/:id/restore` | `authenticateToken, requireEducator` | `server/routes/treatments-library-routes.js:405` |

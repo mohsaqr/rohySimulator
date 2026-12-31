@@ -23,7 +23,9 @@
 // rewrite it — security audit 2026-10-26, F-02). Enforced in canMutate().
 
 import express from 'express';
+import path from 'node:path';
 import dbAdapter from '../dbAdapter.js';
+import { dbPath } from '../db.js';
 import {
     authenticateToken,
     requireAdmin,
@@ -35,6 +37,7 @@ import { searchRxNorm } from '../services/rxnormProxy.js';
 import { searchOpenFda } from '../services/openfdaProxy.js';
 import { searchLoinc } from '../services/loincProxy.js';
 import { upstreamSignal } from '../services/proxyCache.js';
+import { createRegisters } from '../services/registers.js';
 import { perUserRateLimit } from '../middleware/perUserRateLimit.js';
 import { logger } from '../logger.js';
 import { appendAuditEntry } from '../audit-chain.js';
@@ -63,6 +66,41 @@ function clientAbortSignal(res) {
     const controller = new AbortController();
     res.once('close', () => controller.abort());
     return controller.signal;
+}
+
+// The registers held on this server. A search asks the online service only
+// when search() says (with null) that the register's file is not here.
+export const registers = createRegisters({
+    dir: process.env.ROHY_REGISTERS_DIR || undefined,
+    indexDir: path.dirname(dbPath),
+    onLoaded: recordRegister,
+});
+
+// One source's failure in a search answer. `code` tells a register that is on
+// this server and cannot be read from an online service that did not answer.
+const searchError = (source, err) => ({
+    source,
+    message: err.message,
+    code: err.code === 'register_unreadable' ? err.code : 'source_unavailable',
+});
+
+// What was loaded, into data_sources. Written only when something changed, so
+// `imported_at` stays the time this register was first loaded.
+async function recordRegister({ sourceKey, basedOn, version, rows, checksum }) {
+    await dbRun(
+        `INSERT INTO data_sources (source_key, source_url, release_version, license, rows_imported, checksum_sha256, notes)
+         SELECT ?, source_url, ?, license, ?, ?, 'Register held on this server, searched by name'
+           FROM data_sources WHERE source_key = ?
+         ON CONFLICT(source_key) DO UPDATE SET
+            release_version = excluded.release_version,
+            rows_imported = excluded.rows_imported,
+            checksum_sha256 = excluded.checksum_sha256,
+            imported_at = CURRENT_TIMESTAMP
+         WHERE release_version IS NOT excluded.release_version
+            OR rows_imported IS NOT excluded.rows_imported
+            OR checksum_sha256 IS NOT excluded.checksum_sha256`,
+        [sourceKey, version, rows, checksum, basedOn]
+    );
 }
 
 // ------------------------------ helpers --------------------------------
@@ -369,7 +407,8 @@ router.post('/medications/:id/promote', authenticateToken, requireAdmin, asyncHa
     res.json({ id, scope: target, message: `Medication promoted to ${target}` });
 }));
 
-// GET /api/catalogue/medications/search?q= — RxNorm + openFDA proxy.
+// GET /api/catalogue/medications/search?q= — RxNorm + openFDA, each from the
+//   register on this server when it is here, else from the online service.
 //   Auth required. Returns transient hits; does NOT persist.
 router.get('/medications/search', authenticateToken, searchLimiter, asyncHandler(async (req, res) => {
     const q = (req.query.q || '').toString().trim();
@@ -381,17 +420,39 @@ router.get('/medications/search', authenticateToken, searchLimiter, asyncHandler
 
     const signal = clientAbortSignal(res);
     const tasks = [];
-    if (sources.includes('rxnorm')) tasks.push(searchRxNorm(q, { limit, signal }).catch((err) => ({ _error: err.message, _source: 'rxnorm' })));
-    if (sources.includes('openfda')) tasks.push(searchOpenFda(q, { limit, signal: upstreamSignal(signal) }).catch((err) => ({ _error: err.message, _source: 'openfda' })));
+    if (sources.includes('rxnorm')) tasks.push(registers.search('rxnorm', q, { limit })
+        .then((held) => held ?? searchRxNorm(q, { limit, signal })).catch((err) => searchError('rxnorm', err)));
+    if (sources.includes('openfda')) tasks.push(registers.search('openfda', q, { limit })
+        .then((held) => held ?? searchOpenFda(q, { limit, signal: upstreamSignal(signal) })).catch((err) => searchError('openfda', err)));
     const results = await Promise.all(tasks);
 
     const hits = [];
     const errors = [];
     for (const r of results) {
         if (Array.isArray(r)) hits.push(...r);
-        else if (r && r._error) errors.push({ source: r._source, message: r._error });
+        else errors.push(r);
     }
     res.json({ q, hits, errors, sources });
+}));
+
+// GET /api/catalogue/medications/label?source=rxnorm|openfda&id= — what the
+//   registers on this server say of one hit, for the editor that adds it: its
+//   names, whether it is controlled, and its FDA label with every section.
+//   A request of its own, when a hit is picked, because a label is long (up to
+//   200,000 characters) and a list of 20 is fetched while the person types.
+//   `details` is null when the register is not here (the search was online).
+router.get('/medications/label', authenticateToken, searchLimiter, asyncHandler(async (req, res) => {
+    const source = String(req.query.source || '');
+    const id = String(req.query.id || '').trim();
+    if (!['rxnorm', 'openfda'].includes(source) || !id) {
+        return res.status(400).json({ error: 'source (rxnorm or openfda) and id are required' });
+    }
+    try {
+        res.json({ details: await registers.details(source, id) });
+    } catch (err) {
+        if (err.code !== 'register_unreadable') throw err;
+        res.status(503).json({ error: err.message, code: err.code });
+    }
 }));
 
 // =========================================================================
@@ -549,10 +610,12 @@ router.get('/lab-tests/search', authenticateToken, searchLimiter, asyncHandler(a
     const limit = Math.min(parseInt(req.query.limit, 10) || 20, 50);
     if (!q) return res.json({ hits: [], q });
     try {
-        const hits = await searchLoinc(q, { limit, signal: upstreamSignal(clientAbortSignal(res)) });
+        const signal = clientAbortSignal(res);
+        const hits = await registers.search('loinc', q, { limit })
+            ?? await searchLoinc(q, { limit, signal: upstreamSignal(signal) });
         res.json({ q, hits, source: 'loinc' });
     } catch (err) {
-        res.json({ q, hits: [], errors: [{ source: 'loinc', message: err.message }] });
+        res.json({ q, hits: [], errors: [searchError('loinc', err)] });
     }
 }));
 

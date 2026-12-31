@@ -22,6 +22,7 @@
 
 import express from 'express';
 import { authenticateToken, requireEducator, ROLE_RANKS, hasRoleAtLeast } from '../middleware/auth.js';
+import dbAdapter from '../dbAdapter.js';
 import { auditSuccess, dbGet, dbRun, isPlatformAdmin, tenantId } from './_helpers.js';
 import { logger } from '../logger.js';
 
@@ -160,6 +161,49 @@ export function validateTreatmentBody(body, existing = null) {
     return out;
 }
 
+// ---- The drug behind a treatment ---------------------------------------------
+//
+// `medications` holds what is known of a drug (its label's text, its codes);
+// a treatment row points at it with `medication_id`. A drug added from the
+// registers is saved as both, from one press and in one transaction.
+
+const MEDICATION_ROUTES = Object.freeze(['oral', 'iv', 'im', 'sc', 'topical', 'inhaled', 'sublingual', 'rectal', 'other']);
+const MEDICATION_TEXT = ['drug_class', 'boxed_warning', 'rxcui', 'ndc_primary', 'openfda_setid', 'external_source', 'external_id'];
+const MEDICATION_LISTS = ['brand_names', 'indications', 'contraindications', 'side_effects', 'interactions'];
+
+/**
+ * `body.medication` as a column→value map, or null when there is none. Text is
+ * stored as it came: label text is quoted, so it is neither trimmed nor cut
+ * (the size of the whole request is limited before this).
+ */
+export function validateMedication(medication, treatment) {
+    if (medication === undefined || medication === null) return null;
+    if (typeof medication !== 'object' || Array.isArray(medication)) throw new ValidationError('medication must be an object', 'invalid_medication');
+    const generic_name = cleanText(medication.generic_name ?? treatment.treatment_name, 'medication.generic_name');
+    if (!generic_name) throw new ValidationError('medication.generic_name is required', 'invalid_medication');
+    const out = { generic_name, category: 'custom', is_controlled: cleanBool(medication.is_controlled) };
+    MEDICATION_TEXT.forEach((field) => {
+        const value = medication[field] ?? null;
+        if (value !== null && typeof value !== 'string') throw new ValidationError(`medication.${field} must be a string`, 'invalid_medication');
+        out[field] = value || null;
+    });
+    MEDICATION_LISTS.forEach((field) => {
+        const value = medication[field] ?? [];
+        if (!Array.isArray(value) || value.some((item) => typeof item !== 'string')) {
+            throw new ValidationError(`medication.${field} must be a list of strings`, 'invalid_medication');
+        }
+        out[field] = JSON.stringify(value);
+    });
+    const route = treatment.route?.toLowerCase();
+    out.route = route ? (MEDICATION_ROUTES.includes(route) ? route : 'other') : null;
+    return out;
+}
+
+async function insertRow(tx, table, fields) {
+    const cols = Object.keys(fields);
+    return tx.run(`INSERT INTO ${table} (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})`, cols.map((c) => fields[c]));
+}
+
 /**
  * Who may change a row: platform admins for platform rows (a platform row's
  * doses and vital effects drive every tenant's simulations, so a tenant
@@ -198,8 +242,10 @@ function sendValidation(res, err) {
 // tenant, whatever the body says.
 router.post('/treatment-effects', authenticateToken, requireEducator, async (req, res) => {
     let fields;
+    let medication;
     try {
         fields = validateTreatmentBody(req.body);
+        medication = validateMedication(req.body.medication, fields);
     } catch (err) {
         if (err instanceof ValidationError) return sendValidation(res, err);
         throw err;
@@ -220,7 +266,30 @@ router.post('/treatment-effects', authenticateToken, requireEducator, async (req
     const sql = `INSERT INTO treatment_effects (${cols.join(', ')}, scope, tenant_id, created_by, updated_at, is_active)
                  VALUES (${cols.map(() => '?').join(', ')}, ?, ?, ?, CURRENT_TIMESTAMP, 1)`;
     try {
-        const result = await dbRun(sql, [...cols.map((c) => fields[c]), scope, tenant, req.user.id]);
+        const insertTreatment = (tx) => tx.run(sql, [...cols.map((c) => fields[c]), scope, tenant, req.user.id]);
+        let result;
+        if (medication) {
+            const source = await dbGet('SELECT id FROM data_sources WHERE source_key = ?', [isAdmin ? 'admin' : 'educator']);
+            // Its own connection: a refused treatment (409) takes its drug back
+            // with it, and nobody else's writes.
+            result = await dbAdapter.isolatedTransaction(async (tx) => {
+                const drug = await insertRow(tx, 'medications', {
+                    ...medication, scope, tenant_id: tenant, created_by: req.user.id, data_source_id: source?.id ?? null, is_curated: 0, is_active: 1,
+                });
+                fields.medication_id = drug.lastID;
+                return insertTreatment(tx);
+            });
+            auditSuccess(req, {
+                action: 'create_catalogue_medication',
+                resourceType: 'medication',
+                resourceId: String(fields.medication_id),
+                resourceName: medication.generic_name,
+                // Not the label's text: it is long, and the set id names it.
+                newValue: { scope, rxcui: medication.rxcui, openfda_setid: medication.openfda_setid, external_source: medication.external_source },
+            });
+        } else {
+            result = await insertTreatment({ run: dbRun });
+        }
         const row = await loadVisible(result.lastID, tenant);
         auditSuccess(req, {
             action: 'treatment_effect.create',
