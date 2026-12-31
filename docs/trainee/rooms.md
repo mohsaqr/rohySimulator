@@ -18,6 +18,7 @@ any other room off for a case.
 | Laboratory | **Laboratory** · investigations | Order blood and other lab tests, read results | Core | Unless the case switches it off |
 | Radiology | **Radiology** · imaging & tests | Order imaging studies, read reports | Core | Unless the case switches it off |
 | 12-lead ECG | **12-lead ECG** · interpretation | Read and interpret a 12-lead ECG | Plugin | When the case carries a recording |
+| Echo | **Echo** · heart ultrasound | Look at the beating heart by ultrasound, move the probe, use Doppler | Plugin | When the case has an echo study |
 | Pathology | **Pathology** · slides | Read histology slides | Plugin | When the case carries slides or specimen photographs |
 | PACS | **PACS** · workstation | Read imaging studies on a viewer | Plugin | When the case carries imaging, or you have ordered a study |
 | Consultant | **Consultant** · debrief | Reflect and review after the case ends | Core | Unless the case switches it off |
@@ -43,13 +44,13 @@ See [Bedside](/trainee/room-3d) for the full walkthrough.
 
 ## Plugin rooms
 
-Bedside, 12-lead ECG, Pathology and PACS are plugin rooms. The 12-lead ECG,
-Pathology and PACS rooms appear in the bottom bar only when the case you are
+Bedside, 12-lead ECG, Echo, Pathology and PACS are plugin rooms. The 12-lead
+ECG, Echo, Pathology and PACS rooms appear in the bottom bar only when the case you are
 running includes that material. A case built around an ECG shows the
 **12-lead ECG** room; a case with no slides leaves **Pathology** out of the
 bar. Bedside appears only when the case chooses it as its examination room.
 
-So a missing **PACS**, **Pathology** or **12-lead ECG** button means the
+So a missing **PACS**, **Pathology**, **Echo** or **12-lead ECG** button means the
 current case has nothing for that room to show. A missing core room, such as
 **Laboratory**, means the case has that room switched off.
 
@@ -63,6 +64,7 @@ expected a study or a slide that the case does not carry.
 - [Reading imaging in PACS](/trainee/imaging-reading-room)
 - [Pathology slides](/trainee/pathology)
 - [12-lead ECG](/trainee/ecg)
+- [Echocardiography](/trainee/echo)
 
 ## Moving between rooms
 

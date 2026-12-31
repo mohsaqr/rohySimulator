@@ -34,6 +34,7 @@ export default {
         // package. (src/components/pacs is deliberately NOT listed: radoyon
         // predates this contract and its 211 radoyon_* keys live in common.)
         '!src/components/ecg/**',
+        '!src/components/echo/**',
         '!src/components/pathology/**',
         '!src/i18n/**',
         '!src/locales/**'

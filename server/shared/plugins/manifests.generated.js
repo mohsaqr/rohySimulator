@@ -163,6 +163,129 @@ export const PLUGIN_MANIFESTS = [
     },
     {
         "authoring": {
+            "labelKey": "room_echo_author",
+            "minRole": "educator"
+        },
+        "capabilities": [
+            "persist"
+        ],
+        "document": {
+            "learnerOmit": [
+                "rubric"
+            ]
+        },
+        "id": "echo",
+        "minRole": "student",
+        "room": {
+            "accent": "indigo",
+            "icon": "HeartPulse",
+            "key": "echo",
+            "labelKey": "room_echo",
+            "order": 46,
+            "subKey": "room_echo_sub"
+        },
+        "states": {
+            "interpretations": {
+                "WAITED_FOR_ECHO_PICTURE:echo_picture": "regulating"
+            },
+            "objectOverrides": {
+                "echo_doppler": "examining",
+                "echo_picture": "examining",
+                "echo_probe": "examining",
+                "echo_study": "assessing",
+                "echo_view": "examining"
+            },
+            "verbFallbacks": {
+                "CHANGED_ECHO_DEPTH": "examining",
+                "CHANGED_ECHO_REALISM": "examining",
+                "CHOSE_ECHO_VIEW": "examining",
+                "MOVED_ECHO_PROBE": "examining",
+                "MOVED_ECHO_SAMPLE": "examining",
+                "OPENED_ECHO_STUDY": "assessing",
+                "SWITCHED_ECHO_DOPPLER": "examining",
+                "WAITED_FOR_ECHO_PICTURE": "regulating"
+            }
+        },
+        "version": "0.1.0",
+        "vocabulary": {
+            "componentPrefix": "Echo",
+            "components": {
+                "ECHO_DOPPLER_PANEL": "EchoDopplerPanel",
+                "ECHO_PICTURE_PANEL": "EchoPicturePanel",
+                "ECHO_PROBE_PANEL": "EchoProbePanel",
+                "ECHO_SCREEN": "EchoScreen",
+                "ECHO_VIEW_PANEL": "EchoViewPanel"
+            },
+            "objectTypes": {
+                "ECHO_DOPPLER": "echo_doppler",
+                "ECHO_PICTURE": "echo_picture",
+                "ECHO_PROBE": "echo_probe",
+                "ECHO_STUDY": "echo_study",
+                "ECHO_VIEW": "echo_view"
+            },
+            "verbs": {
+                "CHANGED_ECHO_DEPTH": {
+                    "action": "Examining",
+                    "category": "CLINICAL",
+                    "clinicalState": "examining",
+                    "label": "Changed echo depth",
+                    "severity": "INFO"
+                },
+                "CHANGED_ECHO_REALISM": {
+                    "action": "Examining",
+                    "category": "CONFIGURATION",
+                    "clinicalState": "examining",
+                    "label": "Changed echo picture quality",
+                    "severity": "INFO"
+                },
+                "CHOSE_ECHO_VIEW": {
+                    "action": "Examining",
+                    "category": "CLINICAL",
+                    "clinicalState": "examining",
+                    "label": "Chose echo view",
+                    "severity": "ACTION"
+                },
+                "MOVED_ECHO_PROBE": {
+                    "action": "Examining",
+                    "category": "CLINICAL",
+                    "clinicalState": "examining",
+                    "label": "Moved echo probe",
+                    "severity": "INFO"
+                },
+                "MOVED_ECHO_SAMPLE": {
+                    "action": "Examining",
+                    "category": "CLINICAL",
+                    "clinicalState": "examining",
+                    "label": "Moved Doppler sample",
+                    "severity": "INFO"
+                },
+                "OPENED_ECHO_STUDY": {
+                    "action": "Reading results",
+                    "category": "CLINICAL",
+                    "clinicalState": "assessing",
+                    "label": "Opened echo study",
+                    "severity": "IMPORTANT"
+                },
+                "SWITCHED_ECHO_DOPPLER": {
+                    "action": "Examining",
+                    "category": "CLINICAL",
+                    "clinicalState": "examining",
+                    "label": "Switched echo Doppler",
+                    "severity": "ACTION"
+                },
+                "WAITED_FOR_ECHO_PICTURE": {
+                    "action": "Session",
+                    "category": "SESSION",
+                    "clinicalState": "regulating",
+                    "label": "Waited for echo picture",
+                    "severity": "DEBUG"
+                }
+            },
+            "version": 2
+        }
+    },
+    {
+        "authoring": {
             "labelKey": "room_pacs_author",
             "minRole": "educator"
         },

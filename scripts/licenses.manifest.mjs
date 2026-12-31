@@ -233,6 +233,19 @@ export const FIRST_PARTY_VENDORED = [
         shipsAs: '/opt/dynajs in the Docker runtime image',
         note: 'Carm ecosystem, covered by LICENSE. Extracted from tnaj and codynaj.',
     },
+    {
+        id: 'echoyon',
+        name: 'Echoyon (echo room)',
+        version: '0.1.0',
+        // No public repository yet, so there is no address to give.
+        source: null,
+        vendoredAt: 'src/components/echo',
+        carriesOwnNotices: [
+            'src/components/echo/LICENSE-EchoSim',
+            'src/components/echo/NOTICE.md',
+        ],
+        note: 'The heart model is based on EchoSim (MIT), whose licence is carried in place.',
+    },
 ];
 
 /**

@@ -11,6 +11,25 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.70] — 2026-12-31
+
+### Added
+- **An Echo room: the patient's heart by ultrasound.** A case can now carry an echo study. The learner sees the
+  heart beating as from the chest wall, chooses among twelve standard views (parasternal, apical, subcostal and
+  suprasternal), and moves the probe by rotating, tilting, sliding and changing the depth, so that the picture
+  changes as it does at the bedside. Where the case offers it, Doppler adds the flow of blood in colour and a
+  velocity trace at a sample position. The picture quality runs from clear to the grain of a real examination. The
+  room names the view and gives no measurement, score or diagnosis: what the picture shows is for the learner to
+  say. The heart is a computer model drawn for the case, not a recording of a patient.
+- **An echo case editor in the case wizard.** A teacher describes the heart (ejection fraction, walls that move
+  less, fluid around the heart, strain of the right ventricle, valve disease, rate and rhythm) and sees a beating
+  preview, with what was set beside what is measured in the heart as drawn. The teacher chooses whether Doppler is
+  offered and whether the picture quality is fixed, and writes the expected findings, which learners never receive.
+  Findings that cannot occur together are named, and the room stays closed until the heart can be shown.
+- The Echo room appears only for a case that has an echo study, is recorded in the session's activity like the
+  other rooms, and has its own screen in the gaze view. Its labels are translated into the seven languages.
+- The heart model is based on EchoSim (MIT licence), credited in the third-party notices.
+
 ## [3.1.69] — 2026-12-31
 
 ### Fixed

@@ -26,6 +26,7 @@ export const GAZE_SCREENS = Object.freeze([
     { room: 'lab', label: 'Lab' },
     { room: 'radiology', label: 'Radiology' },
     { room: 'ecg', label: '12-lead ECG' },
+    { room: 'echo', label: 'Echo' },
     { room: 'pathology', label: 'Pathology' },
     { room: 'pacs', label: 'PACS' },
     { room: 'consultant', label: 'Discussant' },
@@ -40,7 +41,7 @@ const BY_ROOM = new Map(GAZE_SCREENS.map((s) => [s.room, s]));
  *  map reads as the whole simulator; the app surfaces (settings, analytics,
  *  the course) appear when the selection holds gaze windows stamped with them. */
 export const ALWAYS_SHOWN_ROOMS = Object.freeze([
-    'chat', 'room3d', 'examination', 'lab', 'radiology', 'ecg', 'pathology', 'pacs', 'consultant',
+    'chat', 'room3d', 'examination', 'lab', 'radiology', 'ecg', 'echo', 'pathology', 'pacs', 'consultant',
 ]);
 
 /**

@@ -10,6 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import { eventLoggerFor } from './eventLoggerFor.js';
 import ecg from './ecg/index.jsx';
+import echo from './echo/index.jsx';
 import pathology from './pathology/index.jsx';
 import pacs from './pacs/index.jsx';
 
@@ -36,6 +37,7 @@ describe('eventLoggerFor', () => {
 
     it.each([
         ['ecg', ecg],
+        ['echo', echo],
         ['pathology', pathology],
         ['pacs', pacs],
     ])('%s adapter passes a logger whose identity survives a re-render', (_name, plugin) => {

@@ -45,6 +45,7 @@ installed plugin has an editor. They are, in order:
     [Agent persona editor](/educator/agents).
 12. **Plugins**: material for plugin rooms such as Pathology, the ECG and
     PACS. The step appears only when an installed plugin has an editor.
+    For the heart by ultrasound, see [An echo study](#an-echo-study).
 13. **Rooms**: which rooms learners get on this case. See
     [Choosing the rooms](#choosing-the-rooms).
 14. **Course**: when the course materials open, which lessons wait for the
@@ -55,6 +56,35 @@ installed plugin has an editor. They are, in order:
 You do not have to fill every step before saving. Author the demographics,
 story and scenario first, run the case yourself, then return to refine labs,
 imaging, exam and treatments.
+:::
+
+## An echo study
+
+In the **Plugins** step, open **Echo case editor**. You describe the heart, and
+a beating preview shows what the learner will see.
+
+1. Switch on **This case has an echo study**. Until it is on, learners do not
+   see the Echo room. A normal heart is a study too.
+2. Describe the heart: how much the left ventricle ejects, walls that move
+   less, fluid around the heart, strain of the right ventricle, valve disease.
+   What you leave out is normal. The heart rate and rhythm are set here as
+   well; they do not follow the patient monitor.
+3. Compare **Set** and **Measured** beside the preview. The second is measured
+   in the heart as it is drawn.
+4. Choose what the learner may use: whether Doppler is offered, and whether
+   the picture quality is fixed.
+5. Write the expected findings and your notes under **For the teacher**.
+   Learners never receive this part.
+6. Wait for **Ready for learners**, choose **Done**, and save the case.
+
+Some findings cannot occur together, for example a high ejection fraction with
+half the wall standing still. The editor then says so and the room stays
+closed until the heart can be shown.
+
+::: warning Not for a closed-book examination
+The picture is drawn in the learner's browser, so the description of the heart
+is sent there. No screen shows it, but a learner who opens the browser's
+developer tools can read it.
 :::
 
 ## Choosing the rooms

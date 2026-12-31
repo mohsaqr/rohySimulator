@@ -45,7 +45,10 @@ describe('schema', () => {
 
     it('the backfill names every installed plugin id (a newer plugin needs no backfill)', () => {
         const listed = MIGRATION.match(/room IN \(([^)]+)\)/)[1].match(/'([a-z0-9_]+)'/g).map((s) => s.replace(/'/g, ''));
-        for (const m of PLUGIN_MANIFESTS) expect(listed, m.id).toContain(m.id);
+        // Plugins added after migration 0055: every row of theirs was written with
+        // plugin_id, so there is nothing to fill (and an applied migration is frozen).
+        const addedLater = ['echo'];
+        for (const m of PLUGIN_MANIFESTS.filter((p) => !addedLater.includes(p.id))) expect(listed, m.id).toContain(m.id);
     });
 
     it('the backfill is idempotent and fills plugin_id from room', async () => {

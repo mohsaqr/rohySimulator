@@ -12,7 +12,7 @@ investigations, treat them, then reflect in a debrief with the consultant, while
 respond in real time. The Patient room is always there. Examination,
 Laboratory, Radiology and Consultant appear unless the case switches them
 off. A case uses either Examination or the 3D Bedside, never both. 12-lead
-ECG, Pathology and PACS appear when the case includes that material.
+ECG, Echo, Pathology and PACS appear when the case includes that material.
 
 ## Start here
 
@@ -31,6 +31,7 @@ ECG, Pathology and PACS appear when the case includes that material.
 | [Physical examination](/trainee/examination) | Body map, regions, findings |
 | [Ordering labs & imaging](/trainee/investigations) | Worklist, turnaround, viewing results |
 | [12-lead ECG](/trainee/ecg) | The ECG workstation, calipers, interpretation |
+| [Echocardiography](/trainee/echo) | The beating heart by ultrasound: views, probe, Doppler |
 | [Reading a pathology slide](/trainee/pathology) | Whole-slide viewer, measuring, the report |
 | [The PACS reading room](/trainee/imaging-reading-room) | DICOM studies, window width and level |
 | [Treatments & medications](/trainee/treatments) | Dosing, routes, contraindication warnings |
@@ -43,7 +44,7 @@ ECG, Pathology and PACS appear when the case includes that material.
 ::: tip Some rooms are case-dependent
 The bottom navigator shows only the rooms your case uses. The educator can
 switch rooms off, Bedside replaces Examination when the case chooses it, and
-12-lead ECG, Pathology and PACS appear when the case includes that material.
-A case that carries no slides shows no Pathology tab. See
+12-lead ECG, Echo, Pathology and PACS appear when the case includes that
+material. A case that carries no slides shows no Pathology tab. See
 [The rooms](/trainee/rooms).
 :::

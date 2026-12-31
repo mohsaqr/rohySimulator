@@ -1,6 +1,6 @@
 # Vendored packages
 
-Three of rohy's plugins are written in other repositories and **copied** into
+Four of rohy's plugins are written in other repositories and **copied** into
 this one:
 
 | In rohy | Upstream | What it is |
@@ -8,6 +8,10 @@ this one:
 | `src/components/pathology/` | `Pathoyon/pathoyon/src` | the pathology room and case editor |
 | `server/plugins/pathology/` | `Pathoyon/pathoyon/server` | its server module — slide import |
 | `src/components/pacs/` | `Radoyon/radoyon/src` | the DICOM reading room |
+| `src/components/ecg/` | `ECG/src` | the 12-lead ECG room and case studio |
+| `src/components/ecg-styles/` | `ECG/styles` | its stylesheet |
+| `src/components/echo/` | `Echoyon/src` | the echocardiography room and case editor |
+| `src/components/echo-styles/` | `Echoyon/styles` | its stylesheet |
 
 The normative contract is **RPS-1 §16** in
 [`docs/design/plugin-standard.md`](../design/plugin-standard.md). This page is
@@ -88,6 +92,22 @@ A package may ship its own installer — radoyon does, on the principle that a
 package knows how to install itself. Declare it as `installer` and rohy
 delegates to it, then verifies the stamp it wrote. One contract, one gate, more
 than one permitted implementation.
+
+## The echo room
+
+Vendor both halves together: `npm run vendor -- echo echo-styles`. The adapter
+in `src/plugins/echo/` is also written upstream, in Echoyon's `rohy/`, but the
+tool does not copy it: change it there and copy it by hand. Echoyon's
+`INTEGRATION.md` lists the steps.
+
+- **Third-party notice.** Part of the heart model is based on EchoSim (MIT).
+  `LICENSE-EchoSim` and `NOTICE.md` are inside the vendored folder and must
+  stay there.
+- **A study opens only after the editor worked its heart out.** A case that
+  arrives with `config.echo` but without the editor's mark is refused by
+  `available()`; open it once in the editor and save.
+- **The drawing runs in a module worker** that Vite emits as a file of its own.
+  `worker-src 'self' blob:` in `server/security-headers.js` allows it.
 
 ## Not covered
 

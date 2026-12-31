@@ -111,6 +111,27 @@ export const VENDORED = [
         sentinel: 'package.css',
         hostOwned: ['README.md'],
     },
+    {
+        id: 'echo',
+        package: 'echoyon',
+        upstream: '~/Github/Echoyon',
+        upstreamEnv: 'ROHY_VENDOR_ECHOYON',
+        from: 'src',
+        into: 'src/components/echo',
+        sentinel: 'index.js',
+        hostOwned: ['README.md', 'portability.test.js'],
+    },
+    // Its stylesheet, for the same reason as ecg-styles above.
+    {
+        id: 'echo-styles',
+        package: 'echoyon',
+        upstream: '~/Github/Echoyon',
+        upstreamEnv: 'ROHY_VENDOR_ECHOYON',
+        from: 'styles',
+        into: 'src/components/echo-styles',
+        sentinel: 'package.css',
+        hostOwned: ['README.md'],
+    },
 ];
 
 export const STAMP_FILE = '.vendor.json';

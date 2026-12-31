@@ -56,11 +56,11 @@ describe('OyonGazeView', () => {
         // Friendly labels in navigator order; rooms without windows render
         // blank over their picture instead of disappearing.
         expect(maps.map((m) => m.textContent.split(' · ')[0])).toEqual([
-            'Patient (main)', 'Bedside', 'Examination', 'Lab', 'Radiology', '12-lead ECG', 'Pathology', 'PACS', 'Discussant',
+            'Patient (main)', 'Bedside', 'Examination', 'Lab', 'Radiology', '12-lead ECG', 'Echo', 'Pathology', 'PACS', 'Discussant',
         ]);
         expect(maps[0]).toHaveTextContent('Patient (main) · 2 windows');
-        expect(maps[6]).toHaveTextContent('Pathology · 0 windows');
-        expect(maps[8]).toHaveTextContent('Discussant · 1 window');
+        expect(maps[7]).toHaveTextContent('Pathology · 0 windows');
+        expect(maps[9]).toHaveTextContent('Discussant · 1 window');
         expect(maps.some((m) => /Settings ·/.test(m.textContent))).toBe(false);
         expect(maps.some((m) => /Unassigned ·/.test(m.textContent))).toBe(false);
     });
@@ -70,12 +70,12 @@ describe('OyonGazeView', () => {
         const { container } = render(<OyonGazeView records={withSettings} loading={false} />);
         const maps = screen.getAllByTestId('zone-bubble-map');
         expect(maps.map((m) => m.textContent.split(' · ')[0])).toEqual([
-            'Patient (main)', 'Bedside', 'Examination', 'Lab', 'Radiology', '12-lead ECG', 'Pathology', 'PACS', 'Discussant', 'Settings',
+            'Patient (main)', 'Bedside', 'Examination', 'Lab', 'Radiology', '12-lead ECG', 'Echo', 'Pathology', 'PACS', 'Discussant', 'Settings',
         ]);
         const hrefs = maps.map((m) => m.querySelector('[data-testid="zone-screen"] image')?.getAttribute('href'));
-        expect(hrefs).toEqual(['chat', 'room3d', 'examination', 'lab', 'radiology', 'ecg', 'pathology', 'pacs', 'consultant', 'settings']
+        expect(hrefs).toEqual(['chat', 'room3d', 'examination', 'lab', 'radiology', 'ecg', 'echo', 'pathology', 'pacs', 'consultant', 'settings']
             .map((r) => `/gaze-screens/${r}.webp`));
-        expect(container.querySelectorAll('[data-testid="zone-screen"]')).toHaveLength(10);
+        expect(container.querySelectorAll('[data-testid="zone-screen"]')).toHaveLength(11);
     });
 
     it('draws per-student bubbles in simulator-room panels only', () => {

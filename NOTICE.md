@@ -70,6 +70,16 @@ than an absence that looks like an oversight.
 | pathoyon 0.3.0 (pathology room and slide import) | `src/components/pathology/` and `server/plugins/pathology/`, copied in-tree | bundled into the client; the server half runs in the Express server |
 | radoyon 0.4.0 (PACS room) | `src/components/pacs/`, copied in-tree | bundled into the client |
 | cardoyon 0.5.2 (ECG room) | `src/components/ecg/` and `src/components/ecg-styles/`, copied in-tree | bundled into the client |
+| echoyon 0.1.0 (echo room) | `src/components/echo/` and `src/components/echo-styles/`, copied in-tree | bundled into the client. Its heart model is based on EchoSim (MIT); see below |
+
+### The echo room's heart model is based on EchoSim
+
+Part of echoyon is based on **EchoSim** by Lasker Daemon, under the MIT
+License (`Copyright (c) 2026 Lasker Daemon`). The licence text is carried in
+place at [`src/components/echo/LICENSE-EchoSim`](src/components/echo/LICENSE-EchoSim),
+and [`src/components/echo/NOTICE.md`](src/components/echo/NOTICE.md) lists the
+files based on it and what was changed. Both are part of the copied package and
+must stay in it.
 
 ### Oyon's own third-party licenses are carried in place
 

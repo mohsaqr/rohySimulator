@@ -300,6 +300,7 @@ const config = defineConfig({
             { text: 'Physical examination', link: '/trainee/examination' },
             { text: 'Ordering labs & imaging', link: '/trainee/investigations' },
             { text: '12-lead ECG', link: '/trainee/ecg' },
+            { text: 'Echocardiography', link: '/trainee/echo' },
             { text: 'Reading a pathology slide', link: '/trainee/pathology' },
             { text: 'The PACS reading room', link: '/trainee/imaging-reading-room' },
             { text: 'Treatments & medications', link: '/trainee/treatments' },

@@ -20239,6 +20239,26 @@
     "reviewer": null,
     "risk": "low"
   },
+  "common.echo_summary_empty": {
+    "src": "d16c452f33a1",
+    "tgt": "b10f3feacbf1",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "low"
+  },
+  "common.echo_summary_study": {
+    "src": "ad33fdf24c29",
+    "tgt": "398d8e67cc14",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "low"
+  },
   "common.error": {
     "src": "54a0e8c17ebb",
     "tgt": "46148e250e72",
@@ -22772,6 +22792,36 @@
   "common.room_ecg_sub": {
     "src": "6e0534af16e1",
     "tgt": "716e8d09df1c",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "low"
+  },
+  "common.room_echo": {
+    "src": "8335e4c92c40",
+    "tgt": "8c2817f1b10d",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "low"
+  },
+  "common.room_echo_author": {
+    "src": "bc03b3e2aa54",
+    "tgt": "8ad9ad0a59f2",
+    "state": "machine",
+    "origin": "machine",
+    "locked": false,
+    "reviewed_at": null,
+    "reviewer": null,
+    "risk": "low"
+  },
+  "common.room_echo_sub": {
+    "src": "09a02b482cdb",
+    "tgt": "fcd20cdf4942",
     "state": "machine",
     "origin": "machine",
     "locked": false,
