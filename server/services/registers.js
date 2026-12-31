@@ -353,23 +353,33 @@ async function readEntries(register, file, onBatch) {
             await onBatch(ready);
         }
     };
+    // What stopped the reading. pipeline() cannot be trusted to hand it back:
+    // when the reader below throws, Node 22 rejects with an AbortError for the
+    // streams it then closes, where later versions reject with the error itself.
+    let stopped = null;
     try {
         await pipeline(fs.createReadStream(file), zlib.createGunzip(), async (chunks) => {
-            const decoder = new TextDecoder('utf-8', { fatal: true });
-            let rest = '';
-            for await (const chunk of chunks) {
-                const lines = (rest + decoder.decode(chunk, { stream: true })).split('\n');
-                rest = lines.pop();
-                lines.forEach(take);
-                await flush(BATCH);
+            try {
+                const decoder = new TextDecoder('utf-8', { fatal: true });
+                let rest = '';
+                for await (const chunk of chunks) {
+                    const lines = (rest + decoder.decode(chunk, { stream: true })).split('\n');
+                    rest = lines.pop();
+                    lines.forEach(take);
+                    await flush(BATCH);
+                }
+                take(rest + decoder.decode());
+                await flush(1);
+            } catch (err) {
+                stopped = err;
+                throw err;
             }
-            take(rest + decoder.decode());
-            await flush(1);
         });
     } catch (err) {
+        const cause = stopped ?? err;
         // zlib's and the decoder's own errors do not say which file they mean.
-        const damaged = /^(Z_|ERR_ENCODING_INVALID_ENCODED_DATA)/.test(err.code || '');
-        throw damaged ? new RegisterError(`${name}: damaged file (${err.message})`) : err;
+        const damaged = /^(Z_|ERR_ENCODING_INVALID_ENCODED_DATA)/.test(cause.code || '');
+        throw damaged ? new RegisterError(`${name}: damaged file (${cause.message})`) : cause;
     }
 }
 

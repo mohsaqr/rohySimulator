@@ -11,6 +11,15 @@ release before tagging.
 
 ## [Unreleased]
 
+## [3.1.69] — 2026-12-31
+
+### Fixed
+- A damaged drug register file is named, with the line at fault, on servers
+  that run Node 22 as well. There, a wrong line or a wrong text encoding in a
+  register was reported only as "The operation was aborted": the search
+  answered as if the source were unavailable, and the log did not say which
+  file to repair. Later Node versions were not affected.
+
 ## [3.1.68] — 2026-12-31
 
 ### Changed

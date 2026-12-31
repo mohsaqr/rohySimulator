@@ -431,6 +431,10 @@ describe('a register comes, changes, goes, or is damaged', () => {
         expect(await store().search('loinc', 'glucose')).toHaveLength(2);
     });
 
+    // Regression lock: on Node 22 a wrong line or wrong encoding came out as an
+    // AbortError ("The operation was aborted") and not as the register's own
+    // error. Node 26 hid it, so this must keep running on the oldest Node the
+    // project supports.
     it.each([
         ['a file cut short', () => zlib.gzipSync(linesOf('rxnorm')).subarray(0, 600), /damaged file/],
         ['a file that is not gzip', () => Buffer.from(linesOf('rxnorm')), /damaged file/],
